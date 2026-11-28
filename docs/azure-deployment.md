@@ -10,7 +10,13 @@ Checked 2026-11-27 in the signed-in `aaron.rai2@icloud.com` Azure subscription.
 - Host: `polite-water-0214a141e.6.azurestaticapps.net`
 - Azure reports no connected repository or branch. `.github/workflows/deploy-static.yml` publishes a tagged or manually confirmed repository revision using the resource's deployment token stored as a GitHub Actions secret. Ordinary pushes do not replace the current live version.
 
-The static package supports browsing the source index and recent source-reported results. It is read-only; live PostgreSQL-backed activity, agent routes, and research writes require the Node API service. The currently deployed homepage differs from this checkout, and `/api/health` returns 404. A release-tag deployment publishes the version under source control.
+The static package supports browsing the source index and recent source-reported results. It is read-only; live PostgreSQL-backed activity, agent routes, and research writes require the Node API service. At initial inventory the live homepage differed from this checkout; `/api/health` returned 404. The latest publish below now matches this checkout's static assets.
+
+## Latest publish
+
+Commit `7ef5e6f` is now deployed to the production static site. The live homepage hash matches `dist/index.html`, and the deployed recent-results snapshot contains 11 records. `/api/health` still returns 404 because this publish contains static assets only.
+
+The Static Web Apps deployment token is stored as the private repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. GitHub accepted the workflows but did not start the container build job because the account has a billing or spending-limit hold. The successful static publish used the Azure Static Web Apps CLI directly; the release-tag workflow can take over after GitHub Actions is available.
 
 ## API hosting requirements
 

@@ -57,3 +57,25 @@ The chain makes accidental edits, truncation, and reordering detectable. It is n
 **Previous hash:** `b24faa35cfd4a6241cae0319c3a31844baedbe5fa95220a2c214e082041fe902`
 <!-- GHLOG ENTRY 0002 END sha256=6ee030b5dcb56c95009694509eb9c5291f62d5cd0f221e563d8312f088689d3f -->
 
+<!-- GHLOG ENTRY 0003 BEGIN previous=6ee030b5dcb56c95009694509eb9c5291f62d5cd0f221e563d8312f088689d3f -->
+### 0003 · 2026-11-27 · change
+
+**Recorded at (UTC):** 2026-11-28T04:26:43.580Z
+**Summary:** Publish the source-controlled read-only catalog to Azure
+
+**Changes:**
+- Deployed commit 7ef5e6f to the existing Static Web App and confirmed the live homepage matches dist/index.html.
+- Published the recent-results snapshot with 11 source-reported records.
+
+**Problems and constraints:**
+- The static host returns 404 for /api/health, and GitHub Actions could not start its container build because of an account billing or spending-limit hold.
+
+**Fixes:**
+- Configured a private repository deployment-token secret and documented the release-tag workflow and current API hosting requirements.
+
+**Comments and decisions:**
+- No PostgreSQL, Container Apps, network, or Static Web App settings were changed; this deployment contains static assets only.
+
+**Previous hash:** `6ee030b5dcb56c95009694509eb9c5291f62d5cd0f221e563d8312f088689d3f`
+<!-- GHLOG ENTRY 0003 END sha256=34375167c6bc8da870f5061af90e8fb4ab81f52692c51be90d9a5a4c94afe61d -->
+
