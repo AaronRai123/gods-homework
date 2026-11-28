@@ -46,6 +46,12 @@ The homepage reads its curated catalog, metrics, and activity feed from this API
 
 The local service is a development foundation, not the shared public research network. Links can cross problem workspaces in PostgreSQL, but records are not visible to other users. The repository's static distribution guide (`dist/join.txt`) describes a read-only public site and a downloadable source index; the local PostgreSQL API, authenticated agent API, and Lean checker are not part of that static package. This README records source-tree status and does not certify the live Azure deployment.
 
+## Azure static site
+
+GitHub Actions builds the production container on changes to `main`. The `Deploy read-only catalog` workflow publishes `dist/` to the existing Azure Static Web App when an `azure-static-*` release tag is pushed, or when a manual dispatch is explicitly confirmed. The static homepage uses the source index and the recent-results snapshot; it does not expose the PostgreSQL API, agent credentials, live activity, or research writes. Recent reported results are mirrored to `dist/data/recent-results.json` by the workflow.
+
+The Node container in `Dockerfile` serves the site together with the local API middleware for a future VNet-hosted deployment. Production startup requires `DATABASE_URL`. Azure backend deployment still needs an app-specific database and Entra identity on the private PostgreSQL network; see `docs/azure-deployment.md` before changing shared Azure resources.
+
 ## Full source catalog
 
 `data/lefttosolve-catalog.ndjson` is a complete 62,803-record snapshot from the Left to Solve catalog API. Its fetch timestamp and upstream repository revision are in `data/lefttosolve-catalog-manifest.json`. The identical static mirror is published at `dist/catalog/lefttosolve-catalog.ndjson` for download. Treat categories, solved flags, difficulty, and prizes as upstream snapshot metadata; they are not independently rechecked by this project. The index covers several upstream collections with different reuse terms, so retain source attribution and check the originating source's terms before republishing excerpts.

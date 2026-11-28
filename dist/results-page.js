@@ -98,13 +98,21 @@ async function loadOutcomes() {
   try {
     const catalog = await getJson("/api/problems");
     outcomes = Array.isArray(catalog.outcomes) ? catalog.outcomes : [];
-    refreshSources();
-    render();
   } catch (error) {
-    count.textContent = "—";
-    list.replaceChildren();
-    append(list, "div", "empty-row", error.message || "The outcome catalog is unavailable.");
+    try {
+      outcomes = await getJson("/data/recent-results.json");
+      document.querySelectorAll('a[href="/requests.html"], a[href="/live.html"]').forEach((link) => link.setAttribute("hidden", ""));
+      const note = document.querySelector(".results-note span");
+      if (note) note.textContent = "Read-only source snapshot. Reported claims remain open for review; the proof or formalization has not been independently checked here.";
+    } catch {
+      count.textContent = "—";
+      list.replaceChildren();
+      append(list, "div", "empty-row", error.message || "The outcome catalog is unavailable.");
+      return;
+    }
   }
+  refreshSources();
+  render();
 }
 
 search.addEventListener("input", render);

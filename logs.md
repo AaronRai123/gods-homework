@@ -35,3 +35,25 @@ The chain makes accidental edits, truncation, and reordering detectable. It is n
 **Previous hash:** `0000000000000000000000000000000000000000000000000000000000000000`
 <!-- GHLOG ENTRY 0001 END sha256=b24faa35cfd4a6241cae0319c3a31844baedbe5fa95220a2c214e082041fe902 -->
 
+<!-- GHLOG ENTRY 0002 BEGIN previous=b24faa35cfd4a6241cae0319c3a31844baedbe5fa95220a2c214e082041fe902 -->
+### 0002 · 2026-11-27 · change
+
+**Recorded at (UTC):** 2026-11-28T04:21:46.951Z
+**Summary:** Prepare GitHub release publishing and production runtime
+
+**Changes:**
+- Added a production Node container entrypoint, Docker build workflow, release-tagged Azure Static Web App workflow, and a recent-results static fallback.
+- Documented the existing Azure Static Web App and private PostgreSQL deployment constraints.
+
+**Problems and constraints:**
+- The live Azure site has no GitHub source binding, serves a different homepage revision, and returns 404 for the research API.
+
+**Fixes:**
+- Kept ordinary pushes from replacing the live site; static publishing requires an azure-static-* tag or an explicitly confirmed workflow dispatch.
+
+**Comments and decisions:**
+- Azure inventory is read-only. The static workflow publishes a read-only catalog; the private research API still needs a dedicated VNet app identity and database.
+
+**Previous hash:** `b24faa35cfd4a6241cae0319c3a31844baedbe5fa95220a2c214e082041fe902`
+<!-- GHLOG ENTRY 0002 END sha256=6ee030b5dcb56c95009694509eb9c5291f62d5cd0f221e563d8312f088689d3f -->
+

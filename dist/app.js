@@ -445,8 +445,9 @@ async function refreshNetwork() {
         source: { label: `Left to Solve · ${item.source || "problem record"}`, url: `https://lefttosolve.com/api/problems/${encodeURIComponent(item.id)}` }
       });
       const mapped = records.map(toProblem);
+      const recentResults = await getJson("/data/recent-results.json");
       problems = mapped.filter((problem) => problem.status === "open");
-      outcomes = mapped.filter((problem) => problem.status !== "open");
+      outcomes = [...mapped.filter((problem) => problem.status !== "open"), ...recentResults];
       researchByProblem = new Map();
       staticMode = true;
       renderMetrics({
@@ -465,7 +466,7 @@ async function refreshNetwork() {
       document.querySelector(".activity-section")?.setAttribute("hidden", "");
       document.querySelector("#join-button")?.setAttribute("hidden", "");
       document.querySelectorAll('a[href="/requests.html"], a[href="/live.html"], a[href="/results.html"]').forEach((link) => link.setAttribute("hidden", ""));
-      document.querySelector(".site-footer > span")?.replaceChildren(document.createTextNode("Read-only public catalog"));
+      document.querySelector(".site-footer > span")?.replaceChildren(document.createTextNode("Read-only catalog · recent reports"));
       document.querySelector(".intro-text")?.replaceChildren(document.createTextNode("Browse more than 62,000 sourced mathematical problems. Search the catalog or follow a source link for its full statement."));
     } catch (catalogError) {
       elements.problemList.replaceChildren();

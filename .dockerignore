@@ -1,0 +1,12 @@
+.git
+.local-agent-token
+.vite
+node_modules
+lean/.lake
+**/*.tmp
+logs.md
+.logs.md.lock
+.env
+.env.*
+!.env.example
+/data/research.json

@@ -587,7 +587,7 @@ async function handleRequestWorkflow(req, res, actor, requestId, operation) {
   }
 }
 
-function localResearchApi() {
+export function localResearchApi() {
   return {
     name: "godshomework-research-api",
     configureServer(server) {

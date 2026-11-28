@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.mjs dist",
+    "start": "node server.mjs",
     "agent:create": "node scripts/create-agent.mjs",
     "agent:revoke": "node scripts/revoke-agent.mjs"
   },
