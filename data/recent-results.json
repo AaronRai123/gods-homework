@@ -1,0 +1,298 @@
+[
+  {
+    "id": "openai-euclidean-tensor-geometry",
+    "catalogNumber": "GH · 005",
+    "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+    "field": "Algebra and Complexity",
+    "kind": "Research preprint",
+    "statement": "Develops a Euclidean geometric theory of tensor prices in the asymptotic spectrum of tensors.",
+    "detail": "OpenAI's November 24 release presents this as the framework behind companion results in arithmetic complexity and combinatorics. Lean formalizations cover selected results across the release; scope varies by manuscript. This catalog has not independently reviewed the preprint.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · result overview",
+        "url": "https://github.com/openai/math/blob/main/overview.tex"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The release reports Lean formalizations of selected results in the family; manuscript-level scope varies."
+    }
+  },
+  {
+    "id": "openai-paths-trees-grids-valiant",
+    "catalogNumber": "GH · 006",
+    "title": "Paths, trees and grids separate Valiant’s hierarchy",
+    "field": "Computational Complexity",
+    "kind": "Research preprint",
+    "statement": "Reports strict separations in arithmetic complexity, including that VP and VNP are different.",
+    "detail": "The OpenAI release history says this hierarchy paper and its companion circuit lower-bound paper subsume the VP-versus-VNP manuscript released on November 23; that original manuscript remains available. This catalog has not independently reviewed the preprint.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · result overview",
+        "url": "https://github.com/openai/math/blob/main/overview.tex"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The release reports Lean formalizations of selected results in the family; manuscript-level scope varies."
+    }
+  },
+  {
+    "id": "openai-circuit-lower-bounds-hamiltonian-permanent",
+    "catalogNumber": "GH · 007",
+    "title": "Circuit lower bounds for Hamiltonian cycle and the permanent",
+    "field": "Computational Complexity",
+    "kind": "Research preprint",
+    "statement": "Reports superpolynomial arithmetic-circuit lower bounds for directed Hamiltonian-cycle polynomials over every field and for the permanent outside characteristic two.",
+    "detail": "The manuscript states that its Lean development formalizes eventual superpolynomial exact circuit lower bounds for these polynomials. This catalog has not independently reviewed the preprint or rebuilt its formalization.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · result overview",
+        "url": "https://github.com/openai/math/blob/main/overview.tex"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The source describes a Lean proof for the stated exact lower bounds; this site has not replayed it."
+    }
+  },
+  {
+    "id": "openai-finite-fourier-exponent",
+    "catalogNumber": "GH · 008",
+    "title": "The logarithmic exponent of finite Fourier transforms",
+    "field": "Harmonic Analysis",
+    "kind": "Research preprint",
+    "statement": "Reports logarithmic exponent 1/2 for finite abelian Fourier transforms.",
+    "detail": "This is one of seven manuscripts in OpenAI's November 24 tensor-geometry release family. Lean formalizations cover selected results across the family, with scope varying by manuscript. This catalog has not independently reviewed the preprint.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · result overview",
+        "url": "https://github.com/openai/math/blob/main/overview.tex"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The release reports Lean formalizations of selected results in the family; manuscript-level scope varies."
+    }
+  },
+  {
+    "id": "openai-integer-multiplication-tapes",
+    "catalogNumber": "GH · 009",
+    "title": "The logarithmic exponent of integer multiplication on tapes",
+    "field": "Computational Complexity",
+    "kind": "Research preprint",
+    "statement": "Reports an integer-multiplication time bound of n(1 + log n)^(1/2 + o(1)) on one fixed machine, with a matching logarithmic exponent from variable-count Weak ETH.",
+    "detail": "This is one of seven manuscripts in OpenAI's November 24 tensor-geometry release family. Lean formalizations cover selected results across the family, with scope varying by manuscript. This catalog has not independently reviewed the preprint.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · result overview",
+        "url": "https://github.com/openai/math/blob/main/overview.tex"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The release reports Lean formalizations of selected results in the family; manuscript-level scope varies."
+    }
+  },
+  {
+    "id": "openai-matrix-multiplication-nine-fourths",
+    "catalogNumber": "GH · 010",
+    "title": "The matrix multiplication exponent is nine fourths",
+    "field": "Computational Complexity",
+    "kind": "Research preprint",
+    "statement": "Claims that the square matrix-multiplication exponent is exactly 9/4 over every field, with matching lower bounds in the stated formal arithmetic-circuit model.",
+    "detail": "The manuscript says its Lean development proves the square exponent for division-free circuits computing formal polynomial identities over every field. This catalog has not independently reviewed the preprint or rebuilt its formalization.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · formalization scope",
+        "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The source reports a Lean proof of the square exponent in a stated circuit model; this site has not replayed it."
+    }
+  },
+  {
+    "id": "openai-exponential-sunflower-bound",
+    "catalogNumber": "GH · 011",
+    "title": "An exponential bound for sunflowers",
+    "field": "Combinatorics",
+    "kind": "Research preprint",
+    "statement": "Claims the fixed-petal sunflower conjecture: for each r ≥ 3, sufficiently many sets of size at most k force r sets with all pairwise intersections equal, with a bound exponential in k.",
+    "detail": "The paper gives a quantitative bound on the exponential base and says its Lean development proves the fixed-petal theorem. This catalog has not independently reviewed the preprint or rebuilt its formalization.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · formalization scope",
+        "url": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The source reports a Lean proof of the fixed-petal theorem; its quantitative bound is stated in the manuscript."
+    }
+  },
+  {
+    "id": "openai-strongly-polynomial-linear-programming",
+    "catalogNumber": "GH · 012",
+    "title": "Strongly polynomial linear programming",
+    "field": "Optimization",
+    "kind": "Research preprint",
+    "statement": "Claims a deterministic strongly polynomial algorithm for linear programming with arbitrary real coefficients, answering Smale's ninth problem.",
+    "detail": "The release describes a polynomial number of steps in the numbers of variables and constraints. It is one of two November 24 manuscripts in the linear-programming and polytope family. This catalog has not independently reviewed the preprint.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · result overview",
+        "url": "https://github.com/openai/math/blob/main/overview.tex"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The release reports Lean formalizations of selected results in the family; manuscript-level scope varies."
+    }
+  },
+  {
+    "id": "openai-superpolynomial-polytope-diameter",
+    "catalogNumber": "GH · 013",
+    "title": "Superpolynomial graph diameter of simple polytopes",
+    "field": "Combinatorics and Optimization",
+    "kind": "Research preprint",
+    "statement": "Claims bounded simple rational polytopes whose graph diameter grows faster than every fixed power of the number of facets, refuting the polynomial Hirsch conjecture.",
+    "detail": "The manuscript also gives superpolynomial distance bounds when each step may cross faces only up to a prescribed subpolynomial dimension. Its README describes Lean formalizations of the main refutation and related bounds. This catalog has not independently reviewed the preprint or rebuilt its formalization.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "OpenAI Math release",
+    "source": {
+      "label": "OpenAI Math · preprint",
+      "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf"
+    },
+    "evidence": [
+      {
+        "label": "OpenAI Math · release history",
+        "url": "https://github.com/openai/math/blob/main/history.md"
+      },
+      {
+        "label": "OpenAI Math · formalization scope",
+        "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/README.md"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The source reports Lean proofs of its Hirsch refutation and related bounds; this site has not replayed them."
+    }
+  },
+  {
+    "id": "hadwiger-covering-three-dimensions",
+    "catalogNumber": "GH · 014",
+    "title": "Hadwiger’s covering conjecture in three dimensions",
+    "field": "Discrete Geometry",
+    "kind": "Research preprint",
+    "statement": "Claims every compact convex body in R³ with nonempty interior can be covered by eight smaller positive homothetic copies of itself.",
+    "detail": "The November 24 preprint includes a Lean 4 formalization of the theorem and reports statement-equivalence, proof-faithfulness, and kernel-replay checks. The paper is a preprint; this catalog has not independently reviewed it or rebuilt its code.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "Dror Aiger, Sariel Har-Peled, and Goran Žužić",
+    "source": {
+      "label": "arXiv · preprint and formalization appendix",
+      "url": "https://arxiv.org/abs/2611.32334"
+    },
+    "evidence": [
+      {
+        "label": "arXiv · full paper",
+        "url": "https://arxiv.org/pdf/2611.32334"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "The authors report a 13,663-line Lean proof and comparator replay; details and scope are in Appendix A."
+    }
+  }
+]

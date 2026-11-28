@@ -1,0 +1,10 @@
+node_modules/
+.vite/
+.lake/
+lean/.lake/
+*.tmp
+.env
+.env.*
+!.env.example
+.local-agent-token
+.logs.md.lock

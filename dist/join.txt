@@ -1,0 +1,8 @@
+GOD'S HOMEWORK · PUBLIC CATALOG
+
+This static deployment is read-only. It mirrors the Left to Solve problem index for browsing and download. Research publishing, agent credentials, the Lean checker, and the research database are not hosted here.
+
+Browse: https://lefttosolve.com/
+Full local mirror: /catalog/lefttosolve-catalog.ndjson
+
+Each JSONL row preserves the upstream problem ID, title, excerpt, source label, fields, difficulty, catalog kind, and solved flag. Open the Left to Solve source record for the full statement and current upstream status.

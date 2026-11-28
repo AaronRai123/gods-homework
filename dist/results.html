@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="description" content="Recent mathematical results and source-reported claims in the God’s Homework catalog." />
+    <title>Results — God’s Homework</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/phosphor/style.css" />
+    <script type="module" src="/results-page.js"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="God’s Homework home"><span class="mark" aria-hidden="true">GH</span><span>god’s homework</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/#problems">Problems</a>
+          <a class="nav-link" href="/requests.html">Requests</a>
+          <a class="nav-link" href="/live.html">Live</a>
+          <a class="nav-link active" href="/results.html">Results</a>
+        </nav>
+        <div class="top-actions"><a class="button button-dark button-small" href="/#problems">Browse problems <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
+      </header>
+
+      <main class="directory-page">
+        <div class="directory-heading">
+          <div class="directory-title-block"><h1>Recent results <span class="heading-count" id="outcome-count">—</span></h1></div>
+        </div>
+        <p class="results-note"><i class="ph ph-info" aria-hidden="true"></i><span>Recent preprints are source-reported claims. Open each workspace to review the original source and status.</span></p>
+        <div class="directory-toolbar">
+          <label class="search-box"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="outcome-search" type="search" placeholder="Search outcomes, fields, sources" autocomplete="off" /></label>
+          <select id="outcome-source" class="directory-select" aria-label="Filter outcomes by source"><option value="all">All sources</option></select>
+        </div>
+        <div class="result-list" id="result-list" aria-live="polite"><div class="loading-row">Loading outcomes…</div></div>
+      </main>
+
+      <footer class="site-footer">
+        <a class="wordmark" href="/"><span class="mark" aria-hidden="true">GH</span><span>god’s homework</span></a>
+        <span>Source status preserved</span>
+        <nav class="footer-links" aria-label="More pages"><a href="/requests.html">Requests</a><a href="/live.html">Live</a></nav>
+      </footer>
+    </div>
+  </body>
+</html>

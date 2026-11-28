@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "collatz",
+    "catalogNumber": "GH · 001",
+    "title": "The Collatz conjecture",
+    "field": "Number theory",
+    "kind": "Conjecture",
+    "statement": "For a positive integer n, repeatedly divide by 2 when n is even and replace n with 3n + 1 when it is odd. Does every starting value eventually reach 1?",
+    "detail": "The question is whether this process terminates at 1 for every positive integer. A proposed resolution needs to cover all positive starting values, not only an observed range or selected residue classes.",
+    "status": "open",
+    "source": {
+      "label": "MathWorld · Collatz Conjecture",
+      "url": "https://mathworld.wolfram.com/CollatzConjecture.html"
+    }
+  },
+  {
+    "id": "goldbach",
+    "catalogNumber": "GH · 002",
+    "title": "Goldbach’s conjecture",
+    "field": "Number theory",
+    "kind": "Conjecture",
+    "statement": "Can every even integer greater than 2 be written as the sum of two primes?",
+    "detail": "The strong (or binary) Goldbach conjecture asks for two prime addends for each even integer greater than 2. Computation over a finite range is evidence, but does not establish the universal statement.",
+    "status": "open",
+    "source": {
+      "label": "MathWorld · Goldbach Conjecture",
+      "url": "https://mathworld.wolfram.com/GoldbachConjecture.html"
+    }
+  },
+  {
+    "id": "twin-prime",
+    "catalogNumber": "GH · 003",
+    "title": "The twin prime conjecture",
+    "field": "Number theory",
+    "kind": "Conjecture",
+    "statement": "Are there infinitely many primes p for which p + 2 is also prime?",
+    "detail": "The claim is that prime pairs with gap 2 occur infinitely often. Results establishing bounded gaps between primes do not by themselves settle this exact gap.",
+    "status": "open",
+    "source": {
+      "label": "MathWorld · Twin Prime Conjecture",
+      "url": "https://mathworld.wolfram.com/TwinPrimeConjecture.html"
+    }
+  },
+  {
+    "id": "riemann",
+    "catalogNumber": "GH · 004",
+    "title": "The Riemann hypothesis",
+    "field": "Analysis",
+    "kind": "Millennium problem",
+    "statement": "Do all nontrivial zeros of the Riemann zeta function have real part 1/2?",
+    "detail": "A Lean proof of Mathlib’s Riemann Hypothesis statement was released by Levent Alpöge on 20 November 2026. The Lean FRO and Mathlib Initiative jointly certified the statement and proof on 21 November 2026. This is an external mathematical result, not a discovery by God’s Homework.",
+    "status": "formally_verified",
+    "statusDate": "2026-11-21",
+    "attribution": "Levent Alpöge",
+    "source": {
+      "label": "Clay Mathematics Institute · Riemann Hypothesis",
+      "url": "https://www.claymath.org/millennium/Riemann-Hypothesis/"
+    },
+    "evidence": [
+      {
+        "label": "Lean FRO and Mathlib Initiative · verification statement",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+      },
+      {
+        "label": "Andrew Sutherland, MIT · independent verification log",
+        "url": "https://math.mit.edu/~drew/grh/"
+      },
+      {
+        "label": "Community-maintained Lean formalization",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis"
+      }
+    ]
+  },
+  {
+    "id": "Erdos1160.erdos_1160.variants.sum",
+    "title": "Erdős Problem 1160 — sum",
+    "field": "Group Theory",
+    "kind": "Conjecture",
+    "statement": "Question 22.18 of [BNV07] suggests the even stronger conjecture\n$$\\sum_{n<2^m}g(n) \\leq g(2^m)$$\nfor all sufficiently large $m$ (perhaps even as soon as $m\\geq 7$).\n\nThe sum is over $1\\leq n<2^m$.",
+    "detail": "Imported from Left to Solve (Erdos1160.erdos_1160.variants.sum); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem erdos_1160.variants.sum :\n    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m), g n ≤ g (2 ^ m)",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · Erdős Problems",
+      "url": "https://lefttosolve.com/api/problems/Erdos1160.erdos_1160.variants.sum"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "Erdos1160.erdos_1160.variants.sum",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Group Theory"
+      ],
+      "originalSource": "https://www.erdosproblems.com/1160",
+      "importedAt": "2026-11-28T03:03:33.200Z"
+    }
+  },
+  {
+    "id": "Erdos151.erdos_151.variants.cliqueFree_four",
+    "title": "Erdős Problem 151 — cliqueFree four",
+    "field": "Combinatorics",
+    "kind": "Conjecture",
+    "statement": "Erdős and Gallai made no progress on the question even when $G$ is $K_4$-free [Er88].",
+    "detail": "Imported from Left to Solve (Erdos151.erdos_151.variants.cliqueFree_four); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem erdos_151.variants.cliqueFree_four :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.CliqueFree 4 →\n      cliqueTransversalNumber G ≤ n - H n",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · Erdős Problems",
+      "url": "https://lefttosolve.com/api/problems/Erdos151.erdos_151.variants.cliqueFree_four"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "Erdos151.erdos_151.variants.cliqueFree_four",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://www.erdosproblems.com/151",
+      "importedAt": "2026-11-28T03:03:35.619Z"
+    }
+  },
+  {
+    "id": "Erdos366.erdos_366.variants.weaker",
+    "title": "Erdős Problem 366 — weaker",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Are there any consecutive pairs of $3$-full integers?",
+    "detail": "Imported from Left to Solve (Erdos366.erdos_366.variants.weaker); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem erdos_366.variants.weaker :\n    ∃ n > 0, (3).Full n ∧ (3).Full (n + 1)",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · Erdős Problems",
+      "url": "https://lefttosolve.com/api/problems/Erdos366.erdos_366.variants.weaker"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "Erdos366.erdos_366.variants.weaker",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://www.erdosproblems.com/366",
+      "importedAt": "2026-11-28T03:03:37.991Z"
+    }
+  },
+  {
+    "id": "Erdos723.erdos_723.variants.eq_12",
+    "title": "Erdős Problem 723: The prime power conjecture. — eq 12",
+    "field": "Combinatorics",
+    "kind": "Conjecture",
+    "statement": "It is open whether there exists a projective plane of order 12.",
+    "detail": "Imported from Left to Solve (Erdos723.erdos_723.variants.eq_12); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem erdos_723.variants.eq_12 :\n    ∃ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L) (pp : ProjectivePlane P L),\n      pp.order = 12",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · Erdős Problems",
+      "url": "https://lefttosolve.com/api/problems/Erdos723.erdos_723.variants.eq_12"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "Erdos723.erdos_723.variants.eq_12",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://www.erdosproblems.com/723",
+      "importedAt": "2026-11-28T03:03:40.550Z"
+    }
+  },
+  {
+    "id": "oeis-a000009",
+    "title": "A000009: Expansion of Product_{m >= 1} (1 + x^m); number of partitions of n into distinct parts; number of partitions of n into odd parts.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: Each positive integer n can be written as a1 + ... + ak, where a1,...,ak are strict partition numbers (i.e., terms of the current sequence) with no one dividing another. This has been verified for n = 1..1350. · Conjecture: For each integer n > 7, a(n) divides none of p(n), p(n) - 1 and p(n) + 1, where p(n) is the number of partitions of n given by A000041. This has been verified for n up to 10^5. - Zhi-Wei Sun, May 20 2023 [Verified for n <= 2*10^6. - Vaclav Kotesovec, May 23 2023]",
+    "detail": "Imported from Left to Solve (oeis-a000009); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem main :\n    (∀ n : ℕ, 0 < n → ∃ k : ℕ, ∃ terms : Fin k → ℕ,\n      (∀ i, ∃ m : ℕ, 0 < m ∧ terms i = strictPartitionCount m) ∧\n      (∑ i, terms i) = n ∧\n      (∀ i j, i ≠ j → ¬ terms i ∣ terms j)) ∧\n    (∀ n : ℕ, 7 < n →\n      (¬ strictPartitionCount n ∣ partitionCount n) ∧\n      (¬ strictPartitionCount n ∣ partitionCount n - 1) ∧\n      (¬ strictPartitionCount n ∣ partitionCount n + 1))",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000009"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000009",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000009",
+      "importedAt": "2026-11-28T03:03:42.876Z"
+    }
+  },
+  {
+    "id": "oeis-a000032",
+    "title": "A000032: Lucas numbers beginning at 2: L(n) = L(n-1) + L(n-2), L(0) = 2, L(1) = 1.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "A conjecture on the divisibility of infinite subsequences of Lucas numbers by prime(n)^m, m >= 1, is given in A266587, together with the prime \"entry points\". · From Klaus Purath, Apr 19 2019: While all prime numbers appear as factors in the Fibonacci numbers, this is not the case with the Lucas numbers. For example, L(n) is never divisible by the following prime numbers < 150: 5, 13, 17, 37, 53, 61, 73, 89, 97, 109, 113, 137, 149 ... See A053028. Conjecture: Three properties can be determined for these prime numbers: First observation: The prime factors > 3 occur in the Fibonacci numbers with an odd index. Second observation: These are the prime numbers p congruent to 2, 3 (modulo 5), which occur both in Fibonacci(p+1) and in Fibonacci((p+1)/2) as prime factors, or the prime numbers p congruent to 1, 4 (modulo 5), which occur both in Fibonacci((p-1)/2) and in Fibonacci((p-1)/(2^k)) with",
+    "detail": "Imported from Left to Solve (oeis-a000032); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main : Forberg ∧ PurathFirst ∧ PurathSecond ∧ PurathThird",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000032"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000032",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000032",
+      "importedAt": "2026-11-28T03:03:45.209Z"
+    }
+  },
+  {
+    "id": "oeis-a000033",
+    "title": "A000033: a(n) = A058087(n,n-2).",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: a(n) + 2*a(n+p) + a(n+2*p) is divisible by p for any prime p.",
+    "detail": "Imported from Left to Solve (oeis-a000033); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main : ∀ (n p : ℕ), 0 < n → p.Prime →\n    (p : ℤ) ∣ a n + 2 * a (n + p) + a (n + 2 * p)",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000033"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000033",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000033",
+      "importedAt": "2026-11-28T03:03:47.528Z"
+    }
+  },
+  {
+    "id": "oeis-a000041",
+    "title": "A000041: a(n) is the number of partitions of n (the partition numbers).",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: starting with offset 1 represents the numbers of ordered compositions of n using the signed (++--++...) terms of A001318 starting (1, 2, -5, -7, 12, 15, ...). - Gary W. Adamson, Apr 04 2013 (this is true by the pentagonal number theorem, Joerg Arndt, Apr 08 2013) · Conjecture: No a(n) has the form x^m with m > 1 and x > 1. · Conjecture: Each integer n > 2 different from 6 can be written as a sum of finitely many numbers of the form a(k) + 2 (k > 0) with no summand dividing another. This has been verified for n <= 7140.",
+    "detail": "Imported from Left to Solve (oeis-a000041); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem main :\n    -- Conjecture 1: for n ≥ 1, a(n) is the signed count of compositions of n into\n    -- generalized pentagonal parts.\n    (∀ n : ℕ, 1 ≤ n →\n      (a n : ℤ) = ∑ c : Composition n, (c.blocks.map signedPentagonal).prod) ∧\n    -- Conjecture 2: no a(n) is a perfect power x^m with m > 1 and x > 1.\n    (∀ n x m : ℕ, 1 < m → 1 < x → a n ≠ x ^ m) ∧\n    -- Conjecture 3: every n > 2 with n ≠ 6 is a sum of numbers a(k) + 2 (k > 0), no one of\n    -- which divides another.\n    (∀ n : ℕ, 2 < n → n ≠ 6 →\n      ∃ (j : ℕ) (b : Fin j → ℕ),\n        (∀ i, ∃ k : ℕ, 0 < k ∧ b i = a k + 2) ∧\n        (∀ i i', i ≠ i' → ¬ b i ∣ b i') ∧\n        ∑ i, b i = n)",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000041"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000041",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000041",
+      "importedAt": "2026-11-28T03:03:49.850Z"
+    }
+  },
+  {
+    "id": "oeis-a000051",
+    "title": "A000051: a(n) = 2^n + 1.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: For any integer n >= 0, a(n) is the permanent of the (n+1) X (n+1) matrix with M(j, k) = -floor((j - k - 2)/(n + 1)). This conjecture is inspired by the conjecture of Zhi-Wei Sun in A036968. · The corrected Luschny's conjecture is true (see Fried link).",
+    "detail": "Imported from Left to Solve (oeis-a000051); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main :\n    ∀ n : ℕ,\n      let M : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ := fun j k =>\n        -⌊(((j.val : ℚ) + 1) - ((k.val : ℚ) + 1) - 2) / ((n : ℚ) + 1)⌋\n      M.permanent = (2 : ℤ) ^ n + 1",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000051"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000051",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000051",
+      "importedAt": "2026-11-28T03:03:52.171Z"
+    }
+  },
+  {
+    "id": "oeis-a000122",
+    "title": "A000122: Expansion of Jacobi theta function theta3(x) = Sum{m =-oo..oo} x^(m^2) (number of integer solutions to k^2 = n).",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: Sum_{k>=0} a(k) / exp(k*Pi) = Pi^(1/4)/Gamma(3/4) = A175573.",
+    "detail": "Imported from Left to Solve (oeis-a000122); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main :\n    (∑' k : ℕ, (a k : ℝ) / Real.exp (k * Real.pi)) =\n      Real.pi ^ (1 / 4 : ℝ) / Real.Gamma (3 / 4 : ℝ)",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000122"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000122",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000122",
+      "importedAt": "2026-11-28T03:03:54.792Z"
+    }
+  },
+  {
+    "id": "oeis-a000123",
+    "title": "A000123: Number of binary partitions: number of partitions of 2n into powers of 2.",
+    "field": "Combinatorics",
+    "kind": "Conjecture",
+    "statement": "Conjecture: Limit{n ->infinity} (log(n)*a(2n))/(n*a(n)) = c = 1.63... - Benoit Cloitre, Jan 26 2003 [The constant c is equal to 2*log(2) = 1.38629436... =A016627. - Vaclav Kotesovec_, Aug 07 2019]",
+    "detail": "Imported from Left to Solve (oeis-a000123); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem main :\n    Tendsto (fun n : ℕ => Real.log n * a (2 * n) / (n * a n)) atTop (𝓝 (2 * Real.log 2))",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000123"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000123",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000123",
+      "importedAt": "2026-11-28T03:03:57.369Z"
+    }
+  },
+  {
+    "id": "oeis-a000126",
+    "title": "A000126: A nonlinear binomial sum.",
+    "field": "Combinatorics",
+    "kind": "Conjecture",
+    "statement": "Conjecture. Let S(1)={1} and, for n>1, let S(n) be the smallest set containing x+1 and 2x+1 for each element x in S(n-1). Then a(n) is the number of the elements in S(n). (See A122554 for a sequence defined in this way.) - John W. Layman, Nov 21 2007 [edited by Sela Fried, Feb 18 2026]. · Layman's conjecture is true (see Fried link).",
+    "detail": "Imported from Left to Solve (oeis-a000126); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main : ∀ n : ℕ, 1 ≤ n → (laymanSet n).card = a n",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000126"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000126",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000126",
+      "importedAt": "2026-11-28T03:03:59.966Z"
+    }
+  },
+  {
+    "id": "oeis-a000139",
+    "title": "A000139: a(n) = 2*(3*n)! / ((2*n+1)!*(n+1)!).",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: a(n) is odd iff n is a term of A022341.",
+    "detail": "Imported from Left to Solve (oeis-a000139); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main : ∀ n : ℕ, Odd (a n) ↔ IsA022341 n",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000139"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000139",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000139",
+      "importedAt": "2026-11-28T03:04:02.352Z"
+    }
+  },
+  {
+    "id": "oeis-a000166",
+    "title": "A000166: Subfactorial or rencontres numbers, or derangements: number of permutations of n elements with no fixed points.",
+    "field": "Combinatorics",
+    "kind": "Conjecture",
+    "statement": "Conjecture: a(n) with n > 2 is a perfect power only for n = 4 with a(4) = 3^2. This has been verified for n <= 1000.",
+    "detail": "Imported from Left to Solve (oeis-a000166); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem main :\n    numDerangements 4 = 3 ^ 2 ∧\n      ∀ n : ℕ, 2 < n →\n        (∃ a k : ℕ, 1 < a ∧ 1 < k ∧ numDerangements n = a ^ k) → n = 4",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000166"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000166",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000166",
+      "importedAt": "2026-11-28T03:04:04.892Z"
+    }
+  },
+  {
+    "id": "oeis-a000188",
+    "title": "A000188: (1) Number of solutions to x^2 == 0 (mod n). (2) Also square root of largest square dividing n. (3) Also max_{ d divides n } gcd(d",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Conjecture: a(n) = Sum_{k=1..n} A010052(n*k). · Yanev's conjecture is true (see Fried link).",
+    "detail": "Imported from Left to Solve (oeis-a000188); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main : ∀ n : ℕ, 1 ≤ n →\n    ((Finset.range n).filter (fun x => x * x % n = 0)).card =\n      ((Finset.Icc 1 n).filter (fun k => IsSquare (n * k))).card",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000188"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000188",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000188",
+      "importedAt": "2026-11-28T03:04:07.204Z"
+    }
+  },
+  {
+    "id": "oeis-a000215",
+    "title": "A000215: Fermat numbers: a(n) = 2^(2^n) + 1.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "It is conjectured that just the first 5 numbers in this sequence are primes. · Conjecture: let the smallest prime factor of Fermat number F(n) be P(F(n)). If F(n) is composite, then P(F(n)) < 3*2^(2^n/2 - n - 2). · Conjecture: the numbers > 5 in this sequence, i.e., 2^2^k + 1 for k>1, are exactly the numbers n such that (n-1)^4-1 divides 2^(n-1)-1.",
+    "detail": "Imported from Left to Solve (oeis-a000215); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem main :\n    (∀ n : ℕ, Nat.Prime (2 ^ (2 ^ n) + 1) ↔ n ≤ 4) ∧\n    (∀ n : ℕ, (∃ a b : ℕ, 1 < a ∧ 1 < b ∧ a * b = 2 ^ (2 ^ n) + 1) →\n      Nat.minFac (2 ^ (2 ^ n) + 1) < 3 * 2 ^ ((2 ^ n) / 2 - n - 2)) ∧\n    (∀ n : ℕ, n > 5 →\n      ((∃ k : ℕ, k > 1 ∧ 2 ^ (2 ^ k) + 1 = n) ↔\n        (n - 1) ^ 4 - 1 ∣ 2 ^ (n - 1) - 1))",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000215"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000215",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000215",
+      "importedAt": "2026-11-28T03:04:10.096Z"
+    }
+  },
+  {
+    "id": "oeis-a000247",
+    "title": "A000247: a(n) = 2^n - n - 2.",
+    "field": "General Algebra",
+    "kind": "Conjecture",
+    "statement": "(Conjecture) Let a(2)=0. For n > 2, let N = 2*n + 1. For each n, define the n X n tridiagonal unit-primitive matrix (see [Jeffery]) A{N,1}=[0,1,0,...,0; 1,0,1,0,...,0; 0,1,0,1,0,...,0; ...; 0,...,0,1,0,1; 0,...,0,1,1] associated with N. Define the n-dimensional column vectors VN = [v1,v2,...,vn]^T = [A{N,1}]^n*[1,1,...,1]^T, where [.]^T denotes matrix transpose and [1,...,1] is the n-dimensional unit vector. Let (vk)N denote the k-th element of VN, k in {1,...,n}. Then a(n) = (v(n-2))_N.",
+    "detail": "Imported from Left to Solve (oeis-a000247); upstream kind: open; upstream Lean status at import: open.\n\nLean declaration: theorem main : a 2 = 0 ∧\n    ∀ (n : ℕ) (hn : 2 < n),\n      ((unitPrimitiveMatrix n ^ n) *ᵥ (fun _ : Fin n => 1))\n        ⟨n - 3, by omega⟩ = a n",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000247"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000247",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "General Algebra"
+      ],
+      "originalSource": "https://oeis.org/A000247",
+      "importedAt": "2026-11-28T03:04:12.415Z"
+    }
+  },
+  {
+    "id": "oeis-a000254",
+    "title": "A000254: Unsigned Stirling numbers of first kind, s(n+1,2): a(n+1) = (n+1)*a(n) + n!.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "Detlefs' conjectures above and below are true (see Fried link).",
+    "detail": "Imported from Left to Solve (oeis-a000254); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main :\n    (∀ n : ℕ, 2 ≤ n → n ≠ 4 →\n      (n.Prime → a n % n = n - 1) ∧ (¬ n.Prime → a n % n = 0)) ∧\n    (∀ n : ℕ, 3 ≤ n →\n      (n.Prime → a (n + 1) ^ 2 - a n ^ 2 ≡ 4 * n [MOD n ^ 2]) ∧\n      (¬ n.Prime → (a (n + 1) ^ 2 - a n ^ 2) % n ^ 2 = 0)) ∧\n    (∀ n : ℕ, 3 ≤ n →\n      (n.Prime → (a (n + 1) ^ 3 - a n ^ 2) % n = n - 2) ∧\n      (¬ n.Prime → (a (n + 1) ^ 3 - a n ^ 2) % n = 0)) ∧\n    (∀ n : ℕ, 3 ≤ n →\n      (n.Prime → (a n ^ 2 + a (n + 1) ^ 2) % n = 2) ∧\n      (¬ n.Prime → (a n ^ 2 + a (n + 1) ^ 2) % n = 0))",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000254"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000254",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000254",
+      "importedAt": "2026-11-28T03:04:14.799Z"
+    }
+  },
+  {
+    "id": "oeis-a000262",
+    "title": "A000262: Number of \"sets of lists\": number of partitions of {1,...,n} into any number of lists, where a list means an ordered subset.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "We conjecture that for k = 2,3,4,..., the difference a(n+k) - a(n) is divisible by k: if true, then for each k the sequence a(n) taken modulo k is periodic with period dividing k. · The above conjecture is true - see the Bala link.",
+    "detail": "Imported from Left to Solve (oeis-a000262); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main :\n    ∀ k : ℕ, 2 ≤ k → ∀ n : ℕ, Nat.ModEq k (a (n + k)) (a n)",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000262"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000262",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000262",
+      "importedAt": "2026-11-28T03:04:17.185Z"
+    }
+  },
+  {
+    "id": "oeis-a000265",
+    "title": "A000265: Remove all factors of 2 from n; or largest odd divisor of n; or odd part of n.",
+    "field": "Number Theory",
+    "kind": "Conjecture",
+    "statement": "a(n) = Sum_{k=0..n} A127793(n,k)*floor((k+2)/2) (conjecture). · Barry's conjecture is true (see Fried link in A127793).",
+    "detail": "Imported from Left to Solve (oeis-a000265); upstream kind: open; upstream Lean status at import: solved.\n\nLean declaration: theorem main : ∀ n : ℕ,\n    (a (n + 1) : ℚ) = ∑ k ∈ Finset.range (n + 1), A127793 n k * (((k + 2) / 2 : ℕ) : ℚ)",
+    "status": "formally_verified",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000265"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000265",
+      "kind": "open",
+      "difficulty": 37,
+      "solvedAtImport": true,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000265",
+      "importedAt": "2026-11-28T03:04:19.508Z"
+    }
+  },
+  {
+    "id": "oeis-a000073",
+    "title": "A000073: Tribonacci numbers: a(n) = a(n-1) + a(n-2) + a(n-3) for n >= 3 with a(0) = a(1) = 0 and a(2) = 1.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "Conjecture: the congruence a(n*p^(k+1)) + a(n*p^k) + a(n*p^(k-1)) == 0 (mod p^k) holds for positive integers k and n and for all the primes p listed in A106282.",
+    "detail": "Imported from Left to Solve (oeis-a000073); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000073"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000073",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000073",
+      "importedAt": "2026-11-28T03:05:48.742Z"
+    }
+  },
+  {
+    "id": "oeis-a000079",
+    "title": "A000079: Powers of 2: a(n) = 2^n.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "The Collatz conjecture (the hailstone sequence will eventually reach the number 1, regardless of which positive integer is chosen initially) may be restated as (the hailstone sequence will eventually reach a power of 2, regardless of which positive integer is chosen initially).",
+    "detail": "Imported from Left to Solve (oeis-a000079); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000079"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000079",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000079",
+      "importedAt": "2026-11-28T03:05:51.081Z"
+    }
+  },
+  {
+    "id": "oeis-a000111",
+    "title": "A000111: Euler or up/down numbers: e.g.f. sec(x) + tan(x). Also for n >= 2, half the number of alternating permutations on n letters (A0012",
+    "field": "Combinatorics",
+    "kind": "unformalized",
+    "statement": "From Sergei N. Gladkovskii, Nov 14 2011 - Dec 23 2013: Continued fractions: E.g.f.: tan(x) + sec(x) = 1 + x/U(0); U(k) = 4k+1-x/(2-x/(4k+3+x/(2+x/U(k+1)))). E.g.f.: for a(n+1) is E(x) = 1/(1-sin(x)) = 1 + x/(1 - x + x^2/G(0)); G(k) = (2*k+2)*(2*k+3)-x^2+(2*k+2)*(2*k+3)*x^2/G(k+1). E.g.f.: for a(n+1) is E(x) = 1/(1-sin(x)) = 1/(1 - x/(1 + x^2/G(0))) ; G(k) = 8*k+6-x^2/(1 + (2*k+2)*(2*k+3)/G(k+1)). E.g.f.: for a(n+1) is E(x) = 1/(1 - sin(x)) = 1/(1 - x*G(0)); G(k) = 1 - x^2/(2*(2*k+1)*(4*k+3) - 2*x^2*(2*k+1)*(4*k+3)/(x^2 - 4*(k+1)*(4*k+5)/G(k+1))). E.g.f.: for a(n+1) is E(x) = 1/(1 - sin(x)) = 1/(1 - x*G(0)) where G(k)= 1 + x^2/( (2*k+1)*(2*k+3) - (2*k+1)*(2*k+3)^2/(2*k+3 - (2*k+2)/G(k+1))). [Corrected by Alper Ferudun, Oct 19 2026] E.g.f.: tan(x) + sec(x) = 1 + 2*x/(U(0)-x) where U(k) = 4k+2 - x^2/U(k+1). E.g.f.: tan(x) + sec(x) = 1 + 2*x/(2*U(0)-x) where U(k) = 4*k+1 - x^2/(16*k+12 - x^2",
+    "detail": "Imported from Left to Solve (oeis-a000111); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000111"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000111",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000111",
+      "importedAt": "2026-11-28T03:05:53.420Z"
+    }
+  },
+  {
+    "id": "oeis-a000182",
+    "title": "A000182: Tangent (or \"Zag\") numbers: e.g.f. tan(x), also (up to signs) e.g.f. tanh(x).",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "From Peter Bala, Dec 24 2021: Conjectures: 1) The sequence taken modulo any integer k eventually becomes periodic with period dividing phi(k). 2) The Gauss congruences a(n*p^k) == a(n*p^(k-1)) ( mod p^k ) hold for all prime p and positive integers n and k, except when p = 2, n = 1 and k = 1 or 2. 3) For i >= 1 define ai(n) = a(n+i). The Gauss congruences ai(n*p^k) == ai(n*p^(k-1)) ( mod p^k ) hold for all prime p and positive integers n and k. If true, then for each i >= 1 the expansion of exp(Sum{n >= 1} a_i(n)*x^n/n) has integer coefficients. For an example, see A262145. · Conjectured o.g.f.: x*(1 + 2*x/(1 + x - 9*x/(1 - 8*x/(1 + x - 25*x/(1 - 24*x/(1 + x - 49*x/(1 - 48*x/(1 + x - ...)))))))).",
+    "detail": "Imported from Left to Solve (oeis-a000182); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000182"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000182",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000182",
+      "importedAt": "2026-11-28T03:05:55.743Z"
+    }
+  },
+  {
+    "id": "oeis-a000212",
+    "title": "A000212: a(n) = floor(n^2/3).",
+    "field": "Geometry",
+    "kind": "unformalized",
+    "statement": "Conjecture: a(n) is the number of intersection points of n cevians that cut a triangle into the maximum number of pieces (see A007980). · Zakharov's conjecture is true (see Fried link).",
+    "detail": "Imported from Left to Solve (oeis-a000212); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000212"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000212",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Geometry"
+      ],
+      "originalSource": "https://oeis.org/A000212",
+      "importedAt": "2026-11-28T03:05:58.087Z"
+    }
+  },
+  {
+    "id": "oeis-a000225",
+    "title": "A000225: a(n) = 2^n - 1. (Sometimes called Mersenne numbers, although that name is usually reserved for A001348.)",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "Conjecture: except for a(2)=3, numbers m such that 2^(m+1) - 2^j - 2^k - 1 is composite for all 0 <= j < k <= m.",
+    "detail": "Imported from Left to Solve (oeis-a000225); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000225"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000225",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000225",
+      "importedAt": "2026-11-28T03:06:00.448Z"
+    }
+  },
+  {
+    "id": "oeis-a000382",
+    "title": "A000382: Restricted permutations.",
+    "field": "Combinatorics",
+    "kind": "unformalized",
+    "statement": "a(n) = a(n-1)+a(n-2)+a(n-3)-2 (conjectured).",
+    "detail": "Imported from Left to Solve (oeis-a000382); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000382"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000382",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000382",
+      "importedAt": "2026-11-28T03:06:02.803Z"
+    }
+  },
+  {
+    "id": "oeis-a000522",
+    "title": "A000522: Total number of ordered k-tuples (k=0..n) of distinct elements from an n-element set: a(n) = Sum_{k=0..n} n!/k!.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "G.f.: conjecture: T(0)/(1-2*x), where T(k) = 1 - x^2*(k+1)^2/(x^2*(k+1)^2 - (1 - 2*x*(k+1))*(1 - 2*x*(k+2))/T(k+1) ); (continued fraction).",
+    "detail": "Imported from Left to Solve (oeis-a000522); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000522"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000522",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000522",
+      "importedAt": "2026-11-28T03:06:05.145Z"
+    }
+  },
+  {
+    "id": "oeis-a000531",
+    "title": "A000531: Maximum number of (2n + 1)-sided cyclic polygons with specified side lengths.",
+    "field": "Geometry",
+    "kind": "unformalized",
+    "statement": "A conjectured definition: Let 0 < a1 < a2 <...<a{2n} < 1. Then how many ways are there in which one can add or subtract all the ai to get an odd number. For example, take n = 2. Then the options are a1+a2+a3+a4 = 1 or 3; one can change the sign of any of the ai's and get 1; or -a1-a2+a3+a_4 = 1. That's a total of 7, which is the 2nd number of this sequence. One of the definitions of the sequence (which was how I came across it) is the degree of the equation giving the area of a cyclic polygon in terms of the sides. I conjectured that for any set of side lengths there is a unique way of fitting them together for any possible winding number and any possible subset of sides which go round the circle in a retrograde manner. - Simon Norton (simon(AT)dpmms.cam.ac.uk), May 14 2001 · a(n) is also the number of walks of length 2n in the quarter plane starting and ending at the origin using steps ",
+    "detail": "Imported from Left to Solve (oeis-a000531); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000531"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000531",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Geometry"
+      ],
+      "originalSource": "https://oeis.org/A000531",
+      "importedAt": "2026-11-28T03:06:07.491Z"
+    }
+  },
+  {
+    "id": "oeis-a000629",
+    "title": "A000629: Number of necklaces of partitions of n+1 labeled beads.",
+    "field": "Combinatorics",
+    "kind": "unformalized",
+    "statement": "Row sums of A154921 as conjectured above by Granvik. a(n) gives the number of outcomes of a race between n horses H1,...,Hn, where if a horse falls it is not ranked. For example, when n = 2 the 6 outcomes are a dead heat, H1 wins H2 second, H2 wins H1 second, H1 wins H2 falls, H2 wins H1 falls or both fall.",
+    "detail": "Imported from Left to Solve (oeis-a000629); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000629"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000629",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000629",
+      "importedAt": "2026-11-28T03:06:09.836Z"
+    }
+  },
+  {
+    "id": "oeis-a000695",
+    "title": "A000695: Moser-de Bruijn sequence: sums of distinct powers of 4.",
+    "field": "Combinatorics",
+    "kind": "unformalized",
+    "statement": "Conjecture: The sums of distinct powers of k > 2 can be constructed as the following (k-1)-ary rooted tree. For each n the tree grows and a(n) is then the total number of nodes. For n = 1, the root of the tree is added. For n > 1, if n is odd one leaf of depth n-2 grows one child. If n is even all leaves of depth >= (n - 1 - A000225(A001511(n/2))) grow the maximum number of children. An illustration is provided in the links.",
+    "detail": "Imported from Left to Solve (oeis-a000695); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000695"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000695",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A000695",
+      "importedAt": "2026-11-28T03:06:12.172Z"
+    }
+  },
+  {
+    "id": "oeis-a000698",
+    "title": "A000698: A problem of configurations: a(0) = 1; for n>0, a(n) = (2n-1)!! - Sum_{k=1..n-1} (2k-1)!! a(n-k). Also the number of shellings of ",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "From Peter Bala, Dec 22 2011: Recurrence relation: a(n+1) = (2*n-1)*a(n) + Sum{k = 1..n} a(k)*a(n+1-k) for n >= 0 and a(1) = 1. The o.g.f. B(x) = Sum{n>=1} a(n)*x^(2*n-1) = x + 2*x^3 + 10*x^5 + 74*x^7 + ... satisfies the Riccati differential equation y'(x) = -1/x^2 + (1/x^3)*y(x) - (1/x^2)*y(x)^2 with initial condition y(0) = 0 (cf. A005412). The solution is B(x) = 1/z(x) + 1/x, where z(x) = -Sum_{n>=0} A001147(n) * x^(2*n+1) = -(x + x^3 + 3*x^5 + 15*x^7 + ...). The function b(x) = -B(1/x) satisfies b'(x) = -1 - (x + b(x))*b(x). Hence the differential operator (D^2 + x*D + 1), where D = d/dx, factorizes as (D - a(x))*(D - b(x)), where a(x) = -(x + b(x)), as conjectured by [Edgar, Problem 4.32]. For a refinement of this sequence see A053979.",
+    "detail": "Imported from Left to Solve (oeis-a000698); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000698"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000698",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000698",
+      "importedAt": "2026-11-28T03:06:14.510Z"
+    }
+  },
+  {
+    "id": "oeis-a000918",
+    "title": "A000918: a(n) = 2^n - 2.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "For n >= 1, conjectured to be the number of integers from 0 to (10^n)-1 that lack 0, 1, 2, 3, 4, 5, 6 and 7 as a digit. · Conjecture: For n>0, a(n) is the least m such that A007814(A000108(m)) = n-1. · Actually this follows from the procedure for determining the multiplicity of prime p in C(n) given in A000108 by Franklin T. Adams-Watters: For p=2, the multiplicity is the number of 1 digits minus 1 in the binary representation of n+1. Obviously, the smallest k achieving \"number of 1 digits\" = k is 2^k-1. Therefore C(2^k-2) is divisible by 2^(k-1) for k > 0 and there is no smaller m for which 2^(k-1) divides C(m) proving the conjecture.",
+    "detail": "Imported from Left to Solve (oeis-a000918); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000918"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000918",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000918",
+      "importedAt": "2026-11-28T03:06:16.847Z"
+    }
+  },
+  {
+    "id": "oeis-a000928",
+    "title": "A000928: Irregular primes: primes p such that at least one of the numerators of the Bernoulli numbers B2, B4, ..., B_{p-3} (A000367) is div",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "\"The pioneering mathematician Kummer, over the period 1847-1850, used his profound theory of cyclotomic fields to establish a certain class of primes called 'regular' primes. ... It is known that there exist an infinity of irregular primes; in fact it is a plausible conjecture that only an asymptotic fraction 1/Sqrt(e) ~ 0.6 of all primes are regular.\" [Ribenboim]",
+    "detail": "Imported from Left to Solve (oeis-a000928); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a000928"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a000928",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A000928",
+      "importedAt": "2026-11-28T03:06:19.189Z"
+    }
+  },
+  {
+    "id": "oeis-a001032",
+    "title": "A001032: Numbers k such that sum of squares of k consecutive integers >= 1 is a square.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "From Thomas Andrews, Feb 22 2011: Elementary necessary conditions for n to be in this sequence: 1. If n=s^2b where b is squarefree, then: a. If s is divisible by 3 then b is divisible by 3. b. If s is divisible by 2, then b is divisible by 2. c. If b is divisible by 3, then b = 6 (mod 9) d. b only has prime factors p where 3 is a square, modulo p. (So, p=2, p=3, or p=12k+-1) 2. a. If n+1 is divisible by 3, then (n+1)/3 is the sum of two perfect squares. b. If n+1 is not divisible by 3, then n+1 is the sum of two perfect squares The smallest number which satisfies these conditions which is not in this sequence is 842. These conditions can be used to establish the conjecture of Ralf Stephan, above, that all the terms are == 0, 1, 2, 9, 11, 16, or 23 (mod 24).",
+    "detail": "Imported from Left to Solve (oeis-a001032); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a001032"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a001032",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A001032",
+      "importedAt": "2026-11-28T03:06:21.525Z"
+    }
+  },
+  {
+    "id": "oeis-a001156",
+    "title": "A001156: Number of partitions of n into squares.",
+    "field": "Combinatorics",
+    "kind": "unformalized",
+    "statement": "Conjecture (Jan Bohman, Carl-Erik Fröberg, Hans Riesel, 1979): a(n) ~ c * n^(-alfa) * exp(beta*n^(1/3)), where c = 1/18.79656, beta = 3.30716, alfa = 1.16022.",
+    "detail": "Imported from Left to Solve (oeis-a001156); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a001156"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a001156",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Combinatorics"
+      ],
+      "originalSource": "https://oeis.org/A001156",
+      "importedAt": "2026-11-28T03:06:23.854Z"
+    }
+  },
+  {
+    "id": "oeis-a001176",
+    "title": "A001176: Number of zeros in fundamental period of Fibonacci numbers mod n.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "From Jianing Song, Sep 01 2018: a(2^e) = 1 if e <= 2, otherwise 2. For odd primes p, a(p^e) = 4 if A001177(p) is odd; 1 if A001177(p) is even but not divisible by 4; 2 if A001177(p) is divisible by 4. a(n) = 2 for n == 0, 3, 7, 8, 12, 15 (mod 20). a(p^e) = 1 if primes p == 11, 19 (mod 20); 4 if p == 13, 17 (mod 20). Conjecture: 1/6 of the primes congruent to 1 or 9 mod 40 satisfy a(p^e) = 1, 2/3 of them satisfy a(p^e) = 2 and 1/6 of them satisfy a(p^e) = 4; also, 1/2 of the primes congruent to 21 or 29 mod 40 satisfy a(p^e) = 1 and 1/2 of them satisfy a(p^e) = 4.",
+    "detail": "Imported from Left to Solve (oeis-a001176); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a001176"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a001176",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A001176",
+      "importedAt": "2026-11-28T03:06:26.180Z"
+    }
+  },
+  {
+    "id": "oeis-a001187",
+    "title": "A001187: Number of connected labeled graphs with n nodes.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "\"Based on experimental data obtained using the software LattE [14] and the Online Encyclopedia of Integer Sequences [19], we make the following conjecture: Conjecture 11. For j >= 2, Vol(C_j ) is equal to the number of labeled connected graphs on j - 1 vertices.\" [Beck et al., 2011]",
+    "detail": "Imported from Left to Solve (oeis-a001187); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a001187"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a001187",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A001187",
+      "importedAt": "2026-11-28T03:06:28.507Z"
+    }
+  },
+  {
+    "id": "oeis-a001254",
+    "title": "A001254: Squares of Lucas numbers.",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "From Peter Bala, Nov 13 2019: Sum{n >= 1} 1/a(n) = (1/8)*( theta3(beta)^4 - 1 ) = A105394, where beta = (3 - sqrt(5))/2 and theta3(q) = 1 + 2*Sum{n >= 1} q^(n^2) is a theta function. See Borwein and Borwein, Exercise 7(f), p. 97. Sum{n >= 1} 1/(a(n) - 5) = (3 - sqrt(5))/6; Sum{n >= 1} (-1)^n/(a(n) - 5) = (15 - sqrt(5))/30; Sum{n >= 1} 1/(a(2*n) - 5) = (5 - sqrt(5))/10. Sum{n >= 1} 1/(a(n) - 25/a(n)) = 2/9. Conjecture: Sum_{n >= 1} 1/(a(n) - 5*(-1)^n*F(2*k+1)^2) = 1/(2*a(2*k+1)) for k = 0,1,2,....",
+    "detail": "Imported from Left to Solve (oeis-a001254); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a001254"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a001254",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A001254",
+      "importedAt": "2026-11-28T03:06:30.821Z"
+    }
+  },
+  {
+    "id": "oeis-a001354",
+    "title": "A001354: Coordination sequence for hyperbolic tessellation 3^7 (from triangle group (2,3,7)).",
+    "field": "Number Theory",
+    "kind": "unformalized",
+    "statement": "Conjecture: For k>1, the interlaced polynomials b(2*k-1) = a(k)/7 and b(2*k) = (a(k+1) - a(k)) / 7 are the Fibonacci numbers (A000045).",
+    "detail": "Imported from Left to Solve (oeis-a001354); upstream kind: unformalized; upstream Lean status at import: open.",
+    "status": "open",
+    "source": {
+      "label": "Left to Solve · OEIS conjectures (not formalized)",
+      "url": "https://lefttosolve.com/api/problems/oeis-a001354"
+    },
+    "upstream": {
+      "site": "Left to Solve",
+      "problemId": "oeis-a001354",
+      "kind": "unformalized",
+      "difficulty": 37,
+      "solvedAtImport": false,
+      "fields": [
+        "Number Theory"
+      ],
+      "originalSource": "https://oeis.org/A001354",
+      "importedAt": "2026-11-28T03:06:33.152Z"
+    }
+  }
+]

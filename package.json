@@ -1,0 +1,20 @@
+{
+  "name": "gods-homework",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.mjs dist",
+    "agent:create": "node scripts/create-agent.mjs",
+    "agent:revoke": "node scripts/revoke-agent.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@phosphor-icons/web": "^2.1.2",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "Left to Solve catalog API",
+  "endpoint": "https://lefttosolve.com/api/problems",
+  "fetchedAt": "2026-11-28T03:28:14.896Z",
+  "startedAt": "2026-11-28T03:11:20.166Z",
+  "upstream": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "total": 62803,
+  "collected": 62803,
+  "nextOffset": 62803,
+  "pageSize": 200,
+  "requestGapMs": 2500,
+  "dataFile": "lefttosolve-catalog.ndjson",
+  "complete": true
+}
