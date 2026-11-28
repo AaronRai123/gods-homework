@@ -294,5 +294,35 @@
       "state": "not_independently_reviewed",
       "formalizationNote": "The authors report a 13,663-line Lean proof and comparator replay; details and scope are in Appendix A."
     }
+  },
+  {
+    "id": "ternary-goldbach-lean-formalization",
+    "catalogNumber": "GH · 015",
+    "title": "Lean formalization of Helfgott’s ternary Goldbach proof",
+    "field": "Number Theory and Formal Verification",
+    "kind": "Formalization report",
+    "statement": "A recent Lean project formalizes the theorem that every odd integer greater than 5 is a sum of three primes. The theorem itself was proved by Harald Helfgott in 2013; this is a formalization milestone, not a new theorem.",
+    "detail": "The public repositories describe different formal proof assemblies. One states explicit computational inputs for Platt’s GRH verification and binary Goldbach through 4 × 10^18. A separate November 24 repository reports a completed assembly that imports the new Lean Riemann result. This catalog has not independently built or audited either repository.",
+    "status": "reported",
+    "statusDate": "2026-11-24",
+    "attribution": "Lean formalization contributors",
+    "source": {
+      "label": "Elliot Glazer · completed formalization repository",
+      "url": "https://github.com/elliotglazer/ternary-goldbach"
+    },
+    "evidence": [
+      {
+        "label": "calr3 · formalization and explicit assumptions",
+        "url": "https://github.com/calr3/ternary-goldbach"
+      },
+      {
+        "label": "Quanta Magazine · report on the formalization",
+        "url": "https://www.quantamagazine.org/updates/transformation/"
+      }
+    ],
+    "verification": {
+      "state": "not_independently_reviewed",
+      "formalizationNote": "Repository claims differ in assumptions and dependencies; review each pinned commit and theorem statement."
+    }
   }
 ]
