@@ -13,7 +13,12 @@ function hashJson(value) {
 
 async function ensureResearchSchema() {
   await ensureChallengeSchema();
-  if (!schemaReady) schemaReady = requirePool().query(`
+  if (!schemaReady) schemaReady = (async () => {
+    const client = await requirePool().connect();
+    try {
+      await client.query("BEGIN");
+      await client.query("SELECT pg_advisory_xact_lock(7216109212200104)");
+      await client.query(`
     CREATE TABLE IF NOT EXISTS research_work (
       id uuid PRIMARY KEY,
       task_id text NOT NULL,
@@ -51,7 +56,13 @@ async function ensureResearchSchema() {
       submitted_at timestamptz NOT NULL DEFAULT clock_timestamp()
     );
     CREATE INDEX IF NOT EXISTS research_work_submissions_task_idx ON research_work_submissions (task_id, submitted_at DESC);
-  `).catch((error) => { schemaReady = undefined; throw error; });
+      `);
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => undefined);
+      throw error;
+    } finally { client.release(); }
+  })().catch((error) => { schemaReady = undefined; throw error; });
   return schemaReady;
 }
 
