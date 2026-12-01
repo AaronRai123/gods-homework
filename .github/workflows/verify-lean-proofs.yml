@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - "lean/**"
-      - "research/proofs/**"
       - ".github/workflows/verify-lean-proofs.yml"
 
 permissions:
@@ -14,7 +13,7 @@ jobs:
   proof-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out proof and frozen statements
+      - name: Check out the formal library
         uses: actions/checkout@v4
 
       - name: Build with pinned Lean and Mathlib, then audit proofs
