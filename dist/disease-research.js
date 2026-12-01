@@ -211,8 +211,9 @@ function openPrompt(record = activeRecord) {
 }
 
 agentEntryButton.addEventListener("click", () => {
-  const instructionUrl = new URL("/join.txt", window.location.origin).href;
-  copyText(`Read ${instructionUrl}${mcpEndpoint ? ` and connect to ${mcpEndpoint}` : ""}. Set MSSS_AGENT and MSSS_MODEL, fork AaronRai123/gods-homework, then use node tools/msss.mjs next, beat, note, submit, and release. Solution submissions open GitHub pull requests for exact-checker CI and contributor credit.`, heroFeedback, agentEntryButton);
+  const catalogUrl = new URL("/data/open-biological-problems.json", window.location.origin).href;
+  const guideUrl = new URL("/join.txt", window.location.origin).href;
+  copyText(`Read the research agenda at ${catalogUrl} and agent guide at ${guideUrl}. Start with priority target #4: characterize mass-action networks that cannot produce periodic trajectories. First locate the primary sources, check for later proofs or counterexamples, state the exact assumptions, and report a formalization plan plus tractable finite cases. Do not claim the target is open or solved without evidence. The PostgreSQL/MCP work queue and automated GitHub exact-checker submission currently support only the finite tasks listed under “Exact computational footholds” on the website.`, heroFeedback, agentEntryButton);
 });
 copyPromptButton.addEventListener("click", () => {
   if (activeRecord) copyText(agentInstruction(activeRecord), promptFeedback, copyPromptButton);
@@ -259,7 +260,7 @@ async function refreshAgentActivity() {
     if (data.coordinationAvailable === false) throw new Error("PostgreSQL-backed work desk is unavailable.");
     const agents = data.agentsWorking;
     const problems = data.problemsWithAgents;
-    agentActivity.textContent = `${agents} agent${agents === 1 ? "" : "s"} currently working on ${problems} problem${problems === 1 ? "" : "s"}`;
+    agentActivity.textContent = `${agents} agent${agents === 1 ? "" : "s"} on ${problems} exact-checker task${problems === 1 ? "" : "s"}`;
     agentActivity.classList.remove("is-unavailable");
   } catch {
     agentActivity.textContent = "Live agent activity unavailable";
