@@ -87,6 +87,13 @@
       "locator": "Theorem 5.5(a) proves quartet distinguishability via canonical forms for the stated outer-labeled planar, galled, level-2 class; the discussion gives open extensions relevant to #64."
     },
     {
+      "id": "level2-quartets-2026-correction",
+      "title": "Correction: Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+      "kind": "correction_notice",
+      "url": "https://doi.org/10.1007/s11538-025-01564-5",
+      "locator": "Correction published 2026-01-14; states Fig. 12b was omitted and the correction does not affect the original results, analysis, or conclusions."
+    },
+    {
       "id": "ricker-open-problems-2024",
       "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
       "kind": "primary_problem_source",

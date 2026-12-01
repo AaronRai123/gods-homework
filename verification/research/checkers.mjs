@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.3.0";
+export const VERIFIER_VERSION = "1.4.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -682,6 +682,52 @@ function verifyComparableNearSiblingCounterexample(input) {
   };
 }
 
+function verifyCircularSplitDecomposition(input, cert) {
+  uniqueStrings(input.taxa, "taxa");
+  const taxa = input.taxa;
+  need(taxa.length >= 4 && taxa.length <= 12, "A NANUQ-style circular metric example must contain 4–12 taxa.");
+  const distances = qmatrix(input.distances);
+  need(distances.length === taxa.length && distances.every((row) => row.length === taxa.length), "distances must be a square matrix indexed by taxa.");
+  for (let i = 0; i < taxa.length; i += 1) {
+    need(eq(distances[i][i], q0()), "Distance-matrix diagonal entries must be zero.");
+    for (let j = i + 1; j < taxa.length; j += 1) {
+      need(cmp(distances[i][j], q0()) >= 0, "Distances must be nonnegative.");
+      need(eq(distances[i][j], distances[j][i]), "Distance matrix must be symmetric.");
+    }
+  }
+  uniqueStrings(cert?.cyclicOrder, "cyclicOrder");
+  const order = cert.cyclicOrder;
+  need(order.length === taxa.length && [...order].sort().every((taxon, i) => taxon === [...taxa].sort()[i]), "cyclicOrder must contain every taxon exactly once.");
+  need(Array.isArray(cert?.splits) && cert.splits.length > 0 && cert.splits.length <= 128, "splits must contain 1–128 weighted circular splits.");
+  const positions = new Map(order.map((taxon, i) => [taxon, i]));
+  const splitKeys = new Set();
+  const parsedSplits = cert.splits.map((split, index) => {
+    uniqueStrings(split?.side, `split ${index} side`);
+    need(split.side.length < taxa.length && split.side.every((taxon) => positions.has(taxon)), `split ${index} must define a nontrivial bipartition of the taxa.`);
+    const side = new Set(split.side);
+    const bits = order.map((taxon) => side.has(taxon));
+    const transitions = bits.reduce((count, bit, i) => count + Number(bit !== bits[(i + 1) % bits.length]), 0);
+    need(transitions === 2, `split ${index} is not an interval split in the supplied cyclic order.`);
+    const left = [...side].sort();
+    const right = taxa.filter((taxon) => !side.has(taxon)).sort();
+    const leftKey = JSON.stringify(left), rightKey = JSON.stringify(right);
+    const key = leftKey < rightKey ? leftKey : rightKey;
+    need(!splitKeys.has(key), `split ${index} duplicates an earlier split up to its complement.`);
+    splitKeys.add(key);
+    const weight = q(split.weight);
+    need(cmp(weight, q0()) > 0, `split ${index} must have a positive weight.`);
+    return { side, weight };
+  });
+  for (let i = 0; i < taxa.length; i += 1) for (let j = i + 1; j < taxa.length; j += 1) {
+    const reconstructed = parsedSplits.reduce((sum, split) => split.side.has(taxa[i]) !== split.side.has(taxa[j]) ? add(sum, split.weight) : sum, q0());
+    need(eq(reconstructed, distances[i][j]), `Weighted circular splits reconstruct ${taxa[i]}–${taxa[j]} as a different distance.`);
+  }
+  return {
+    checkedClaim: `Reconstructed all pairwise entries of the supplied ${taxa.length}-taxon rational distance matrix from ${parsedSplits.length} positive-weight interval splits in the stated cyclic order.`,
+    scope: "This checks circular decomposability of the supplied finite matrix only. It does not compute NANUQ distances from a network, verify that the matrix came from a phylogenetic network, or prove Theorem 4.7 for a network class."
+  };
+}
+
 function polynomialInterval(terms, box) {
   return terms.reduce((sum, term, termIndex) => {
     need(Array.isArray(term.exponents) && term.exponents.length === box.length, `Polynomial term ${termIndex} has the wrong dimension.`);
@@ -769,7 +815,7 @@ const handlers = {
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
-  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : verifyPhylogeneticTree(input, cert) },
+  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support"], run: verifyThresholdLinear }

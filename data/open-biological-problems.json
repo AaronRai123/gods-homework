@@ -273,7 +273,7 @@
           "relation": "correction_notice"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_circular_metric_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -282,11 +282,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit an exact rational distance matrix, cyclic taxon order, and positive interval-split weights; the checker verifies their equality exactly. It does not compute NANUQ distances from a network.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       },
-      "statusNote": "The former wording is already covered by Theorem 5.5(a). This target now states the paper's explicit Section 6 conjecture: extend Theorem 4.7's circular-decomposability and support result from bloblets to all networks in the stated class. The January 2026 correction only restores an omitted figure and says the results and conclusions are unchanged.",
+      "statusNote": "The former wording is already covered by Theorem 5.5(a). This target now states the paper's explicit Section 6 conjecture: extend Theorem 4.7's circular-decomposability and support result from bloblets to all networks in the stated class. The January 2026 correction only restores an omitted figure and says the results and conclusions are unchanged. The finite checker can verify a supplied matrix decomposition but does not compute the NANUQ metric from a network.",
       "suppliedPriorityRank": 9
     },
     {
@@ -2007,7 +2007,7 @@
           "relation": "primary_open_question_context"
         }
       ],
-      "verificationStatus": "bounded_network_instance_checker_available",
+      "verificationStatus": "bounded_network_pair_counterexample_checker_available",
       "statusNote": "The primary paper explicitly asks how comparable near-sibling reticulations affect reconstruction. A new checker validates the paper's finite counterexample pair (equal complete rooted-triple sets, valid normal networks, and non-isomorphism); it does not solve the general characterization.",
       "requiredReview": [
         "source_statement",
@@ -2017,7 +2017,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit two finite binary normal networks; the checker recomputes both rooted-triple sets, checks comparable near-sibling reticulations, and rejects isomorphic pairs. This supports finite counterexamples, not a full characterization.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

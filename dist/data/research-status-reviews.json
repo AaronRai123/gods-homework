@@ -133,6 +133,55 @@
         "reasoning": "The primary paper clearly leaves a general characterization open and warns that the answer may depend on network context. The published figure supplies one finite counterexample with comparable near-sibling reticulations, but it also contains a near-stack pair and does not settle the more refined case without near-stack structure. Exact-topic and follow-up searches surfaced the primary paper and its preprint, but the journal article is only a few weeks old and this search was not a comprehensive review of phylogenetic-network literature. Keep the broad target while treating novelty and current status as unconfirmed pending specialist review."
       },
       "recommendedNextStep": "needs_more_research"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-063",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "uncertain",
+      "primarySource": {
+        "sourceId": "level2-quartets-2025",
+        "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
+        "locator": "Theorem 4.7; Section 6 first open problem; Theorem 5.5(a) for the replaced wording",
+        "statementEvidence": "Theorem 4.7 proves the NANUQ metric is circular-decomposable, with support equal to the splits induced by displayed trees, for semi-directed networks in the level-2 bloblet class. Section 6 explicitly conjectures that this result extends to all level-2 outer-labeled planar galled networks. The former target wording about displayed-quartet distinguishability is already proved in Theorem 5.5(a). The linked January 2026 correction says only Fig. 12b was omitted and that the original results, analysis, and conclusions are unaffected."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Springer Nature",
+          "PubMed",
+          "arXiv",
+          "scholarly web search"
+        ],
+        "queries": [
+          "Theorem 4.7 NANUQ N2 circular decomposable network",
+          "NANUQ metric level-2 circular decomposable",
+          "circular decomposable outer-labeled planar level-2 galled networks follow-up"
+        ],
+        "results": [
+          {
+            "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+            "url": "https://link.springer.com/article/10.1007/s11538-025-01549-4",
+            "relation": "Version-of-record primary paper. It proves the bloblet case in Theorem 4.7 and explicitly states the all-network extension as a conjecture in Section 6; its Theorem 5.5(a) covers the old target wording."
+          },
+          {
+            "title": "Correction: Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+            "url": "https://link.springer.com/article/10.1007/s11538-025-01564-5",
+            "relation": "The correction reports an omitted figure only and says the original results, analysis, and conclusions are unchanged."
+          },
+          {
+            "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+            "url": "https://arxiv.org/abs/2507.17308",
+            "relation": "Earlier version of the same research by the same author group, not an independent resolution."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "uncertain",
+        "reasoning": "The revised target is explicitly presented as a conjecture in the primary paper. Searches for follow-up work found the original paper, its earlier preprint, and a correction limited to a missing figure; no independent proof or refutation surfaced in these searches. The searches do not establish that no later result exists, so retain the narrowed source-backed conjecture while awaiting a specialist literature review. The previous quartet-distinguishability wording is covered and has been removed from the open-problem statement."
+      },
+      "recommendedNextStep": "needs_more_research"
     }
   ]
 }
