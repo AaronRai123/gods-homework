@@ -7,14 +7,20 @@ on:
       - "data/open-biological-problems.json"
       - "data/research-sources.json"
       - "data/research-verifier-profiles.json"
+      - "data/research-verifier-capabilities.json"
+      - "data/research-verifier-examples.json"
       - "data/models/**"
       - "scripts/build-nsclc-projection.py"
       - "scripts/build-biomodel-stoichiometry.py"
       - "scripts/build-disease-challenges.mjs"
       - "scripts/check-challenge-submissions.mjs"
       - "scripts/build-research-catalog.mjs"
+      - "scripts/check-research-verifiers.mjs"
+      - "verification/research/**"
       - "dist/open-problems.js"
       - "dist/open-problems.css"
+      - "dist/verifiers*"
+      - "dist/verifiers-runtime/**"
       - "submissions/**"
       - "verification/biology/**"
       - ".github/workflows/verify-disease-challenges.yml"
@@ -48,6 +54,6 @@ jobs:
       - name: Validate research sources, target scopes, and verifier profiles
         run: |
           npm run research:build
-          git diff --exit-code -- dist/data/open-biological-problems.json dist/data/research-sources.json dist/data/research-verifier-profiles.json
+          git diff --exit-code -- dist/data/open-biological-problems.json dist/data/research-sources.json dist/data/research-verifier-profiles.json dist/data/research-verifier-capabilities.json dist/data/research-verifier-examples.json dist/verifiers-runtime
       - name: Check submitted answer artifacts
         run: npm run disease:check-submissions

@@ -1,0 +1,62 @@
+export const examples = [
+  {
+    schemaVersion: 1, profileId: "crnt-dynamics", claimType: "deficiency",
+    statement: "Compute the exact deficiency of the reversible two-species reaction network A ⇌ B.",
+    input: { species: ["A", "B"], reactions: [{ reactants: [1, 0], products: [0, 1] }, { reactants: [0, 1], products: [1, 0] }] },
+    certificate: { complexCount: 2, linkageClasses: 1, stoichiometricRank: 1, deficiency: 0 }
+  },
+  {
+    schemaVersion: 1, profileId: "stochastic-nonexplosion", claimType: "finite-generator-drift",
+    statement: "Check the supplied Lyapunov drift inequality outside the target state in a two-state CTMC.",
+    input: { states: ["a", "b"], transitions: [{ from: "a", to: "b", rate: "1" }, { from: "b", to: "a", rate: "1" }] },
+    certificate: { targetStates: ["b"], lyapunovValues: ["1", "0"], driftMargin: "1" }
+  },
+  {
+    schemaVersion: 1, profileId: "identifiability-algebra", claimType: "nonidentifiability-witness",
+    statement: "Exhibit two positive parameter points with the same output under the map (x,y) ↦ x+y.",
+    input: { parameters: ["x", "y"], parameterDomain: "positive", outputs: [[{ coefficient: "1", exponents: [1, 0] }, { coefficient: "1", exponents: [0, 1] }]] },
+    certificate: { parameterPointA: ["1", "2"], parameterPointB: ["2", "1"] }
+  },
+  {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-attractors",
+    statement: "Enumerate all asynchronous attractors of two Boolean nodes where node 0 toggles and node 1 holds.",
+    input: { nodes: ["x", "y"], truthTables: ["1010", "0011"], updateSemantics: "asynchronous" },
+    certificate: { attractors: [["00", "01"], ["10", "11"]] }
+  },
+  {
+    schemaVersion: 1, profileId: "evolution-operators", claimType: "positive-eigenpair",
+    statement: "Verify a strictly positive eigenvector of the supplied scalar rational operator.",
+    input: { matrix: [["3", "0"], ["0", "3"]] },
+    certificate: { eigenvalue: "3", eigenvector: ["1", "1"] }
+  },
+  {
+    schemaVersion: 1, profileId: "evolutionary-graphs", claimType: "finite-fixation-chain",
+    statement: "Compute fixation probability and expected absorption time for each state in the supplied three-state chain.",
+    input: { states: ["fix", "transient", "ext"], transitionMatrix: [["1", "0", "0"], ["1/2", "0", "1/2"], ["0", "0", "1"]], fixationStates: ["fix"], extinctionStates: ["ext"] },
+    certificate: { fixationProbabilities: ["1", "1/2", "0"], expectedAbsorptionSteps: ["0", "1", "0"] }
+  },
+  {
+    schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "rooted-tree-triples",
+    statement: "Recompute the rooted triple displayed by the rooted tree ((a,b),c).",
+    input: { nodes: ["r", "ab", "a", "b", "c"], root: "r", edges: [["r", "ab"], ["r", "c"], ["ab", "a"], ["ab", "b"]], taxa: [{ node: "a", label: "a" }, { node: "b", label: "b" }, { node: "c", label: "c" }] },
+    certificate: { displayedTriples: ["a&b|c"] }
+  },
+  {
+    schemaVersion: 1, profileId: "discrete-ecology", claimType: "box-contraction",
+    statement: "Verify that the constant recurrence x ↦ 1/2 contracts the invariant interval [0,1].",
+    input: { variables: ["x"], map: [[{ coefficient: "1/2", exponents: [0] }]], box: [["0", "1"]] },
+    certificate: {}
+  },
+  {
+    schemaVersion: 1, profileId: "spatial-dynamics", claimType: "polynomial-root-bracket",
+    statement: "Certify a real root of the supplied discretized dispersion polynomial in [1,2].",
+    input: { coefficients: ["-2", "0", "1"] },
+    certificate: { rootInterval: ["1", "2"] }
+  },
+  {
+    schemaVersion: 1, profileId: "threshold-linear-networks", claimType: "stable-support",
+    statement: "Verify the stable one-neuron equilibrium of the supplied threshold-linear system.",
+    input: { weights: [["0"]], thresholds: ["1"] },
+    certificate: { support: [0], lyapunovMatrix: [["1"]] }
+  }
+];

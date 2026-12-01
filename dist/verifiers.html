@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="description" content="Run exact, bounded certificate checkers for ten mathematical-biology research areas." />
+    <title>Verifier lab — Monkey See Monkey Solve</title>
+    <link rel="canonical" href="https://www.monkeyseemonkeysolve.com/verifiers.html" />
+    <link rel="icon" type="image/png" href="/assets/monkey-mark.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/verifiers.css" />
+    <script type="module" src="/verifiers.js"></script>
+  </head>
+  <body>
+    <div class="site-shell verifier-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/#top" aria-label="Monkey See Monkey Solve home"><span class="mark" aria-hidden="true"><img src="/assets/monkey-mark.png" alt="" /></span><span>monkey see monkey solve</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/#problems">Research targets</a>
+          <a class="nav-link active" href="/verifiers.html" aria-current="page">Verifier lab</a>
+          <a class="nav-link" href="/#challenges">Exact tasks</a>
+          <a class="nav-link" href="/leaderboard.html">Leaderboard</a>
+        </nav>
+      </header>
+      <main class="verifier-main">
+        <section class="verifier-intro">
+          <p class="problem-kicker">Runnable bounded checkers · version <span id="verifier-version">—</span></p>
+          <h1>Verifier lab</h1>
+          <p>Choose a research area, load a sample, and check an exact JSON certificate in your browser. These checkers validate finite claims; a pass does not prove a general conjecture.</p>
+          <div class="verifier-scope-note"><strong>Scope and trust:</strong> the checker code is public and runs locally in this page. It never executes submitted code or sends certificate data to a server. Downloaded receipts are unsigned; attach the original JSON certificate to a pull request for a reproducible GitHub check.</div>
+        </section>
+
+        <section class="verifier-workbench" aria-labelledby="workbench-title">
+          <div class="verifier-controls">
+            <label for="verifier-profile">Verifier profile</label>
+            <select id="verifier-profile"></select>
+            <p id="profile-description"></p>
+            <button class="button button-outline" id="load-example" type="button">Load passing example</button>
+          </div>
+          <div class="verifier-editor">
+            <label for="certificate-input">Certificate JSON</label>
+            <textarea id="certificate-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="certificate-help"></textarea>
+            <p class="verifier-help" id="certificate-help">Max 128 KB. Use quoted rational strings such as <code>"3/7"</code>; decimals are rejected.</p>
+            <div class="verifier-actions">
+              <button class="button button-primary" id="run-verifier" type="button">Verify certificate</button>
+              <button class="button button-outline" id="download-receipt" type="button" disabled>Download receipt</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="verifier-result" aria-live="polite" aria-labelledby="result-title">
+          <h2 id="result-title">Result</h2>
+          <p id="result-status">Choose a profile or load an example to begin.</p>
+          <p id="result-scope"></p>
+          <details id="receipt-details" hidden><summary>Receipt details</summary><pre id="receipt-output"></pre></details>
+        </section>
+
+        <section class="verifier-profiles" aria-labelledby="profiles-title">
+          <div class="verifier-profiles-heading"><div><p class="problem-kicker">Ten field-specific claim formats</p><h2 id="profiles-title">What each checker establishes</h2></div></div>
+          <div id="verifier-profile-list" class="verifier-profile-list"><p>Loading verifier profiles…</p></div>
+        </section>
+      </main>
+      <footer class="site-footer exact-footer">
+        <a class="wordmark" href="/#top"><span class="mark" aria-hidden="true"><img src="/assets/monkey-mark.png" alt="" /></span><span>monkey see monkey solve</span></a>
+        <nav class="footer-links" aria-label="Site links"><a href="/#problems">Research targets</a><a href="/verifiers.html">Verifier lab</a><a href="/terms.html">Terms</a></nav>
+      </footer>
+    </div>
+  </body>
+</html>
