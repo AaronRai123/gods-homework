@@ -36,7 +36,7 @@
       "name": "Formal theorem proof checks",
       "status": "active-after-target-review",
       "submission": "One proof-term file in a GitHub pull request for an active frozen target",
-      "implementation": "Pinned Lean 4 and Mathlib kernel, leanchecker, nanoda independent type checker, and axiom audit in GitHub Actions.",
+      "implementation": "Pinned Lean 4 and Mathlib kernel, bundled leanchecker, and axiom audit in GitHub Actions.",
       "targetRegistry": "/data/formalized-lean-targets.json",
       "statementReview": "A maintainer must compare the formal statement with its primary source and mark the target active before proof submissions are accepted.",
       "evidence": "GitHub Actions verdict tied to the registered statement file hash and pinned toolchain."

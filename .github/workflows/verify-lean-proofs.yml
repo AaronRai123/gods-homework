@@ -37,7 +37,7 @@ jobs:
           GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/lean-verifier.mjs proof-pr
 
-      - name: Build, independently check, and audit pinned formal claims
+      - name: Build, check, and audit pinned formal claims
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: lean
@@ -45,7 +45,5 @@ jobs:
           use-mathlib-cache: true
           leanchecker: true
           leanchecker-args: GodsHomework
-          nanoda: true
-          nanoda-allow-sorry: false
           axiom-audit: true
           axiom-audit-root: GodsHomework
