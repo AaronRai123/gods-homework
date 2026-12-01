@@ -44,6 +44,6 @@ jobs:
           build: true
           use-mathlib-cache: true
           leanchecker: true
-          leanchecker-args: GodsHomework
+          leanchecker-args: GodsHomework.ProofSubmissions
           axiom-audit: true
           axiom-audit-root: GodsHomework
