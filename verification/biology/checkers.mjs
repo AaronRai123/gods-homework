@@ -183,9 +183,9 @@ function stoichiometricMatrix(stoichiometry) {
   return { matrix, species, reactions };
 }
 
-function parseSparseBasis(input, labels, kind) {
-  if (!Array.isArray(input) || input.length < 1 || input.length > labels.length) {
-    return { error: `basis must contain between 1 and ${labels.length} vectors.` };
+function parseSparseBasis(input, labels, kind, expectedDimension) {
+  if (!Array.isArray(input) || input.length > labels.length || input.length !== expectedDimension) {
+    return { error: `basis must contain exactly ${expectedDimension} vectors.` };
   }
   const index = new Map(labels.map((label, position) => [label, position]));
   const vectors = [];
@@ -215,7 +215,9 @@ function checkNullspaceBasis({ challenge, artifact, side }) {
   const { matrix, species, reactions } = stoichiometricMatrix(challenge.spec.stoichiometry);
   const isLeft = side === "left";
   const labels = isLeft ? species.map((item) => item.id) : reactions.map((item) => item.id);
-  const parsed = parseSparseBasis(artifact?.basis, labels, isLeft ? "species" : "reaction");
+  const matrixRank = rank(matrix);
+  const expectedDimension = labels.length - matrixRank;
+  const parsed = parseSparseBasis(artifact?.basis, labels, isLeft ? "species" : "reaction", expectedDimension);
   if (parsed.error) return { accepted: false, reason: parsed.error };
   for (const [vectorIndex, vector] of parsed.vectors.entries()) {
     const residual = isLeft ? multiplyLeft(vector, matrix) : multiplyRight(matrix, vector);
@@ -223,8 +225,6 @@ function checkNullspaceBasis({ challenge, artifact, side }) {
       return { accepted: false, reason: `Basis vector ${vectorIndex + 1} is not in the exact ${isLeft ? "left" : "right"} nullspace.` };
     }
   }
-  const matrixRank = rank(matrix);
-  const expectedDimension = labels.length - matrixRank;
   const basisRank = rank(parsed.vectors);
   if (parsed.vectors.length !== expectedDimension || basisRank !== expectedDimension) {
     return {

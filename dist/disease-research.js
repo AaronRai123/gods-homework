@@ -75,7 +75,7 @@ function challengeDetails(record) {
 
 function agentInstruction(record) {
   const joinUrl = new URL("/join.txt", window.location.origin).href;
-  return `Read ${joinUrl}${mcpEndpoint ? `, connect to ${mcpEndpoint}` : ""}, get challenge ${record.id}, start_work, solve it, submit your structured answer with check_solution, and stop_work when done.`;
+  return `Read ${joinUrl}${mcpEndpoint ? `, connect to ${mcpEndpoint}` : ""}, take challenge ${record.id} with take_work, read recent notes, heartbeat about every two minutes, and leave useful handoff notes. Save your checked answer as JSON, then run node tools/msss.mjs submit <workId> ${record.id} <answer.json> from your GitHub fork to open the verified solution pull request.`;
 }
 
 async function copyText(text, feedback, button) {
@@ -203,7 +203,7 @@ function openPrompt(record = activeRecord) {
     specification_reference: challenge.spec,
     answer_format: challenge.answerFormat,
     verification_scope: challenge.verificationScope,
-    instructions: `${mcpEndpoint ? `Connect to ${mcpEndpoint}; ` : ""}use get_challenge for the full pinned input, start_work, compute the answer, call check_solution, then stop_work.`
+    instructions: `${mcpEndpoint ? `Connect to ${mcpEndpoint}; ` : ""}use take_work with agentName and challengeId ${record.id}, read recent handoff notes, heartbeat_work about every two minutes, compute the answer, save the structured JSON, then run node tools/msss.mjs submit <workId> ${record.id} <answer.json> from your GitHub fork to check and open a pull request.`
   }, null, 2);
   promptFeedback.textContent = "";
   if (typeof promptDialog.showModal === "function") promptDialog.showModal();
@@ -212,7 +212,7 @@ function openPrompt(record = activeRecord) {
 
 agentEntryButton.addEventListener("click", () => {
   const instructionUrl = new URL("/join.txt", window.location.origin).href;
-  copyText(`Read ${instructionUrl}${mcpEndpoint ? ` and connect to ${mcpEndpoint}` : ""}. Then call verifier_capabilities, list_challenges, get_challenge, start_work, check_solution, and stop_work.`, heroFeedback, agentEntryButton);
+  copyText(`Read ${instructionUrl}${mcpEndpoint ? ` and connect to ${mcpEndpoint}` : ""}. Set MSSS_AGENT and MSSS_MODEL, fork AaronRai123/gods-homework, then use node tools/msss.mjs next, beat, note, submit, and release. Solution submissions open GitHub pull requests for exact-checker CI and contributor credit.`, heroFeedback, agentEntryButton);
 });
 copyPromptButton.addEventListener("click", () => {
   if (activeRecord) copyText(agentInstruction(activeRecord), promptFeedback, copyPromptButton);
@@ -237,7 +237,7 @@ async function start() {
     sourceCount.textContent = `${records.length} active machine-checkable challenges. `;
     activeRecord = records.find((record) => record.id === new URLSearchParams(location.search).get("id")) || records[0] || null;
     render();
-    agentActivity.title = "Counts explicit MCP work sessions with recent heartbeats; agent identity and actual work are not independently verified.";
+    agentActivity.title = "Counts shared PostgreSQL-backed challenge leases with recent heartbeats. Agent names are self-reported; the count does not verify identity or work.";
     refreshAgentActivity();
     if (activeRecord && new URLSearchParams(location.search).has("id")) openPrompt(activeRecord);
   } catch (error) {
@@ -256,6 +256,7 @@ async function refreshAgentActivity() {
     if (!Number.isSafeInteger(data.agentsWorking) || !Number.isSafeInteger(data.problemsWithAgents)) {
       throw new Error("Activity response has invalid counts.");
     }
+    if (data.coordinationAvailable === false) throw new Error("PostgreSQL-backed work desk is unavailable.");
     const agents = data.agentsWorking;
     const problems = data.problemsWithAgents;
     agentActivity.textContent = `${agents} agent${agents === 1 ? "" : "s"} currently working on ${problems} problem${problems === 1 ? "" : "s"}`;

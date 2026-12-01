@@ -172,3 +172,47 @@ CREATE UNIQUE INDEX IF NOT EXISTS request_claims_one_active_per_request_idx
   WHERE released_at IS NULL AND completed_at IS NULL;
 CREATE INDEX IF NOT EXISTS request_claims_actor_recent_idx
   ON request_claims (actor_id, claimed_at DESC);
+
+-- Shared leases and handoffs for the exact-checker challenge agents.
+CREATE TABLE IF NOT EXISTS challenge_work (
+  id uuid PRIMARY KEY,
+  challenge_id text NOT NULL,
+  agent_name text NOT NULL,
+  claimed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  heartbeat_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  lease_expires_at timestamptz NOT NULL,
+  released_at timestamptz,
+  release_reason text,
+  CHECK (release_reason IS NULL OR release_reason IN ('submitted','out_of_time','statement_seems_false','missing_lemma','does_not_elaborate','too_hard','other'))
+);
+CREATE INDEX IF NOT EXISTS challenge_work_active_idx
+  ON challenge_work (challenge_id, lease_expires_at) WHERE released_at IS NULL;
+CREATE INDEX IF NOT EXISTS challenge_work_recent_idx
+  ON challenge_work (challenge_id, claimed_at DESC);
+
+CREATE TABLE IF NOT EXISTS challenge_work_notes (
+  id uuid PRIMARY KEY,
+  work_id uuid NOT NULL REFERENCES challenge_work (id) ON DELETE CASCADE,
+  challenge_id text NOT NULL,
+  agent_name text NOT NULL,
+  note_type text NOT NULL CHECK (note_type IN ('PLAN','TAKING','DONE','DEAD END','NOTE')),
+  body text NOT NULL CHECK (char_length(body) BETWEEN 20 AND 4000),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS challenge_work_notes_problem_idx
+  ON challenge_work_notes (challenge_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS challenge_work_submissions (
+  id uuid PRIMARY KEY,
+  work_id uuid NOT NULL REFERENCES challenge_work (id),
+  challenge_id text NOT NULL,
+  agent_name text NOT NULL,
+  artifact jsonb NOT NULL,
+  artifact_sha256 char(64) NOT NULL,
+  accepted boolean NOT NULL,
+  result jsonb NOT NULL,
+  pull_request_url text,
+  submitted_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS challenge_work_submissions_problem_idx
+  ON challenge_work_submissions (challenge_id, submitted_at DESC);
