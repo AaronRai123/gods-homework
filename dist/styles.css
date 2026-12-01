@@ -30,6 +30,8 @@ button { color: inherit; }
 .nav-link { position: relative; display: flex; align-items: center; color: #777; font-size: 12px; font-weight: 600; transition: color .2s; }
 .nav-link:hover, .nav-link.active { color: var(--ink); }
 .nav-link.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--ink); content: ""; }
+.github-top-link { flex: 0 0 auto; margin-left: auto; color: #777; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.github-top-link:hover { color: var(--ink); }
 .top-actions { display: flex; align-items: center; gap: 19px; }
 .local-state { display: inline-flex; align-items: center; gap: 7px; color: #777; font: 9px var(--mono); letter-spacing: .04em; white-space: nowrap; }
 .state-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #c7c7c7; }
@@ -795,6 +797,7 @@ dialog { border: 0; }
 }
 @media (max-width: 650px) {
   .topbar { height: auto; min-height: 62px; flex-wrap: wrap; gap: 8px 10px; padding: 9px 0 0; }
+  .github-top-link { order: 2; }
   .main-nav { order: 3; display: flex; width: 100%; height: 34px; flex: 0 0 100%; gap: 16px; overflow-x: auto; align-self: auto; }
   .nav-link { flex: 0 0 auto; font-size: 9px; }
   .top-actions .button { min-height: 31px; padding: 0 9px; font-size: 9px; }

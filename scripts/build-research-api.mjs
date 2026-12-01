@@ -6,16 +6,18 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist-api");
 const checkerDir = path.join(root, "verification", "research");
+const publicKeyPath = path.join(root, "data", "research-verifier-key.json");
 
 await rm(output, { recursive: true, force: true });
 await cp(path.join(root, "api"), output, { recursive: true });
 
 const sharedDir = path.join(output, "src", "shared", "research");
 await mkdir(sharedDir, { recursive: true });
-const checkerFiles = ["checkers.mjs", "rational.mjs"];
+const checkerFiles = ["checkers.mjs", "rational.mjs", "research-verifier-key.json"];
 const checkerHash = createHash("sha256");
 for (const file of checkerFiles) {
-  const contents = await readFile(path.join(checkerDir, file));
+  const sourcePath = file === "research-verifier-key.json" ? publicKeyPath : path.join(checkerDir, file);
+  const contents = await readFile(sourcePath);
   checkerHash.update(file).update("\0").update(contents).update("\0");
   await writeFile(path.join(sharedDir, file), contents);
 }

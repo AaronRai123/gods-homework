@@ -9,6 +9,36 @@ const downloadButton = document.querySelector("#download-receipt");
 let profiles = [];
 let examples = [];
 let lastReceipt;
+let signingKey;
+
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function decodeBase64Url(value) {
+  const base64 = value.replaceAll("-", "+").replaceAll("_", "/").padEnd(Math.ceil(value.length / 4) * 4, "=");
+  return Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
+}
+
+async function verifyReceiptSignature(receipt) {
+  try {
+    const { receiptSignature, ...payload } = receipt;
+    if (receiptSignature?.algorithm !== signingKey.algorithm || receiptSignature?.keyId !== signingKey.keyId) return false;
+    const key = await crypto.subtle.importKey("raw", decodeBase64Url(signingKey.publicKey), { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify(
+      { name: "Ed25519" },
+      key,
+      decodeBase64Url(receiptSignature.value),
+      new TextEncoder().encode(canonical(payload))
+    );
+  } catch {
+    return false;
+  }
+}
 
 function profileById(id) { return profiles.find((profile) => profile.id === id); }
 
@@ -16,7 +46,7 @@ function loadExample(profileId = profileSelect.value) {
   const example = examples.find((item) => item.profileId === profileId);
   if (!example) return;
   input.value = `${JSON.stringify(example, null, 2)}\n`;
-  status.textContent = "Example loaded. Run the checker to verify it.";
+  status.textContent = "Example loaded. Run the hosted verifier to check it.";
   scope.textContent = "";
   lastReceipt = null;
   downloadButton.disabled = true;
@@ -96,8 +126,14 @@ async function runCheck() {
     details.hidden = true;
     return;
   }
+  if (!await verifyReceiptSignature(receipt)) {
+    status.textContent = "The checker accepted this certificate, but its receipt signature could not be verified.";
+    scope.textContent = "No trusted receipt was created. Check the published signing key and try again.";
+    details.hidden = true;
+    return;
+  }
   lastReceipt = receipt;
-  status.textContent = `Hosted certificate verified · ${receipt.verifierId} ${receipt.verifierVersion}`;
+  status.textContent = `Hosted certificate verified · signed ${receipt.receiptSignature.keyId}`;
   scope.textContent = `${receipt.checkedClaim} Scope: ${receipt.scope}`;
   receiptOutput.textContent = JSON.stringify(receipt, null, 2);
   details.hidden = false;
@@ -117,15 +153,18 @@ function downloadReceipt() {
 
 async function start() {
   try {
-    const [profileResponse, capabilityResponse, exampleResponse, serviceResponse] = await Promise.all([
+    const [profileResponse, capabilityResponse, exampleResponse, serviceResponse, signingKeyResponse] = await Promise.all([
       fetch("/data/research-verifier-profiles.json", { cache: "no-cache" }),
       fetch("/data/research-verifier-capabilities.json", { cache: "no-cache" }),
       fetch("/data/research-verifier-examples.json", { cache: "no-cache" }),
-      fetch("/api/research/verify", { cache: "no-store" })
+      fetch("/api/research/verify", { cache: "no-store" }),
+      fetch("/data/research-verifier-key.json", { cache: "no-cache" })
     ]);
-    if (![profileResponse, capabilityResponse, exampleResponse, serviceResponse].every((response) => response.ok)) throw new Error("Could not load verifier registries or reach the hosted verification API.");
-    const [registry, capabilityData, exampleData, serviceInfo] = await Promise.all([profileResponse.json(), capabilityResponse.json(), exampleResponse.json(), serviceResponse.json()]);
+    if (![profileResponse, capabilityResponse, exampleResponse, serviceResponse, signingKeyResponse].every((response) => response.ok)) throw new Error("Could not load verifier registries, signing key, or hosted verification API.");
+    const [registry, capabilityData, exampleData, serviceInfo, publishedKey] = await Promise.all([profileResponse.json(), capabilityResponse.json(), exampleResponse.json(), serviceResponse.json(), signingKeyResponse.json()]);
     if (serviceInfo.status !== "ready" || serviceInfo.verifierVersion !== capabilityData.verifierVersion) throw new Error("Hosted verifier version does not match the published capability registry.");
+    if (serviceInfo.signingKey?.keyId !== publishedKey.keyId || serviceInfo.signingKey?.publicKey !== publishedKey.publicKey) throw new Error("Hosted verifier signing key does not match the published public key.");
+    signingKey = publishedKey;
     profiles = registry.profiles.map((profile) => ({ ...profile, checker: { ...profile.checker, ...capabilityData.capabilities[profile.id] } }));
     examples = exampleData.examples;
     document.querySelector("#verifier-version").textContent = `${serviceInfo.verifierVersion} · hosted`;
