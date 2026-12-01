@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-061",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "uncertain",
+  "primarySource": {
+    "sourceId": "normal-networks-rooted-triples-2026",
+    "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+    "url": "https://doi.org/10.1007/s00285-026-02483-2",
+    "locator": "Conjecture 1.4 and Section 6",
+    "statementEvidence": "Conjecture 1.4 states that two binary normal networks on X with no near-sibling reticulations and the same displayed rooted triples are isomorphic. Section 6 says it remains open whether excluding near-stack reticulations is necessary."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Europe PMC",
+      "Crossref",
+      "scholarly web search"
+    ],
+    "queries": [
+      "Europe PMC: \"near-stack reticulations\"",
+      "Europe PMC: \"Conjecture 1.4\" AND \"near-sibling reticulations\"",
+      "Crossref works API: near-stack reticulations",
+      "Exact-phrase search: \"whether excluding near-stack reticulations is necessary\""
+    ],
+    "results": [
+      {
+        "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42998141/",
+        "relation": "Europe PMC/PubMed indexes the version-of-record paper (published 2026-11-07); its conclusion explicitly leaves the near-stack-reticulation question open. This is the primary source, not an independent resolution."
+      },
+      {
+        "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+        "url": "https://arxiv.org/abs/2512.12969",
+        "relation": "Earlier preprint of the same work by Francis and Semple; it is not independent evidence of a later result."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "uncertain",
+    "reasoning": "The version-of-record paper explicitly presents Conjecture 1.4 and says in Section 6 that the necessity of excluding near-stack reticulations remains open. Searches through 2026-12-01 in Europe PMC, Crossref, and exact-phrase scholarly web results found the paper and its preprint but no independent later resolution. The short interval and limited search coverage do not establish novelty or prove the conjecture remains open, so the catalog status should stay uncertain pending a broader mathematical literature review."
+  },
+  "recommendedNextStep": "needs_more_research"
+}
