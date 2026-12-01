@@ -88,6 +88,12 @@ export const examples = [
     certificate: {}
   },
   {
+    schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "circular-split-decomposition",
+    statement: "Verify an exact circular-split decomposition of the supplied four-taxon rational distance matrix.",
+    input: { taxa: ["a", "b", "c", "d"], distances: [["0", "2", "4", "4"], ["2", "0", "4", "4"], ["4", "4", "0", "2"], ["4", "4", "2", "0"]] },
+    certificate: { cyclicOrder: ["a", "b", "c", "d"], splits: [{ side: ["a"], weight: "1" }, { side: ["b"], weight: "1" }, { side: ["c"], weight: "1" }, { side: ["d"], weight: "1" }, { side: ["a", "b"], weight: "2" }] }
+  },
+  {
     schemaVersion: 1, profileId: "discrete-ecology", claimType: "box-contraction",
     statement: "Verify that the constant recurrence x ↦ 1/2 contracts the invariant interval [0,1].",
     input: { variables: ["x"], map: [[{ coefficient: "1/2", exponents: [0] }]], box: [["0", "1"]] },

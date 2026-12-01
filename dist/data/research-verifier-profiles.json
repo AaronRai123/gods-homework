@@ -180,20 +180,21 @@
         "displayed subtree definition",
         "canonical form and isomorphism convention"
       ],
-      "boundedVerifier": "Validate rooted trees or finite binary normal networks and recompute displayed rooted triples; the single-network claim requires no near-sibling reticulations. For target #62, verify bounded counterexample pairs by checking network axioms, equality of complete rooted-triple sets, comparable near-sibling structure, and non-isomorphism.",
-      "proofVerifier": "Lean proof over finite labeled graph structures remains the theorem track. The JavaScript pair checker certifies only supplied finite witnesses; it does not characterize all comparable near-sibling configurations.",
-      "mustNotClaim": "A checked finite pair is not a general characterization or theorem about all comparable near-sibling reticulations.",
+      "boundedVerifier": "Validate rooted trees or finite binary normal networks and recompute displayed rooted triples; the single-network claim requires no near-sibling reticulations. For target #62, verify bounded counterexample pairs by checking network axioms, equality of complete rooted-triple sets, comparable near-sibling structure, and non-isomorphism. For target #63, verify exact circular-split decompositions of supplied finite rational distance matrices.",
+      "proofVerifier": "Lean proof over finite labeled graph structures remains the theorem track. The JavaScript pair checker certifies only supplied finite witnesses, and the metric checker validates matrices only; neither characterizes all networks or proves a class-wide result.",
+      "mustNotClaim": "A checked pair does not characterize comparable near-sibling configurations, and a decomposable matrix is not shown by this checker to be the NANUQ metric of a network.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.3.0",
+        "version": "1.4.0",
         "claimTypes": [
           "rooted-tree-triples",
           "binary-normal-network-triples",
-          "comparable-near-sibling-counterexample"
+          "comparable-near-sibling-counterexample",
+          "circular-split-decomposition"
         ],
         "entrypoint": "/verifiers.html#phylogenetic-networks",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "For a single network, recomputes every displayed rooted triple after checking a binary normal network with no near-sibling reticulations. For bounded pairs, it permits near-siblings and checks exact triple-set equality, a comparable near-sibling pair, and graph non-isomorphism. It does not characterize all networks or prove a general reconstruction theorem."
+        "boundedScope": "For a single network, recomputes every displayed rooted triple after checking a binary normal network with no near-sibling reticulations. For bounded pairs, it permits near-siblings and checks exact triple-set equality, a comparable near-sibling pair, and graph non-isomorphism. For circular metrics, it checks a supplied rational matrix against positive interval-split weights in a cyclic order; it does not compute NANUQ distances from networks. None of these checks proves a general theorem."
       }
     },
     {
