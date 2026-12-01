@@ -1,6 +1,6 @@
 # Research certificate checkers
 
-The checker accepts JSON data only. It never imports a submitter's program, invokes a shell, reaches the network, or trusts a claimed result. The same source runs on the verifier lab page and in the Node CLI.
+The checker accepts JSON data only. It never imports a submitter's program, invokes a shell, reaches the network, or trusts a claimed result. The same checked-in source runs in the hosted Azure Functions endpoint, the Node CLI, and GitHub Actions.
 
 ## Run a certificate
 
@@ -43,4 +43,6 @@ All rational inputs must be JSON integers or quoted fractions such as `"-7/12"`.
 
 ## Public record workflow
 
-Browser receipts contain SHA-256 hashes of the exact claim statement, input, and certificate. They are unsigned and are not evidence on their own. Submit an unchanged JSON envelope under `research/certificates/` in a GitHub pull request. `Verify submitted research certificates` reruns the repository checker and records the result in GitHub Actions. The checked claim and explicit scope are the acceptance boundary; neither the envelope's prose nor a green check converts a bounded result into a theorem about a broader class.
+The verifier lab sends JSON to `POST /api/research/verify` on the same domain. The endpoint runs the repository-owned checker and returns a receipt with SHA-256 hashes, checker bundle hash, and exact checked scope. Receipts are unsigned and do not establish discovery or authorship. Anyone can reproduce the result with `npm run research:verify -- certificate.json`; submit an unchanged JSON envelope under `research/certificates/` in a GitHub pull request for a durable CI record. The checked claim and explicit scope are the acceptance boundary; neither the envelope's prose nor a green check converts a bounded result into a theorem about a broader class.
+
+The API also serves `GET /api/research/verify`, which reports its version, supported claim types, and checker bundle hash. Certificate bodies are limited to 128 KB and are never stored by the endpoint.
