@@ -1,0 +1,48 @@
+.research-work-page, .research-detail-page { max-width: 1050px; margin: 48px auto 70px; }
+.research-work-page h1, .research-detail-page h1 { max-width: 1000px; margin: 10px 0 15px; color: var(--ink); font-size: clamp(29px, 4vw, 48px); line-height: 1.2; letter-spacing: -.055em; }
+.research-work-intro { max-width: 860px; margin: 0 0 19px; color: #646c6e; font-size: 12px; line-height: 1.8; }
+.research-work-summary { margin: 19px 0; padding: 13px 15px; border: 1px solid #dce3df; border-left: 3px solid #53725f; background: #f4f7f3; color: #42534a; font-size: 10px; line-height: 1.65; }
+.research-work-summary.is-unavailable { border-left-color: #ae7740; background: #fbf7f0; color: #73583d; }
+.research-work-toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) 220px; gap: 9px; margin: 20px 0 9px; }
+.research-work-toolbar input, .research-work-toolbar select { min-width: 0; min-height: 43px; padding: 0 13px; border: 1px solid #dce0e1; border-radius: 8px; background: #fff; color: #333; font: 10px var(--sans); }
+.research-task-count, .research-target-id, .research-task-meta { color: #7d8584; font: 9px var(--mono); line-height: 1.6; }
+.research-task-list { display: grid; gap: 11px; margin: 12px 0 28px; }
+.research-task-card { padding: 18px 19px; border: 1px solid #e0e4e5; border-radius: 13px; background: #fff; }
+.research-task-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.research-task-status { width: fit-content; padding: 5px 9px; border-radius: 999px; background: #edf3ee; color: #365843; font-size: 9px; font-weight: 700; }
+.research-task-status.status-claimed { background: #f2f0e8; color: #735b32; }
+.research-task-status.status-submitted { background: #eef0f4; color: #4b5d77; }
+.research-task-card h2 { margin: 12px 0 7px; color: #282d2c; font-size: 15px; line-height: 1.55; letter-spacing: -.02em; }
+.research-task-field { margin: 0 0 8px; color: #6e7778; font-size: 9px; }
+.research-task-description, .research-task-submission { margin: 8px 0; color: #5f696b; font-size: 10px; line-height: 1.7; }
+.research-task-submission a { color: #315e78; text-decoration: underline; text-underline-offset: 2px; }
+.research-task-actions, .research-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.research-task-actions .button, .research-detail-actions .button { min-height: 38px; border-radius: 8px; font-size: 9px; }
+.research-detail-page { margin-top: 35px; }
+.research-back-link { display: inline-block; margin-bottom: 19px; color: #576467; font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.research-detail-page .problem-kicker { margin-top: 0; }
+.research-detail-page .research-target-id { margin: 0 0 9px; }
+.research-status-label { display: inline-block; max-width: 100%; margin: 0; padding: 7px 10px; border-radius: 999px; background: #f6f2e8; color: #765a30; font-size: 9px; line-height: 1.5; }
+.research-detail-page .problem-status-note { margin: 15px 0; }
+.research-detail-actions { margin: 19px 0 3px; }
+.research-detail-panel { margin-top: 20px; padding: 19px; border: 1px solid #e0e4e5; border-radius: 12px; background: #fff; }
+.research-detail-panel h2 { margin: 0 0 10px; color: #303637; font-size: 14px; letter-spacing: -.02em; }
+.research-detail-panel h3 { margin: 15px 0 7px; color: #555e60; font-size: 10px; }
+.research-detail-panel p { color: #60696a; font-size: 10px; line-height: 1.75; }
+.research-live-state { color: #3c634a !important; font-weight: 700; }
+.research-live-unavailable, .research-limits { color: #82613d !important; }
+.research-source-list, .research-note-list { display: grid; gap: 10px; margin: 0; padding-left: 18px; }
+.research-source-list a, .research-submission-link { color: #315e78; font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.research-source-list p { margin: 4px 0 0; }
+.research-note-list li { color: #657072; font-size: 9px; line-height: 1.6; }
+.research-note-list p { margin: 4px 0; }
+.research-propose-panel { margin-top: 30px; }
+.research-propose-panel > p { max-width: 850px; }
+.research-exact-separation { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e7e9e7; }
+.research-exact-separation a { color: #315e78; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 760px) {
+  .research-work-page, .research-detail-page { margin: 29px auto 45px; }
+  .research-work-toolbar { grid-template-columns: 1fr; }
+  .research-task-card { padding: 15px; }
+  .research-detail-actions .button, .research-task-actions .button { flex: 1 1 100%; justify-content: center; }
+}

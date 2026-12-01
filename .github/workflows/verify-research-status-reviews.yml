@@ -1,0 +1,27 @@
+name: Verify research status review artifacts
+
+on:
+  pull_request:
+    paths:
+      - "research/status-reviews/**"
+      - "verification/biology/research-review-schema.mjs"
+      - "verification/biology/research-work-packets.mjs"
+      - "scripts/check-research-status-reviews.mjs"
+      - "data/open-biological-problems.json"
+      - "data/research-sources.json"
+      - "data/research-status-review.schema.json"
+      - ".github/workflows/verify-research-status-reviews.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-review-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check review structure and citation completeness
+        run: npm run research:status-reviews:check

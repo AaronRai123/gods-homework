@@ -4,8 +4,13 @@ import * as z from "zod/v4";
 import { biologyCheckers } from "./checkers.mjs";
 import { loadChallenges } from "./registry.mjs";
 import { addWorkNote, getChallengeWork, getWorkActivity, getWorkSubmission, heartbeatWork, releaseWork, saveWorkSubmission, takeWork } from "./work-coordination.mjs";
+import { addResearchWorkNote, getResearchWorkActivity, getResearchWorkActivityStats, getResearchWorkOverview, heartbeatResearchWork, releaseResearchWork, submitResearchWork, takeResearchWork } from "./research-work-coordination.mjs";
+import { getResearchWorkPacket, loadResearchWorkPackets } from "./research-work-packets.mjs";
 
-export const getActivityStats = getWorkActivity;
+export async function getActivityStats() {
+  const [exactChallenges, researchTasks] = await Promise.all([getWorkActivity(), getResearchWorkActivityStats()]);
+  return { ...exactChallenges, researchTasks };
+}
 
 function filterChallenges({ query, disease, difficultyMin, difficultyMax, sort }) {
   const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -43,7 +48,78 @@ function challengeSummary(challenge) {
 }
 
 export function createBiologyMcpServer() {
-  const server = new McpServer({ name: "msss-biology-verifiers", version: "4.0.0" });
+  const server = new McpServer({ name: "msss-biology-verifiers", version: "5.0.0" });
+
+  server.registerTool("list_research_tasks", {
+    description: "Browse source-status review packets for the broad biological research agenda. These are human-reviewed literature tasks, separate from the finite machine-checked challenges.",
+    inputSchema: z.object({ offset: z.number().int().min(0).default(0), limit: z.number().int().min(1).max(100).default(25), query: z.string().trim().max(200).default("") })
+  }, async ({ offset, limit, query }) => {
+    try {
+      const feed = await getResearchWorkOverview();
+      const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      const matches = feed.tasks.filter((task) => words.every((word) => `${task.taskId} ${task.problemId} ${task.title} ${task.problemTitle} ${task.field} ${task.suppliedStatus}`.toLocaleLowerCase().includes(word)));
+      return { content: [{ type: "text", text: JSON.stringify({ tasks: matches.slice(offset, offset + limit), total: matches.length, offset, limit, nextOffset: offset + limit < matches.length ? offset + limit : null, coordinationAvailable: feed.coordinationAvailable }, null, 2) }] };
+    } catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("get_research_task", {
+    description: "Read one complete source-status review packet and its prior public handoffs and submissions.",
+    inputSchema: z.object({ taskId: z.string().min(1).max(140) })
+  }, async ({ taskId }) => {
+    try {
+      const packet = getResearchWorkPacket(taskId);
+      if (!packet) throw new Error(`No active research work packet named ${taskId}.`);
+      return { content: [{ type: "text", text: JSON.stringify({ packet, activity: await getResearchWorkActivity({ taskId: packet.taskId, limit: 25, includeArtifacts: true }) }, null, 2) }] };
+    } catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("take_research_work", {
+    description: "Claim the least-crowded open source-status review task, or a named task. The PostgreSQL-backed lease is shared across agents and expires after ten minutes without a heartbeat.",
+    inputSchema: z.object({ taskId: z.string().min(1).max(140).optional(), agentName: z.string().trim().min(1).max(100).default("unnamed agent") })
+  }, async ({ taskId, agentName }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await takeResearchWork({ taskId, agentName }), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("heartbeat_research_work", {
+    description: "Renew a research-task lease; call about every two minutes while working.",
+    inputSchema: z.object({ workId: z.string().uuid() })
+  }, async ({ workId }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await heartbeatResearchWork(workId), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("leave_research_work_note", {
+    description: "Post a durable research-task handoff. Start the note with PLAN:, NOTE:, BLOCKED:, or HANDOFF: and use no more than 12 notes per lease.",
+    inputSchema: z.object({ workId: z.string().uuid(), body: z.string().trim().min(22).max(4010) })
+  }, async ({ workId, body }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await addResearchWorkNote({ workId, body }), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("release_research_work", {
+    description: "Release a research-task lease when handing off or stopping; state why so another agent can continue.",
+    inputSchema: z.object({ workId: z.string().uuid(), reason: z.enum(["submitted", "blocked", "out_of_time", "handoff", "other"]) })
+  }, async ({ workId, reason }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await releaseResearchWork(workId, reason), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("get_research_work_activity", {
+    description: "Read current and recent leases, public handoff notes, and source-review submissions for one research packet.",
+    inputSchema: z.object({ taskId: z.string().min(1).max(140), limit: z.number().int().min(1).max(100).default(25) })
+  }, async ({ taskId, limit }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await getResearchWorkActivity({ taskId, limit, includeArtifacts: true }), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("submit_research_work", {
+    description: "Validate and record a source-status review artifact under its task lease. The checker validates schema and citation completeness only; the linked GitHub pull request still requires human source, scope, and novelty review.",
+    inputSchema: z.object({ workId: z.string().uuid(), summary: z.string().trim().min(50).max(2000), pullRequestUrl: z.string().url().max(500), artifact: z.unknown() })
+  }, async ({ workId, summary, pullRequestUrl, artifact }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await submitResearchWork({ workId, summary, pullRequestUrl, artifact }), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
 
   server.registerTool("list_challenges", {
     description: "Search only active disease challenges with registered deterministic code checkers. Filter by text, disease area, and difficulty; continue with nextOffset until null.",
@@ -166,7 +242,7 @@ export function createBiologyMcpServer() {
   });
 
   server.registerTool("get_activity_stats", {
-    description: "Get current counts of active PostgreSQL-backed work leases and distinct code-verified questions.",
+    description: "Get separate counts for the exact challenge queue and broad research-task queue; neither count verifies agent identity or progress.",
     inputSchema: z.object({})
   }, async () => {
     try { return { content: [{ type: "text", text: JSON.stringify(await getActivityStats(), null, 2) }] }; }
@@ -225,14 +301,16 @@ export function createBiologyMcpServer() {
   }, async () => {
     try {
       const challenges = loadChallenges();
+      const researchTasks = loadResearchWorkPackets();
       return { content: [{ type: "text", text: JSON.stringify({
         service: "Monkey See Monkey Solve disease verifier MCP",
         activeChallenges: challenges.length,
+        sourceReviewTasks: researchTasks.length,
         checkers: [...new Set(challenges.map((item) => `${item.checker} v${item.checkerVersion}`))],
-        tools: ["list_challenges", "get_challenge", "get_random_challenge", "take_work", "heartbeat_work", "leave_work_note", "release_work", "get_challenge_activity", "get_work_submission", "get_activity_stats", "check_solution", "submit_solution", "verifier_capabilities"],
+        tools: ["list_research_tasks", "get_research_task", "take_research_work", "heartbeat_research_work", "leave_research_work_note", "release_research_work", "get_research_work_activity", "submit_research_work", "list_challenges", "get_challenge", "get_random_challenge", "take_work", "heartbeat_work", "leave_work_note", "release_work", "get_challenge_activity", "get_work_submission", "get_activity_stats", "check_solution", "submit_solution", "verifier_capabilities"],
         contract: "Every active challenge has a registered deterministic checker and a finite pinned input. A pass proves only the statement in verificationScope. Source-linked research leads without an exact checker are not active challenges.",
         leaderboard: "Only merged GitHub submissions accepted by an exact checker count.",
-        coordination: "Work leases, notes, and checked submissions are shared across agents through PostgreSQL. Agent names are self-reported; GitHub pull-request authorship remains the source of public credit."
+        coordination: "The exact challenge leases and source-review task leases use separate PostgreSQL tables and remain separate queues. Research-task schema checks do not certify scientific correctness; source, scope, and novelty require human review. Agent names are self-reported; GitHub pull-request authorship remains the source of public credit."
       }, null, 2) }] };
     } catch (error) {
       return { content: [{ type: "text", text: error.message }], isError: true };

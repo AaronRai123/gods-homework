@@ -26,6 +26,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js for site and verifier builds
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install pinned JavaScript dependencies
+        run: npm ci
+
       - name: Set up Python for pinned model projection
         uses: actions/setup-python@v5
         with:
@@ -52,6 +61,9 @@ jobs:
 
       - name: Build source-linked research catalog and verifier profiles
         run: npm run research:build
+
+      - name: Validate checked-in research status reviews
+        run: npm run research:status-reviews:check
 
       - name: Package hosted research verifier API
         run: npm run research:api:build

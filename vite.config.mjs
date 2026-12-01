@@ -1,5 +1,4 @@
 import { createHash, randomUUID } from "node:crypto";
-import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import pg from "pg";
 import { existsSync, readFileSync } from "node:fs";
@@ -8,8 +7,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
-const require = createRequire(import.meta.url);
-const exactVerifierIds = new Set(Object.keys(require("./verification/api/verify/rules.js").challenges));
+const challengeFeedFile = resolve(projectRoot, "dist/data/disease-challenges.json");
+const exactVerifierIds = new Set(existsSync(challengeFeedFile)
+  ? JSON.parse(readFileSync(challengeFeedFile, "utf8")).records.map((challenge) => challenge.id)
+  : []);
 const dataFile = resolve(projectRoot, "data/research.json");
 const problemsFile = resolve(projectRoot, "data/problems.json");
 const recentResultsFile = resolve(projectRoot, "data/recent-results.json");

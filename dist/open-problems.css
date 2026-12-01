@@ -19,7 +19,8 @@
 .problem-source-status.is-resolved { background: #edf0f1; color: #535e62; }
 .problem-resolved { color: #596367; }
 .problem-review { color: #8b6130; }
-.open-problem-card h3 { margin: 12px 0 8px; color: var(--ink); font-size: 14px; line-height: 1.55; letter-spacing: -.015em; }
+.open-problem-title-link { display: block; margin: 12px 0 8px; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.55; letter-spacing: -.015em; text-decoration: none; }
+.open-problem-title-link:hover { color: #466351; text-decoration: underline; text-underline-offset: 3px; }
 .problem-verifiers { margin: 0; color: #747c80; font-size: 9px; line-height: 1.6; }
 .problem-verifiers:first-letter { text-transform: uppercase; }
 .problem-source-links { display: flex; flex-wrap: wrap; gap: 12px; min-height: 20px; margin: 10px 0 13px; }

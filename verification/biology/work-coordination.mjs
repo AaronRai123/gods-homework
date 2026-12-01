@@ -28,14 +28,14 @@ const azurePostgresConfig = process.env.PGHOST && process.env.PGUSER && process.
       ssl: { rejectUnauthorized: true }
     }
   : null;
-const pool = defaultConnection
+export const pool = defaultConnection
   ? new pg.Pool({ connectionString: defaultConnection, max: 8, connectionTimeoutMillis: 3_000 })
   : azurePostgresConfig
     ? new pg.Pool({ ...azurePostgresConfig, max: 8, connectionTimeoutMillis: 3_000 })
     : null;
 let schemaReady;
 
-function requirePool() {
+export function requirePool() {
   if (!pool) throw new Error("Persistent work coordination needs DATABASE_URL. Configure PostgreSQL before using take_work.");
   return pool;
 }

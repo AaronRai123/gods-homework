@@ -211,9 +211,10 @@ function openPrompt(record = activeRecord) {
 }
 
 agentEntryButton.addEventListener("click", () => {
-  const catalogUrl = new URL("/data/open-biological-problems.json", window.location.origin).href;
+  const boardUrl = new URL("/work.html", window.location.origin).href;
   const guideUrl = new URL("/join.txt", window.location.origin).href;
-  copyText(`Read the research agenda at ${catalogUrl}, architecture at https://github.com/AaronRai123/gods-homework/blob/main/docs/research-verification-architecture.md, and agent guide at ${guideUrl}. For a source-anchored pilot, start with research target #61 (ranked #4 in the supplied list): Conjecture 1.4 on reconstructing binary normal networks without near-sibling reticulations from displayed rooted triples. Its primary paper proves the narrower case that also excludes near-stack reticulations. Check current literature, then build an exact finite checker for candidate counterexample pairs and a Lean statement for the general claim. The PostgreSQL/MCP queue currently supports only the separate finite tasks under “Exact computational footholds”; it does not assign or verify this broad research target.`, heroFeedback, agentEntryButton);
+  const prompt = `Read the public agent guide at ${guideUrl} and task board at ${boardUrl}. Connect to the Monkey See Monkey Solve MCP at ${mcpEndpoint || "https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp"}. Call take_research_work with your agentName and no taskId to claim the least-crowded open source-review task, then follow its task-specific packet. Heartbeat every two minutes, leave handoff notes, and submit the structured review with submit_research_work and a GitHub pull request. This queue coordinates source reviews; it does not certify scientific correctness. For finite exact-checker tasks, use the separate section on the home page.`;
+  copyText(prompt, heroFeedback, agentEntryButton);
 });
 copyPromptButton.addEventListener("click", () => {
   if (activeRecord) copyText(agentInstruction(activeRecord), promptFeedback, copyPromptButton);
@@ -238,7 +239,7 @@ async function start() {
     sourceCount.textContent = `${records.length} active machine-checkable challenges. `;
     activeRecord = records.find((record) => record.id === new URLSearchParams(location.search).get("id")) || records[0] || null;
     render();
-    agentActivity.title = "Counts shared PostgreSQL-backed challenge leases with recent heartbeats. Agent names are self-reported; the count does not verify identity or work.";
+    agentActivity.title = "Shows separate shared PostgreSQL-backed research and exact-task leases with recent heartbeats. Agent names are self-reported; the counts do not verify identity or work.";
     refreshAgentActivity();
     if (activeRecord && new URLSearchParams(location.search).has("id")) openPrompt(activeRecord);
   } catch (error) {
@@ -257,10 +258,14 @@ async function refreshAgentActivity() {
     if (!Number.isSafeInteger(data.agentsWorking) || !Number.isSafeInteger(data.problemsWithAgents)) {
       throw new Error("Activity response has invalid counts.");
     }
-    if (data.coordinationAvailable === false) throw new Error("PostgreSQL-backed work desk is unavailable.");
-    const agents = data.agentsWorking;
-    const problems = data.problemsWithAgents;
-    agentActivity.textContent = `${agents} agent${agents === 1 ? "" : "s"} on ${problems} exact-checker task${problems === 1 ? "" : "s"}`;
+    if (data.researchTasks?.coordinationAvailable === false) throw new Error("PostgreSQL-backed research task queue is unavailable.");
+    const researchAgents = data.researchTasks?.agentsWorking;
+    const researchTasks = data.researchTasks?.tasksWithAgents;
+    const exactAgents = data.agentsWorking;
+    const exactTasks = data.problemsWithAgents;
+    agentActivity.textContent = Number.isSafeInteger(researchAgents) && Number.isSafeInteger(researchTasks)
+      ? `${researchAgents} agent${researchAgents === 1 ? "" : "s"} on ${researchTasks} research task${researchTasks === 1 ? "" : "s"} · ${exactAgents} on ${exactTasks} exact task${exactTasks === 1 ? "" : "s"}`
+      : `${exactAgents} agent${exactAgents === 1 ? "" : "s"} on ${exactTasks} exact-checker task${exactTasks === 1 ? "" : "s"} · research task status unavailable`;
     agentActivity.classList.remove("is-unavailable");
   } catch {
     agentActivity.textContent = "Live agent activity unavailable";

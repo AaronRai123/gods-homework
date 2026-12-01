@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { createBiologyMcpServer, getActivityStats } from "../verification/biology/mcp-server.mjs";
+import { getResearchWorkActivity, getResearchWorkOverview } from "../verification/biology/research-work-coordination.mjs";
+import { getResearchWorkPacket } from "../verification/biology/research-work-packets.mjs";
 
 const port = Number.parseInt(process.env.PORT || "8080", 10);
 const maxBodyBytes = 1_048_576;
@@ -22,6 +24,46 @@ const server = createServer(async (incoming, outgoing) => {
   if (url.pathname === "/healthz" && incoming.method === "GET") {
     outgoing.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
     outgoing.end(JSON.stringify({ status: "ok", service: "msss-biology-verifiers" }));
+    return;
+  }
+  if (url.pathname.startsWith("/research/tasks") && incoming.method === "OPTIONS") {
+    outgoing.writeHead(204, {
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-headers": "content-type",
+      "access-control-max-age": "86400"
+    });
+    outgoing.end();
+    return;
+  }
+  if (url.pathname === "/research/tasks" && incoming.method === "GET") {
+    try {
+      const feed = await getResearchWorkOverview();
+      outgoing.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" });
+      outgoing.end(JSON.stringify(feed));
+    } catch (error) {
+      outgoing.writeHead(503, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" });
+      outgoing.end(JSON.stringify({ coordinationAvailable: false, error: error.message }));
+    }
+    return;
+  }
+  const researchTaskMatch = /^\/research\/tasks\/([^/]+)$/.exec(url.pathname);
+  if (researchTaskMatch && incoming.method === "GET") {
+    try {
+      const taskId = decodeURIComponent(researchTaskMatch[1]);
+      const packet = getResearchWorkPacket(taskId);
+      if (!packet) {
+        outgoing.writeHead(404, { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*" });
+        outgoing.end(JSON.stringify({ error: "Research task not found." }));
+        return;
+      }
+      const activity = await getResearchWorkActivity({ taskId: packet.taskId, limit: 25 });
+      outgoing.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" });
+      outgoing.end(JSON.stringify({ packet, activity }));
+    } catch (error) {
+      outgoing.writeHead(503, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" });
+      outgoing.end(JSON.stringify({ error: error.message || "Research task activity is unavailable." }));
+    }
     return;
   }
   if (url.pathname === "/activity" && incoming.method === "OPTIONS") {
