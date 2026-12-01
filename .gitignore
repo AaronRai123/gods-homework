@@ -1,5 +1,6 @@
 node_modules/
 dist-api/
+dist/p/
 .vite/
 .lake/
 lean/.lake/

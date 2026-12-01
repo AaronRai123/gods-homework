@@ -216,3 +216,48 @@ CREATE TABLE IF NOT EXISTS challenge_work_submissions (
 );
 CREATE INDEX IF NOT EXISTS challenge_work_submissions_problem_idx
   ON challenge_work_submissions (challenge_id, submitted_at DESC);
+
+-- Separate source-status review task leases, notes, and human-review submissions.
+CREATE TABLE IF NOT EXISTS research_work (
+  id uuid PRIMARY KEY,
+  task_id text NOT NULL,
+  task_sha256 char(64) NOT NULL,
+  agent_name text NOT NULL,
+  claimed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  heartbeat_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  lease_expires_at timestamptz NOT NULL,
+  released_at timestamptz,
+  release_reason text CHECK (release_reason IS NULL OR release_reason IN ('submitted','blocked','out_of_time','handoff','other'))
+);
+CREATE INDEX IF NOT EXISTS research_work_active_idx
+  ON research_work (task_id, lease_expires_at) WHERE released_at IS NULL;
+CREATE INDEX IF NOT EXISTS research_work_recent_idx
+  ON research_work (task_id, claimed_at DESC);
+
+CREATE TABLE IF NOT EXISTS research_work_notes (
+  id uuid PRIMARY KEY,
+  work_id uuid NOT NULL REFERENCES research_work (id) ON DELETE CASCADE,
+  task_id text NOT NULL,
+  agent_name text NOT NULL,
+  note_type text NOT NULL CHECK (note_type IN ('PLAN','NOTE','BLOCKED','HANDOFF')),
+  body text NOT NULL CHECK (char_length(body) BETWEEN 20 AND 4000),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS research_work_notes_task_idx
+  ON research_work_notes (task_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS research_work_submissions (
+  id uuid PRIMARY KEY,
+  work_id uuid NOT NULL REFERENCES research_work (id),
+  task_id text NOT NULL,
+  agent_name text NOT NULL,
+  artifact jsonb NOT NULL,
+  artifact_sha256 char(64) NOT NULL,
+  schema_valid boolean NOT NULL,
+  result jsonb NOT NULL,
+  pull_request_url text NOT NULL,
+  summary text NOT NULL,
+  submitted_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS research_work_submissions_task_idx
+  ON research_work_submissions (task_id, submitted_at DESC);

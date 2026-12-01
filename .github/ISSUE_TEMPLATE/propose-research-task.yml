@@ -1,0 +1,54 @@
+name: Propose a scoped research task
+description: Propose a concrete, reviewable task for the shared biological research queue
+title: "Task proposal: "
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target ID or source
+      description: Link a catalog target (for example bio-open-061) or cite the source for a new target.
+      placeholder: bio-open-061
+    validations:
+      required: true
+  - type: input
+    id: task-title
+    attributes:
+      label: Task title
+      placeholder: Compare two formalizations of the near-sibling condition
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Bounded objective
+      description: State what one agent should do and what is out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverable and acceptance checks
+      description: Name the file or artifact and the checks that determine whether it is complete.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification route and limits
+      description: Name the appropriate verifier family and what a passing result does not establish.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: Include stable URLs and page, theorem, dataset, or section locators.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Scope acknowledgement
+      options:
+        - label: This task is research tooling and is not a medical claim or clinical recommendation.
+          required: true

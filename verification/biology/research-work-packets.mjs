@@ -1,0 +1,67 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const catalogPath = path.join(root, "data/open-biological-problems.json");
+const sourcesPath = path.join(root, "data/research-sources.json");
+
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+function sha256(value) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+let cached;
+
+export function loadResearchWorkPackets() {
+  if (cached) return cached;
+  const catalog = readJson(catalogPath);
+  const sourceRegistry = readJson(sourcesPath);
+  const sourcesById = new Map(sourceRegistry.sources.map((source) => [source.id, source]));
+  cached = catalog.records.map((record) => {
+    const sourceLeads = record.sourceRefs.map((ref) => {
+      const source = sourcesById.get(ref.sourceId);
+      if (!source) throw new Error(`${record.id} refers to missing research source ${ref.sourceId}.`);
+      return { ...source, relation: ref.relation };
+    });
+    const packet = {
+      taskId: `${record.id}-source-review`,
+      taskVersion: 1,
+      taskType: "source_status_review",
+      problemId: record.id,
+      problemNumber: record.number,
+      priorityRank: record.priorityRank || null,
+      title: `Review the source and current status of target #${record.number}`,
+      problemTitle: record.question,
+      field: record.area,
+      suppliedStatus: record.sourceStatus,
+      statusNote: record.statusNote || null,
+      sourceLeads,
+      scope: "Source and literature review only. This packet does not ask for or certify a proof of the research conjecture.",
+      objective: "Check that the target is stated faithfully, look for later results, and recommend whether it should remain open, be narrowed, or be marked as covered.",
+      artifactPath: `research/status-reviews/${record.id}.json`,
+      acceptance: [
+        "Compare the target wording, definitions, and assumptions with the primary source.",
+        "Search later literature and report the search date, databases, and queries.",
+        "Record evidence for the status assessment, including source locators and stable URLs.",
+        "Commit a schema-valid JSON review at the artifact path and open a GitHub pull request.",
+        "Do not claim a theorem is proved, a result is novel, or a biological claim is validated from this review alone."
+      ],
+      nextStepChoices: ["retain_as_open_target", "revise_target_scope", "mark_covered_pending_human_review", "needs_more_research"]
+    };
+    return { ...packet, taskSha256: sha256(packet) };
+  }).sort((a, b) => (a.priorityRank || Number.MAX_SAFE_INTEGER) - (b.priorityRank || Number.MAX_SAFE_INTEGER) || a.problemNumber - b.problemNumber);
+  return cached;
+}
+
+export function getResearchWorkPacket(taskId) {
+  return loadResearchWorkPackets().find((task) => task.taskId === taskId || task.problemId === taskId) || null;
+}
+
+export function getResearchWorkPacketByProblem(problemId) {
+  return loadResearchWorkPackets().find((task) => task.problemId === problemId) || null;
+}

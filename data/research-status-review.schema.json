@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.monkeyseemonkeysolve.com/data/research-status-review.schema.json",
+  "title": "Research source-status review",
+  "description": "A structured literature-review artifact. Schema validity does not establish that the interpretation or conclusion is correct.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "problemId", "reviewedThrough", "verdict", "primarySource", "literatureSearch", "currentAssessment", "recommendedNextStep"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "problemId": { "type": "string", "pattern": "^bio-open-[0-9]{3}$" },
+    "reviewedThrough": { "type": "string", "format": "date" },
+    "verdict": { "enum": ["appears_open", "appears_covered", "scope_differs", "uncertain"] },
+    "primarySource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "title", "url", "locator", "statementEvidence"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "locator": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "statementEvidence": { "type": "string", "minLength": 30, "maxLength": 2000 }
+      }
+    },
+    "literatureSearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["searchedThrough", "databases", "queries", "results"],
+      "properties": {
+        "searchedThrough": { "type": "string", "format": "date" },
+        "databases": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2, "maxLength": 100 } },
+        "queries": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3, "maxLength": 300 } },
+        "results": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "url", "relation"],
+            "properties": {
+              "title": { "type": "string", "minLength": 3, "maxLength": 300 },
+              "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "relation": { "type": "string", "minLength": 3, "maxLength": 500 }
+            }
+          }
+        }
+      }
+    },
+    "currentAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reasoning"],
+      "properties": {
+        "status": { "enum": ["appears_open", "appears_covered", "scope_differs", "uncertain"] },
+        "reasoning": { "type": "string", "minLength": 80, "maxLength": 6000 }
+      }
+    },
+    "recommendedNextStep": { "enum": ["retain_as_open_target", "revise_target_scope", "mark_covered_pending_human_review", "needs_more_research"] }
+  }
+}

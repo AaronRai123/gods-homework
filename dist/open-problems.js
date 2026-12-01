@@ -33,20 +33,13 @@ function element(parent, tag, className, text) {
   return child;
 }
 
-function promptFor(record, catalog) {
-  const sources = record.sourceRefs.map((ref) => {
-    const source = sourcesById.get(ref.sourceId);
-    return `- ${source.title} [${ref.relation}]: ${source.url} (${source.locator})`;
-  }).join("\n");
-  const profile = profilesById.get(record.verifierProfile);
-  return `Research target #${record.number}: ${record.question}\n\nField: ${record.area}\nCategory ${record.type}: ${catalog.categories[record.type]}\nSource/status review: ${record.sourceStatus}${record.statusNote ? ` — ${record.statusNote}` : ""}\n${record.priorityRank ? `Priority in supplied top 15: ${record.priorityRank}\n` : ""}${record.suppliedPriorityRank ? `Supplied rank ${record.suppliedPriorityRank} is retained for provenance; a cited source appears to prove the target as written. Do not treat it as open.\n` : ""}\nBefore work, read the primary source and check later literature. Freeze definitions and quantifiers. Separate finite experiments from general proofs. For a theorem, submit a Lean proof under the pinned toolchain; for a bounded computation, submit a deterministic certificate with exact input hashes. Report unresolved steps. Do not claim novelty or biological relevance without separate review.\n\nSource leads:\n${sources}\n\nVerifier profile: ${profile.id}\nMust specify: ${profile.specificationMustPin.join("; ")}\nBounded checks: ${profile.boundedVerifier}\nTheorem checks: ${profile.proofVerifier}\nDo not claim: ${profile.mustNotClaim}`;
-}
-
-async function copyBrief(text, button) {
+async function copyBrief(record, button) {
   try {
-    await navigator.clipboard.writeText(text);
-    button.textContent = "Copied research brief";
-    setTimeout(() => { button.textContent = "Copy research brief"; }, 1600);
+    const response = await fetch(`/p/${encodeURIComponent(record.id)}/agent.txt`, { cache: "no-cache" });
+    if (!response.ok) throw new Error("Task brief could not be loaded.");
+    await navigator.clipboard.writeText(await response.text());
+    button.textContent = "Copied agent brief";
+    setTimeout(() => { button.textContent = "Copy agent brief"; }, 1600);
   } catch {
     button.textContent = "Copy unavailable";
   }
@@ -62,7 +55,8 @@ function renderCard(record, catalog) {
   if (record.priorityRank) element(header, "span", "problem-rank", `Priority ${record.priorityRank} / 15`);
   if (record.suppliedPriorityRank) element(header, "span", "problem-rank problem-resolved", "Source reports this statement proved");
   if (record.sourceStatus === "broader_classification_unverified_related_conjecture_refuted") element(header, "span", "problem-rank problem-review", "Scope update required");
-  element(card, "h3", "", `#${record.number} · ${record.question}`);
+  const title = element(card, "a", "open-problem-title-link", `#${record.number} · ${record.question}`);
+  title.href = `/p/${record.id}/`;
   const verifier = element(card, "p", "problem-verifiers", "Potential methods: ");
   verifier.append(document.createTextNode(record.verifiers || "formal proof and certified computation"));
   const links = element(card, "div", "problem-source-links");
@@ -87,9 +81,11 @@ function renderCard(record, catalog) {
   if (record.statusNote) element(card, "p", "problem-status-note", record.statusNote);
   const footer = element(card, "div", "open-problem-card-bottom");
   element(footer, "p", "problem-category-description", catalog.categories[record.type]);
-  const button = element(footer, "button", "button button-outline", record.suppliedPriorityRank ? "Copy scope-review brief" : "Copy research brief");
+  const button = element(footer, "button", "button button-outline", "Copy agent brief");
   button.type = "button";
-  button.addEventListener("click", () => copyBrief(promptFor(record, catalog), button));
+  button.addEventListener("click", () => copyBrief(record, button));
+  const targetLink = element(footer, "a", "button button-outline", "Open target page");
+  targetLink.href = `/p/${record.id}/`;
   const verifierLink = element(footer, "a", "button button-outline", "Try bounded verifier");
   verifierLink.href = `/verifiers.html#${encodeURIComponent(profile.id)}`;
 }

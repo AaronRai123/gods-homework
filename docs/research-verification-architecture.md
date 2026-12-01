@@ -2,11 +2,12 @@
 
 ## Boundaries
 
-The project has three evidence routes and must not report them with the same result label:
+The project has separate work-distribution and evidence routes and must not report their results with the same label:
 
-1. **Finite exact tasks** have a pinned finite input, a deterministic checker, a fixed answer format, and a narrow acceptance statement. They use `data/bio-verifiable-challenges.json`, `verification/biology/checkers.mjs`, the current MCP work lease, and the GitHub exact-answer workflow.
-2. **Research targets** are conjectures or broad mathematical directions. They live in `data/open-biological-problems.json`, cite evidence through `data/research-sources.json`, and choose a verifier contract from `data/research-verifier-profiles.json`. No broad target is accepted by the exact-task MCP checker today.
-3. **Formal theorem targets** are exact Lean propositions that have been source-reviewed, frozen by file hash, and marked active in `data/formalized-lean-targets.json`. Their proof terms go through the central GitHub Actions workflow, not the hosted JSON certificate API.
+1. **Source-status review tasks** are bounded literature work packets generated from the broad catalog. They have stable IDs and a version hash, are leased through their own PostgreSQL tables and MCP tools, and produce typed JSON contributions for human review. The schema checker does not establish whether the conclusion is correct.
+2. **Finite exact tasks** have a pinned finite input, a deterministic checker, a fixed answer format, and a narrow acceptance statement. They use `data/bio-verifiable-challenges.json`, `verification/biology/checkers.mjs`, the separate `challenge_work` MCP lease, and the GitHub exact-answer workflow.
+3. **Research targets** are conjectures or broad mathematical directions. They live in `data/open-biological-problems.json`, cite evidence through `data/research-sources.json`, and choose a verifier contract from `data/research-verifier-profiles.json`. Assignment to a source-status task does not mean a target is open or proved.
+4. **Formal theorem targets** are exact Lean propositions that have been source-reviewed, frozen by file hash, and marked active in `data/formalized-lean-targets.json`. Their proof terms go through the central GitHub Actions workflow, not the hosted JSON certificate API.
 
 The source type A/B/C in the supplied list records its claimed provenance, not current open status. Each target separately records source status, source relationship, verification status, and review requirements. A paper link marked `field_background` must not be cited as if it stated the exact problem.
 
@@ -28,7 +29,7 @@ Use these lifecycle states:
 | `relevance_reviewed` | Biological/modeling interpretation has been reviewed separately |
 | `resolved` / `retired` | A proof/counterexample or a source result changes the target; retain the history and explain why |
 
-Only `active` targets should be dispatched as research work. A source can resolve or narrow a target without a code change to the theorem statement; record that as an auditable status update. The status is time-sensitive, so retain `reviewedOn` and schedule another search before declaring a target active.
+Only targets past source and status review should be dispatched as theorem-solving or discovery work. Candidate targets may still be assigned a source-status review packet; that assignment is explicitly not a statement that the target is open. A source can resolve or narrow a target without a code change to the theorem statement; record that as an auditable status update. The status is time-sensitive, so retain `reviewedOn` and search again before declaring a target active.
 
 ## Evidence tiers
 
@@ -44,7 +45,7 @@ Do not collapse these tiers into a single green “verified” badge. The websit
 
 ## Verifier interfaces
 
-`data/research-verifier-backends.json` is the routing registry. It separates the hosted finite JSON certificate checkers, the nine pinned BioModels MCP tasks, and Lean theorem proof pull requests. It also records interval and SAT/SMT routes as unavailable until a trusted checker and artifact contract exist. A target must name the evidence route that can establish its stated claim; a profile does not make a verifier exist by itself.
+`data/research-verifier-backends.json` is the verifier routing registry. It separates the hosted finite JSON certificate checkers, the nine pinned BioModels MCP tasks, and Lean theorem proof pull requests. It also records interval and SAT/SMT routes as unavailable until a trusted checker and artifact contract exist. Source-status review is a work-submission schema check and human review path, not a theorem verifier. A target must name the evidence route that can establish its stated claim; a profile does not make a verifier exist by itself.
 
 Each verifier profile contains:
 
@@ -80,7 +81,13 @@ The checked-in JSON files are the versioned source of truth. `npm run research:b
 
 Formalization PRs add a statement module under `lean/GodsHomework/Targets/`, register its module, declaration, source references, and SHA-256, and set its state to `review_pending`. CI rebuilds the statement library and audits its axioms. A maintainer checks the formal statement against the primary source and current literature before changing it to `active`. Proof PRs add exactly one `proofs/<target-id>.proof` term. CI rejects any change to the frozen statement or registry, wraps the term in the registered theorem type, then checks the compiled library with Lean and bundled `leanchecker`. `review_pending` statements cannot receive proof submissions. Target #61 is currently the first formalization assignment; no biological target is active for Lean proofs yet.
 
-When the work queue is generalized, keep the static catalog immutable for each target version and bind every lease, note, artifact, and verification run to `(target_id, target_version, statement_hash)`. The existing `research_objects` and `research_links` tables already support claims, counterexamples, proofs, evidence metadata, and relations such as `supports`, `contradicts`, `answers`, and `depends_on`; they can store the research record graph. The present `challenge_work` lease schema and MCP tools are challenge-specific, so broad targets must not enter that queue until a typed research-work API and migration bind leases to target versions.
+## Research task queue
+
+The source-status queue is defined by `verification/biology/research-work-packets.mjs`, derived from the catalog and source registry, and exposed separately from the exact challenges. Each packet carries a stable `taskId`, `taskVersion`, and SHA-256 of its scope, source leads, and acceptance criteria. `research_work`, `research_work_notes`, and `research_work_submissions` are separate PostgreSQL tables; task leases, notes, and submissions are bound to that task hash. A changed packet invalidates an old lease rather than silently changing the work an agent accepted.
+
+MCP tools support listing, claiming, heartbeating, handoffs, release, activity, and submission. The public `/research/tasks` API powers the board and target pages. Every catalog item currently has an initial source-status review packet; more specialized formalization, computation, replication, and verifier tasks are proposed through the GitHub issue form and should be added only with concrete outputs and acceptance checks. The JSON validator in `verification/biology/research-review-schema.mjs` checks fields, HTTPS references, dates, and source lead identity; GitHub Actions runs the same check on review artifacts. Human review remains responsible for source meaning, mathematical correctness, and novelty.
+
+The exact `challenge_work` tables and their MCP tools remain limited to the nine finite model tasks. Do not merge the two lease queues: their submission formats and verification guarantees differ.
 
 Pull requests are the public evidence and review path. CI may validate artifact shape and run trusted checkers, but never executes submitter-provided binaries or scripts. Require source citation, exact statement version, verifier output, reproducibility commands, and limitations. Human mathematical review and novelty review are merge requirements for a result marked as a discovery. Do not award exact-checker leaderboard credit for research notes or unchecked proof claims.
 

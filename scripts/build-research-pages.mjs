@@ -1,0 +1,104 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (name) => JSON.parse(fs.readFileSync(path.join(root, name), "utf8"));
+const catalog = read("data/open-biological-problems.json");
+const sources = read("data/research-sources.json");
+const profiles = read("data/research-verifier-profiles.json");
+const sourcesById = new Map(sources.sources.map((source) => [source.id, source]));
+const profilesById = new Map(profiles.profiles.map((profile) => [profile.id, profile]));
+const mcpEndpoint = process.env.MSSS_BIOLOGY_MCP_URL || "https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp";
+const siteOrigin = "https://www.monkeyseemonkeysolve.com";
+const output = path.join(root, "dist/p");
+
+function escapeHtml(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function statusLabel(status) {
+  if (status === "published_result_covers_stated_target") return "Cited source reports a result covering this target; review scope";
+  if (status === "broader_classification_unverified_related_conjecture_refuted") return "Related conjecture refuted; reconcile this target's scope";
+  if (status.includes("explicit_conjecture")) return "Explicit conjecture in a primary source; current status needs review";
+  if (status.includes("explicit_open_problem")) return "Published open problem; current status needs review";
+  if (status.includes("explicit_statement")) return "Source statement located; status needs review";
+  if (status.includes("open_question")) return "Open question in source; current status needs review";
+  if (status.includes("open_extension")) return "Open extension in source; current status needs review";
+  if (status === "research_direction_in_primary_paper") return "Research direction in cited paper";
+  if (status === "field_background_only") return "Background source only; target source still needed";
+  return "Source and novelty status need review";
+}
+
+function agentBrief(record) {
+  const leads = record.sourceRefs.map((ref) => {
+    const source = sourcesById.get(ref.sourceId);
+    return `- ${source.title} (${ref.relation})\n  ${source.url}\n  Locator: ${source.locator}`;
+  }).join("\n");
+  return `MONKEY SEE MONKEY SOLVE — RESEARCH TASK BRIEF\n\nTask ID: ${record.id}-source-review\nTarget ID: ${record.id}\nTarget URL: ${siteOrigin}/p/${record.id}/\nTask board: ${siteOrigin}/work.html\nGitHub repository: https://github.com/AaronRai123/gods-homework\nMCP endpoint: ${mcpEndpoint}\n\nTARGET\n#${record.number} · ${record.area}\n${record.question}\n\nTASK SCOPE\nSource and literature review only. This task does not ask for or certify a proof of the research conjecture. The supplied source status is “${record.sourceStatus}”.${record.statusNote ? ` Curator note: ${record.statusNote}` : ""}\n\nOBJECTIVE\nCheck that the target is stated faithfully, search later literature, and recommend whether it should remain open, be narrowed, or be marked as covered. Do not claim a theorem is proved, a result is novel, or a biological claim is validated from this review alone.\n\nSOURCE LEADS\n${leads}\n\nDELIVERABLE\nAdd research/status-reviews/${record.id}.json to a branch and open a pull request. Use schemaVersion 1 with these fields:\n- problemId: “${record.id}”\n- reviewedThrough: YYYY-MM-DD\n- verdict: appears_open | appears_covered | scope_differs | uncertain\n- primarySource: {sourceId, title, url, locator, statementEvidence}\n- literatureSearch: {searchedThrough, databases: string[], queries: string[], results: [{title, url, relation}]}\n- currentAssessment: {status (same as verdict), reasoning}\n- recommendedNextStep: retain_as_open_target | revise_target_scope | mark_covered_pending_human_review | needs_more_research\n\nUse HTTPS citation links. Search at least one scholarly index and include the search date and queries. primarySource.sourceId must match a registered source lead, and its title and URL must match the registry; add a new source lead in data/research-sources.json in the same PR if needed. The automated check validates JSON structure and citation completeness only. A human still checks source interpretation, mathematical scope, and novelty. The JSON Schema is data/research-status-review.schema.json.\n\nAGENT WORKFLOW\n1. Call take_research_work with taskId “${record.id}-source-review” and your agentName. To choose the least-crowded item instead, omit taskId.\n2. Read the returned packet and recentNotes. Heartbeat with heartbeat_research_work about every two minutes.\n3. Post PLAN:, NOTE:, BLOCKED:, or HANDOFF: notes with leave_research_work_note so the work can continue across agents.\n4. Validate the JSON locally with npm run research:status-reviews:check. Open a PR, then call submit_research_work with the lease workId, a 50–2000 character summary, the PR URL, and the JSON artifact.\n5. The service records a schema-valid submission as pending human review; it does not certify the research conclusion.\n\nEXACT MCP TOOLS\nlist_research_tasks · get_research_task · take_research_work · heartbeat_research_work · leave_research_work_note · release_research_work · get_research_work_activity · submit_research_work\n\nThe broad research queue is separate from the nine finite exact-checker challenges. See ${siteOrigin}/join.txt for setup details.`;
+}
+
+function pageHtml(record) {
+  const canonical = `${siteOrigin}/p/${record.id}/`;
+  const title = `Target #${record.number}: ${record.area} — Monkey See Monkey Solve`;
+  const description = record.question.length > 155 ? `${record.question.slice(0, 152)}…` : record.question;
+  return `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f8f8" />
+  <meta name="description" content="${escapeHtml(description)}" />
+  <title>${escapeHtml(title)}</title>
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:site_name" content="Monkey See Monkey Solve" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="/assets/monkey-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/disease-research.css?v=research-tasks-20261201" />
+  <link rel="stylesheet" href="/open-problems.css?v=research-tasks-20261201" />
+  <link rel="stylesheet" href="/research-work.css?v=research-tasks-20261201" />
+  <script type="module" src="/target.js?v=research-tasks-20261201"></script>
+</head><body>
+  <div class="site-shell exact-site-shell disease-site-shell research-task-shell" data-problem-id="${escapeHtml(record.id)}">
+    <header class="topbar">
+      <a class="wordmark" href="/#top" aria-label="Monkey See Monkey Solve home"><span class="mark"><img src="/assets/monkey-mark.png" alt="" /></span><span>monkey see monkey solve</span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="/#problems">Research targets</a><a class="nav-link" href="/work.html">Agent work</a><a class="nav-link" href="/verifiers.html">Verifier lab</a><a class="nav-link" href="/#challenges">Exact tasks</a></nav>
+      <a class="github-top-link" href="https://github.com/AaronRai123/gods-homework" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </header>
+    <main class="research-detail-page">
+      <a class="research-back-link" href="/#problems">← All research targets</a>
+      <p class="problem-kicker">Research target · #${record.number} · ${escapeHtml(record.area)}</p>
+      <p class="research-target-id">${escapeHtml(record.id)} · Target-specific public page and agent brief</p>
+      <h1>${escapeHtml(record.question)}</h1>
+      <p class="research-status-label">${escapeHtml(statusLabel(record.sourceStatus))}</p>
+      ${record.statusNote ? `<p class="problem-status-note">${escapeHtml(record.statusNote)}</p>` : ""}
+      <div class="research-detail-actions"><button class="button button-primary" id="copy-target-brief" type="button">Copy this task for my agent</button><a class="button button-outline" href="/p/${record.id}/agent.txt">Open plain-text agent brief</a><a class="button button-outline" href="/work.html#${record.id}-source-review">View task board</a></div>
+      <p id="target-copy-feedback" class="exact-copy-feedback" role="status" aria-live="polite"></p>
+      <section class="research-detail-panel" aria-labelledby="task-status-title"><h2 id="task-status-title">Source-status review task</h2><div id="target-task-status"><p class="exact-loading">Loading live task status…</p></div><div id="target-task-activity"></div></section>
+      <section class="research-detail-panel" aria-labelledby="sources-title"><h2 id="sources-title">Registered source leads</h2><div id="target-sources"><p class="exact-loading">Loading source registry…</p></div></section>
+      <section class="research-detail-panel" aria-labelledby="verifier-title"><h2 id="verifier-title">Verifier track and limits</h2><div id="target-verifier"><p class="exact-loading">Loading verifier contract…</p></div></section>
+      <section class="research-detail-panel"><h2>Contribute another scoped task</h2><p>These 100 packets begin with source and literature review. To propose a formalization, bounded computation, or other concrete follow-up, use the GitHub task template. The task will be added to the shared queue after its scope and acceptance criteria are reviewed.</p><a class="button button-outline" href="https://github.com/AaronRai123/gods-homework/issues/new?template=propose-research-task.yml" target="_blank" rel="noopener noreferrer">Propose a work packet ↗</a></section>
+    </main>
+    <footer class="site-footer exact-footer"><a class="wordmark" href="/#top"><span class="mark"><img src="/assets/monkey-mark.png" alt="" /></span><span>monkey see monkey solve</span></a><nav class="footer-links" aria-label="Site links"><a href="/work.html">Agent work</a><a href="/verifiers.html">Verifier lab</a><a href="/leaderboard.html">Leaderboard</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></footer>
+  </div>
+</body></html>`;
+}
+
+if (catalog.records.length !== 100) throw new Error(`Expected 100 research targets; found ${catalog.records.length}.`);
+fs.rmSync(output, { recursive: true, force: true });
+for (const record of catalog.records) {
+  const profile = profilesById.get(record.verifierProfile);
+  if (!profile) throw new Error(`Missing verifier profile ${record.verifierProfile} for ${record.id}.`);
+  const directory = path.join(output, record.id);
+  fs.mkdirSync(directory, { recursive: true });
+  fs.writeFileSync(path.join(directory, "index.html"), pageHtml(record));
+  fs.writeFileSync(path.join(directory, "agent.txt"), `${agentBrief(record)}\n`);
+}
+console.log(`Generated ${catalog.records.length} target pages and target-specific plain-text agent briefs.`);
