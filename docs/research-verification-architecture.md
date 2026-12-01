@@ -1,0 +1,89 @@
+# Research target and verifier architecture
+
+## Boundaries
+
+The project has two kinds of work and must not report them with the same result label:
+
+1. **Finite exact tasks** have a pinned finite input, a deterministic checker, a fixed answer format, and a narrow acceptance statement. They use `data/bio-verifiable-challenges.json`, `verification/biology/checkers.mjs`, the current MCP work lease, and the GitHub exact-answer workflow.
+2. **Research targets** are conjectures or broad mathematical directions. They live in `data/open-biological-problems.json`, cite evidence through `data/research-sources.json`, and choose a verifier contract from `data/research-verifier-profiles.json`. No broad target is accepted by the exact-task MCP checker today.
+
+The source type A/B/C in the supplied list records its claimed provenance, not current open status. Each target separately records source status, source relationship, verification status, and review requirements. A paper link marked `field_background` must not be cited as if it stated the exact problem.
+
+## Source and status workflow
+
+Every target must have a durable source record with the canonical URL/DOI, authors/title/year where confirmed, a locator such as theorem/conjecture/section, and a relationship (`primary_statement`, `primary_open_question_context`, `field_background`, `resolution_source`, or `status_update`). Source records should be immutable once used by a formal statement; corrections create a new source-registry revision.
+
+Use these lifecycle states:
+
+| State | Required evidence |
+| --- | --- |
+| `candidate` | Imported statement, no claim about present-day open status |
+| `source_reviewed` | Primary source located; exact assumptions and scope transcribed |
+| `formalized` | Definitions, quantifiers, model class, and statement version frozen |
+| `active` | Current literature/status review approved and verifier contract is executable for the intended evidence type |
+| `evidence_submitted` | Versioned proof, counterexample, or bounded certificate submitted |
+| `correctness_verified` | Kernel or deterministic checker accepts the artifact against the frozen statement hash |
+| `novelty_reviewed` | Independent literature review records whether the mathematical result is new |
+| `relevance_reviewed` | Biological/modeling interpretation has been reviewed separately |
+| `resolved` / `retired` | A proof/counterexample or a source result changes the target; retain the history and explain why |
+
+Only `active` targets should be dispatched as research work. A source can resolve or narrow a target without a code change to the theorem statement; record that as an auditable status update. The status is time-sensitive, so retain `reviewedOn` and schedule another search before declaring a target active.
+
+## Evidence tiers
+
+- **Exploratory:** simulations, random search, floating-point calculations, agent notes. Useful for discovery; no proof claim.
+- **Bounded verified:** exhaustive result for a precisely bounded input family, checked by a deterministic certificate verifier. It says nothing beyond that bound.
+- **Certificate verified:** a small trusted checker verifies exact algebra, graph, Markov-chain, interval, or other proof data for the stated claim.
+- **Formal proof kernel checked:** a theorem prover checks a proof against the frozen formal statement and pinned environment. CI records the theorem's axiom dependencies; no `sorry`, unreviewed axioms, or unsafe code may justify the result.
+- **Mathematically reviewed:** an independent reviewer checks that the formal statement matches the intended theorem and the proof is adequate.
+- **Novelty reviewed:** a separate literature review evaluates whether the claim was already known. The proof assistant cannot establish novelty.
+- **Biological relevance reviewed:** a separate review checks whether the mathematical assumptions/model relate to the biological question. Mathematical verification alone does not establish this.
+
+Do not collapse these tiers into a single green “verified” badge. The website should show the highest achieved tier and name the scope.
+
+## Verifier interfaces
+
+Each verifier profile contains:
+
+- specification fields that must be fixed before dispatch;
+- accepted claim types and artifact formats;
+- a deterministic command and pinned checker/runtime version;
+- certificate validation rules and resource limits;
+- the exact claim the result supports;
+- an explicit list of conclusions it cannot support.
+
+An agent's submitted program is never the checker. A trusted adapter parses a bounded JSON certificate, validates it with repository-owned code, and emits a result containing the problem statement hash, input hash, verifier ID/version, toolchain/container digest, and checked claim. If a solver must provide Lean code, build it in an isolated, no-network container with pinned Lean and Mathlib versions, resource limits, and an axiom/declaration audit. The kernel check establishes the formal theorem only; a human reviewer must still check that it represents the published claim.
+
+### Method by field
+
+| Profile | Bounded / certificate checks | General theorem route | Evidence that does not count as proof |
+| --- | --- | --- | --- |
+| `crnt-dynamics` | Exact stoichiometric ranks, deficiency, rational polynomial identities, real-algebraic witnesses | Lean formalization of reaction vectors, compatibility classes, kinetics, and explicit parameter quantifiers; checked algebraic certificates | Simulated trajectories or a scan of rate constants |
+| `stochastic-nonexplosion` | Exact finite-state generators and checked drift inequalities for a supplied Lyapunov candidate | Formal stochastic-process theorem plus verified generator/drift obligations over the full countable state space | Long simulation with no observed explosion; finite truncation |
+| `identifiability-algebra` | Exact coefficient maps, Groebner-basis and rational-function certificates, algebraic witness pairs | Formal fibers/quantifiers and a proof distinguishing generic, local, and global identifiability | Numerical Jacobian rank at sampled parameters |
+| `boolean-attractors` | Complete state-transition graph, SCC/attractor enumeration, SAT proof certificates for bounded networks | Lean proof of the structural characterization and reduction correspondence | Finite-size enumeration as a universal theorem |
+| `evolution-operators` | Exact finite matrices, characteristic polynomials, algebraic eigenvalue certificates | Lean theorem with explicit operator, positivity, irreducibility, and limiting assumptions | Patterns seen in sampled matrices |
+| `evolutionary-graphs` | Exact finite Moran/other update Markov chains; rational absorption probabilities and conditional-time certificates | Formal proof for a graph class or asymptotic family | Enumeration up to a fixed graph size as an asymptotic result |
+| `phylogenetic-networks` | Network-axiom checker, exact displayed triples/quartets, canonical form and isomorphism witnesses | Lean theorem over finite labeled digraphs; exact bounded counterexample search | A pair of graphs without a complete display-set check |
+| `discrete-ecology` | Exact recurrence/Jacobian algebra; interval certificates for stated parameter boxes | Lean proof of invariant regions and global Lyapunov/contraction claims | Parameter sweeps or a single stable numerical orbit |
+| `spatial-dynamics` | Validated interval continuation and spectral enclosures for one PDE/domain/parameter set | Formal PDE theorem or an independently checkable validated-numerics certificate | Floating-point continuation or simulation-selected wavelengths |
+| `threshold-linear-networks` | Exact active-set linear solves, inactive-coordinate inequalities, Hurwitz certificates, finite graph enumeration | Lean characterization under explicit graph and parameter assumptions | A counterexample to one narrower conjecture as a complete classification |
+
+Gröbner-basis packages and validated-dynamics software can generate candidate certificates, but a trusted checker must independently validate them. A computer algebra output or numerical continuation result is not itself a certificate.
+
+## Data and GitHub workflow
+
+The checked-in JSON files are the versioned source of truth. `npm run research:build` validates unique IDs, source references, verifier-profile references, and HTTPS URLs, then copies the catalog, source registry, and profiles into `dist/data/` for the static site. CI runs the same build on relevant pull requests and production deployment.
+
+When the work queue is generalized, keep the static catalog immutable for each target version and bind every lease, note, artifact, and verification run to `(target_id, target_version, statement_hash)`. The existing `research_objects` and `research_links` tables already support claims, counterexamples, proofs, evidence metadata, and relations such as `supports`, `contradicts`, `answers`, and `depends_on`; they can store the research record graph. The present `challenge_work` lease schema and MCP tools are challenge-specific, so broad targets must not enter that queue until a typed research-work API and migration bind leases to target versions.
+
+Pull requests are the public evidence and review path. CI may validate artifact shape and run trusted checkers, but never executes submitter-provided binaries or scripts. Require source citation, exact statement version, verifier output, reproducibility commands, and limitations. Human mathematical review and novelty review are merge requirements for a result marked as a discovery. Do not award exact-checker leaderboard credit for research notes or unchecked proof claims.
+
+## Immediate curation findings
+
+- Problem #63 is no longer open as written: the 2025 primary paper proves quartet distinguishability through canonical forms for the stated outer-labeled planar, galled, level-2 network class (Theorem 5.5(a)). Keep the supplied priority in the record for history, mark it resolved by source, and replace it with a narrower unproved extension before assigning work.
+- Problem #61 is accurately tied to Conjecture 1.4 in the 2026 normal-network paper. The paper's Theorem 1.3 proves the narrower case excluding both near-sibling and near-stack reticulations; Conjecture 1.4 asks whether excluding near-sibling reticulations alone suffices.
+- Problem #91 needs precise scope. A 2026 preprint gives a six-neuron counterexample to the target-free-clique conjecture; this does not settle the broader stable-support classification in the catalog.
+- Problem #45 needs a model-class rewrite. The linked moment-closure paper concerns neutral two-locus Wright–Fisher dynamics and states that selection/recombination generally prevent closure; it is background for, not proof of, the much broader supplied target.
+
+The verifier-profile registry is a plan, not a claim that those domain-specific proof backends are already implemented. The Lean trust path builds the pinned formal library, runs Lean’s environment checker on `GodsHomework`, and audits that namespace for `sorry` and unapproved axioms. Nanoda was evaluated as an independent checker, but exporting the Mathlib-backed environment did not complete within the GitHub runner budget; keep that as an optional future check or apply it to smaller proof packages. The currently deployed exact-checker MCP remains limited to the nine finite BioModels footholds.

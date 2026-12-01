@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "notice": "These are verifier contracts and implementation plans. None of these profiles currently turns a broad catalog target into an automatically accepted proof. The existing MCP exact checkers remain limited to data/bio-verifiable-challenges.json.",
+  "commonResultStates": [
+    "exploratory_only",
+    "bounded_result_verified",
+    "certificate_verified",
+    "formal_proof_kernel_checked",
+    "mathematical_reviewed",
+    "novelty_reviewed",
+    "biological_relevance_reviewed",
+    "rejected_or_inconclusive"
+  ],
+  "profiles": [
+    {
+      "id": "crnt-dynamics",
+      "areas": ["Chemical reaction network theory"],
+      "specificationMustPin": ["species and integer reaction vectors", "mass-action rate law and quantifier over positive rates", "stoichiometric compatibility class and boundary convention", "exact claim type: existence, count, local/global stability, or periodic orbit"],
+      "boundedVerifier": "Exact rational linear algebra and graph/deficiency recomputation; for fixed networks, check polynomial equilibrium identities or real-algebraic witnesses.",
+      "proofVerifier": "Lean theorem with explicit network and rate quantifiers; algebraic certificates checked in a small trusted verifier. Use interval dynamics only with a rigorous enclosure certificate for a specific finite system.",
+      "mustNotClaim": "Numerical trajectories or simulations do not prove absence/existence of periodic orbits or a classification for all networks.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "stochastic-nonexplosion",
+      "areas": ["Stochastic biochemical systems"],
+      "specificationMustPin": ["countable state space and initial states", "transition propensities and compartment split law", "parameter domain and critical boundary", "nonexplosion definition and probability quantifier"],
+      "boundedVerifier": "Exact rate/state-transition calculations for bounded truncations; these are diagnostics only.",
+      "proofVerifier": "Check a supplied Foster–Lyapunov/drift certificate against the generator with exact inequalities, then reference a formally checked nonexplosion theorem. Infinite-state proof obligations must be explicit.",
+      "mustNotClaim": "Long simulation without an observed explosion is not a nonexplosion proof; finite truncation cannot settle an infinite-state claim.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "identifiability-algebra",
+      "areas": ["Biological identifiability and causal inference"],
+      "specificationMustPin": ["model equations and parameter domain", "input/output functions and observation model", "coefficient map", "generic/local/global identifiability definition"],
+      "boundedVerifier": "Recompute rational coefficient maps and verify Groebner-basis, rational-function, or positive-parameter witness certificates.",
+      "proofVerifier": "Formalize the map and quantified fiber property; check algebraic certificates or real-closed-field certificates. Distinguish a generic result from an all-parameter result.",
+      "mustNotClaim": "A numerical Jacobian rank at sample parameters does not establish structural identifiability for all parameters.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "boolean-attractors",
+      "areas": ["Gene regulatory networks and cellular decision-making"],
+      "specificationMustPin": ["Boolean update functions", "asynchronous/synchronous update semantics", "state-transition graph convention", "attractor and motif-avoidance definitions", "network reduction semantics"],
+      "boundedVerifier": "Enumerate every state and edge for a finite network; check SCCs, attractors, and any submitted witness with a deterministic checker.",
+      "proofVerifier": "Check SAT/SMT proof certificates for bounded instances; formalize a general characterization as an induction/theorem proof. Recompute reduction-to-original transition correspondence.",
+      "mustNotClaim": "A bounded exhaustive search is not a theorem for arbitrary network size.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "evolution-operators",
+      "areas": ["Mathematical evolutionary biology"],
+      "specificationMustPin": ["finite/infinite population model", "genotype or state space", "selection and genetic operators", "operator order and intensity", "fitness objective and asymptotic quantity"],
+      "boundedVerifier": "Exact rational transition matrices, characteristic polynomials, eigenvalue enclosures, and finite-population Markov-chain certificates.",
+      "proofVerifier": "Lean proofs for operator inequalities and spectral statements, with explicit assumptions for positivity, irreducibility, and limits.",
+      "mustNotClaim": "Eigenvalue patterns in sampled finite matrices do not imply a universal infinite-dimensional operator theorem.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "evolutionary-graphs",
+      "areas": ["Evolutionary graph theory"],
+      "specificationMustPin": ["directed/weighted graph and update rule", "fitness and mutation regime", "initial mutant distribution", "fixation probability and conditional-time definitions"],
+      "boundedVerifier": "Build the exact finite Markov chain and solve absorption probabilities/expected times over rational functions; check linear-system residual certificates.",
+      "proofVerifier": "Formal graph/Markov definitions and prove bounds for the stated graph family; distinguish all-graphs claims from enumerations up to n.",
+      "mustNotClaim": "Enumeration up to a finite graph size does not prove an asymptotic extremal theorem.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "phylogenetic-networks",
+      "areas": ["Mathematical phylogenetics"],
+      "specificationMustPin": ["rooted or semi-directed network convention", "binary/normal/level/galled definitions", "leaf labels", "displayed subtree definition", "canonical form and isomorphism convention"],
+      "boundedVerifier": "Validate network axioms, enumerate displayed triples/quartets exactly, and check isomorphism/canonical-form witnesses.",
+      "proofVerifier": "Lean proof over finite labeled graph structures; certificate-backed exhaustive counterexample search for bounded-size falsification.",
+      "mustNotClaim": "A non-isomorphic pair is a counterexample only after its network axioms and identical display sets are checked exactly.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "discrete-ecology",
+      "areas": ["Evolutionary ecology and population dynamics"],
+      "specificationMustPin": ["recurrence map and period", "parameter ranges and positivity assumptions", "fixed/periodic point definition", "local/global stability claim"],
+      "boundedVerifier": "Exact symbolic fixed-point/Jacobian calculations and interval enclosures for specified parameter boxes and periodic orbits.",
+      "proofVerifier": "Lean proof of invariant regions and Lyapunov/contraction arguments; validated numerical certificates only prove their pinned parameter box.",
+      "mustNotClaim": "A numerical orbit or finite parameter sweep cannot establish global stability.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "spatial-dynamics",
+      "areas": ["Spatial ecology, morphogenesis and biological pattern formation"],
+      "specificationMustPin": ["PDE and parameters", "domain and boundary conditions", "traveling-wave frame and wavelength convention", "spectral/stability assumptions", "selection protocol and initial data"],
+      "boundedVerifier": "CAPD/interval-style validated continuation and spectral enclosures, with exact input hashes and replayable bounds.",
+      "proofVerifier": "Formal analysis for theorem-level statements; proof certificates for every validated-numerics conclusion. Keep model/parameter-specific facts distinct from general selection laws.",
+      "mustNotClaim": "Floating-point continuation or a simulation-selected wavelength is not a general wavelength-selection theorem.",
+      "implementationStatus": "planned"
+    },
+    {
+      "id": "threshold-linear-networks",
+      "areas": ["Mathematical neuroscience"],
+      "specificationMustPin": ["directed graph and CTLN parameter regime", "threshold-linear equations", "support and stability definitions", "nondegeneracy assumptions"],
+      "boundedVerifier": "For every support, solve the active linear system exactly, check inactive inequalities, and certify Hurwitz stability; enumerate finite digraph classes.",
+      "proofVerifier": "Lean proof for graph-class characterization or a checked exact algebraic counterexample. Parameter-specific counterexamples must include the full parameter inequalities.",
+      "mustNotClaim": "A counterexample to the target-free-clique conjecture does not by itself solve the broader stable-support classification problem.",
+      "implementationStatus": "planned"
+    }
+  ]
+}

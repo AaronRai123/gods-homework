@@ -8,6 +8,22 @@ const pageSize = 20;
 let records = [];
 let filtered = [];
 let shown = pageSize;
+let sourcesById;
+let profilesById;
+
+function statusLabel(status) {
+  if (status === "published_result_covers_stated_target") return "Cited source proves this target as written";
+  if (status === "broader_classification_unverified_related_conjecture_refuted") return "Related conjecture refuted; broader scope needs review";
+  if (status.includes("explicit_conjecture")) return "Explicit conjecture · current status needs review";
+  if (status.includes("explicit_open_problem")) return "Published open problem · current status needs review";
+  if (status.includes("explicit_statement")) return "Source statement located · status needs review";
+  if (status.includes("open_question")) return "Open question in source · status needs review";
+  if (status.includes("open_extension")) return "Open extension in source · status needs review";
+  if (status === "research_direction_in_primary_paper") return "Research direction in cited paper";
+  if (status === "scope_needs_reconciliation_with_source") return "Target scope needs source reconciliation";
+  if (status === "field_background_only") return "Field background only · target source needed";
+  return "Source and novelty status need review";
+}
 
 function element(parent, tag, className, text) {
   const child = document.createElement(tag);
@@ -18,8 +34,12 @@ function element(parent, tag, className, text) {
 }
 
 function promptFor(record, catalog) {
-  const sources = record.sources.map((source) => `- ${source.label}: ${source.url}`).join("\n") || "No direct source URL was present in the supplied catalogue; find and cite the primary source before treating this as a conjecture.";
-  return `Research target #${record.number}: ${record.question}\n\nField: ${record.area}\nCategory ${record.type}: ${catalog.categories[record.type]}\n${record.priorityRank ? `Priority in supplied top 15: ${record.priorityRank}\n` : ""}\nStart by locating the primary source and checking current literature for proofs, counterexamples, or revised formulations. State the exact assumptions and conclusion before attempting a result. Separate established facts from new work. Explore finite cases computationally where useful, but do not present numerical evidence as a general proof. Aim for a machine-checkable proof or a rigorously certified counterexample when feasible. Report source links, formal statement, methods, limitations, and unresolved steps. Do not claim novelty or a verified discovery without independent review.\n\nSource leads:\n${sources}\n\nSuggested verification methods: ${record.verifiers || "formal proof, exact symbolic computation, or certified finite search"}`;
+  const sources = record.sourceRefs.map((ref) => {
+    const source = sourcesById.get(ref.sourceId);
+    return `- ${source.title} [${ref.relation}]: ${source.url} (${source.locator})`;
+  }).join("\n");
+  const profile = profilesById.get(record.verifierProfile);
+  return `Research target #${record.number}: ${record.question}\n\nField: ${record.area}\nCategory ${record.type}: ${catalog.categories[record.type]}\nSource/status review: ${record.sourceStatus}${record.statusNote ? ` — ${record.statusNote}` : ""}\n${record.priorityRank ? `Priority in supplied top 15: ${record.priorityRank}\n` : ""}${record.suppliedPriorityRank ? `Supplied rank ${record.suppliedPriorityRank} is retained for provenance; a cited source appears to prove the target as written. Do not treat it as open.\n` : ""}\nBefore work, read the primary source and check later literature. Freeze definitions and quantifiers. Separate finite experiments from general proofs. For a theorem, submit a Lean proof under the pinned toolchain; for a bounded computation, submit a deterministic certificate with exact input hashes. Report unresolved steps. Do not claim novelty or biological relevance without separate review.\n\nSource leads:\n${sources}\n\nVerifier profile: ${profile.id}\nMust specify: ${profile.specificationMustPin.join("; ")}\nBounded checks: ${profile.boundedVerifier}\nTheorem checks: ${profile.proofVerifier}\nDo not claim: ${profile.mustNotClaim}`;
 }
 
 async function copyBrief(text, button) {
@@ -38,24 +58,36 @@ function renderCard(record, catalog) {
   const tags = element(header, "div", "open-problem-tags");
   element(tags, "span", "problem-domain", record.area);
   element(tags, "span", `problem-type type-${record.type.toLowerCase()}`, `Type ${record.type}`);
+  element(tags, "span", `problem-source-status${record.sourceStatus === "published_result_covers_stated_target" ? " is-resolved" : ""}`, statusLabel(record.sourceStatus));
   if (record.priorityRank) element(header, "span", "problem-rank", `Priority ${record.priorityRank} / 15`);
+  if (record.suppliedPriorityRank) element(header, "span", "problem-rank problem-resolved", "Source reports this statement proved");
+  if (record.sourceStatus === "broader_classification_unverified_related_conjecture_refuted") element(header, "span", "problem-rank problem-review", "Scope update required");
   element(card, "h3", "", `#${record.number} · ${record.question}`);
   const verifier = element(card, "p", "problem-verifiers", "Potential methods: ");
   verifier.append(document.createTextNode(record.verifiers || "formal proof and certified computation"));
   const links = element(card, "div", "problem-source-links");
-  if (record.sources.length) {
-    for (const source of record.sources.slice(0, 2)) {
-      const link = element(links, "a", "", source.label);
+  const linkedSources = record.sourceRefs.map((ref) => ({ ...sourcesById.get(ref.sourceId), relation: ref.relation }));
+  if (linkedSources.length) {
+    for (const source of linkedSources.slice(0, 3)) {
+      const link = element(links, "a", "", `${source.title} · ${source.relation.replaceAll("_", " ")}`);
       link.href = source.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      link.title = source.locator;
     }
-  } else {
-    element(links, "span", "source-review-needed", "Primary source link needs review");
   }
+  const profile = profilesById.get(record.verifierProfile);
+  const disclosure = element(card, "details", "problem-verifier-details");
+  element(disclosure, "summary", "", `Verifier contract · ${profile.id.replaceAll("-", " ")}`);
+  element(disclosure, "p", "", `Pin first: ${profile.specificationMustPin.join("; ")}`);
+  element(disclosure, "p", "", `Bounded verifier: ${profile.boundedVerifier}`);
+  element(disclosure, "p", "", `Theorem verifier: ${profile.proofVerifier}`);
+  element(disclosure, "p", "problem-verifier-limit", `Limit: ${profile.mustNotClaim}`);
+  element(disclosure, "p", "problem-verifier-limit", `Implementation status: ${profile.implementationStatus}. ${record.verificationStatus.replaceAll("_", " ")}.`);
+  if (record.statusNote) element(card, "p", "problem-status-note", record.statusNote);
   const footer = element(card, "div", "open-problem-card-bottom");
   element(footer, "p", "problem-category-description", catalog.categories[record.type]);
-  const button = element(footer, "button", "button button-outline", "Copy research brief");
+  const button = element(footer, "button", "button button-outline", record.suppliedPriorityRank ? "Copy scope-review brief" : "Copy research brief");
   button.type = "button";
   button.addEventListener("click", () => copyBrief(promptFor(record, catalog), button));
 }
@@ -79,9 +111,15 @@ function filter(catalog) {
 
 async function start() {
   try {
-    const response = await fetch("/data/open-biological-problems.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Catalog request returned HTTP ${response.status}`);
-    const catalog = await response.json();
+    const [catalogResponse, sourcesResponse, profilesResponse] = await Promise.all([
+      fetch("/data/open-biological-problems.json", { cache: "no-cache" }),
+      fetch("/data/research-sources.json", { cache: "no-cache" }),
+      fetch("/data/research-verifier-profiles.json", { cache: "no-cache" })
+    ]);
+    if (!catalogResponse.ok || !sourcesResponse.ok || !profilesResponse.ok) throw new Error("A source registry or verifier profile could not be loaded.");
+    const [catalog, sourceData, profileData] = await Promise.all([catalogResponse.json(), sourcesResponse.json(), profilesResponse.json()]);
+    sourcesById = new Map(sourceData.sources.map((source) => [source.id, source]));
+    profilesById = new Map(profileData.profiles.map((profile) => [profile.id, profile]));
     records = catalog.records;
     filtered = records;
     search.addEventListener("input", () => filter(catalog));

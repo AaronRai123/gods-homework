@@ -14,6 +14,7 @@
     "catalog:sync-open-econ": "node scripts/import-curated-open-econ.mjs",
     "disease:build": "node scripts/build-disease-challenges.mjs",
     "disease:check-submissions": "node scripts/check-challenge-submissions.mjs",
+    "research:build": "node scripts/build-research-catalog.mjs",
     "leaderboard:build": "node scripts/build-leaderboard.mjs",
     "mcp:stdio": "node scripts/mcp-server.mjs",
     "mcp:http": "node scripts/mcp-http-server.mjs"
