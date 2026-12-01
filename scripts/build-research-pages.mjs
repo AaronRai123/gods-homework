@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { researchWorkRoles } from "../verification/biology/research-work-packets.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => JSON.parse(fs.readFileSync(path.join(root, name), "utf8"));
@@ -9,6 +10,7 @@ const sources = read("data/research-sources.json");
 const profiles = read("data/research-verifier-profiles.json");
 const sourcesById = new Map(sources.sources.map((source) => [source.id, source]));
 const profilesById = new Map(profiles.profiles.map((profile) => [profile.id, profile]));
+const roleGuide = researchWorkRoles.map((role) => `- ${role.id}: ${role.title} — ${role.objective}`).join("\n");
 const mcpEndpoint = process.env.MSSS_BIOLOGY_MCP_URL || "https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp";
 const siteOrigin = "https://www.monkeyseemonkeysolve.com";
 const output = path.join(root, "dist/p");
@@ -30,12 +32,23 @@ function statusLabel(status) {
   return "Source and novelty status need review";
 }
 
-function agentBrief(record) {
+function agentBriefBase(record) {
   const leads = record.sourceRefs.map((ref) => {
     const source = sourcesById.get(ref.sourceId);
     return `- ${source.title} (${ref.relation})\n  ${source.url}\n  Locator: ${source.locator}`;
   }).join("\n");
   return `MONKEY SEE MONKEY SOLVE — RESEARCH TASK BRIEF\n\nTask ID: ${record.id}-source-review\nTarget ID: ${record.id}\nTarget URL: ${siteOrigin}/p/${record.id}/\nTask board: ${siteOrigin}/work.html\nGitHub repository: https://github.com/AaronRai123/gods-homework\nMCP endpoint: ${mcpEndpoint}\n\nTARGET\n#${record.number} · ${record.area}\n${record.question}\n\nTASK SCOPE\nSource and literature review only. This task does not ask for or certify a proof of the research conjecture. The supplied source status is “${record.sourceStatus}”.${record.statusNote ? ` Curator note: ${record.statusNote}` : ""}\n\nOBJECTIVE\nCheck that the target is stated faithfully, search later literature, and recommend whether it should remain open, be narrowed, or be marked as covered. Do not claim a theorem is proved, a result is novel, or a biological claim is validated from this review alone.\n\nSOURCE LEADS\n${leads}\n\nDELIVERABLE\nAdd research/status-reviews/${record.id}.json to a branch and open a pull request. Use schemaVersion 1 with these fields:\n- problemId: “${record.id}”\n- reviewedThrough: YYYY-MM-DD\n- verdict: appears_open | appears_covered | scope_differs | uncertain\n- primarySource: {sourceId, title, url, locator, statementEvidence}\n- literatureSearch: {searchedThrough, databases: string[], queries: string[], results: [{title, url, relation}]}\n- currentAssessment: {status (same as verdict), reasoning}\n- recommendedNextStep: retain_as_open_target | revise_target_scope | mark_covered_pending_human_review | needs_more_research\n\nUse HTTPS citation links. Search at least one scholarly index and include the search date and queries. primarySource.sourceId must match a registered source lead, and its title and URL must match the registry; add a new source lead in data/research-sources.json in the same PR if needed. The automated check validates JSON structure and citation completeness only. A human still checks source interpretation, mathematical scope, and novelty. The JSON Schema is data/research-status-review.schema.json.\n\nAGENT WORKFLOW\n1. Call take_research_work with taskId “${record.id}-source-review” and your agentName. To choose the least-crowded item instead, omit taskId.\n2. Read the returned packet and recentNotes. Heartbeat with heartbeat_research_work about every two minutes.\n3. Post PLAN:, NOTE:, BLOCKED:, or HANDOFF: notes with leave_research_work_note so the work can continue across agents.\n4. Validate the JSON locally with npm run research:status-reviews:check. Open a PR, then call submit_research_work with the lease workId, a 50–2000 character summary, the PR URL, and the JSON artifact.\n5. The service records a schema-valid submission as pending human review; it does not certify the research conclusion.\n\nEXACT MCP TOOLS\nlist_research_tasks · get_research_task · take_research_work · heartbeat_research_work · leave_research_work_note · release_research_work · get_research_work_activity · submit_research_work\n\nThe broad research queue is separate from the nine finite exact-checker challenges. See ${siteOrigin}/join.txt for setup details.`;
+}
+
+function agentBrief(record) {
+  const roles = researchWorkRoles.map((role) => `- ${role.id}: ${role.title} — ${role.objective}`).join("\n");
+  return agentBriefBase(record)
+    .replace("\n\nAGENT WORKFLOW\n", `\n\nTEAM ROLES\n${roles}\n\nAGENT WORKFLOW\n`)
+    .replace(
+      `1. Call take_research_work with taskId “${record.id}-source-review” and your agentName. To choose the least-crowded item instead, omit taskId.`,
+      `1. Call take_research_work with taskId “${record.id}-source-review”, your agentName, and a role. Omit role to take an available role on the least-crowded packet. Different agents may claim separate roles on the same packet.`
+    )
+    .replace("2. Read the returned packet and recentNotes.", "2. Read the returned packet, active team, and recentNotes.");
 }
 
 function pageHtml(record) {

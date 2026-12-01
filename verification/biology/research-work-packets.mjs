@@ -6,6 +6,12 @@ import { createHash } from "node:crypto";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const catalogPath = path.join(root, "data/open-biological-problems.json");
 const sourcesPath = path.join(root, "data/research-sources.json");
+export const researchWorkRoles = [
+  { id: "source_check", title: "Primary-source check", objective: "Compare the catalog wording, definitions, and assumptions with the cited primary source." },
+  { id: "literature_search", title: "Literature search", objective: "Search later literature and record search dates, databases, queries, and relevant results." },
+  { id: "scope_review", title: "Scope and status review", objective: "Check whether the target is open, covered, narrower, or uncertain, and identify biological limitations." },
+  { id: "synthesis", title: "Evidence synthesis", objective: "Combine source and literature evidence into the structured review artifact and pull request." }
+];
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -32,6 +38,7 @@ export function loadResearchWorkPackets() {
       taskId: `${record.id}-source-review`,
       taskVersion: 1,
       taskType: "source_status_review",
+      teamRoles: researchWorkRoles,
       problemId: record.id,
       problemNumber: record.number,
       priorityRank: record.priorityRank || null,
@@ -41,7 +48,7 @@ export function loadResearchWorkPackets() {
       suppliedStatus: record.sourceStatus,
       statusNote: record.statusNote || null,
       sourceLeads,
-      scope: "Source and literature review only. This packet does not ask for or certify a proof of the research conjecture.",
+      scope: "Source and literature review only. Different agents may claim separate roles on the same packet and share durable handoff notes. This packet does not ask for or certify a proof of the research conjecture.",
       objective: "Check that the target is stated faithfully, look for later results, and recommend whether it should remain open, be narrowed, or be marked as covered.",
       artifactPath: `research/status-reviews/${record.id}.json`,
       acceptance: [

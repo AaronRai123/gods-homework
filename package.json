@@ -19,6 +19,7 @@
     "research:api:build": "node scripts/build-research-api.mjs",
     "research:verify-receipt": "node scripts/verify-research-receipt.mjs",
     "leaderboard:build": "node scripts/build-leaderboard.mjs",
+    "research:contributors:build": "node scripts/build-research-contributors.mjs",
     "mcp:stdio": "node scripts/mcp-server.mjs",
     "mcp:http": "node scripts/mcp-http-server.mjs",
     "research:check-verifiers": "node scripts/check-research-verifiers.mjs",

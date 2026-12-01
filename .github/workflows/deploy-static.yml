@@ -59,6 +59,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run leaderboard:build
 
+      - name: Build GitHub-verified research contributor profiles
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run research:contributors:build
+
       - name: Build source-linked research catalog and verifier profiles
         run: npm run research:build
 

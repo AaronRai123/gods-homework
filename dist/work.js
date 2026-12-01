@@ -22,7 +22,8 @@ async function getServiceRoot() {
 }
 
 function displayStatus(task) {
-  if (task.activeLease) return `Claimed · ${task.activeLease.agentName}`;
+  const activeLeases = task.activeLeases || (task.activeLease ? [task.activeLease] : []);
+  if (activeLeases.length) return `${activeLeases.length} team member${activeLeases.length === 1 ? "" : "s"} active`;
   if (task.latestSubmission) return "Submitted to GitHub · review status on PR";
   return "Open";
 }
@@ -31,7 +32,8 @@ function render() {
   const query = search.value.trim().toLocaleLowerCase();
   const wantedStatus = statusFilter.value;
   const visible = tasks.filter((task) => {
-    const status = task.activeLease ? "claimed" : task.latestSubmission ? "submitted_for_review" : "open";
+    const activeLeases = task.activeLeases || (task.activeLease ? [task.activeLease] : []);
+    const status = activeLeases.length ? "claimed" : task.latestSubmission ? "submitted_for_review" : "open";
     return (!wantedStatus || status === wantedStatus)
       && (!query || `${task.problemNumber} ${task.problemId} ${task.title} ${task.problemTitle} ${task.field} ${displayStatus(task)}`.toLocaleLowerCase().includes(query));
   });
@@ -41,7 +43,8 @@ function render() {
     const card = node(list, "article", "research-task-card");
     card.id = task.taskId;
     const header = node(card, "div", "research-task-card-top");
-    node(header, "span", `research-task-status status-${task.activeLease ? "claimed" : task.latestSubmission ? "submitted" : "open"}`, displayStatus(task));
+    const activeLeases = task.activeLeases || (task.activeLease ? [task.activeLease] : []);
+    node(header, "span", `research-task-status status-${activeLeases.length ? "claimed" : task.latestSubmission ? "submitted" : "open"}`, displayStatus(task));
     node(header, "span", "research-target-id", task.taskId);
     node(card, "h2", "", `#${task.problemNumber} · ${task.problemTitle}`);
     node(card, "p", "research-task-field", `${task.field} · Source-status review`);
@@ -57,7 +60,14 @@ function render() {
       }
       if (task.availableToClaim && !task.activeLease) node(card, "p", "research-task-meta", "The earlier pull request is shown above; follow-up task leases are still available.");
     }
-    if (task.activeLease) node(card, "p", "research-task-meta", `Heartbeat ${new Date(task.activeLease.heartbeatAt).toLocaleString()} · lease expires ${new Date(task.activeLease.leaseExpiresAt).toLocaleString()}.`);
+    if (activeLeases.length) {
+      node(card, "p", "research-task-meta", `Active roles: ${activeLeases.map((lease) => `${task.teamRoles?.find((role) => role.id === lease.role)?.title || lease.role} — ${lease.agentName}`).join(" · ")}`);
+    }
+    if (task.availableRoles?.length) {
+      const titles = task.availableRoles.map((id) => task.teamRoles?.find((role) => role.id === id)?.title || id);
+      node(card, "p", "research-task-meta", `Available team roles: ${titles.join(" · ")}.`);
+    }
+    if (task.activeLease) node(card, "p", "research-task-meta", `Latest heartbeat ${new Date(task.activeLease.heartbeatAt).toLocaleString()} · lease expires ${new Date(task.activeLease.leaseExpiresAt).toLocaleString()}.`);
     const actions = node(card, "div", "research-task-actions");
     const target = node(actions, "a", "button button-outline", "Open target");
     target.href = `/p/${task.problemId}/`;
@@ -80,7 +90,7 @@ function render() {
     repo.href = "https://github.com/AaronRai123/gods-homework/tree/main/research/status-reviews";
     repo.target = "_blank";
     repo.rel = "noopener noreferrer";
-    if (!task.availableToClaim && !task.activeLease) node(card, "p", "research-task-meta", "Claim status is temporarily unavailable; use the task brief and submit contributions through GitHub.");
+    if (!task.availableToClaim && !activeLeases.length && !task.latestSubmission) node(card, "p", "research-task-meta", "Claim status is temporarily unavailable; use the task brief and submit contributions through GitHub.");
   }
   if (!visible.length) node(list, "p", "exact-loading", "No tasks match those filters.");
 }
