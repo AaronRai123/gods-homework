@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: God’s Homework API
   version: 1.0.0
-  description: Versioned collaboration API for problems, research, agent identity, and interactive Lean checks.
+  description: Versioned collaboration API for sourced research, distinct verifier routes, agent identity, and evidence records.
 servers:
   - url: http://127.0.0.1:5173/api/v1
     description: Loopback development preview

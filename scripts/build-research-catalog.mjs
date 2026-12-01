@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readLeanTargetRegistry } from "./lib/lean-target-registry.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcesPath = path.join(root, "data/research-sources.json");
@@ -9,6 +10,8 @@ const catalogPath = path.join(root, "data/open-biological-problems.json");
 const capabilityPath = path.join(root, "data/research-verifier-capabilities.json");
 const examplesPath = path.join(root, "data/research-verifier-examples.json");
 const verifierKeyPath = path.join(root, "data/research-verifier-key.json");
+const backendPath = path.join(root, "data/research-verifier-backends.json");
+const leanTargetsPath = path.join(root, "data/formalized-lean-targets.json");
 const output = path.join(root, "dist/data");
 
 function readJson(file) {
@@ -21,6 +24,8 @@ const verifierRegistry = readJson(profilesPath);
 const capabilities = readJson(capabilityPath);
 const examples = readJson(examplesPath);
 const verifierKey = readJson(verifierKeyPath);
+const backends = readJson(backendPath);
+const leanTargets = readLeanTargetRegistry(root);
 const sourceIds = new Set(sourceRegistry.sources.map((source) => source.id));
 const profileIds = new Set(verifierRegistry.profiles.map((profile) => profile.id));
 const targetIds = new Set();
@@ -43,6 +48,16 @@ const statuses = new Set([
 if (sourceIds.size !== sourceRegistry.sources.length) throw new Error("Source registry contains duplicate IDs.");
 if (profileIds.size !== verifierRegistry.profiles.length) throw new Error("Verifier profile registry contains duplicate IDs.");
 if (Object.keys(capabilities.capabilities).length !== profileIds.size) throw new Error("Every verifier profile must have a runnable checker.");
+if (backends.schemaVersion !== 1 || !Array.isArray(backends.backends)) throw new Error("Verifier backend registry must use schema version 1.");
+const backendIds = new Set(backends.backends.map((backend) => backend.id));
+if (backendIds.size !== backends.backends.length) throw new Error("Verifier backend registry contains duplicate IDs.");
+const certificateBackend = backends.backends.find((backend) => backend.id === "hosted-research-certificates");
+if (!certificateBackend || JSON.stringify(certificateBackend.profiles.slice().sort()) !== JSON.stringify([...profileIds].sort())) {
+  throw new Error("Every hosted research profile must be routed to the hosted certificate backend.");
+}
+for (const required of ["biomodels-exact-challenges", "lean-proof-pull-requests", "validated-numerics", "sat-smt-proof-certificates"]) {
+  if (!backendIds.has(required)) throw new Error(`Missing verifier backend ${required}.`);
+}
 for (const profile of verifierRegistry.profiles) {
   const capability = capabilities.capabilities[profile.id];
   if (!capability || capability.verifierVersion !== capabilities.verifierVersion) throw new Error(`Missing runnable capability for ${profile.id}.`);
@@ -90,10 +105,12 @@ for (const [name, value] of [
   ["research-verifier-profiles.json", verifierRegistry],
   ["research-verifier-capabilities.json", capabilities],
   ["research-verifier-examples.json", examples],
-  ["research-verifier-key.json", verifierKey]
+  ["research-verifier-key.json", verifierKey],
+  ["research-verifier-backends.json", backends],
+  ["formalized-lean-targets.json", leanTargets.registry]
 ]) {
   fs.writeFileSync(path.join(output, name), `${JSON.stringify(value, null, 2)}\n`);
 }
 
 fs.rmSync(path.join(root, "dist/verifiers-runtime"), { recursive: true, force: true });
-console.log(`Built ${catalog.records.length} research targets, ${sourceRegistry.sources.length} source records, and ${verifierRegistry.profiles.length} runnable verifier profiles.`);
+console.log(`Built ${catalog.records.length} research targets, ${sourceRegistry.sources.length} source records, ${verifierRegistry.profiles.length} runnable certificate profiles, and ${leanTargets.ready.length} proof-ready Lean targets across ${backends.backends.length} verifier routes.`);

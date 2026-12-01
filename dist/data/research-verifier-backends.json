@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "notice": "Different claim types route to different trusted checker implementations. A green result is limited to the stated claim and pinned inputs.",
+  "backends": [
+    {
+      "id": "hosted-research-certificates",
+      "name": "Research certificate checkers",
+      "status": "active",
+      "submission": "POST JSON certificate to /api/research/verify",
+      "implementation": "Repository-owned exact arithmetic, graph, Markov-chain, polynomial, and matrix checkers; no submitted program is executed.",
+      "profiles": [
+        "crnt-dynamics",
+        "stochastic-nonexplosion",
+        "identifiability-algebra",
+        "boolean-attractors",
+        "evolution-operators",
+        "evolutionary-graphs",
+        "phylogenetic-networks",
+        "discrete-ecology",
+        "spatial-dynamics",
+        "threshold-linear-networks"
+      ],
+      "evidence": "Signed receipt with checker version, scope, and statement/input/certificate hashes."
+    },
+    {
+      "id": "biomodels-exact-challenges",
+      "name": "Pinned BioModels task checkers",
+      "status": "active",
+      "submission": "MCP check_solution, followed by a GitHub solution pull request",
+      "implementation": "Deterministic graph and exact-rational checkers over the pinned BIOMD0000000453 model.",
+      "challengeCount": 9,
+      "evidence": "Checker result plus a GitHub Actions check on the submitted artifact."
+    },
+    {
+      "id": "lean-proof-pull-requests",
+      "name": "Formal theorem proof checks",
+      "status": "active-after-target-review",
+      "submission": "One proof-term file in a GitHub pull request for an active frozen target",
+      "implementation": "Pinned Lean 4 and Mathlib kernel, bundled leanchecker, and axiom audit in GitHub Actions.",
+      "targetRegistry": "/data/formalized-lean-targets.json",
+      "statementReview": "A maintainer must compare the formal statement with its primary source and mark the target active before proof submissions are accepted.",
+      "evidence": "GitHub Actions verdict tied to the registered statement file hash and pinned toolchain."
+    },
+    {
+      "id": "validated-numerics",
+      "name": "Validated numerical certificates",
+      "status": "not-yet-implemented",
+      "submission": null,
+      "implementation": "Requires a pinned interval-arithmetic checker and a bounded, machine-readable enclosure certificate."
+    },
+    {
+      "id": "sat-smt-proof-certificates",
+      "name": "SAT/SMT proof certificates",
+      "status": "not-yet-implemented",
+      "submission": null,
+      "implementation": "Requires a trusted proof-certificate parser and an explicit finite problem contract; solver output alone is not accepted."
+    }
+  ]
+}

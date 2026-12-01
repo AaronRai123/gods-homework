@@ -80,6 +80,44 @@ function renderProfiles() {
   }
 }
 
+function renderBackends(backends, targets) {
+  const list = document.querySelector("#verifier-backend-list");
+  list.replaceChildren();
+  for (const backend of backends) {
+    const card = document.createElement("article");
+    card.className = "verifier-backend-card";
+    const title = document.createElement("h3");
+    title.textContent = backend.name;
+    card.append(title);
+    const availability = document.createElement("span");
+    availability.className = "verifier-backend-status";
+    availability.dataset.status = backend.status;
+    availability.textContent = backend.status === "active"
+      ? "Available"
+      : backend.status === "active-after-target-review"
+        ? "Available after statement review"
+        : "Planned, not implemented";
+    card.append(availability);
+    const implementation = document.createElement("p");
+    implementation.textContent = backend.implementation;
+    card.append(implementation);
+    if (backend.evidence) {
+      const evidence = document.createElement("p");
+      evidence.textContent = `Evidence: ${backend.evidence}`;
+      card.append(evidence);
+    }
+    list.append(card);
+  }
+  const ready = targets.filter((target) => target.status === "active");
+  const open = targets.filter((target) => target.status === "formalization_open");
+  const availability = document.querySelector("#lean-target-status");
+  availability.textContent = ready.length
+    ? `${ready.length} frozen Lean target${ready.length === 1 ? " is" : "s are"} ready for proof submissions.`
+    : open.length
+      ? `No biological theorem is proof-ready yet. Formalization is open for ${open.map((target) => target.problemId).join(", ")}; a source-reviewed Lean statement must be merged before proof submissions are accepted.`
+      : "No biological theorem is currently registered for Lean proof submissions.";
+}
+
 function updateProfileDescription() {
   const profile = profileById(profileSelect.value);
   description.textContent = profile ? `${profile.checker.boundedScope} ${profile.mustNotClaim}` : "";
@@ -153,21 +191,23 @@ function downloadReceipt() {
 
 async function start() {
   try {
-    const [profileResponse, capabilityResponse, exampleResponse, serviceResponse, signingKeyResponse] = await Promise.all([
+    const [profileResponse, capabilityResponse, exampleResponse, serviceResponse, signingKeyResponse, targetResponse] = await Promise.all([
       fetch("/data/research-verifier-profiles.json", { cache: "no-cache" }),
       fetch("/data/research-verifier-capabilities.json", { cache: "no-cache" }),
       fetch("/data/research-verifier-examples.json", { cache: "no-cache" }),
       fetch("/api/research/verify", { cache: "no-store" }),
-      fetch("/data/research-verifier-key.json", { cache: "no-cache" })
+      fetch("/data/research-verifier-key.json", { cache: "no-cache" }),
+      fetch("/data/formalized-lean-targets.json", { cache: "no-cache" })
     ]);
-    if (![profileResponse, capabilityResponse, exampleResponse, serviceResponse, signingKeyResponse].every((response) => response.ok)) throw new Error("Could not load verifier registries, signing key, or hosted verification API.");
-    const [registry, capabilityData, exampleData, serviceInfo, publishedKey] = await Promise.all([profileResponse.json(), capabilityResponse.json(), exampleResponse.json(), serviceResponse.json(), signingKeyResponse.json()]);
+    if (![profileResponse, capabilityResponse, exampleResponse, serviceResponse, signingKeyResponse, targetResponse].every((response) => response.ok)) throw new Error("Could not load verifier registries, signing key, or hosted verification API.");
+    const [registry, capabilityData, exampleData, serviceInfo, publishedKey, targetRegistry] = await Promise.all([profileResponse.json(), capabilityResponse.json(), exampleResponse.json(), serviceResponse.json(), signingKeyResponse.json(), targetResponse.json()]);
     if (serviceInfo.status !== "ready" || serviceInfo.verifierVersion !== capabilityData.verifierVersion) throw new Error("Hosted verifier version does not match the published capability registry.");
     if (serviceInfo.signingKey?.keyId !== publishedKey.keyId || serviceInfo.signingKey?.publicKey !== publishedKey.publicKey) throw new Error("Hosted verifier signing key does not match the published public key.");
     signingKey = publishedKey;
     profiles = registry.profiles.map((profile) => ({ ...profile, checker: { ...profile.checker, ...capabilityData.capabilities[profile.id] } }));
     examples = exampleData.examples;
     document.querySelector("#verifier-version").textContent = `${serviceInfo.verifierVersion} · hosted`;
+    renderBackends(serviceInfo.backends || [], targetRegistry.targets || []);
     for (const profile of profiles) {
       const option = document.createElement("option");
       option.value = profile.id;

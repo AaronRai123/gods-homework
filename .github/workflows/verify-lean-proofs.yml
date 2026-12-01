@@ -1,9 +1,15 @@
-name: Verify formal research proofs
+name: Verify formal targets and theorem submissions
 
 on:
   pull_request:
     paths:
       - "lean/**"
+      - "proofs/**"
+      - "data/formalized-lean-targets.json"
+      - "data/open-biological-problems.json"
+      - "data/research-sources.json"
+      - "scripts/lean-verifier.mjs"
+      - "scripts/lib/lean-target-registry.mjs"
       - ".github/workflows/verify-lean-proofs.yml"
 
 permissions:
@@ -12,11 +18,26 @@ permissions:
 jobs:
   proof-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out the formal library
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Build with pinned Lean and Mathlib, then audit proofs
+      - name: Set up Node for the pinned target and proof registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bind proof submissions to reviewed, frozen targets
+        env:
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/lean-verifier.mjs proof-pr
+
+      - name: Build, check, and audit pinned formal claims
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: lean

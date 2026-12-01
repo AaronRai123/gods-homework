@@ -8,7 +8,9 @@ on:
       - "data/research-sources.json"
       - "data/research-verifier-profiles.json"
       - "data/research-verifier-capabilities.json"
+      - "data/research-verifier-backends.json"
       - "data/research-verifier-examples.json"
+      - "data/formalized-lean-targets.json"
       - "data/models/**"
       - "scripts/build-nsclc-projection.py"
       - "scripts/build-biomodel-stoichiometry.py"
@@ -16,6 +18,7 @@ on:
       - "scripts/check-challenge-submissions.mjs"
       - "scripts/build-research-catalog.mjs"
       - "scripts/check-research-verifiers.mjs"
+      - "scripts/lib/lean-target-registry.mjs"
       - "verification/research/**"
       - "dist/open-problems.js"
       - "dist/open-problems.css"
@@ -54,6 +57,6 @@ jobs:
       - name: Validate research sources, target scopes, and verifier profiles
         run: |
           npm run research:build
-          git diff --exit-code -- dist/data/open-biological-problems.json dist/data/research-sources.json dist/data/research-verifier-profiles.json dist/data/research-verifier-capabilities.json dist/data/research-verifier-examples.json dist/verifiers-runtime
+          git diff --exit-code -- dist/data/open-biological-problems.json dist/data/research-sources.json dist/data/research-verifier-profiles.json dist/data/research-verifier-capabilities.json dist/data/research-verifier-examples.json dist/data/research-verifier-backends.json dist/data/formalized-lean-targets.json dist/verifiers-runtime
       - name: Check submitted answer artifacts
         run: npm run disease:check-submissions
