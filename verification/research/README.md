@@ -23,7 +23,7 @@ The outer envelope has this shape:
 }
 ```
 
-The complete valid examples for the ten implemented claim types are in `data/research-verifier-examples.json`. Their input shapes are executable examples rather than prose schemas; generated capabilities in `data/research-verifier-capabilities.json` list supported claim types and checker version.
+The complete valid examples for each implemented claim type are in `data/research-verifier-examples.json`. Their input shapes are executable examples rather than prose schemas; generated capabilities in `data/research-verifier-capabilities.json` list supported claim types and checker version.
 
 ## Claim scope
 
@@ -35,7 +35,7 @@ The complete valid examples for the ten implemented claim types are in `data/res
 | `boolean-attractors` | All closed SCCs of the asynchronous or synchronous state graph | At most 12 nodes and the supplied truth tables only |
 | `evolution-operators` | Exact rational eigenpair, optionally a positive eigenvector | Finite matrix only |
 | `evolutionary-graphs` | Exact fixation probability and absorption time for a finite absorbing chain | At most 32 states; no graph-family limit |
-| `phylogenetic-networks` | All rooted triples in a labeled rooted tree | Tree input only; no reticulations or network axioms |
+| `phylogenetic-networks` | All rooted triples in a labeled rooted tree or a finite binary normal network with no near-sibling reticulations | Network input is bounded to 64 vertices, 128 arcs, 12 leaves, and path-enumeration caps; it checks one network only, not pairwise reconstruction or Conjecture 1.4 |
 | `discrete-ecology` | Invariant rational box and strict sup-norm contraction for a polynomial map | Supplied recurrence and box only |
 | `spatial-dynamics` | A root bracket proved by exact endpoint signs for a rational polynomial | No PDE or continuation claim |
 | `threshold-linear-networks` | Exact equilibrium support and Hurwitz certificate from a rational Lyapunov matrix | Supplied finite threshold-linear system only |

@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.0.0";
+export const VERIFIER_VERSION = "1.1.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -269,6 +269,209 @@ function verifyPhylogeneticTree(input, cert) {
   return { checkedClaim: `All ${expected.length} rooted triples of the supplied labeled rooted tree were recomputed exactly.`, scope: "This checker accepts rooted trees only, a strict subclass of phylogenetic networks. It does not validate reticulations, normality, galledness, or reconstruction theorems." };
 }
 
+function verifyBinaryNormalNetworkTriples(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  need(input.nodes.length <= 64, "Binary normal networks are limited to 64 vertices.");
+  need(Array.isArray(input.taxa) && input.taxa.length >= 3 && input.taxa.length <= 12, "taxa must contain 3–12 labeled leaves.");
+  uniqueStrings(input.taxa.map((taxon) => taxon?.label), "taxa labels");
+  const nodeSet = new Set(input.nodes);
+  need(nodeSet.has(input.root), "root must name a node.");
+  const children = new Map(input.nodes.map((node) => [node, []]));
+  const parents = new Map(input.nodes.map((node) => [node, []]));
+  const edgeKeys = new Set();
+  need(Array.isArray(input.edges) && input.edges.length <= 128, "edges must contain at most 128 arcs.");
+  for (const [i, edge] of input.edges.entries()) {
+    need(Array.isArray(edge) && edge.length === 2 && nodeSet.has(edge[0]) && nodeSet.has(edge[1]) && edge[0] !== edge[1], `Invalid network edge ${i}.`);
+    const key = `${edge[0]}\u0000${edge[1]}`;
+    need(!edgeKeys.has(key), `Network edge ${i} is duplicated.`);
+    edgeKeys.add(key);
+    children.get(edge[0]).push(edge[1]);
+    parents.get(edge[1]).push(edge[0]);
+  }
+
+  const labelByNode = new Map();
+  for (const taxon of input.taxa) {
+    need(taxon && nodeSet.has(taxon.node) && !labelByNode.has(taxon.node), "Each taxon must label a distinct network node.");
+    need(typeof taxon.label === "string" && !/[&|]/.test(taxon.label), "Taxon labels must not contain the rooted-triple separators & or |.");
+    labelByNode.set(taxon.node, taxon.label);
+  }
+  const typeByNode = new Map();
+  for (const node of input.nodes) {
+    const indegree = parents.get(node).length;
+    const outdegree = children.get(node).length;
+    let type;
+    if (node === input.root) {
+      need(indegree === 0 && outdegree === 2, "The root must have in-degree 0 and out-degree 2.");
+      type = "root";
+    } else if (labelByNode.has(node)) {
+      need(indegree === 1 && outdegree === 0, `Taxon ${labelByNode.get(node)} must be a leaf with in-degree 1 and out-degree 0.`);
+      type = "leaf";
+    } else if (indegree === 1 && outdegree === 2) {
+      type = "tree";
+    } else if (indegree === 2 && outdegree === 1) {
+      type = "reticulation";
+    } else {
+      fail(`Vertex ${node} does not have a binary phylogenetic-network degree.`);
+    }
+    typeByNode.set(node, type);
+  }
+  const leaves = input.nodes.filter((node) => typeByNode.get(node) === "leaf");
+  need(leaves.length === input.taxa.length, "Every network leaf must be labeled exactly once, and internal vertices must be unlabeled.");
+
+  const indegreeRemaining = new Map(input.nodes.map((node) => [node, parents.get(node).length]));
+  const queue = input.nodes.filter((node) => indegreeRemaining.get(node) === 0);
+  let visited = 0;
+  while (queue.length) {
+    const node = queue.pop();
+    visited += 1;
+    for (const child of children.get(node)) {
+      indegreeRemaining.set(child, indegreeRemaining.get(child) - 1);
+      if (indegreeRemaining.get(child) === 0) queue.push(child);
+    }
+  }
+  need(visited === input.nodes.length, "Network edges must form a directed acyclic graph.");
+  const reachable = new Set();
+  const visitFromRoot = [input.root];
+  while (visitFromRoot.length) {
+    const node = visitFromRoot.pop();
+    if (reachable.has(node)) continue;
+    reachable.add(node);
+    visitFromRoot.push(...children.get(node));
+  }
+  need(reachable.size === input.nodes.length, "Every vertex must be reachable from the root.");
+
+  for (const node of input.nodes) {
+    if (typeByNode.get(node) === "leaf") continue;
+    need(children.get(node).some((child) => typeByNode.get(child) === "tree" || typeByNode.get(child) === "leaf"), `Vertex ${node} violates the tree-child condition.`);
+  }
+  const pathExistsWithoutEdge = (start, target, excludedKey) => {
+    const seen = new Set([start]);
+    const stack = [start];
+    while (stack.length) {
+      const node = stack.pop();
+      for (const child of children.get(node)) {
+        if (`${node}\u0000${child}` === excludedKey) continue;
+        if (child === target) return true;
+        if (!seen.has(child)) { seen.add(child); stack.push(child); }
+      }
+    }
+    return false;
+  };
+  for (const [parent, child] of input.edges) {
+    if (typeByNode.get(child) === "reticulation") {
+      need(!pathExistsWithoutEdge(parent, child, `${parent}\u0000${child}`), `Reticulation arc ${parent}→${child} is a shortcut; normal networks have no shortcuts.`);
+    }
+  }
+  for (const node of input.nodes) {
+    if (typeByNode.get(node) !== "tree") continue;
+    const reticulationChildren = children.get(node).filter((child) => typeByNode.get(child) === "reticulation");
+    const treeChildren = children.get(node).filter((child) => typeByNode.get(child) === "tree");
+    for (const treeChild of treeChildren) {
+      if (children.get(treeChild).some((grandchild) => typeByNode.get(grandchild) === "reticulation")) {
+        need(reticulationChildren.length === 0, `Network contains near-sibling reticulations below tree vertex ${node}.`);
+      }
+    }
+  }
+
+  const pathCache = new Map();
+  const pathsFrom = (start, target) => {
+    const key = `${start}\u0000${target}`;
+    if (pathCache.has(key)) return pathCache.get(key);
+    const paths = [];
+    const walk = (node, path) => {
+      if (node === target) {
+        paths.push(path);
+        need(paths.length <= 256, "Path enumeration exceeded the bounded network checker limit.");
+        return;
+      }
+      for (const child of children.get(node)) walk(child, [...path, child]);
+    };
+    walk(start, [start]);
+    pathCache.set(key, paths);
+    return paths;
+  };
+  const taxa = input.taxa.slice().sort((a, b) => a.label.localeCompare(b.label));
+  const expected = new Set();
+  let pathCombinationBudget = 0;
+  for (let i = 0; i < taxa.length; i += 1) for (let j = i + 1; j < taxa.length; j += 1) for (let k = j + 1; k < taxa.length; k += 1) {
+    const tripleTaxa = [taxa[i], taxa[j], taxa[k]];
+    const displayed = new Set();
+    for (const start of input.nodes) {
+      const candidates = tripleTaxa.map((taxon) => pathsFrom(start, taxon.node));
+      if (candidates.some((paths) => paths.length === 0)) continue;
+      pathCombinationBudget += candidates[0].length * candidates[1].length * candidates[2].length;
+      need(pathCombinationBudget <= 500_000, "Displayed-triple path enumeration exceeded the bounded checker budget.");
+      const chosen = [];
+      const inspectUnion = () => {
+        const unionNodes = new Set();
+        const unionChildren = new Map();
+        const unionParents = new Map();
+        for (const path of chosen) {
+          for (const node of path) {
+            unionNodes.add(node);
+            if (!unionChildren.has(node)) unionChildren.set(node, new Set());
+            if (!unionParents.has(node)) unionParents.set(node, new Set());
+          }
+          for (let p = 0; p + 1 < path.length; p += 1) {
+            unionChildren.get(path[p]).add(path[p + 1]);
+            unionParents.get(path[p + 1]).add(path[p]);
+          }
+        }
+        if (unionParents.has(start) && unionParents.get(start).size !== 0) return;
+        if ([...unionNodes].some((node) => node !== start && unionParents.get(node).size !== 1)) return;
+        const terminalNodes = [...unionNodes].filter((node) => unionChildren.get(node).size === 0);
+        if (terminalNodes.length !== 3 || terminalNodes.some((node) => !labelByNode.has(node)) || new Set(terminalNodes).size !== 3) return;
+        if (terminalNodes.some((node) => !tripleTaxa.some((taxon) => taxon.node === node))) return;
+        const branchNodes = [...unionNodes].filter((node) => unionChildren.get(node).size === 2);
+        if (branchNodes.length !== 2 || [...unionNodes].some((node) => unionChildren.get(node).size > 2)) return;
+        if (![...unionNodes].some((node) => unionChildren.get(node).size === 1 || unionChildren.get(node).size === 2)) return;
+        const descendants = (node) => {
+          const found = new Set();
+          const stack = [node];
+          while (stack.length) {
+            const current = stack.pop();
+            if (labelByNode.has(current)) found.add(labelByNode.get(current));
+            stack.push(...(unionChildren.get(current) || []));
+          }
+          return found;
+        };
+        let deep;
+        const reachableFrom = (source, target) => {
+          const seen = new Set();
+          const stack = [source];
+          while (stack.length) {
+            const node = stack.pop();
+            if (node === target) return true;
+            if (seen.has(node)) continue;
+            seen.add(node);
+            stack.push(...(unionChildren.get(node) || []));
+          }
+          return false;
+        };
+        if (reachableFrom(branchNodes[0], branchNodes[1])) deep = branchNodes[1];
+        else if (reachableFrom(branchNodes[1], branchNodes[0])) deep = branchNodes[0];
+        else return;
+        const pair = [...descendants(deep)].sort();
+        if (pair.length !== 2) return;
+        const outside = tripleTaxa.map((taxon) => taxon.label).find((label) => !pair.includes(label));
+        if (outside) displayed.add(`${pair[0]}&${pair[1]}|${outside}`);
+      };
+      const choose = (index) => {
+        if (index === candidates.length) { inspectUnion(); return; }
+        for (const path of candidates[index]) { chosen.push(path); choose(index + 1); chosen.pop(); }
+      };
+      choose(0);
+    }
+    for (const display of displayed) expected.add(display);
+  }
+  const expectedTriples = [...expected].sort();
+  need(Array.isArray(cert?.displayedTriples) && cert.displayedTriples.length === expectedTriples.length, "displayedTriples must list exactly the rooted triples displayed by this network.");
+  const supplied = cert.displayedTriples.slice().sort();
+  need(supplied.every((triple) => typeof triple === "string") && new Set(supplied).size === supplied.length && supplied.every((triple, i) => triple === expectedTriples[i]), "Rooted triples do not match the exact displayed-triple set of this network.");
+  const reticulationCount = [...typeByNode.values()].filter((type) => type === "reticulation").length;
+  return { checkedClaim: `Recomputed all ${expectedTriples.length} displayed rooted triples for a binary normal network with ${taxa.length} labeled leaves and ${reticulationCount} reticulation${reticulationCount === 1 ? "" : "s"}; the no-near-sibling condition also holds.`, scope: "This verifies one finite network instance and its displayed-triple set for target #61's graph conventions. It does not compare two networks, prove reconstruction, establish Conjecture 1.4, or imply a general theorem." };
+}
+
 function polynomialInterval(terms, box) {
   return terms.reduce((sum, term, termIndex) => {
     need(Array.isArray(term.exponents) && term.exponents.length === box.length, `Polynomial term ${termIndex} has the wrong dimension.`);
@@ -356,7 +559,7 @@ const handlers = {
   "boolean-attractors": { claims: ["finite-attractors"], run: verifyBoolean },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
-  "phylogenetic-networks": { claims: ["rooted-tree-triples"], run: verifyPhylogeneticTree },
+  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support"], run: verifyThresholdLinear }

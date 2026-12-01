@@ -114,7 +114,7 @@
           "relation": "primary_statement"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_network_instance_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -123,7 +123,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "An exact checker validates finite binary normal network instances and recomputes every displayed rooted triple; pairwise reconstruction comparison and bounded counterexample search remain future work.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       },

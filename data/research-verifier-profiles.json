@@ -177,18 +177,19 @@
         "displayed subtree definition",
         "canonical form and isomorphism convention"
       ],
-      "boundedVerifier": "Validate network axioms, enumerate displayed triples/quartets exactly, and check isomorphism/canonical-form witnesses.",
-      "proofVerifier": "Lean proof over finite labeled graph structures; certificate-backed exhaustive counterexample search for bounded-size falsification.",
+      "boundedVerifier": "Validate a rooted tree or a finite binary normal network with no near-sibling reticulations, and recompute every displayed rooted triple exactly. Pairwise reconstruction and non-isomorphism checks are not yet implemented.",
+      "proofVerifier": "Lean proof over finite labeled graph structures; the bounded network checker validates individual inputs only. A pair-comparison checker and certificate-backed bounded counterexample search remain future work.",
       "mustNotClaim": "A non-isomorphic pair is a counterexample only after its network axioms and identical display sets are checked exactly.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "claimTypes": [
-          "rooted-tree-triples"
+          "rooted-tree-triples",
+          "binary-normal-network-triples"
         ],
         "entrypoint": "/verifiers.html#phylogenetic-networks",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Recomputes every rooted triple of a finite labeled rooted tree; reticulate networks are not accepted."
+        "boundedScope": "Recomputes every rooted triple of a finite labeled rooted tree or a binary normal network after checking tree-child, no-shortcut, and no-near-sibling conditions. It does not compare networks or prove reconstruction."
       }
     },
     {
