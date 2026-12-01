@@ -1,0 +1,29 @@
+name: Verify formal research proofs
+
+on:
+  pull_request:
+    paths:
+      - "lean/**"
+      - "research/proofs/**"
+      - ".github/workflows/verify-lean-proofs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  proof-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out proof and frozen statements
+        uses: actions/checkout@v4
+
+      - name: Build with pinned Lean and Mathlib, then audit proofs
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: lean
+          build: true
+          use-mathlib-cache: true
+          leanchecker: true
+          leanchecker-args: GodsHomework
+          axiom-audit: true
+          axiom-audit-root: GodsHomework

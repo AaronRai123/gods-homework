@@ -15,12 +15,22 @@
 .type-b { background: #edf1f7; color: #415976; }
 .type-c { background: #f5f0e8; color: #765a30; }
 .problem-rank { color: #765a30; font-weight: 700; white-space: nowrap; }
+.problem-source-status { max-width: 100%; padding: 5px 8px; border-radius: 20px; background: #f7f2e8; color: #765a30; font-size: 8px; line-height: 1.4; }
+.problem-source-status.is-resolved { background: #edf0f1; color: #535e62; }
+.problem-resolved { color: #596367; }
+.problem-review { color: #8b6130; }
 .open-problem-card h3 { margin: 12px 0 8px; color: var(--ink); font-size: 14px; line-height: 1.55; letter-spacing: -.015em; }
 .problem-verifiers { margin: 0; color: #747c80; font-size: 9px; line-height: 1.6; }
 .problem-verifiers:first-letter { text-transform: uppercase; }
 .problem-source-links { display: flex; flex-wrap: wrap; gap: 12px; min-height: 20px; margin: 10px 0 13px; }
 .problem-source-links a, .source-review-needed { color: #285b88; font-size: 9px; font-weight: 700; }
+.problem-source-links a { line-height: 1.6; }
 .source-review-needed { color: #8b6130; }
+.problem-verifier-details { margin: 11px 0; padding: 10px 12px; border-radius: 10px; background: #f5f7f8; }
+.problem-verifier-details summary { color: #4f5a60; cursor: pointer; font-size: 9px; font-weight: 700; }
+.problem-verifier-details p { margin: 9px 0 0; color: #667075; font-size: 8px; line-height: 1.65; }
+.problem-verifier-details .problem-verifier-limit { color: #805a34; }
+.problem-status-note { margin: 10px 0; padding: 10px 12px; border-left: 2px solid #b37a36; background: #fbf8f1; color: #67583f; font-size: 9px; line-height: 1.65; }
 .open-problem-card-bottom { align-items: flex-end; padding-top: 11px; border-top: 1px solid #edf0f1; }
 .problem-category-description { max-width: 720px; margin: 0; color: #747c80; font-size: 8px; line-height: 1.6; }
 .open-problem-card .button { flex: 0 0 auto; min-height: 36px; border-radius: 8px; font-size: 9px; }

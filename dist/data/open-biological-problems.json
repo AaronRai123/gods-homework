@@ -6,7 +6,7 @@
     "B": "Research frontier with documented unresolved directions; may admit multiple theorem-sized outcomes.",
     "C": "Derived challenge; novelty has not been established."
   },
-  "notice": "This catalogue reflects the user-supplied problem list. Inclusion does not establish that a problem remains open today, that its statement is fully formalized, or that a successful result would be novel. Review the primary source and recent literature before claiming resolution.",
+  "notice": "The list is an agenda, not a verified list of currently open problems. Primary sources, problem statements, and status must be reviewed before a target becomes active. A/B/C records are copied from the supplied text; they describe its claimed provenance, not our verification.",
   "records": [
     {
       "number": 4,
@@ -15,8 +15,28 @@
       "question": "Characterize networks incapable of producing periodic trajectories for any positive rate assignment.",
       "type": "A",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": 1
+      "priorityRank": 1,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 31,
@@ -25,8 +45,28 @@
       "question": "Characterize the Boolean regulatory architectures that admit motif-avoidant attractors under asynchronous updating.",
       "type": "B",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": 2
+      "priorityRank": 2,
+      "sourceStatus": "research_direction_in_primary_paper",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "primary_open_problem_context"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 21,
@@ -35,18 +75,59 @@
       "question": "Resolve Conjecture 3.18 in Parameter Identifiability of Linear-Compartmental Mammillary Models, concerning the remaining unidentifiable parameters for networks of arbitrary size.",
       "type": "A",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": 3
+      "priorityRank": 3,
+      "sourceStatus": "primary_source_explicit_conjecture_status_check_required",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 61,
       "id": "bio-open-061",
       "area": "Mathematical phylogenetics",
-      "question": "Prove or disprove that binary normal phylogenetic networks without near-sibling reticulations are uniquely determined by their displayed rooted triples.",
+      "question": "Conjecture 1.4: For any two binary normal networks on a leaf set X with no near-sibling reticulations, if they display the same rooted triples then the networks are isomorphic.",
       "type": "A",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": 4
+      "priorityRank": 4,
+      "sourceStatus": "primary_source_explicit_conjecture_status_check_required",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "normal-networks-rooted-triples-2026",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      },
+      "statusNote": "The primary source states Conjecture 1.4: equality of displayed rooted triples implies isomorphism for binary normal networks with no near-sibling reticulations. It distinguishes this from Theorem 1.3, which additionally excludes near-stack reticulations."
     },
     {
       "number": 81,
@@ -55,13 +136,28 @@
       "question": "Solve the wavelength-selection problem following destabilization of periodic traveling waves.",
       "type": "A",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [
+      "priorityRank": 5,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
         {
-          "label": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
-          "url": "https://doi.org/10.1007/s11538-025-01576-1"
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "primary_statement"
         }
       ],
-      "priorityRank": 5
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 2,
@@ -70,8 +166,32 @@
       "question": "Characterize all mass-action networks guaranteed to have exactly one positive equilibrium in each positive compatibility class.",
       "type": "A",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": 6
+      "priorityRank": 6,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        },
+        {
+          "sourceId": "crnt-positive-equilibria-2026",
+          "relation": "recent_method_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 11,
@@ -80,8 +200,28 @@
       "question": "Prove or disprove that nonexplosive chemistry necessarily produces a nonexplosive interacting-compartment model under the assumptions of Anderson and Howells' 2026 compartment study, Conjecture 3.6.",
       "type": "A",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": 7
+      "priorityRank": 7,
+      "sourceStatus": "primary_source_explicit_statement_status_check_required",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 41,
@@ -90,8 +230,28 @@
       "question": "Extend Karlin's spectral reduction theory to interacting genetic transmission operators.",
       "type": "B",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": 8
+      "priorityRank": 8,
+      "sourceStatus": "primary_source_open_question_status_check_required",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 63,
@@ -100,8 +260,29 @@
       "question": "Extend quartet-based distinguishability results to all outer-labeled planar galled level-2 phylogenetic networks.",
       "type": "A",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": 9
+      "sourceStatus": "published_result_covers_stated_target",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "resolution_source"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      },
+      "statusNote": "The cited 2025 paper proves the displayed-quartet distinguishability statement for the stated outer-labeled planar, galled, level-2 class in Theorem 5.5(a). Retire this wording as an open target; select an explicit open extension instead.",
+      "suppliedPriorityRank": 9
     },
     {
       "number": 24,
@@ -110,8 +291,28 @@
       "question": "Establish graph-theoretic necessary and sufficient conditions for global parameter identifiability in linear compartment systems.",
       "type": "B",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": 10
+      "priorityRank": 10,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 51,
@@ -120,8 +321,28 @@
       "question": "Determine the sharp trade-off between fixation probability and expected fixation time in graph-structured populations.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": 11
+      "priorityRank": 11,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 45,
@@ -130,8 +351,29 @@
       "question": "Develop a rigorous theory of moment closure for multilocus evolutionary dynamics involving recombination and selection.",
       "type": "B",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": 12
+      "priorityRank": 12,
+      "sourceStatus": "scope_needs_reconciliation_with_source",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "wright-fisher-moment-closure-2026",
+          "relation": "scoped_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      },
+      "statusNote": "The linked paper is scoped to neutral two-locus Wright–Fisher dynamics and says selection/recombination generally prevent closure. The supplied broader target needs its exact model class and novelty checked."
     },
     {
       "number": 91,
@@ -140,8 +382,33 @@
       "question": "Develop a complete characterization of stable fixed-point supports in combinatorial threshold-linear networks.",
       "type": "B",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": 13
+      "priorityRank": 13,
+      "sourceStatus": "broader_classification_unverified_related_conjecture_refuted",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        },
+        {
+          "sourceId": "ctlm-counterexample-2026",
+          "relation": "related_conjecture_status_update"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      },
+      "statusNote": "A 2026 preprint reports a six-neuron counterexample to the narrower target-free-clique conjecture. This catalog item asks for a broader classification; formalize its scope before active work."
     },
     {
       "number": 19,
@@ -150,8 +417,28 @@
       "question": "Characterize when stochastic and deterministic long-time limits commute as molecular population size increases.",
       "type": "C",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": 14
+      "priorityRank": 14,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 72,
@@ -160,8 +447,28 @@
       "question": "Establish whether local stability implies global stability of periodic cycles under the conditions of Conjecture 2.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": 15
+      "priorityRank": 15,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 1,
@@ -170,8 +477,32 @@
       "question": "Characterize all mass-action networks guaranteed to possess a positive equilibrium in every positive stoichiometric compatibility class, for every positive rate assignment.",
       "type": "A",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        },
+        {
+          "sourceId": "crnt-positive-equilibria-2026",
+          "relation": "recent_method_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 3,
@@ -180,8 +511,28 @@
       "question": "Characterize networks for which every positive equilibrium is locally asymptotically stable for every positive rate assignment.",
       "type": "A",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 5,
@@ -190,8 +541,32 @@
       "question": "Establish general necessary and sufficient structural conditions for multistationarity.",
       "type": "B",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        },
+        {
+          "sourceId": "crnt-positive-equilibria-2026",
+          "relation": "recent_method_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 6,
@@ -200,8 +575,28 @@
       "question": "Establish general structural conditions for the existence of stable periodic orbits.",
       "type": "B",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 7,
@@ -210,8 +605,28 @@
       "question": "Derive sharp upper bounds on the number of stable positive equilibria from reaction-network topology.",
       "type": "C",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 8,
@@ -220,8 +635,28 @@
       "question": "Characterize which reaction-network transformations preserve global dynamical behavior.",
       "type": "C",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 9,
@@ -230,8 +665,28 @@
       "question": "Establish quantitative bounds on convergence rates for complex-balanced reaction systems in terms of their network structure and kinetic parameters.",
       "type": "C",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 10,
@@ -240,8 +695,28 @@
       "question": "Develop a general theory relating reaction-network deficiency to the complexity of its possible attractors.",
       "type": "C",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "crnt-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "crnt-feinberg-1987",
+          "relation": "foundational_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 12,
@@ -250,8 +725,28 @@
       "question": "Resolve the nonexplosion problem for the particular compartment system in Equation 7 of that study, Open Problem 3.8.",
       "type": "A",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_statement_status_check_required",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 13,
@@ -260,8 +755,28 @@
       "question": "Resolve Conjecture 3.14 of that study concerning nonexplosion at its critical parameter value.",
       "type": "A",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_statement_status_check_required",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 14,
@@ -270,8 +785,28 @@
       "question": "Characterize reaction-network architectures admitting product-form stationary distributions on conservative communicating classes.",
       "type": "B",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 15,
@@ -280,8 +815,28 @@
       "question": "Establish structural conditions guaranteeing exponential convergence to a stationary distribution.",
       "type": "B",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 16,
@@ -290,8 +845,28 @@
       "question": "Derive sharp bounds on the spectral gaps of stochastic biochemical networks.",
       "type": "C",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 17,
@@ -300,8 +875,28 @@
       "question": "Characterize when deterministic biochemical multistability produces stochastic stationary-distribution multimodality.",
       "type": "C",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 18,
@@ -310,8 +905,28 @@
       "question": "Establish general finite-volume error bounds for deterministic approximations to stochastic chemical systems.",
       "type": "C",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 20,
@@ -320,8 +935,28 @@
       "question": "Develop structural criteria distinguishing noise-induced oscillations from oscillations inherited from deterministic dynamics.",
       "type": "C",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "stochastic-nonexplosion",
+      "sourceRefs": [
+        {
+          "sourceId": "compartment-fragmentation-2026",
+          "relation": "adjacent_field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 22,
@@ -330,8 +965,28 @@
       "question": "Generalize individual-parameter identifiability results to arbitrary numbers of inputs, outputs and leaks in mammillary networks.",
       "type": "A",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 23,
@@ -340,8 +995,28 @@
       "question": "Classify individual-parameter identifiability in arbitrary-length catenary compartment models.",
       "type": "B",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 25,
@@ -350,8 +1025,28 @@
       "question": "Classify all minimal, observationally equivalent realizations of polynomial biochemical dynamical systems within a specified degree bound.",
       "type": "C",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 26,
@@ -360,8 +1055,28 @@
       "question": "Determine when an unobservable biological intermediate is nevertheless uniquely inferable from input-output behavior.",
       "type": "C",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 27,
@@ -370,8 +1085,28 @@
       "question": "Develop complete invariants of observational equivalence for bounded-degree biochemical models.",
       "type": "C",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 28,
@@ -380,8 +1115,28 @@
       "question": "Determine which identifiable parameter combinations admit biologically meaningful positive reparameterizations.",
       "type": "B",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 29,
@@ -390,8 +1145,28 @@
       "question": "Establish sharp bounds on the number of independent observations required for mechanism identification.",
       "type": "C",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 30,
@@ -400,8 +1175,28 @@
       "question": "Determine when adding an observed variable is more informative than adding an independent experimental input, in specified classes of dynamical systems.",
       "type": "C",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "identifiability-algebra",
+      "sourceRefs": [
+        {
+          "sourceId": "mammillary-identifiability-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 32,
@@ -410,8 +1205,28 @@
       "question": "Identify the mathematical properties responsible for the rarity of motif-avoidant attractors in biologically motivated Boolean networks.",
       "type": "B",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 33,
@@ -420,8 +1235,28 @@
       "question": "Characterize when node deletion introduces attractors that were absent in the unreduced network.",
       "type": "B",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 34,
@@ -430,8 +1265,32 @@
       "question": "Establish necessary and sufficient conditions for attractor-preserving Boolean network reduction.",
       "type": "B",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        },
+        {
+          "sourceId": "boolean-reduction-2011",
+          "relation": "method_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 35,
@@ -440,8 +1299,28 @@
       "question": "Derive tight bounds on cyclic attractor complexity from signed interaction-graph structure.",
       "type": "C",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 36,
@@ -450,8 +1329,28 @@
       "question": "Establish sharp bounds on the number of stable cell states compatible with prescribed feedback architecture.",
       "type": "C",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 37,
@@ -460,8 +1359,32 @@
       "question": "Classify networks for which asynchronous and synchronous updating preserve the same long-term state possibilities.",
       "type": "C",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        },
+        {
+          "sourceId": "boolean-reduction-2011",
+          "relation": "method_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 38,
@@ -470,8 +1393,28 @@
       "question": "Determine the computational complexity of finding a minimal regulatory network with specified attractor and transition structure.",
       "type": "C",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 39,
@@ -480,8 +1423,28 @@
       "question": "Characterize when two distinct regulatory architectures generate equivalent perturbation-response behavior.",
       "type": "C",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 40,
@@ -490,8 +1453,28 @@
       "question": "Derive sharp limits on how much robustness and state diversity a regulatory network can simultaneously support under specified connectivity constraints.",
       "type": "C",
       "verifiers": "SAT, SMT, exhaustive graph analysis, Lean, formal model checking.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "boolean-attractors",
+      "sourceRefs": [
+        {
+          "sourceId": "motif-avoidant-attractors-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 42,
@@ -500,8 +1483,28 @@
       "question": "Characterize the relationship between the spectra of finite-population evolutionary Markov chains and their infinite-population deterministic counterparts.",
       "type": "A",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_open_question_status_check_required",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 43,
@@ -510,8 +1513,28 @@
       "question": "Determine which genetic transformation operators minimize the expected time to reach a global fitness maximum under specified fitness landscapes.",
       "type": "A",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_open_question_status_check_required",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 44,
@@ -520,8 +1543,28 @@
       "question": "Establish general conditions under which simultaneous genetic transmission processes reverse the evolutionary reduction principle.",
       "type": "B",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 46,
@@ -530,8 +1573,28 @@
       "question": "Establish uniform error bounds for finite-dimensional moment approximations to Wright–Fisher dynamics.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 47,
@@ -540,8 +1603,28 @@
       "question": "Characterize the maximum possible number of stable evolutionary equilibria as a function of genetic interaction structure.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 48,
@@ -550,8 +1633,28 @@
       "question": "Establish necessary and sufficient conditions for global convergence in multilocus mutation-selection-recombination systems.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 49,
@@ -560,8 +1663,28 @@
       "question": "Classify fitness landscapes according to the asymptotic probability of reaching their global optima.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 50,
@@ -570,8 +1693,28 @@
       "question": "Establish sharp mathematical bounds connecting epistatic interaction order to the number and arrangement of evolutionary fitness peaks.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolution-operators",
+      "sourceRefs": [
+        {
+          "sourceId": "altenberg-spectral-open-problems-2004",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 52,
@@ -580,8 +1723,28 @@
       "question": "Establish tight computational complexity bounds for calculating fixation probabilities on general directed graphs.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 53,
@@ -590,8 +1753,28 @@
       "question": "Characterize population graphs that extremize fixation probability under specified connectivity constraints.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 54,
@@ -600,8 +1783,28 @@
       "question": "Determine when different population graphs generate identical fixation-probability functions for every relative fitness value.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 55,
@@ -610,8 +1813,28 @@
       "question": "Establish sharp fixation-time bounds in terms of graph expansion and connectivity.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 56,
@@ -620,8 +1843,28 @@
       "question": "Characterize when alternative population updating mechanisms produce equivalent evolutionary processes.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 57,
@@ -630,8 +1873,28 @@
       "question": "Derive exact relationships between graph symmetries and the symmetry of conditional fixation times.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 58,
@@ -640,8 +1903,28 @@
       "question": "Determine the minimum structural information sufficient to reconstruct a population graph from evolutionary observations.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 59,
@@ -650,8 +1933,28 @@
       "question": "Establish necessary and sufficient conditions for frequency-dependent evolutionary dynamics on graphs to converge.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 60,
@@ -660,8 +1963,28 @@
       "question": "Derive a general theory connecting population structure to long-term evolutionary fitness under recurrent mutation.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "evolutionary-graphs",
+      "sourceRefs": [
+        {
+          "sourceId": "fixation-tradeoff-2019",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 62,
@@ -670,8 +1993,28 @@
       "question": "Characterize when comparable near-sibling reticulations prevent reconstruction from rooted triples.",
       "type": "A",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_open_question_status_check_required",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "normal-networks-rooted-triples-2026",
+          "relation": "primary_open_question_context"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 64,
@@ -680,8 +2023,28 @@
       "question": "Extend level-2 phylogenetic identifiability results to the parametric distance families proposed in recent research.",
       "type": "A",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_open_extension_status_check_required",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "primary_open_extension"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 65,
@@ -690,8 +2053,28 @@
       "question": "Establish combinatorial characterizations of level-k-based phylogenetic networks.",
       "type": "B",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 66,
@@ -700,8 +2083,28 @@
       "question": "Establish general identifiability conditions for higher-level phylogenetic networks under multispecies coalescent models.",
       "type": "B",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 67,
@@ -710,8 +2113,28 @@
       "question": "Determine the minimum order of subtree observations required to uniquely identify networks of arbitrary bounded reticulation complexity.",
       "type": "C",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 68,
@@ -720,8 +2143,28 @@
       "question": "Characterize phylogenetic networks that are uniquely recoverable from leaf-deleted subnetworks.",
       "type": "B",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 69,
@@ -730,8 +2173,28 @@
       "question": "Develop complete algebraic invariants distinguishing phylogenetic mixture models.",
       "type": "B",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 70,
@@ -740,8 +2203,28 @@
       "question": "Establish identifiability results for broader three-class phylogenetic mixture models beyond the Jukes–Cantor setting.",
       "type": "B",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "field_background_only",
+      "verifierProfile": "phylogenetic-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "level2-quartets-2025",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 71,
@@ -750,13 +2233,28 @@
       "question": "Extend the paper's single-species global stability theorems to evolution speeds below one — Conjecture 1.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
         {
-          "label": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
-          "url": "https://www.mdpi.com/2075-1680/13/4/246"
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
         }
       ],
-      "priorityRank": null
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 73,
@@ -765,8 +2263,28 @@
       "question": "Extend the single-species stability theorems to periodically varying growth rates that sometimes exceed one — Problem 1.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 74,
@@ -775,8 +2293,28 @@
       "question": "Characterize the bifurcation structure of the periodically forced evolutionary Ricker model — Problem 2.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 75,
@@ -785,8 +2323,28 @@
       "question": "Determine local and global stability in evolutionary Ricker models with multiple evolving traits — Problem 3.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 76,
@@ -795,8 +2353,28 @@
       "question": "Characterize global dynamics for arbitrary numbers of competing species — Problem 4.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 77,
@@ -805,8 +2383,28 @@
       "question": "Extend the multispecies stability theorem to slower evolutionary change — Conjecture 3.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 78,
@@ -815,8 +2413,28 @@
       "question": "Extend multispecies stability results to periodically varying growth rates exceeding one — Problem 5.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 79,
@@ -825,8 +2443,28 @@
       "question": "Establish whether local stability implies global stability in the multispecies periodic setting specified by Conjecture 4.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "primary_source_explicit_open_problem_status_check_required",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "primary_statement"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 80,
@@ -835,8 +2473,28 @@
       "question": "Generalize stability results from evolutionary Ricker models to broader classes of discrete ecological competition systems.",
       "type": "C",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "discrete-ecology",
+      "sourceRefs": [
+        {
+          "sourceId": "ricker-open-problems-2024",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 82,
@@ -845,8 +2503,28 @@
       "question": "Identify mathematical quantities that encode the dependence of wavelength selection on prior dynamical history.",
       "type": "B",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "research_frontier_status_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 83,
@@ -855,8 +2533,28 @@
       "question": "Establish general existence and stability results for periodic traveling waves far from Hopf bifurcations.",
       "type": "B",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "research_frontier_status_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 84,
@@ -865,8 +2563,28 @@
       "question": "Develop a mathematical theory of periodic traveling waves in seasonally forced ecological systems.",
       "type": "B",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "research_frontier_status_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 85,
@@ -875,8 +2593,28 @@
       "question": "Establish a rigorous wavelength-selection theory for the Klausmeier dryland vegetation model.",
       "type": "B",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "research_frontier_status_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 86,
@@ -885,8 +2623,28 @@
       "question": "Establish a corresponding theory for spatial pattern transitions in mathematical mussel-bed models.",
       "type": "B",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "research_frontier_status_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 87,
@@ -895,8 +2653,28 @@
       "question": "Characterize when different initial conditions produce identical asymptotic spatial wavelengths.",
       "type": "C",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 88,
@@ -905,8 +2683,28 @@
       "question": "Derive general conditions under which growing biological domains preserve the relative positioning of developmental patterns.",
       "type": "C",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 89,
@@ -915,8 +2713,28 @@
       "question": "Establish sharp mathematical limits on spatial pattern scaling in reaction-diffusion systems.",
       "type": "C",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 90,
@@ -925,8 +2743,28 @@
       "question": "Characterize when stochastic spatial perturbations preserve or destroy deterministic pattern-selection mechanisms.",
       "type": "C",
       "verifiers": "Partial differential equation proofs, Lean, interval arithmetic, certified continuation methods.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "spatial-dynamics",
+      "sourceRefs": [
+        {
+          "sourceId": "travelling-wave-wavelength-2026",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 92,
@@ -935,8 +2773,28 @@
       "question": "Characterize which directed connectivity graphs necessarily generate dynamic rather than static attractors in specified threshold-linear models.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 93,
@@ -945,8 +2803,28 @@
       "question": "Establish general conditions under which recurrent neural networks support stable sequential activity.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 94,
@@ -955,8 +2833,28 @@
       "question": "Derive sharp bounds on the associative memory capacity of networks with constrained connectivity.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 95,
@@ -965,8 +2863,28 @@
       "question": "Characterize when distinct neural connectivity graphs generate equivalent attractor structures.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 96,
@@ -975,8 +2893,28 @@
       "question": "Develop necessary and sufficient conditions for exact continuous attractors in specified recurrent network classes.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 97,
@@ -985,8 +2923,28 @@
       "question": "Establish rigorous limits on the robustness of continuous attractors to connectivity perturbations.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 98,
@@ -995,8 +2953,28 @@
       "question": "Determine the minimum neural network architecture implementing a specified finite-state dynamical system.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 99,
@@ -1005,8 +2983,28 @@
       "question": "Establish general conditions under which local changes in connectivity preserve all existing stable memory states.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     },
     {
       "number": 100,
@@ -1015,8 +3013,30 @@
       "question": "Derive a mathematical classification of connectivity architectures capable of simultaneously supporting multiple forms of stable and dynamic activity.",
       "type": "C",
       "verifiers": "Lean, graph theory, linear algebra, real algebraic geometry, certified dynamical analysis.",
-      "sources": [],
-      "priorityRank": null
+      "priorityRank": null,
+      "sourceStatus": "derived_target_novelty_unchecked",
+      "verifierProfile": "threshold-linear-networks",
+      "sourceRefs": [
+        {
+          "sourceId": "ctlm-stable-supports-2023",
+          "relation": "field_background"
+        }
+      ],
+      "verificationStatus": "no_target_specific_automated_verifier",
+      "requiredReview": [
+        "source_statement",
+        "formal_specification",
+        "verifier_scope",
+        "mathematical_correctness",
+        "novelty"
+      ],
+      "verificationPlan": {
+        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+      }
     }
-  ]
+  ],
+  "sourceRegistry": "research-sources.json",
+  "verifierProfiles": "research-verifier-profiles.json"
 }

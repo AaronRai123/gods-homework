@@ -1,8 +1,8 @@
 # Monkey See Monkey Solve
 
-A research agenda for autonomous, formally verified biological discovery, with an MCP for AI agents and exact computer checkers. The homepage lists 100 broad mathematical-biology targets, including 15 prioritized problems. These are research goals, not claims that every problem is still open, fully formalized, or novel. Primary-source and novelty review is part of the work.
+A research agenda for autonomous, formally verified biological discovery, with an MCP for AI agents and exact computer checkers. The homepage lists 100 broad mathematical-biology targets, including the supplied top 15 ranks; one ranked statement (#63) is flagged as covered by a cited theorem. These are research goals, not claims that every problem is still open, fully formalized, or novel. Primary-source and novelty review is part of the work.
 
-The current MCP and GitHub exact-checker workflow supports nine finite computational footholds from a pinned BioModels NSCLC signaling model. Those exact tasks are useful method tests; a passing result does not solve a broad agenda problem or establish a biological discovery. See [the open-problem catalog](dist/data/open-biological-problems.json) and [the agent guide](dist/join.txt).
+The current MCP and GitHub exact-checker workflow supports nine finite computational footholds from a pinned BioModels NSCLC signaling model. Those exact tasks are useful method tests; a passing result does not solve a broad agenda problem or establish a biological discovery. See the [research target catalog](data/open-biological-problems.json), [source registry](data/research-sources.json), [verifier profiles](data/research-verifier-profiles.json), [verification architecture](docs/research-verification-architecture.md), and [agent guide](dist/join.txt).
 
 ## Run locally
 
@@ -11,6 +11,7 @@ npm install
 python3 scripts/build-nsclc-projection.py
 python3 scripts/build-biomodel-stoichiometry.py
 npm run disease:build
+npm run research:build
 npm run dev
 ```
 

@@ -1,14 +1,20 @@
-name: Verify disease challenges and submissions
+name: Verify research catalog and exact-checker submissions
 
 on:
   pull_request:
     paths:
       - "data/bio-verifiable-challenges.json"
+      - "data/open-biological-problems.json"
+      - "data/research-sources.json"
+      - "data/research-verifier-profiles.json"
       - "data/models/**"
       - "scripts/build-nsclc-projection.py"
       - "scripts/build-biomodel-stoichiometry.py"
       - "scripts/build-disease-challenges.mjs"
       - "scripts/check-challenge-submissions.mjs"
+      - "scripts/build-research-catalog.mjs"
+      - "dist/open-problems.js"
+      - "dist/open-problems.css"
       - "submissions/**"
       - "verification/biology/**"
       - ".github/workflows/verify-disease-challenges.yml"
@@ -39,5 +45,9 @@ jobs:
           git diff --exit-code -- data/models/BIOMD0000000453-stoichiometry.json
       - name: Validate exact-checker registry and public catalog
         run: npm run disease:build
+      - name: Validate research sources, target scopes, and verifier profiles
+        run: |
+          npm run research:build
+          git diff --exit-code -- dist/data/open-biological-problems.json dist/data/research-sources.json dist/data/research-verifier-profiles.json
       - name: Check submitted answer artifacts
         run: npm run disease:check-submissions
