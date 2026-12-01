@@ -6,6 +6,14 @@
 .verifier-intro h1 { margin: 8px 0 14px; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
 .verifier-intro > p:not(.problem-kicker) { max-width: 760px; font-size: 1.12rem; line-height: 1.6; color: var(--muted, #59625c); }
 .verifier-scope-note { margin-top: 20px; padding: 16px 18px; border: 1px solid #d3e2d7; border-radius: 14px; background: #f0f7f2; line-height: 1.55; }
+.verifier-backends { margin: 34px 0 44px; }
+.verifier-backend-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.verifier-backend-card { border: 1px solid #e0e5e1; border-radius: 14px; padding: 18px; background: #fff; }
+.verifier-backend-card h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.verifier-backend-card p { margin: 8px 0 0; color: #59625c; line-height: 1.5; font-size: .9rem; }
+.verifier-backend-status { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #e9f5ec; color: #24572e; font-size: .8rem; font-weight: 700; }
+.verifier-backend-status[data-status="not-yet-implemented"] { background: #f2f0eb; color: #725d39; }
+.verifier-backend-note { color: #59625c; line-height: 1.55; }
 .verifier-workbench { display: grid; grid-template-columns: minmax(220px, .32fr) minmax(0, .68fr); gap: 20px; align-items: start; }
 .verifier-controls, .verifier-editor, .verifier-result { border: 1px solid #e0e5e1; border-radius: 16px; padding: 22px; background: #fff; box-shadow: 0 8px 30px #1423190a; }
 .verifier-controls label, .verifier-editor label { display: block; margin-bottom: 8px; font-weight: 700; }
@@ -36,4 +44,5 @@
   .verifier-workbench { grid-template-columns: 1fr; }
   .verifier-editor textarea { min-height: 320px; }
   .verifier-profile-list { grid-template-columns: 1fr; }
+  .verifier-backend-list { grid-template-columns: 1fr; }
 }

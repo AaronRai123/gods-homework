@@ -3,6 +3,7 @@ import { app } from "@azure/functions";
 import { verifierCapabilities, verifyResearchCertificate } from "../shared/research/checkers.mjs";
 import buildInfo from "../shared/research/build-info.json" with { type: "json" };
 import verifierKey from "../shared/research/research-verifier-key.json" with { type: "json" };
+import verifierBackends from "../shared/research/research-verifier-backends.json" with { type: "json" };
 
 const { checkerBundleSha256 } = buildInfo;
 
@@ -62,7 +63,8 @@ app.http("researchVerify", {
         verifierVersion: "1.0.0",
         checkerBundleSha256,
         signingKey: verifierKey,
-        capabilities: verifierCapabilities()
+        capabilities: verifierCapabilities(),
+        backends: verifierBackends.backends
       });
     }
 
@@ -88,6 +90,7 @@ app.http("researchVerify", {
     const receiptPayload = {
       receiptSchemaVersion: 1,
       ...result,
+      verifierBackend: "hosted-research-certificates",
       verificationSource: "hosted-api",
       verificationUrl: "/api/research/verify",
       checkerBundleSha256,

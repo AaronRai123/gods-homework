@@ -1,9 +1,18 @@
 import { writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { examples } from "../verification/research/examples.mjs";
 import { verifierCapabilities, verifyResearchCertificate } from "../verification/research/checkers.mjs";
 
 const capabilities = verifierCapabilities();
+const backendRegistry = JSON.parse(readFileSync(new URL("../data/research-verifier-backends.json", import.meta.url), "utf8"));
+const certificateBackend = backendRegistry.backends.find((backend) => backend.id === "hosted-research-certificates");
 if (examples.length !== Object.keys(capabilities).length) throw new Error("Every verifier profile must have exactly one passing example.");
+if (!certificateBackend || JSON.stringify(certificateBackend.profiles.slice().sort()) !== JSON.stringify(Object.keys(capabilities).sort())) {
+  throw new Error("Hosted research certificate backend must route every executable profile exactly once.");
+}
+if (!backendRegistry.backends.some((backend) => backend.id === "lean-proof-pull-requests" && backend.status === "active-after-target-review")) {
+  throw new Error("Lean proof submissions must use the registered GitHub Actions backend.");
+}
 for (const example of examples) {
   const result = verifyResearchCertificate(example);
   if (result.state !== "certificate_verified") throw new Error(`${example.profileId} example failed: ${result.error}`);

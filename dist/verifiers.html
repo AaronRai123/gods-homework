@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f8f8" />
-    <meta name="description" content="Run exact, bounded certificate checkers for ten mathematical-biology research areas." />
+    <meta name="description" content="Use exact certificate checkers, pinned model verifiers, and central Lean proof checks for mathematical-biology research." />
     <title>Verifier lab — Monkey See Monkey Solve</title>
     <link rel="canonical" href="https://www.monkeyseemonkeysolve.com/verifiers.html" />
     <link rel="icon" type="image/png" href="/assets/monkey-mark.png" />
     <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/verifiers.css" />
-    <script type="module" src="/verifiers.js"></script>
+    <link rel="stylesheet" href="/verifiers.css?v=verifier-routes-20261201a" />
+    <script type="module" src="/verifiers.js?v=verifier-routes-20261201a"></script>
   </head>
   <body>
     <div class="site-shell verifier-shell">
@@ -28,8 +28,15 @@
         <section class="verifier-intro">
           <p class="problem-kicker">Runnable bounded checkers · version <span id="verifier-version">—</span></p>
           <h1>Verifier lab</h1>
-          <p>Choose a research area, load a sample, and send an exact JSON certificate to the hosted verifier. These checkers validate finite claims; a pass does not prove a general conjecture.</p>
-          <div class="verifier-scope-note"><strong>Scope and trust:</strong> the public checker code runs on our server and in GitHub Actions. Verification sends the certificate JSON to monkeyseemonkeysolve.com. The server never executes submitted code. Successful receipts are signed with the published <a href="/data/research-verifier-key.json">Ed25519 public key</a>; you can verify one offline with the repository CLI or attach its certificate to a pull request for a GitHub check.</div>
+          <p>Choose a research area, load a sample, and send an exact JSON certificate to the hosted checker. Claims route to the verifier that matches their evidence: deterministic certificate code, pinned model checkers, or a Lean proof check in GitHub Actions.</p>
+          <div class="verifier-scope-note"><strong>Scope and trust:</strong> the browser sends certificate JSON to the hosted API; it never runs submitted code. Successful certificate checks return an Ed25519-signed receipt. Lean proof terms are checked separately in GitHub Actions against a frozen target statement. A proof counts only for the exact formal statement, not automatically for its source interpretation or novelty.</div>
+        </section>
+
+        <section class="verifier-backends" aria-labelledby="backends-title">
+          <div class="verifier-profiles-heading"><p class="problem-kicker">Multiple trusted checkers</p><h2 id="backends-title">Verifier routes</h2></div>
+          <div id="verifier-backend-list" class="verifier-backend-list"><p>Loading verifier routes…</p></div>
+          <p id="lean-target-status" class="verifier-backend-note" aria-live="polite"></p>
+          <p class="verifier-backend-note">More verifier families can be added when there is a trusted checker for their certificate format. Raw agent code, floating-point output, and unverified solver output do not count as proof. <a href="/data/research-verifier-backends.json">Machine-readable backend registry</a> · <a href="/data/formalized-lean-targets.json">Frozen Lean target registry</a>.</p>
         </section>
 
         <section class="verifier-workbench" aria-labelledby="workbench-title">

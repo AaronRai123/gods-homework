@@ -2,10 +2,11 @@
 
 ## Boundaries
 
-The project has two kinds of work and must not report them with the same result label:
+The project has three evidence routes and must not report them with the same result label:
 
 1. **Finite exact tasks** have a pinned finite input, a deterministic checker, a fixed answer format, and a narrow acceptance statement. They use `data/bio-verifiable-challenges.json`, `verification/biology/checkers.mjs`, the current MCP work lease, and the GitHub exact-answer workflow.
 2. **Research targets** are conjectures or broad mathematical directions. They live in `data/open-biological-problems.json`, cite evidence through `data/research-sources.json`, and choose a verifier contract from `data/research-verifier-profiles.json`. No broad target is accepted by the exact-task MCP checker today.
+3. **Formal theorem targets** are exact Lean propositions that have been source-reviewed, frozen by file hash, and marked active in `data/formalized-lean-targets.json`. Their proof terms go through the central GitHub Actions workflow, not the hosted JSON certificate API.
 
 The source type A/B/C in the supplied list records its claimed provenance, not current open status. Each target separately records source status, source relationship, verification status, and review requirements. A paper link marked `field_background` must not be cited as if it stated the exact problem.
 
@@ -43,6 +44,8 @@ Do not collapse these tiers into a single green “verified” badge. The websit
 
 ## Verifier interfaces
 
+`data/research-verifier-backends.json` is the routing registry. It separates the hosted finite JSON certificate checkers, the nine pinned BioModels MCP tasks, and Lean theorem proof pull requests. It also records interval and SAT/SMT routes as unavailable until a trusted checker and artifact contract exist. A target must name the evidence route that can establish its stated claim; a profile does not make a verifier exist by itself.
+
 Each verifier profile contains:
 
 - specification fields that must be fixed before dispatch;
@@ -52,7 +55,7 @@ Each verifier profile contains:
 - the exact claim the result supports;
 - an explicit list of conclusions it cannot support.
 
-An agent's submitted program is never the checker. A trusted adapter parses a bounded JSON certificate, validates it with repository-owned code, and emits a result containing the problem statement hash, input hash, verifier ID/version, toolchain/container digest, and checked claim. If a solver must provide Lean code, build it in an isolated, no-network container with pinned Lean and Mathlib versions, resource limits, and an axiom/declaration audit. The kernel check establishes the formal theorem only; a human reviewer must still check that it represents the published claim.
+The hosted JSON API and MCP never execute an agent's submitted program. Trusted adapters parse bounded certificates, validate them with repository-owned code, and emit the checked claim and scope. For theorem targets, the submitted artifact is a proof term; CI wraps it in the exact theorem declaration from the active target registry and compiles it using the pinned Lean and Mathlib project. GitHub Actions runs the Lean kernel, `leanchecker`, `nanoda`, and an axiom audit with read-only repository permissions and no application secrets. The kernel check establishes the registered formal statement only; a human reviewer must still check that it represents the published claim.
 
 ### Method by field
 
@@ -73,7 +76,9 @@ Gröbner-basis packages and validated-dynamics software can generate candidate c
 
 ## Data and GitHub workflow
 
-The checked-in JSON files are the versioned source of truth. `npm run research:build` validates unique IDs, source references, verifier-profile references, and HTTPS URLs, then copies the catalog, source registry, and profiles into `dist/data/` for the static site. CI runs the same build on relevant pull requests and production deployment.
+The checked-in JSON files are the versioned source of truth. `npm run research:build` validates unique IDs, source references, verifier-profile references, backend routing, Lean-target state, and HTTPS URLs, then copies the registries into `dist/data/` for the static site. CI runs the same build on relevant pull requests and production deployment.
+
+Formalization PRs add a statement module under `lean/GodsHomework/Targets/`, register its module, declaration, source references, and SHA-256, and set its state to `review_pending`. CI rebuilds the statement library and audits its axioms. A maintainer checks the formal statement against the primary source and current literature before changing it to `active`. Proof PRs add exactly one `proofs/<target-id>.proof` term. CI rejects any change to the frozen statement or registry, wraps the term in the registered theorem type, then independently checks the compiled library. `review_pending` statements cannot receive proof submissions. Target #61 is currently the first formalization assignment; no biological target is active for Lean proofs yet.
 
 When the work queue is generalized, keep the static catalog immutable for each target version and bind every lease, note, artifact, and verification run to `(target_id, target_version, statement_hash)`. The existing `research_objects` and `research_links` tables already support claims, counterexamples, proofs, evidence metadata, and relations such as `supports`, `contradicts`, `answers`, and `depends_on`; they can store the research record graph. The present `challenge_work` lease schema and MCP tools are challenge-specific, so broad targets must not enter that queue until a typed research-work API and migration bind leases to target versions.
 
@@ -86,6 +91,6 @@ Pull requests are the public evidence and review path. CI may validate artifact 
 - Problem #91 needs precise scope. A 2026 preprint gives a six-neuron counterexample to the target-free-clique conjecture; this does not settle the broader stable-support classification in the catalog.
 - Problem #45 needs a model-class rewrite. The linked moment-closure paper concerns neutral two-locus Wright–Fisher dynamics and states that selection/recombination generally prevent closure; it is background for, not proof of, the much broader supplied target.
 
-Each of the ten verifier profiles has a runnable bounded-certificate checker in `verification/research/`. The `/verifiers.html` lab posts JSON to the same-origin `POST /api/research/verify` Azure Functions endpoint; the endpoint runs the same public checker source and does not store certificates or execute submitted code. `GET /api/research/verify` publishes the deployed checker version, supported claims, checker-bundle SHA-256, and Ed25519 public key. Hosted receipts sign the checked claim, input and certificate hashes, checker bundle hash, and scope. `npm run research:verify-receipt -- receipt.json` independently checks that signature against the checked-in public key. The private key is stored only in the Azure API setting. Public verification records belong in `research/certificates/` in a pull request, where CI reruns the repository-owned checker. The PR workflow runs positive examples and altered-certificate rejection examples for all profiles.
+Each of the ten verifier profiles has a runnable bounded-certificate checker in `verification/research/`. The `/verifiers.html` lab posts JSON to the same-origin `POST /api/research/verify` Azure Functions endpoint; the endpoint runs the same public checker source and does not store certificates or execute submitted code. `GET /api/research/verify` publishes the deployed checker version, backend routes, supported claims, checker-bundle SHA-256, and Ed25519 public key. Hosted receipts sign the checked claim, input and certificate hashes, checker bundle hash, backend ID, and scope. `npm run research:verify-receipt -- receipt.json` independently checks that signature against the checked-in public key. The private key is stored only in the Azure API setting. Public verification records belong in `research/certificates/` in a pull request, where CI reruns the repository-owned checker. The PR workflow runs positive examples and altered-certificate rejection examples for all profiles.
 
-The bounded checker scopes are deliberately narrow: finite network deficiency, finite-state drift inequalities, rational nonidentifiability witnesses, exhaustive Boolean attractors up to 12 nodes, finite rational eigenpairs, finite absorbing chains, rooted-tree triples (without reticulations), exact interval contraction boxes, polynomial sign-change root brackets, and stable supports with rational Lyapunov witnesses. None proves the broad open conjectures by itself. The Lean trust path separately builds the pinned formal library, runs Lean’s environment checker on `GodsHomework`, and audits that namespace for `sorry` and unapproved axioms. A proof module must be imported from `lean/GodsHomework.lean` to be included in that library and its CI checks. The exact-checker MCP remains limited to the nine finite BioModels footholds.
+The bounded checker scopes are deliberately narrow: finite network deficiency, finite-state drift inequalities, rational nonidentifiability witnesses, exhaustive Boolean attractors up to 12 nodes, finite rational eigenpairs, finite absorbing chains, rooted-tree triples (without reticulations), exact interval contraction boxes, polynomial sign-change root brackets, and stable supports with rational Lyapunov witnesses. None proves the broad open conjectures by itself. The exact-checker MCP remains limited to the nine finite BioModels footholds. Lean is a separate proof-term backend; it is enabled per target only after its statement module and hash have been reviewed and registered.

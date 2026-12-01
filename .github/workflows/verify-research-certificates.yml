@@ -12,6 +12,7 @@ on:
       - "scripts/check-research-verifiers.mjs"
       - "data/research-verifier-capabilities.json"
       - "data/research-verifier-examples.json"
+      - "data/research-verifier-backends.json"
       - "data/research-verifier-key.json"
       - ".github/workflows/verify-research-certificates.yml"
 
@@ -31,6 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           npm run research:check-verifiers
+          npm run research:build
           npm run research:api:build
           if [[ -d research/certificates ]]; then
             while IFS= read -r -d '' certificate; do

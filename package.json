@@ -21,7 +21,9 @@
     "mcp:stdio": "node scripts/mcp-server.mjs",
     "mcp:http": "node scripts/mcp-http-server.mjs",
     "research:check-verifiers": "node scripts/check-research-verifiers.mjs",
-    "research:verify": "node scripts/verify-research-certificate.mjs"
+    "research:verify": "node scripts/verify-research-certificate.mjs",
+    "lean:prepare": "node scripts/lean-verifier.mjs prepare",
+    "lean:targets:check": "node scripts/lean-verifier.mjs targets"
   },
   "devDependencies": {
     "vite": "^8.4.0"
