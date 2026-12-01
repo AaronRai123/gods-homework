@@ -23,12 +23,17 @@
 }
 .disease-hero .exact-copy-feedback { color: #315e47; font-size: 11px; }
 .disease-hero .supported-agents { margin-top: 14px; }
+.agent-activity { display: inline-block; margin: 9px 0 0; color: #4d6260; font: 600 22px/1.15 "Caveat", cursive; }
+.agent-activity.is-unavailable { color: #838a8c; }
+.disease-hero .exact-hero-actions .button.is-copied { border-color: #307452; background: #307452; color: #fff; animation: agent-copy-pop 220ms ease-out; }
+@keyframes agent-copy-pop { 0% { transform: scale(.96); } 65% { transform: scale(1.045); } 100% { transform: scale(1); } }
+.prompt-dialog-actions .button.is-copied { border-color: #307452; background: #307452; color: #fff; animation: agent-copy-pop 220ms ease-out; }
 
 .disease-catalog { padding: 8px 0 52px; scroll-margin-top: 84px; }
 .disease-catalog-heading { display: grid; gap: 17px; margin-bottom: 9px; }
 .disease-catalog-heading h2, .disease-source-note h2 { margin: 0; color: #282828; font-size: clamp(24px, 3.3vw, 35px); letter-spacing: -.06em; }
-#research-count { display: inline-flex; min-width: 33px; height: 28px; align-items: center; justify-content: center; margin-left: 4px; padding: 0 8px; border-radius: 9px; background: #ededed; color: #555; font-size: 13px; letter-spacing: 0; vertical-align: 4px; }
-.disease-filters { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(145px, 190px) minmax(120px, 150px) minmax(155px, 190px); gap: 9px; }
+#challenge-count { display: inline-flex; min-width: 33px; height: 28px; align-items: center; justify-content: center; margin-left: 4px; padding: 0 8px; border-radius: 9px; background: #ededed; color: #555; font-size: 13px; letter-spacing: 0; vertical-align: 4px; }
+.disease-filters { display: grid; grid-template-columns: minmax(220px, 1fr); gap: 9px; }
 .disease-filters input, .disease-filters select { min-width: 0; min-height: 46px; padding: 0 13px; border: 1px solid #dce0e1; border-radius: 11px; background: #fff; color: #333; font-size: 11px; }
 .disease-filters select { box-sizing: border-box; appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
 .disease-filters input::placeholder { color: #8a9093; }
@@ -62,17 +67,11 @@
 .disease-card-disclosures details { border-bottom: 1px solid #eceeee; }
 .disease-card-disclosures details:last-child { border-bottom: 0; }
 .disease-card-disclosures summary { padding: 12px 20px; color: #555d60; cursor: pointer; font-size: 10px; font-weight: 700; }
-.disease-rubric-list { display: grid; gap: 8px; margin: 0; padding: 0 20px 16px 38px; color: #657073; font-size: 10px; line-height: 1.6; }
 .research-question-card .disease-card-progress { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .disease-disclosure-body { display: grid; gap: 9px; padding: 0 20px 16px; }
 .disease-disclosure-body p { max-width: 1020px; margin: 0; color: #5f6769; font-size: 10px; line-height: 1.75; }
 .disease-citation-list { display: flex; flex-wrap: wrap; gap: 7px 12px; margin: 0; padding: 0; list-style: none; }
 .disease-citation-list a, .disease-primary-source { color: #344f59; font-size: 9px; text-decoration: underline; text-underline-offset: 2px; }
-.disease-rubric-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: disease-rubric; }
-.disease-rubric-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: 7px; color: #4e5659; font-size: 9px; line-height: 1.65; counter-increment: disease-rubric; }
-.disease-rubric-list li::before { content: counter(disease-rubric, decimal-leading-zero); color: #8a9193; font-size: 8px; }
-.disease-rubric-list small { color: #7b8386; font-size: 8px; white-space: nowrap; }
-.disease-rubric-limit { padding: 9px 11px; border-left: 2px solid #b9c4c6; background: #f1f3f3; }
 .disease-load-more { display: block; min-height: 45px; margin: 18px auto 0; border-radius: 11px; padding: 0 21px; background: #fff; font-size: 11px; }
 .disease-source-note { display: grid; gap: 10px; padding: 23px 0 37px; border-top: 1px solid #e3e6e6; scroll-margin-top: 90px; }
 .disease-source-note p { max-width: 940px; margin: 0; color: #697174; font-size: 10px; line-height: 1.8; }
@@ -88,9 +87,19 @@
 .disease-full-agent-brief summary { padding: 10px 12px; color: #4f585b; cursor: pointer; font-size: 10px; font-weight: 700; }
 .disease-full-agent-brief pre { max-height: 34vh; margin: 0 10px 10px; }
 .exact-footer { border-top: 1px solid #e3e6e6; }
-.exact-footer .footer-links { display: flex; align-items: center; gap: 12px; }
+.exact-footer .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; }
 .exact-footer .footer-links a { color: #667074; font-size: 9px; }
 .leaderboard-page { min-height: 55vh; padding: 46px 0 64px; }
+.legal-page { width: min(820px, 100%); min-height: 55vh; margin: 0 auto; padding: 46px 0 62px; }
+.legal-kicker { margin: 0 0 10px; color: #777f82; font-size: 9px; text-transform: uppercase; letter-spacing: .09em; }
+.legal-page h1 { margin: 0; color: #282828; font-size: clamp(32px, 4.4vw, 47px); letter-spacing: -.065em; }
+.legal-lead { margin: 14px 0 28px; color: #5f686b; font-size: 13px; line-height: 1.8; }
+.legal-page section { padding: 18px 0; border-top: 1px solid #e4e7e8; }
+.legal-page section h2 { margin: 0 0 8px; color: #303638; font-size: 15px; letter-spacing: -.025em; }
+.legal-page section p { margin: 0 0 9px; color: #687174; font-size: 11px; line-height: 1.85; }
+.legal-page section p:last-child { margin-bottom: 0; }
+.legal-page a { color: #344f59; text-decoration: underline; text-underline-offset: 2px; }
+.legal-related { margin: 24px 0 0; color: #687174; font-size: 11px; }
 .leaderboard-page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
 .leaderboard-page-heading h1 { margin: 0; color: #282828; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.06em; }
 .leaderboard-page-heading p { margin: 0 0 4px; color: #697174; font-size: 11px; }
@@ -116,8 +125,6 @@
   .disease-card-actions .button { flex: 1 1 auto; }
   .disease-card-disclosures summary { padding: 12px 15px; }
   .disease-disclosure-body { padding: 0 15px 14px; }
-  .disease-rubric-list li { grid-template-columns: 22px minmax(0, 1fr); }
-  .disease-rubric-list small { grid-column: 2; }
   .disease-source-note { padding-top: 18px; }
   .leaderboard-page { padding: 32px 0 45px; }
   .leaderboard-page-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
@@ -129,4 +136,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .agent-wave-letter { animation: none; }
+  .disease-hero .exact-hero-actions .button.is-copied, .prompt-dialog-actions .button.is-copied { animation: none; }
 }

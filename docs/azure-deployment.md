@@ -10,7 +10,7 @@
 | Azure hostname | [https://polite-water-0214a141e.6.azurestaticapps.net/](https://polite-water-0214a141e.6.azurestaticapps.net/) |
 | Deploy directory | `dist/` |
 
-`.github/workflows/deploy-static.yml` rebuilds the pinned exact catalog, the source-linked research-question feed, and the GitHub leaderboard before uploading `dist/` to Azure Static Web Apps. Pushes to `main` publish by default.
+`.github/workflows/deploy-static.yml` rebuilds the pinned graph and stoichiometric inputs, the exact-checker challenge feed, and the GitHub leaderboard before uploading `dist/` to Azure Static Web Apps. Pushes to `main` publish by default.
 
 ## Disease verifier MCP
 
@@ -22,7 +22,7 @@
 | Health check | `https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/healthz` |
 | Scale | Consumption, 0–1 replicas |
 
-The MCP serves the committed disease-research question catalog and the pinned exact-checker catalog. Its dynamic filters search disease area, difficulty, source status, and text. Rubric scoring aggregates caller-supplied criterion judgments; it does not independently validate truth or citations. Exact checkers return results only within their declared finite scope. Submitted code is never executed.
+The MCP serves only challenges backed by deterministic checkers over pinned finite inputs. The current collection includes exact rational stoichiometric nullspace and chemical-network deficiency checkers, plus graph path and cut checkers. Submitted code is never executed. Each result is limited to the scope returned with that challenge.
 
 Build the service image and update the existing Container App:
 
@@ -35,6 +35,4 @@ The app uses a managed identity with `AcrPull` on the existing Azure Container R
 
 ## Data build
 
-`npm run research:build` creates `dist/data/research-questions.json` from the gold-answer-free `data/disease-research-questions.json` snapshot. `npm run research:import` regenerates that snapshot from the pinned upstream JSONL files when available locally under `data/external/`.
-
-`npm run disease:build` creates `dist/data/disease-challenges.json` for exact finite-model challenges. The model and projection hashes are checked before publication.
+`python3 scripts/build-nsclc-projection.py` rebuilds the pinned EGF-to-output graph projection. `python3 scripts/build-biomodel-stoichiometry.py` parses the pinned SBML into an exact stoichiometric input. `npm run disease:build` validates the model, input hashes, checker registrations, and curated tasks before creating `dist/data/disease-challenges.json`.

@@ -2,13 +2,13 @@
   "schemaVersion": 2,
   "name": "Generated machine-checkable disease challenges",
   "difficultyScale": 10,
-  "difficultyPolicy": "Estimated structural difficulty on a 1–10 scale: shortest-path distance contributes up to 6 points, endpoint branching contributes up to 2, and minimum-cut tasks receive 2 additional points. This is a transparent graph-based estimate, not a measured human solve time.",
+  "difficultyPolicy": "1\u201310 curator estimate based on the number of model variables, exact linear-algebra work, and certificate size; it is not a measured solve time. Structural graph tasks use shortest-path length and endpoint branching.",
   "generators": [
     {
       "idPrefix": "biomd-453",
-      "domain": "Non-small-cell lung cancer · EGFR/ERK pathway model",
+      "domain": "Non-small-cell lung cancer \u00b7 EGFR/ERK pathway model",
       "source": {
-        "label": "BioModels · Bianconi et al. 2012",
+        "label": "BioModels \u00b7 Bianconi et al. 2012",
         "url": "https://www.ebi.ac.uk/biomodels/BIOMD0000000453",
         "primaryPaper": {
           "id": "PMID:23133538",
@@ -22,7 +22,62 @@
         "modelFile": "data/models/BIOMD0000000453.xml",
         "modelSha256": "8dc4d3483ac59249439114241d8811221b4180336f0b3611dc5a85368ee407f2",
         "projectionFile": "data/models/BIOMD0000000453-EGF-pERK-projection.json",
-        "projectionSha256": "5f72e8d7f53afcb0ebe0129ec47201269c2258950f8d91203f33dbd84efbd7df"
+        "projectionSha256": "5f72e8d7f53afcb0ebe0129ec47201269c2258950f8d91203f33dbd84efbd7df",
+        "tasks": [
+          {
+            "id": "nsclc-egf-perk-shortest-path",
+            "kind": "shortest-path",
+            "source": "EGF",
+            "target": "pERK"
+          },
+          {
+            "id": "nsclc-egf-perk-minimum-cut",
+            "kind": "minimum-node-cut",
+            "source": "EGF",
+            "target": "pERK"
+          },
+          {
+            "id": "nsclc-egf-akt-shortest-path",
+            "kind": "shortest-path",
+            "source": "EGF",
+            "target": "pAkt"
+          },
+          {
+            "id": "nsclc-egf-akt-minimum-cut",
+            "kind": "minimum-node-cut",
+            "source": "EGF",
+            "target": "pAkt"
+          },
+          {
+            "id": "nsclc-egf-stat3-shortest-path",
+            "kind": "shortest-path",
+            "source": "EGF",
+            "target": "pSTAT3c"
+          },
+          {
+            "id": "nsclc-egf-stat3-minimum-cut",
+            "kind": "minimum-node-cut",
+            "source": "EGF",
+            "target": "pSTAT3c"
+          },
+          {
+            "id": "nsclc-full-conservation-law-basis",
+            "kind": "conservation-law-basis",
+            "difficulty": 9
+          },
+          {
+            "id": "nsclc-full-reaction-dependency-basis",
+            "kind": "reaction-dependency-basis",
+            "difficulty": 9
+          },
+          {
+            "id": "nsclc-chemical-network-deficiency",
+            "kind": "network-deficiency",
+            "difficulty": 7
+          }
+        ],
+        "stoichiometryFile": "data/models/BIOMD0000000453-stoichiometry.json",
+        "stoichiometrySha256": "7a4421a17ce53ab30541ccb9c4c43566e860859e94de8a14b9ed5bd6d01cede7"
       },
       "families": [
         {
@@ -30,7 +85,7 @@
           "idPart": "path",
           "checker": "shortest-directed-path-v1",
           "checkerVersion": "1.0.0",
-          "title": "Shortest path: {source} → {target}",
+          "title": "Shortest path: {source} \u2192 {target}",
           "statement": "In the pinned {modelId} species-reaction graph projection, provide a shortest directed path from {source} to {target}.",
           "verificationScope": "Acceptance proves that the submitted species sequence is a valid directed path with the minimum number of edges between the specified endpoints in the exact pinned graph projection. The projection connects each reaction reactant to each product and ignores modifiers, kinetic laws, events, and stoichiometric coefficients. This proves a property of the encoded graph only, not a biological mechanism or clinical effect.",
           "answerFormat": "JSON object {\"path\":[\"species label\", ...]}"
@@ -40,10 +95,37 @@
           "idPart": "cut",
           "checker": "minimum-node-cut-v1",
           "checkerVersion": "1.0.0",
-          "title": "Minimum species cut: {source} → {target}",
+          "title": "Minimum species cut: {source} \u2192 {target}",
           "statement": "In the pinned {modelId} species-reaction graph projection, find a minimum-cardinality set of intermediate species whose removal disconnects {source} from {target}.",
           "verificationScope": "Acceptance proves that the submitted species set has minimum cardinality among all internal vertex cuts in the exact pinned directed graph projection. The projection connects each reaction reactant to each product and ignores modifiers, kinetic laws, events, and stoichiometric coefficients. This proves a property of the encoded graph only; it does not establish that removing those species is a feasible biological intervention or that the model fully represents disease biology.",
           "answerFormat": "JSON object {\"cut\":[\"species label\", ...]}"
+        },
+        {
+          "kind": "conservation-law-basis",
+          "checker": "conservation-law-basis-v1",
+          "checkerVersion": "1.0.0",
+          "title": "Find every conserved quantity in the NSCLC model",
+          "statement": "Compute a complete basis for the left nullspace of the exact stoichiometric matrix of {modelId}. Each basis vector gives one linear combination of species amounts that is conserved by every listed reaction.",
+          "verificationScope": "Acceptance proves that the submitted rational vectors form a complete basis of the left nullspace of the stoichiometric matrix parsed from the exact pinned SBML. The checker verifies each vector by exact rational arithmetic and verifies completeness by exact rank. The matrix includes all SBML reactants and products, treats listed stoichiometries exactly, and excludes modifiers and kinetic laws. This is a structural property of the model, not a claim that the model is biologically complete or clinically predictive.",
+          "answerFormat": "JSON object {\"basis\":[{\"<species SBML id>\":\"rational coefficient\", ...}, ...]}; omit zero coefficients; every coefficient is a rational string."
+        },
+        {
+          "kind": "reaction-dependency-basis",
+          "checker": "reaction-dependency-basis-v1",
+          "checkerVersion": "1.0.0",
+          "title": "Find every steady-state reaction dependency",
+          "statement": "Compute a complete rational basis for the right nullspace of the exact stoichiometric matrix of {modelId}; each vector is a signed reaction combination with zero net stoichiometric change.",
+          "verificationScope": "Acceptance proves that the submitted rational vectors form a complete basis of the right nullspace of the stoichiometric matrix parsed from the exact pinned SBML. The checker verifies each vector by exact rational arithmetic and verifies completeness by exact rank. Signed dependencies are algebraic stoichiometric relations; they do not by themselves assert kinetic feasibility or nonnegative flux through irreversible reactions.",
+          "answerFormat": "JSON object {\"basis\":[{\"<reaction SBML id>\":\"rational coefficient\", ...}, ...]}; omit zero coefficients; every coefficient is a rational string."
+        },
+        {
+          "kind": "network-deficiency",
+          "checker": "chemical-network-deficiency-v1",
+          "checkerVersion": "1.0.0",
+          "title": "Compute the chemical reaction network deficiency",
+          "statement": "Compute the complex count, linkage-class count, stoichiometric rank, and deficiency of the reaction network in {modelId}.",
+          "verificationScope": "Acceptance proves the submitted four integer counts match independently recomputed values from the pinned SBML reaction sides. Complexes are exact multisets of species with stoichiometric coefficients; linkage classes use the undirected graph connecting each reaction's source and product complexes; stoichiometric rank is computed by exact rational elimination; deficiency is n \u2212 l \u2212 s.",
+          "answerFormat": "JSON object {\"complexCount\": integer, \"linkageClassCount\": integer, \"stoichiometricRank\": integer, \"deficiency\": integer}."
         }
       ]
     }

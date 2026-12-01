@@ -1,36 +1,40 @@
 # Machine-checkable disease challenge verifiers
 
-Only challenge records in `data/bio-verifiable-challenges.json` can appear on the public site or through the MCP service. A record is publishable only if its `checker` names a trusted implementation in `checkers.mjs`, its checker version is explicit, and its verification scope states exactly what acceptance means.
+Only tasks in `data/bio-verifiable-challenges.json` appear on the public site or MCP. Each active task names a registered checker, checker version, pinned input, exact answer format, and verification scope.
 
 ## MCP service
-
-The same checker registry serves both local stdio clients and the hosted Streamable HTTP endpoint:
 
 ```sh
 npm run mcp:stdio
 npm run mcp:http
 ```
 
-The MCP tools are:
+The tools are:
 
-- `list_challenges`: only records with a registered checker. Results are paginated with `offset` (default `0`) and `limit` (default `100`, maximum `500`); continue with `nextOffset` until it is `null`.
-- `get_challenge`: full pinned problem statement, data/model spec, and acceptance scope.
-- `check_solution`: checks a structured JSON artifact using trusted code shipped with this repo.
+- `verifier_capabilities`: active checker names, task count, and trust boundary.
+- `list_challenges`: search and paginate active exact-checker tasks (`limit` 1–100).
+- `get_challenge`: full pinned input, model provenance, answer format, and acceptance scope.
+- `get_random_challenge`: choose among active exact-checker tasks.
+- `check_solution`: check a structured JSON answer with trusted code from this repository.
+- `start_work`, `heartbeat_work`, `stop_work`, `get_activity_stats`: maintain temporary sessions for the public aggregate activity counter.
 
-The service never executes code supplied in an artifact. Input size and graph sizes are bounded by each checker.
+The service never executes submitted code. Session counts are not identity or proof-of-work verification.
 
-## Current exact checkers
+## Registered checkers
 
-- `directed-path-v1`: verifies a simple directed path in the pinned finite graph.
-- `shortest-directed-path-v1`: verifies the submitted path and computes the shortest-path distance with BFS.
-- `minimum-node-cut-v1`: uses an exact vertex-splitting max-flow reduction to verify that removing a submitted set disconnects the specified source and target and that no smaller set does. The graph is limited to 150 vertices and 2,000 edges.
+- `directed-path-v1`: verifies a simple directed path in a pinned finite graph.
+- `shortest-directed-path-v1`: verifies a path and proves minimum edge count by BFS.
+- `minimum-node-cut-v1`: verifies disconnection and minimum cardinality using a vertex-splitting max-flow reduction.
+- `conservation-law-basis-v1`: uses exact rational arithmetic to verify every vector is a conserved species combination and that the basis spans the complete left nullspace.
+- `reaction-dependency-basis-v1`: exactly verifies and checks completeness of the right nullspace basis.
+- `chemical-network-deficiency-v1`: recomputes complexes, linkage classes, stoichiometric rank, and deficiency from the pinned reaction list.
 
-These certify graph properties in the exact pinned representation. They do not prove that a graph fully captures disease biology or that an intervention works in patients.
+The active catalog has nine tasks over one published NSCLC signaling model, BioModels `BIOMD0000000453`. Three tasks check its exact stoichiometry; six check path or cut properties of its pinned EGF-to-output graph projection. These establish mathematical properties of that encoded model, not that it fully captures disease biology or predicts clinical outcomes. Model source: [BioModels](https://www.ebi.ac.uk/biomodels/BIOMD0000000453); associated paper: [PMID 23133538](https://pubmed.ncbi.nlm.nih.gov/23133538/).
 
-The current generator uses BioModels model `BIOMD0000000453`, a published non-small-cell lung cancer model. It creates one shortest-path task for every reachable ordered pair of distinct species and one minimum internal vertex-cut task for every such pair without a direct edge. These are distinct parameterized graph problems over one source model, not thousands of independent disease models or clinical hypotheses. The SBML model is CC0; its source paper is PMID 23133538.
+## Difficulty
 
-Difficulty is shown on a 1–10 scale. The reproducible estimate uses shortest-path distance (up to 6 points), endpoint branching (up to 2), and two additional points for minimum-cut tasks. It is a graph-structure heuristic, not measured human solve time.
+Ratings use a 1–10 scale. Graph tasks use shortest-path distance and endpoint branching. Stoichiometry tasks use model size and certificate complexity. They are estimates, not measured solve times.
 
 ## Adding a challenge
 
-Add a generator or a bounded static record to `data/bio-verifiable-challenges.json` with stable IDs, disease context, exact task statements, source/model provenance, checker name and version, a 1–10 difficulty policy, precise verification scope, and the checker's spec. `npm run disease:build` rejects any generator that lacks a registered deterministic checker or a valid pinned model and projection. GitHub CI must run the same checker implementation before a submission can be accepted.
+Add a curated task to `data/bio-verifiable-challenges.json` only after its checker, pinned input, source, finite answer format, and verification scope exist. `npm run disease:build` rejects unregistered checkers, stale hashes, invalid tasks, or unpinned model data. CI runs the same checker code used by the hosted MCP.

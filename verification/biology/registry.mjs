@@ -31,6 +31,23 @@ function readPinnedProjection(spec) {
   };
 }
 
+function readPinnedStoichiometry(spec) {
+  if (!spec.stoichiometryFile || !/^[a-f0-9]{64}$/.test(spec.stoichiometrySha256 || "")) {
+    throw new Error(`Missing pinned stoichiometry file for ${spec.modelId}.`);
+  }
+  const stoichiometryPath = path.resolve(projectRoot, spec.stoichiometryFile);
+  if (!stoichiometryPath.startsWith(`${projectRoot}${path.sep}`)) throw new Error("Invalid pinned stoichiometry path.");
+  const bytes = fs.readFileSync(stoichiometryPath);
+  const sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+  if (sha256 !== spec.stoichiometrySha256) throw new Error(`Stoichiometry file hash mismatch for ${spec.modelId}.`);
+  const stoichiometry = JSON.parse(bytes.toString("utf8"));
+  if (stoichiometry.modelId !== spec.modelId || stoichiometry.modelSha256 !== spec.modelSha256
+    || !Array.isArray(stoichiometry.species) || !Array.isArray(stoichiometry.reactions)) {
+    throw new Error(`Stoichiometry provenance mismatch for ${spec.modelId}.`);
+  }
+  return { stoichiometry, stoichiometrySha256: sha256 };
+}
+
 function shortestDistances(graph, source) {
   const adjacency = new Map(graph.nodes.map((node) => [node, []]));
   for (const [from, to] of graph.edges) adjacency.get(from).push(to);
@@ -74,6 +91,7 @@ export function loadChallenges() {
       throw new Error(`Invalid challenge generator: ${generator.idPrefix || "(missing)"}`);
     }
     const { projection, graph, projectionSha256 } = readPinnedProjection(generator.spec);
+    const { stoichiometry, stoichiometrySha256 } = readPinnedStoichiometry(generator.spec);
     if (graph.nodes.length < 2 || graph.nodes.length > 150 || graph.edges.length > 2_000) {
       throw new Error(`Graph size is outside checker limits for ${generator.spec.modelId}.`);
     }
@@ -99,79 +117,94 @@ export function loadChallenges() {
       projectionSha256
     };
     const families = new Map();
+    const graphKinds = new Set(["shortest-path", "minimum-node-cut"]);
+    const stoichiometryKinds = new Set(["conservation-law-basis", "reaction-dependency-basis", "network-deficiency"]);
     for (const family of generator.families) {
       if (!biologyCheckers.has(family.checker) || !family.checkerVersion || !family.kind) {
         throw new Error(`Generator ${generator.idPrefix} uses an unregistered checker family.`);
       }
-      if (!["shortest-path", "minimum-node-cut"].includes(family.kind)) {
+      if (!graphKinds.has(family.kind) && !stoichiometryKinds.has(family.kind)) {
         throw new Error(`Generator ${generator.idPrefix} has an unsupported task kind: ${family.kind}`);
       }
       families.set(family.kind, family);
     }
 
-    const bySource = graph.nodes.map((node) => shortestDistances(graph, node));
+    const tasks = generator.spec.tasks;
+    if (!Array.isArray(tasks) || tasks.length === 0 || tasks.length > 100) {
+      throw new Error(`Generator ${generator.idPrefix} must define a finite, curated task list.`);
+    }
+    const graphTasks = tasks.filter((task) => graphKinds.has(task.kind));
+    const sources = [...new Set(graphTasks.map((task) => task.source))];
+    const bySource = new Map(sources.map((source) => [source, shortestDistances(graph, source)]));
     let maxDistance = 1;
     let maxEndpointBranching = 0;
-    for (let sourceIndex = 0; sourceIndex < graph.nodes.length; sourceIndex += 1) {
-      const source = graph.nodes[sourceIndex];
-      for (const [target, distance] of bySource[sourceIndex].distances) {
-        if (target === source) continue;
-        maxDistance = Math.max(maxDistance, distance);
-        maxEndpointBranching = Math.max(maxEndpointBranching, outDegree.get(source) + inDegree.get(target));
+    for (const task of graphTasks) {
+      if (!nodeIndex.has(task.source) || !nodeIndex.has(task.target) || task.source === task.target) {
+        throw new Error(`Task ${task.id || "(missing id)"} has invalid graph endpoints.`);
       }
+      const distance = bySource.get(task.source).distances.get(task.target);
+      if (!Number.isInteger(distance)) throw new Error(`Task ${task.id || "(missing id)"} has no directed path in the pinned projection.`);
+      maxDistance = Math.max(maxDistance, distance);
+      maxEndpointBranching = Math.max(maxEndpointBranching, outDegree.get(task.source) + inDegree.get(task.target));
     }
 
-    for (let sourceIndex = 0; sourceIndex < graph.nodes.length; sourceIndex += 1) {
-      const source = graph.nodes[sourceIndex];
-      const { distances } = bySource[sourceIndex];
-      for (const [target, distance] of distances) {
-        if (target === source) continue;
-        const targetIndex = nodeIndex.get(target);
-        const endpointBranching = outDegree.get(source) + inDegree.get(target);
-        const common = {
+    for (const task of tasks) {
+      if (!/^[a-z0-9][a-z0-9-]{2,70}$/.test(task.id || "") || ids.has(task.id)) {
+        throw new Error(`Generator ${generator.idPrefix} has a missing, invalid, or duplicate task ID.`);
+      }
+      const { kind, source, target } = task;
+      const family = families.get(kind);
+      if (!family) throw new Error(`Task ${task.id} has no registered checker family.`);
+      const isGraphTask = graphKinds.has(kind);
+      if (isGraphTask && (!nodeIndex.has(source) || !nodeIndex.has(target) || source === target)) {
+        throw new Error(`Task ${task.id} has invalid graph endpoints.`);
+      }
+      if (kind === "minimum-node-cut" && edgeSet.has(`${source}\0${target}`)) {
+        throw new Error(`Task ${task.id} has a direct edge and no internal-node-cut challenge.`);
+      }
+      const distance = isGraphTask ? bySource.get(source).distances.get(target) : null;
+      const endpointBranching = isGraphTask ? outDegree.get(source) + inDegree.get(target) : null;
+      const title = family.title.replaceAll("{source}", source || "").replaceAll("{target}", target || "");
+      const statement = family.statement.replaceAll("{modelId}", projection.modelId)
+        .replaceAll("{source}", source || "").replaceAll("{target}", target || "");
+      const verificationScope = family.verificationScope.replaceAll("{modelId}", projection.modelId);
+      const difficulty = isGraphTask
+        ? difficultyScore({ distance, maxDistance, endpointBranching, maxEndpointBranching, kind })
+        : task.difficulty;
+      if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 10) {
+        throw new Error(`Task ${task.id} must have a difficulty from 1 to 10.`);
+      }
+      challenges.push({
+        id: task.id,
+        title,
+        statement,
+        domain: generator.domain,
+        kind,
+        source: sourceData,
+        checker: family.checker,
+        checkerVersion: family.checkerVersion,
+        verifierDigest,
+        difficulty,
+        difficultyScale: document.difficultyScale,
+        difficultyBasis: document.difficultyPolicy,
+        ...(isGraphTask ? { shortestPathLength: distance, endpointBranching } : {}),
+        verificationScope,
+        answerFormat: family.answerFormat,
+        limits: { maxNodes: 150, maxEdges: 2_000 },
+        spec: {
           source,
           target,
           graph,
           modelId: projection.modelId,
           modelSha256: projection.modelSha256,
           projection: projection.projection,
-          projectionSha256
-        };
-        for (const kind of ["shortest-path", "minimum-node-cut"]) {
-          const family = families.get(kind);
-          if (!family) continue;
-          if (kind === "minimum-node-cut" && edgeSet.has(`${source}\0${target}`)) continue;
-          const id = `${generator.idPrefix}-${family.idPart}-${sourceIndex}-${targetIndex}`;
-          if (ids.has(id)) throw new Error(`Duplicate generated challenge id: ${id}`);
-          const title = family.title.replaceAll("{source}", source).replaceAll("{target}", target);
-          const statement = family.statement.replaceAll("{modelId}", projection.modelId)
-            .replaceAll("{source}", source).replaceAll("{target}", target);
-          const verificationScope = family.verificationScope.replaceAll("{modelId}", projection.modelId);
-          const difficulty = difficultyScore({ distance, maxDistance, endpointBranching, maxEndpointBranching, kind });
-          const record = {
-            id,
-            title,
-            statement,
-            domain: generator.domain,
-            kind,
-            source: sourceData,
-            checker: family.checker,
-            checkerVersion: family.checkerVersion,
-            verifierDigest,
-            difficulty,
-            difficultyScale: document.difficultyScale,
-            difficultyBasis: document.difficultyPolicy,
-            shortestPathLength: distance,
-            endpointBranching,
-            verificationScope,
-            answerFormat: family.answerFormat,
-            limits: { maxNodes: 150, maxEdges: 2_000 },
-            spec: { ...common, ...commonModelSpec }
-          };
-          ids.add(id);
-          challenges.push(record);
+          projectionSha256,
+          stoichiometry,
+          stoichiometrySha256,
+          ...commonModelSpec
         }
-      }
+      });
+      ids.add(task.id);
     }
   }
 

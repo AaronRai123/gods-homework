@@ -13,6 +13,7 @@ const promptCopy = document.querySelector("#prompt-dialog-copy");
 const promptAgentLine = document.querySelector("#prompt-dialog-agent-line");
 const promptFeedback = document.querySelector("#prompt-dialog-feedback");
 const copyPromptButton = document.querySelector("#copy-prompt-dialog");
+const agentActivity = document.querySelector("#agent-activity");
 const pageSize = 24;
 let records = [];
 let filteredRecords = [];
@@ -20,6 +21,7 @@ let activeRecord = null;
 let visibleCount = pageSize;
 let mcpEndpoint = "";
 let feed = null;
+const copyResetTimers = new WeakMap();
 
 function node(parent, tag, className, text) {
   const element = document.createElement(tag);
@@ -43,9 +45,11 @@ animateHeroAgentLetters(agentEntryButton);
 
 function challengeDetails(record) {
   const checker = feed.checkers[record.kind];
-  const title = checker.titleTemplate.replaceAll("{source}", record.sourceNode).replaceAll("{target}", record.targetNode);
+  const sourceNode = record.sourceNode || "";
+  const targetNode = record.targetNode || "";
+  const title = checker.titleTemplate.replaceAll("{source}", sourceNode).replaceAll("{target}", targetNode);
   const question = checker.statementTemplate.replaceAll("{modelId}", feed.model.id)
-    .replaceAll("{source}", record.sourceNode).replaceAll("{target}", record.targetNode);
+    .replaceAll("{source}", sourceNode).replaceAll("{target}", targetNode);
   return {
     ...record,
     title,
@@ -62,20 +66,23 @@ function challengeDetails(record) {
       target: record.targetNode,
       modelId: feed.model.id,
       modelSha256: feed.model.modelSha256,
-      projectionSha256: feed.model.projectionSha256
+      projectionSha256: feed.model.projectionSha256,
+      projection: feed.model.projectionRule,
+      stoichiometrySha256: feed.model.stoichiometrySha256
     }
   };
 }
 
 function agentInstruction(record) {
   const joinUrl = new URL("/join.txt", window.location.origin).href;
-  return `Read ${joinUrl}${mcpEndpoint ? `, connect to ${mcpEndpoint}` : ""}, and get challenge ${record.id}.`;
+  return `Read ${joinUrl}${mcpEndpoint ? `, connect to ${mcpEndpoint}` : ""}, get challenge ${record.id}, start_work, solve it, submit your structured answer with check_solution, and stop_work when done.`;
 }
 
-async function copyText(text, feedback) {
+async function copyText(text, feedback, button) {
+  let copied = false;
   try {
     await navigator.clipboard.writeText(text);
-    feedback.textContent = "Copied. Paste it into your agent.";
+    copied = true;
   } catch {
     const temporary = document.createElement("textarea");
     temporary.value = text;
@@ -84,10 +91,32 @@ async function copyText(text, feedback) {
     temporary.style.opacity = "0";
     document.body.append(temporary);
     temporary.select();
-    const copied = document.execCommand("copy");
+    copied = document.execCommand("copy");
     temporary.remove();
-    feedback.textContent = copied ? "Copied. Paste it into your agent." : "Copy the prompt from the open window.";
   }
+  feedback.textContent = copied ? "Copied. Paste it into your agent." : "Copy the prompt from the open window.";
+  if (!copied || !button) return;
+  if (copyResetTimers.has(button)) clearTimeout(copyResetTimers.get(button));
+  const label = button.querySelector(".agent-wave-label") || button.querySelector("span");
+  const arrow = button.querySelector(".agent-arrow");
+  const originalLabel = label?.dataset.originalLabel || label?.textContent || "Copied!";
+  const originalArrow = arrow?.dataset.originalArrow || arrow?.textContent || "";
+  const originalAriaLabel = button.dataset.originalAriaLabel || button.getAttribute("aria-label") || "";
+  if (label) label.dataset.originalLabel = originalLabel;
+  if (arrow) arrow.dataset.originalArrow = originalArrow;
+  if (originalAriaLabel) button.dataset.originalAriaLabel = originalAriaLabel;
+  if (label) label.textContent = "Copied!";
+  if (arrow) arrow.textContent = "✓";
+  button.classList.add("is-copied");
+  button.setAttribute("aria-label", "Copied agent instructions");
+  copyResetTimers.set(button, setTimeout(() => {
+    if (label) label.textContent = originalLabel;
+    if (arrow) arrow.textContent = originalArrow;
+    button.classList.remove("is-copied");
+    if (originalAriaLabel) button.setAttribute("aria-label", originalAriaLabel);
+    else button.removeAttribute("aria-label");
+    if (button === agentEntryButton) animateHeroAgentLetters(button);
+  }, 1700));
 }
 
 function renderCard(record) {
@@ -120,7 +149,9 @@ function renderCard(record) {
   const details = node(disclosures, "details");
   node(details, "summary", "", "Verification scope");
   node(details, "p", "disease-disclosure-body", challenge.verificationScope);
-  node(details, "p", "disease-disclosure-body", `Shortest path length in this graph: ${record.shortestPathLength} edge${record.shortestPathLength === 1 ? "" : "s"}.`);
+  if (Number.isInteger(record.shortestPathLength)) {
+    node(details, "p", "disease-disclosure-body", `Shortest path length in this graph: ${record.shortestPathLength} edge${record.shortestPathLength === 1 ? "" : "s"}.`);
+  }
   node(details, "p", "disease-disclosure-body", `Submit: ${challenge.answerFormat}`);
   return card;
 }
@@ -154,7 +185,9 @@ function openPrompt(record = activeRecord) {
   node(promptDetails, "p", "", `Challenge ID: ${record.id} · difficulty ${record.difficulty}/${feed.difficultyScale}`);
   node(promptDetails, "p", "", `Checker ${challenge.checker} v${challenge.checkerVersion}`);
   node(promptDetails, "p", "", challenge.verificationScope);
-  node(promptDetails, "p", "", `Difficulty is estimated from shortest-path distance and endpoint branching; this is a structural rating, not measured solve time.`);
+  node(promptDetails, "p", "", Number.isInteger(record.shortestPathLength)
+    ? "Difficulty is estimated from graph path length and endpoint branching; it is not measured solve time."
+    : "Difficulty is a curator estimate based on the size of the exact computation and answer certificate; it is not measured solve time.");
   const source = node(promptDetails, "p", "");
   const anchor = node(source, "a", "", challenge.source.label || challenge.source.id || "Source model");
   anchor.href = challenge.source.url;
@@ -170,7 +203,7 @@ function openPrompt(record = activeRecord) {
     specification_reference: challenge.spec,
     answer_format: challenge.answerFormat,
     verification_scope: challenge.verificationScope,
-    instructions: `${mcpEndpoint ? `Connect to ${mcpEndpoint}; ` : ""}use get_challenge for the complete pinned graph, then check_solution.`
+    instructions: `${mcpEndpoint ? `Connect to ${mcpEndpoint}; ` : ""}use get_challenge for the full pinned input, start_work, compute the answer, call check_solution, then stop_work.`
   }, null, 2);
   promptFeedback.textContent = "";
   if (typeof promptDialog.showModal === "function") promptDialog.showModal();
@@ -179,10 +212,10 @@ function openPrompt(record = activeRecord) {
 
 agentEntryButton.addEventListener("click", () => {
   const instructionUrl = new URL("/join.txt", window.location.origin).href;
-  copyText(`Read ${instructionUrl}${mcpEndpoint ? ` and connect to ${mcpEndpoint}` : ""}.`, heroFeedback);
+  copyText(`Read ${instructionUrl}${mcpEndpoint ? ` and connect to ${mcpEndpoint}` : ""}. Then call verifier_capabilities, list_challenges, get_challenge, start_work, check_solution, and stop_work.`, heroFeedback, agentEntryButton);
 });
 copyPromptButton.addEventListener("click", () => {
-  if (activeRecord) copyText(agentInstruction(activeRecord), promptFeedback);
+  if (activeRecord) copyText(agentInstruction(activeRecord), promptFeedback, copyPromptButton);
 });
 document.querySelector("#close-prompt-dialog").addEventListener("click", () => promptDialog.close());
 document.querySelector("#dismiss-prompt-dialog").addEventListener("click", () => promptDialog.close());
@@ -197,17 +230,44 @@ async function start() {
     feed = await response.json();
     records = feed.records.map((record) => ({
       ...record,
-      searchText: `${record.sourceNode} ${record.targetNode} ${feed.domain} ${feed.source.id} ${feed.source.label} ${feed.model.id} ${record.kind}`.toLocaleLowerCase()
+      searchText: `${record.sourceNode || ""} ${record.targetNode || ""} ${feed.domain} ${feed.source.id} ${feed.source.label} ${feed.model.id} ${record.kind} ${record.id}`.toLocaleLowerCase()
     }));
     filteredRecords = records;
     mcpEndpoint = feed.mcpEndpoint || "";
-    sourceCount.textContent = `${records.length} machine-checkable challenges`;
+    sourceCount.textContent = `${records.length} active machine-checkable challenges. `;
     activeRecord = records.find((record) => record.id === new URLSearchParams(location.search).get("id")) || records[0] || null;
     render();
+    agentActivity.title = "Counts explicit MCP work sessions with recent heartbeats; agent identity and actual work are not independently verified.";
+    refreshAgentActivity();
     if (activeRecord && new URLSearchParams(location.search).has("id")) openPrompt(activeRecord);
   } catch (error) {
     list.replaceChildren();
     node(list, "p", "exact-loading exact-error", `Could not load the challenge catalog. ${error.message}`);
   }
 }
+
+async function refreshAgentActivity() {
+  if (!mcpEndpoint || document.visibilityState === "hidden") return;
+  try {
+    const activityUrl = new URL("/activity", mcpEndpoint);
+    const response = await fetch(activityUrl, { cache: "no-store", signal: AbortSignal.timeout(6000) });
+    if (!response.ok) throw new Error(`Activity request returned HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Number.isSafeInteger(data.agentsWorking) || !Number.isSafeInteger(data.problemsWithAgents)) {
+      throw new Error("Activity response has invalid counts.");
+    }
+    const agents = data.agentsWorking;
+    const problems = data.problemsWithAgents;
+    agentActivity.textContent = `${agents} agent${agents === 1 ? "" : "s"} currently working on ${problems} problem${problems === 1 ? "" : "s"}`;
+    agentActivity.classList.remove("is-unavailable");
+  } catch {
+    agentActivity.textContent = "Live agent activity unavailable";
+    agentActivity.classList.add("is-unavailable");
+  }
+}
+
+setInterval(refreshAgentActivity, 60_000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshAgentActivity();
+});
 start();

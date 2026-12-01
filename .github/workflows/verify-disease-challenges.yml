@@ -4,11 +4,10 @@ on:
   pull_request:
     paths:
       - "data/bio-verifiable-challenges.json"
-      - "data/disease-research-questions.json"
       - "data/models/**"
       - "scripts/build-nsclc-projection.py"
+      - "scripts/build-biomodel-stoichiometry.py"
       - "scripts/build-disease-challenges.mjs"
-      - "scripts/build-research-questions.mjs"
       - "scripts/check-challenge-submissions.mjs"
       - "submissions/**"
       - "verification/biology/**"
@@ -36,6 +35,8 @@ jobs:
         run: |
           python3 scripts/build-nsclc-projection.py
           git diff --exit-code -- data/models/BIOMD0000000453-EGF-pERK-projection.json
+          python3 scripts/build-biomodel-stoichiometry.py
+          git diff --exit-code -- data/models/BIOMD0000000453-stoichiometry.json
       - name: Validate exact-checker registry and public catalog
         run: npm run disease:build
       - name: Check submitted answer artifacts

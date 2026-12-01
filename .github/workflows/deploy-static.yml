@@ -1,4 +1,4 @@
-name: Deploy disease research catalog
+name: Deploy verified disease challenges
 
 on:
   push:
@@ -36,10 +36,13 @@ jobs:
           python3 scripts/build-nsclc-projection.py
           git diff --exit-code -- data/models/BIOMD0000000453-EGF-pERK-projection.json
 
-      - name: Build source-linked disease research catalog
+      - name: Rebuild pinned model inputs and exact-checker challenge feed
         env:
           MSSS_BIOLOGY_MCP_URL: https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp
-        run: npm run research:build
+        run: |
+          python3 scripts/build-biomodel-stoichiometry.py
+          git diff --exit-code -- data/models/BIOMD0000000453-stoichiometry.json
+          npm run disease:build
 
       - name: Build GitHub-verified leaderboard
         env:

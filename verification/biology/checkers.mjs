@@ -1,3 +1,5 @@
+import { add, multiply, parseRational, rank, rational, isZero, ZERO } from "./exact-linear-algebra.mjs";
+
 function hasPath(graph, source, target, removed = new Set()) {
   if (removed.has(source) || removed.has(target)) return false;
   const adjacency = new Map(graph.nodes.map((node) => [node, []]));
@@ -151,8 +153,166 @@ export async function checkMinimumNodeCut({ challenge, artifact }) {
   };
 }
 
+function stoichiometricMatrix(stoichiometry) {
+  if (!stoichiometry || !Array.isArray(stoichiometry.species) || !Array.isArray(stoichiometry.reactions)
+    || stoichiometry.species.length < 2 || stoichiometry.species.length > 500
+    || stoichiometry.reactions.length < 1 || stoichiometry.reactions.length > 1_000) {
+    throw new Error("The pinned stoichiometric matrix is invalid or exceeds verifier limits.");
+  }
+  const species = stoichiometry.species;
+  const reactions = stoichiometry.reactions;
+  const speciesIds = new Set(species.map((item) => item.id));
+  const reactionIds = new Set(reactions.map((item) => item.id));
+  if (speciesIds.size !== species.length || reactionIds.size !== reactions.length
+    || species.some((item) => typeof item.id !== "string" || typeof item.name !== "string")) {
+    throw new Error("The pinned stoichiometric matrix has invalid or duplicate identifiers.");
+  }
+  const matrix = species.map(() => reactions.map(() => ZERO));
+  reactions.forEach((reaction, column) => {
+    for (const [side, sign] of [[reaction.reactants, -1n], [reaction.products, 1n]]) {
+      if (!Array.isArray(side)) throw new Error("The pinned reaction has an invalid stoichiometric side.");
+      for (const reference of side) {
+        if (!Number.isInteger(reference.species) || reference.species < 0 || reference.species >= species.length
+          || !Number.isSafeInteger(reference.coefficient) || reference.coefficient < 1) {
+          throw new Error("The pinned reaction has an invalid species reference or coefficient.");
+        }
+        matrix[reference.species][column] = add(matrix[reference.species][column], rational(sign * BigInt(reference.coefficient)));
+      }
+    }
+  });
+  return { matrix, species, reactions };
+}
+
+function parseSparseBasis(input, labels, kind) {
+  if (!Array.isArray(input) || input.length < 1 || input.length > labels.length) {
+    return { error: `basis must contain between 1 and ${labels.length} vectors.` };
+  }
+  const index = new Map(labels.map((label, position) => [label, position]));
+  const vectors = [];
+  for (const item of input) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return { error: "Each basis vector must be a sparse JSON object." };
+    const vector = labels.map(() => ZERO);
+    for (const [label, value] of Object.entries(item)) {
+      if (!index.has(label)) return { error: `Unknown ${kind} coordinate: ${label}.` };
+      try { vector[index.get(label)] = parseRational(value); }
+      catch (error) { return { error: error.message }; }
+    }
+    if (vector.every(isZero)) return { error: "A basis cannot contain a zero vector." };
+    vectors.push(vector);
+  }
+  return { vectors };
+}
+
+function multiplyLeft(vector, matrix) {
+  return matrix[0].map((_, column) => vector.reduce((sum, value, row) => add(sum, multiply(value, matrix[row][column])), ZERO));
+}
+
+function multiplyRight(matrix, vector) {
+  return matrix.map((row) => row.reduce((sum, value, column) => add(sum, multiply(value, vector[column])), ZERO));
+}
+
+function checkNullspaceBasis({ challenge, artifact, side }) {
+  const { matrix, species, reactions } = stoichiometricMatrix(challenge.spec.stoichiometry);
+  const isLeft = side === "left";
+  const labels = isLeft ? species.map((item) => item.id) : reactions.map((item) => item.id);
+  const parsed = parseSparseBasis(artifact?.basis, labels, isLeft ? "species" : "reaction");
+  if (parsed.error) return { accepted: false, reason: parsed.error };
+  for (const [vectorIndex, vector] of parsed.vectors.entries()) {
+    const residual = isLeft ? multiplyLeft(vector, matrix) : multiplyRight(matrix, vector);
+    if (residual.some((value) => !isZero(value))) {
+      return { accepted: false, reason: `Basis vector ${vectorIndex + 1} is not in the exact ${isLeft ? "left" : "right"} nullspace.` };
+    }
+  }
+  const matrixRank = rank(matrix);
+  const expectedDimension = labels.length - matrixRank;
+  const basisRank = rank(parsed.vectors);
+  if (parsed.vectors.length !== expectedDimension || basisRank !== expectedDimension) {
+    return {
+      accepted: false,
+      reason: `The submitted vectors span dimension ${basisRank}; a complete ${isLeft ? "left" : "right"} nullspace basis has dimension ${expectedDimension}.`,
+      certificate: { submittedVectors: parsed.vectors.length, basisRank, expectedDimension, stoichiometricRank: matrixRank }
+    };
+  }
+  return {
+    accepted: true,
+    certificate: {
+      basisRank,
+      nullity: expectedDimension,
+      speciesCount: species.length,
+      reactionCount: reactions.length,
+      stoichiometricRank: matrixRank,
+      matrixConvention: challenge.spec.stoichiometry.matrixConvention
+    },
+    claim: challenge.verificationScope
+  };
+}
+
+export async function checkConservationLawBasis({ challenge, artifact }) {
+  return checkNullspaceBasis({ challenge, artifact, side: "left" });
+}
+
+export async function checkReactionDependencyBasis({ challenge, artifact }) {
+  return checkNullspaceBasis({ challenge, artifact, side: "right" });
+}
+
+function integerField(value) { return Number.isSafeInteger(value) && value >= 0; }
+
+function networkDeficiency(stoichiometry) {
+  const { matrix, reactions } = stoichiometricMatrix(stoichiometry);
+  const complexes = new Set();
+  const links = [];
+  const signature = (references) => {
+    const counts = new Map();
+    for (const reference of references) counts.set(reference.species, (counts.get(reference.species) || 0) + reference.coefficient);
+    return [...counts].sort((a, b) => a[0] - b[0]).map(([speciesIndex, coefficient]) => `${speciesIndex}:${coefficient}`).join(",");
+  };
+  for (const reaction of reactions) {
+    const left = signature(reaction.reactants);
+    const right = signature(reaction.products);
+    complexes.add(left);
+    complexes.add(right);
+    links.push([left, right]);
+  }
+  const parent = new Map([...complexes].map((complex) => [complex, complex]));
+  function find(complex) {
+    let root = complex;
+    while (parent.get(root) !== root) root = parent.get(root);
+    while (parent.get(complex) !== complex) {
+      const next = parent.get(complex);
+      parent.set(complex, root);
+      complex = next;
+    }
+    return root;
+  }
+  for (const [left, right] of links) parent.set(find(left), find(right));
+  const linkageClasses = new Set([...complexes].map(find)).size;
+  const stoichiometricRank = rank(matrix);
+  return {
+    complexCount: complexes.size,
+    linkageClassCount: linkageClasses,
+    stoichiometricRank,
+    deficiency: complexes.size - linkageClasses - stoichiometricRank
+  };
+}
+
+export async function checkNetworkDeficiency({ challenge, artifact }) {
+  const expected = networkDeficiency(challenge.spec.stoichiometry);
+  const fields = Object.keys(expected);
+  if (!artifact || typeof artifact !== "object" || fields.some((field) => !integerField(artifact[field]))) {
+    return { accepted: false, reason: `Submit integer fields: ${fields.join(", ")}.` };
+  }
+  const mismatches = fields.filter((field) => artifact[field] !== expected[field]);
+  if (mismatches.length) {
+    return { accepted: false, reason: `Incorrect exact network count(s): ${mismatches.join(", ")}.`, certificate: expected };
+  }
+  return { accepted: true, certificate: expected, claim: challenge.verificationScope };
+}
+
 export const biologyCheckers = new Map([
   ["directed-path-v1", checkDirectedPath],
   ["shortest-directed-path-v1", checkShortestDirectedPath],
-  ["minimum-node-cut-v1", checkMinimumNodeCut]
+  ["minimum-node-cut-v1", checkMinimumNodeCut],
+  ["conservation-law-basis-v1", checkConservationLawBasis],
+  ["reaction-dependency-basis-v1", checkReactionDependencyBasis],
+  ["chemical-network-deficiency-v1", checkNetworkDeficiency]
 ]);

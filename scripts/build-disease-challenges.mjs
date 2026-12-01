@@ -37,6 +37,8 @@ const payload = {
     modelSha256: first.spec.modelSha256,
     projectionSha256: first.spec.projectionSha256,
     projectionRule: first.spec.projection,
+    stoichiometrySha256: first.spec.stoichiometrySha256,
+    stoichiometryConvention: first.spec.stoichiometry.matrixConvention,
     nodes: first.spec.graph.nodes,
     edges: first.spec.graph.edges
   },

@@ -1,0 +1,2771 @@
+{
+  "schemaVersion": 1,
+  "modelId": "BIOMD0000000453",
+  "modelSha256": "8dc4d3483ac59249439114241d8811221b4180336f0b3611dc5a85368ee407f2",
+  "source": "https://www.ebi.ac.uk/biomodels/BIOMD0000000453",
+  "matrixConvention": "Rows are SBML species in document order, columns are reactions in document order; product stoichiometry is positive and reactant stoichiometry is negative. Modifiers and kinetic laws are excluded.",
+  "species": [
+    {
+      "id": "mwe2fff28d_182c_4a1c_9882_f17774c0958a",
+      "name": "EGF"
+    },
+    {
+      "id": "mw93907b2d_53db_4080_9e3f_3eb304441ab9",
+      "name": "EGFR"
+    },
+    {
+      "id": "mw7eacabf9_d68c_491a_aba2_ec0809a8ecc8",
+      "name": "EGF-EGFR"
+    },
+    {
+      "id": "mwa8f2e7b2_0927_4ab4_a817_dddc43bb4fa3",
+      "name": "EGF-EGFR2"
+    },
+    {
+      "id": "mwbfcf6773_1915_432c_b1d2_1f246094cc74",
+      "name": "pEGF-EGFR2"
+    },
+    {
+      "id": "mw19122f7d_f92e_4dc0_922f_6b681db65b0b",
+      "name": "cbl"
+    },
+    {
+      "id": "mw3c2e1b43_29ca_491a_93e9_c723a993d6fb",
+      "name": "Shc"
+    },
+    {
+      "id": "mw5198d3c2_879c_4f0d_b4f8_cd40efe0b1cf",
+      "name": "pEGF-EGFR2-Shc"
+    },
+    {
+      "id": "mwe57c3282_5935_405c_8c0b_7fadb7a5de17",
+      "name": "SHP"
+    },
+    {
+      "id": "mw954e8fcb_ac0a_459d_8878_f19080208a17",
+      "name": "pEGF-EGFR2-SHP2"
+    },
+    {
+      "id": "mwa98802cb_c977_4fe0_9e67_5000904c2c36",
+      "name": "pEGF-EGFR2-pShc"
+    },
+    {
+      "id": "mwa0349407_8187_48fc_9e94_5698ccc4e06d",
+      "name": "pShc"
+    },
+    {
+      "id": "mwf9999977_6f0e_4e35_9b73_75587f3448e9",
+      "name": "pShc-SHP2"
+    },
+    {
+      "id": "mwf430a579_ecbf_48ba_80c2_06e455808f2a",
+      "name": "Grb2"
+    },
+    {
+      "id": "mw504578d8_96c3_471f_8a7e_8c14e7535d3d",
+      "name": "pEGF-EGFR2-pShc-Grb2"
+    },
+    {
+      "id": "mw45ab688a_6467_4a3e_a779_2118fa84d69e",
+      "name": "pEGF-EGFR2-pShc-Grb2-SHP2"
+    },
+    {
+      "id": "mw9dcaa655_a755_426e_a3fa_1ad7c3c45575",
+      "name": "SOS"
+    },
+    {
+      "id": "mwfbda4e09_0cbb_49bc_ae69_f88b7a79ed21",
+      "name": "pEGF-EGFR2-pShc-Grb2-SOS"
+    },
+    {
+      "id": "mwb1bc2058_e6d8_4680_9e6c_d27bb366cde0",
+      "name": "pEGF-EGFR2-pShc-Grb2-SOS-cbl"
+    },
+    {
+      "id": "mw1093b3af_1864_4ba3_a541_6009a9921282",
+      "name": "Grb2-SOS"
+    },
+    {
+      "id": "mwd9462e5b_a272_4b66_ab66_fde9266b1a43",
+      "name": "pEGF-EGFR2-Grb2"
+    },
+    {
+      "id": "mw925b938a_fe73_4664_ba6f_e72e57780891",
+      "name": "pEGF-EGFR2-Grb2-SHP2"
+    },
+    {
+      "id": "mwf8cc7834_bf4f_4ccd_8235_d0890badf0f6",
+      "name": "pEGF-EGFR2-Grb2-SOS"
+    },
+    {
+      "id": "mw481cd12b_61ba_44e5_93bf_8b88c6c4a4e7",
+      "name": "pEGF-EGFR2-Grb2-SOS-cbl"
+    },
+    {
+      "id": "mw8f5a7b5c_ca4c_4a4c_85b1_e5d640c426bf",
+      "name": "Ras-GDP"
+    },
+    {
+      "id": "mwf40d6176_abfc_4a30_886f_83a19fcffc48",
+      "name": "pEGF-EGFR2-pShc-Grb2-SOS-Ras-GDP"
+    },
+    {
+      "id": "mwa54a9c38_c98b_45e5_8432_4119fb777e44",
+      "name": "Ras-GTP"
+    },
+    {
+      "id": "mw28464aad_8013_4a23_ae09_a406954859a6",
+      "name": "pEGF-EGFR2-Grb2-SOS-Ras-GDP"
+    },
+    {
+      "id": "mw7cff9a0e_094d_498e_bf7f_7b162c61d63a",
+      "name": "Ras-GAP"
+    },
+    {
+      "id": "mwdf82303e_323f_4c51_a858_56a59233cd98",
+      "name": "Ras-GTP-Ras-GAP"
+    },
+    {
+      "id": "mwd39388fd_4f85_4d1c_b2a3_37857c595a2d",
+      "name": "pEGF-EGFR2-Ras-GAP"
+    },
+    {
+      "id": "mwd7bf31ba_b05c_4c45_bb2f_6a2468a2a507",
+      "name": "pEGF-EGFR2-Ras-GAP-Ras-GTP"
+    },
+    {
+      "id": "mwbf5cb039_b830_4282_aa22_a3dda6272ec1",
+      "name": "pEGF-EGFR2-Ras-GAP-SHP2"
+    },
+    {
+      "id": "mw66ac98c4_7e7b_4071_954d_43eb17584220",
+      "name": "Raf1"
+    },
+    {
+      "id": "mw83de7813_4941_45a6_a320_a551165bf22a",
+      "name": "Raf1-Ras-GTP"
+    },
+    {
+      "id": "mwaff92910_ed3d_40b9_a29c_e4866167e828",
+      "name": "Raf1active"
+    },
+    {
+      "id": "mw0834731b_0477_4217_a53b_30cef851191b",
+      "name": "MEK"
+    },
+    {
+      "id": "mw4628f984_eb87_4922_9760_4975095ce6eb",
+      "name": "Raf1active-MEK"
+    },
+    {
+      "id": "mw9b25f809_18a1_4c14_8f4b_cf18e6d93c28",
+      "name": "pMEK"
+    },
+    {
+      "id": "mw12ba4000_d452_420c_be63_96d2848aca32",
+      "name": "Raf1active-pMEK"
+    },
+    {
+      "id": "mwf816df4c_4593_4d23_990f_0d7c15ddde5d",
+      "name": "ppMEK"
+    },
+    {
+      "id": "mw7e23b961_186b_47a0_a8b5_5e9957766792",
+      "name": "ERK"
+    },
+    {
+      "id": "mwcedf8ecd_67bd_4b91_aa04_d58782dec2a4",
+      "name": "ppMEK-ERK"
+    },
+    {
+      "id": "mwcc894c94_0ddf_42cc_913e_cdcc4d471d94",
+      "name": "pERK"
+    },
+    {
+      "id": "mw6cb74b27_ffef_49bb_8ffb_622d552caa9e",
+      "name": "ppMEK-pERK"
+    },
+    {
+      "id": "mwd784228d_0cb5_468a_ac70_02d8f04b3d9c",
+      "name": "ppERK"
+    },
+    {
+      "id": "mwbaaeb210_4806_4076_9d60_219f4ed945b6",
+      "name": "Pase"
+    },
+    {
+      "id": "mw19a33ad5_5ba4_46c7_84eb_c1287f02bcd5",
+      "name": "Raf1active-Pase"
+    },
+    {
+      "id": "mwf9e2a044_7774_400b_a74e_a111b4a21f30",
+      "name": "Pase2"
+    },
+    {
+      "id": "mwcb572fe2_c3ac_40e7_8141_da7d55fce18a",
+      "name": "ppMEK-Pase2"
+    },
+    {
+      "id": "mwa0acc0ac_5fac_4a42_a3be_e36db44994b0",
+      "name": "pMEK-Pase2"
+    },
+    {
+      "id": "mwd087f76b_65dc_47f1_ba21_c43774457686",
+      "name": "Pase3"
+    },
+    {
+      "id": "mw35f5adaa_d1c0_433c_817d_76e317f4cb15",
+      "name": "pERK-Pase3"
+    },
+    {
+      "id": "mwa7e3103a_6394_472c_b0f4_8ed527f68604",
+      "name": "ppERK-Pase3"
+    },
+    {
+      "id": "mw5babe3d5_a9af_4dfd_ac01_35474ef64af2",
+      "name": "ppERK-pEGF-EGFR2-pShc-Grb2-SOS"
+    },
+    {
+      "id": "mw31ac308f_da36_4f73_830f_67f3e5b945d9",
+      "name": "pSOS"
+    },
+    {
+      "id": "mw31261227_9cd6_4059_a0bb_04dbf4888080",
+      "name": "ppERK-pEGF-EGFR2-Grb2-SOS"
+    },
+    {
+      "id": "mw0a0ca6ba_cb28_44c7_a0c0_1593cb720966",
+      "name": "ProEGFR"
+    },
+    {
+      "id": "mw06b8aada_c92a_48eb_8ee7_af3778cfe62f",
+      "name": "pEGF-EGFR2-pShc-Grb2-SOS-cbl-EPn"
+    },
+    {
+      "id": "mwb2366216_0b3c_4f28_8303_fec92c68dd57",
+      "name": "EPn"
+    },
+    {
+      "id": "mw1d5948e7_5504_4224_9d71_227911b4f1ee",
+      "name": "pEGF-EGFR2-Grb2-SOS-cbl-EPn"
+    },
+    {
+      "id": "mwec1b368b_8f73_47eb_9636_9956389836eb",
+      "name": "pEGF-EGFR2-cbl"
+    },
+    {
+      "id": "mwa455ec7e_1a12_4659_95a2_a5695d09ca60",
+      "name": "pEGF-EGFR2-cbl-EPn"
+    },
+    {
+      "id": "mw2ba1db9a_4483_44fa_a3a2_b4a5ea66898c",
+      "name": "PI3K"
+    },
+    {
+      "id": "mw0dc4e5eb_4366_4799_bebc_cfcffe5c06f5",
+      "name": "pEGF-EGFR2-PI3K"
+    },
+    {
+      "id": "mw1e591998_65c0_484e_8a3b_537a38d94de1",
+      "name": "pEGF-EGFR2-pPI3K"
+    },
+    {
+      "id": "mw78e207c4_4faf_4b48_8e22_1ee666e9cc4c",
+      "name": "pPI3K"
+    },
+    {
+      "id": "mwfc4a9c3d_3ebb_4033_8b7d_f4d7613d2078",
+      "name": "TP4"
+    },
+    {
+      "id": "mwbd6bb050_89bd_41df_8cea_d2e1fb77bafe",
+      "name": "TP4-pPI3K"
+    },
+    {
+      "id": "mw7033dfd6_53c5_433b_a132_f8cb34dea20f",
+      "name": "TP4-PI3K"
+    },
+    {
+      "id": "mwb561d9f3_a9ed_4bdb_8d40_87be5cc3237a",
+      "name": "PIP2"
+    },
+    {
+      "id": "mw014cc419_b720_4b90_9192_2ec6e706c87d",
+      "name": "pPI3K-PIP2"
+    },
+    {
+      "id": "mwd7f41594_8377_4e2e_9528_45d5a82ffdb4",
+      "name": "PIP3"
+    },
+    {
+      "id": "mwcef73e0e_d195_4077_ae71_723664ee1602",
+      "name": "Akt"
+    },
+    {
+      "id": "mw62bf5275_ce02_4e86_b3b6_3f87a335e1de",
+      "name": "Aktm"
+    },
+    {
+      "id": "mw6e01967b_3e2a_433d_bec6_9f9cf3ba243c",
+      "name": "PDK1"
+    },
+    {
+      "id": "mw6353aa36_d4a4_4254_8a1f_1f7f571d4233",
+      "name": "Aktm-PDK1"
+    },
+    {
+      "id": "mwc1935afc_56b1_4a87_923c_ae6d82455d80",
+      "name": "pAktm-PDK1"
+    },
+    {
+      "id": "mw3d81860d_d786_4fcc_b8bb_64f1a2d7739d",
+      "name": "pAktm"
+    },
+    {
+      "id": "mw16796ffe_4764_4a9f_942e_149f42c1cd28",
+      "name": "pAkt"
+    },
+    {
+      "id": "mwa6e82fc9_a0ce_461c_93c8_17f3c807c1a1",
+      "name": "pAkt-Takt"
+    },
+    {
+      "id": "mw236a3250_4c96_4f6e_b94c_ab3d12852801",
+      "name": "Akt-Takt"
+    },
+    {
+      "id": "mw11a8b702_b8ac_4513_b4aa_063e51089812",
+      "name": "Takt"
+    },
+    {
+      "id": "mw1a0cb97a_b657_430b_963c_92217f643081",
+      "name": "pAktm-Takt"
+    },
+    {
+      "id": "mw9b937ca3_0d82_46d5_8f5a_0f9701002797",
+      "name": "Aktm-Takt"
+    },
+    {
+      "id": "mw57a44eb0_ace7_4294_905a_219e87d3c281",
+      "name": "pAktm-PDK1-Takt"
+    },
+    {
+      "id": "mwd746a5d5_5e65_4a4c_9f84_0e4a3cb7d2fc",
+      "name": "Aktm-PDK1-Takt"
+    },
+    {
+      "id": "mwa6994523_5d45_4000_af0c_3e94073bf183",
+      "name": "pAkt_total"
+    },
+    {
+      "id": "mwdf92bdc0_f426_45b0_9ad0_876521f41312",
+      "name": "pRaf1active"
+    },
+    {
+      "id": "mw13abe2a6_9905_40e5_8c23_3fc8834b572a",
+      "name": "STAT3c"
+    },
+    {
+      "id": "mw2fd710a6_7fe2_4484_bca6_59c187bade8b",
+      "name": "pEGF-EGFR2-STAT3c"
+    },
+    {
+      "id": "mwb6a9aa2c_62e7_410f_9c33_dbe36dfcc4af",
+      "name": "pSTAT3c"
+    },
+    {
+      "id": "mw341082a0_8017_4cc7_9d00_b1211a196072",
+      "name": "pEGF-EGFR2-pSTAT3c"
+    },
+    {
+      "id": "mwcea1f1c1_2f85_4af1_98ea_ef14cf580c09",
+      "name": "PP1"
+    },
+    {
+      "id": "mwdc34472c_a6f9_4002_951d_e0e8da64eb42",
+      "name": "pSTAT3c-PP1"
+    },
+    {
+      "id": "mw472d5cb9_120e_4f60_bbae_1ae2552837dd",
+      "name": "pSTAT3c-pSTAT3c-PP1"
+    },
+    {
+      "id": "mw4f575c55_7dff_45d7_94ad_cda9621d5b63",
+      "name": "pSTAT3c-pSTAT3c"
+    },
+    {
+      "id": "mwd2c465fb_eea7_499a_8ea4_f318a64cb9ee",
+      "name": "STAT3c-pSTAT3c"
+    },
+    {
+      "id": "mw4110f531_7513_4786_8896_7c9d969ff558",
+      "name": "pSTAT3n-pSTAT3n"
+    },
+    {
+      "id": "mwe3fd7f65_b0d1_44d9_b6f3_d2f7d332f664",
+      "name": "pSTAT3n"
+    },
+    {
+      "id": "mw0e1be972_fded_4bff_a93d_091ec942485f",
+      "name": "PP2"
+    },
+    {
+      "id": "mw0facb8f2_95cf_4ddf_a959_b24ba64f320b",
+      "name": "pSTAT3n-pSTAT3n-PP2"
+    },
+    {
+      "id": "mw9686f53e_d343_45fd_b441_9c992219546a",
+      "name": "STAT3n-pSTAT3n"
+    },
+    {
+      "id": "mw960bddeb_e567_46dd_b2f3_ed5e6a5c7972",
+      "name": "STAT3n"
+    },
+    {
+      "id": "mw8c85ff7f_6368_4b11_a2ed_ce83481b55e6",
+      "name": "pSTAT3n-PP2"
+    },
+    {
+      "id": "mw9da19d39_6d91_41d0_b101_f7748391705a",
+      "name": "pEGF-EGFR2-STAT3c-cbl"
+    },
+    {
+      "id": "mw741407c8_029b_44ed_9799_02eb9d90ec9a",
+      "name": "pEGF-EGFR2-STAT3c-cbl-EPn"
+    },
+    {
+      "id": "mwbedcc124_dbf3_41ab_989e_6b0900d7590a",
+      "name": "pEGF-EGFR2-PI3K-cbl"
+    },
+    {
+      "id": "mw71d03aab_fcb6_4f78_a788_48f183d0b931",
+      "name": "pEGF-EGFR2-PI3K-cbl-EPn"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "mwa67e40c1_693d_4214_adc8_b2f2b71cef12",
+      "name": "r1",
+      "reactants": [
+        {
+          "species": 0,
+          "coefficient": 1
+        },
+        {
+          "species": 1,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 2,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw877cd1e3_b48b_42e8_ab23_682dd893fd9d",
+      "name": "r2",
+      "reactants": [
+        {
+          "species": 2,
+          "coefficient": 1
+        },
+        {
+          "species": 2,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 3,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw413c6d45_ab23_4d3e_87b3_a8ed4629b923",
+      "name": "r3",
+      "reactants": [
+        {
+          "species": 3,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 4,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf61e086d_0345_4d4c_b91d_0b105e543d04",
+      "name": "r8",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 6,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 7,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw91f49311_efdc_47c6_b8b8_a619e042d644",
+      "name": "r6",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 9,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw974c39f5_b82e_44b3_abec_7a724f46c526",
+      "name": "r9",
+      "reactants": [
+        {
+          "species": 7,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 10,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw9544e67b_b6d0_4941_b7e0_ecd4f400a335",
+      "name": "r7",
+      "reactants": [
+        {
+          "species": 9,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 3,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw486c5261_3d03_4589_a1e9_978b62ad2dfe",
+      "name": "r10",
+      "reactants": [
+        {
+          "species": 10,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 11,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw2cf8a809_63d8_4717_91fc_070516e6f3db",
+      "name": "r11",
+      "reactants": [
+        {
+          "species": 11,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 12,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mweda6a945_fb5d_4d99_9958_11b2b2840308",
+      "name": "r12",
+      "reactants": [
+        {
+          "species": 12,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 6,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd4bf58ea_70c9_43ea_a831_1fcde130ba28",
+      "name": "r13",
+      "reactants": [
+        {
+          "species": 11,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 6,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw4817365e_a33b_451f_bee1_de748377ede2",
+      "name": "r18",
+      "reactants": [
+        {
+          "species": 10,
+          "coefficient": 1
+        },
+        {
+          "species": 13,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 14,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw03998474_934b_4e4a_8c0c_ca359e402ac2",
+      "name": "r19",
+      "reactants": [
+        {
+          "species": 14,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 15,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw7bb43f0a_c87e_41ff_8a43_cdf45c8f05e6",
+      "name": "r20",
+      "reactants": [
+        {
+          "species": 15,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 3,
+          "coefficient": 1
+        },
+        {
+          "species": 11,
+          "coefficient": 1
+        },
+        {
+          "species": 13,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd9262331_e35a_4614_943a_89bcf8a492e3",
+      "name": "r23",
+      "reactants": [
+        {
+          "species": 14,
+          "coefficient": 1
+        },
+        {
+          "species": 16,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 17,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc5f121dc_d27d_4c3d_90f2_67d0adaf144a",
+      "name": "r26",
+      "reactants": [
+        {
+          "species": 13,
+          "coefficient": 1
+        },
+        {
+          "species": 16,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 19,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw23a29b42_9813_4e46_b8ae_966e3215e6dc",
+      "name": "r27",
+      "reactants": [
+        {
+          "species": 10,
+          "coefficient": 1
+        },
+        {
+          "species": 19,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 17,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw0e459167_515b_4c4d_8b67_bf0a5b3e9d61",
+      "name": "r28",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 13,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 20,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc52e0f9b_1e0c_46ca_8d18_f05ef4a080cb",
+      "name": "r29",
+      "reactants": [
+        {
+          "species": 20,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 21,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw4f89bf6c_8691_41a6_a1ac_13e6aa8c4b93",
+      "name": "r30",
+      "reactants": [
+        {
+          "species": 21,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 3,
+          "coefficient": 1
+        },
+        {
+          "species": 13,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw35f71989_f89b_4440_b1a4_ebc7b4cc18b2",
+      "name": "r31",
+      "reactants": [
+        {
+          "species": 20,
+          "coefficient": 1
+        },
+        {
+          "species": 16,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 22,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd0d92dd4_81b7_4385_bfd7_5de82e193ecd",
+      "name": "r32",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 19,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 22,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwbb77e3d6_6065_4344_9361_e30c03514f4e",
+      "name": "r35",
+      "reactants": [
+        {
+          "species": 17,
+          "coefficient": 1
+        },
+        {
+          "species": 24,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 25,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw921ee820_1dbb_4b5f_866c_87da620d8f89",
+      "name": "r39",
+      "reactants": [
+        {
+          "species": 26,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 24,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw0bcfad86_59b9_42ff_bcb7_fbb44845049d",
+      "name": "r36",
+      "reactants": [
+        {
+          "species": 25,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 17,
+          "coefficient": 1
+        },
+        {
+          "species": 26,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwe9b50ac7_dac3_4eba_b1db_b3fd392d8fb7",
+      "name": "r38",
+      "reactants": [
+        {
+          "species": 27,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 22,
+          "coefficient": 1
+        },
+        {
+          "species": 26,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw934c3638_603e_4ff0_a763_68f9405fa01f",
+      "name": "r37",
+      "reactants": [
+        {
+          "species": 22,
+          "coefficient": 1
+        },
+        {
+          "species": 24,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 27,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3c617363_649b_4460_a694_36f7a3127a62",
+      "name": "r40",
+      "reactants": [
+        {
+          "species": 26,
+          "coefficient": 1
+        },
+        {
+          "species": 28,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 29,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf31259aa_32b7_4104_be70_045297b9a512",
+      "name": "r41",
+      "reactants": [
+        {
+          "species": 29,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 24,
+          "coefficient": 1
+        },
+        {
+          "species": 28,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw0a51fbf0_409b_4b45_b4ac_0220af4c4e3c",
+      "name": "r42",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 28,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 30,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw33baddbd_a23f_45bb_b126_0ba60bbf6c53",
+      "name": "r43",
+      "reactants": [
+        {
+          "species": 30,
+          "coefficient": 1
+        },
+        {
+          "species": 26,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 31,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw652570eb_c9d3_499b_b877_61d360b10980",
+      "name": "r44",
+      "reactants": [
+        {
+          "species": 31,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 30,
+          "coefficient": 1
+        },
+        {
+          "species": 24,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc5aae1f8_52e4_4bcd_b044_3768f90b7b19",
+      "name": "r45",
+      "reactants": [
+        {
+          "species": 30,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 32,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw642ac312_2ee7_4e66_8f3e_e2da2bb6412a",
+      "name": "r46",
+      "reactants": [
+        {
+          "species": 32,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 3,
+          "coefficient": 1
+        },
+        {
+          "species": 28,
+          "coefficient": 1
+        },
+        {
+          "species": 8,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw584a64d0_560a_4297_9882_80cb4eff73f3",
+      "name": "r47",
+      "reactants": [
+        {
+          "species": 33,
+          "coefficient": 1
+        },
+        {
+          "species": 26,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 34,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw42c97708_4f85_45a8_9141_d0ae529409ca",
+      "name": "r48",
+      "reactants": [
+        {
+          "species": 34,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 35,
+          "coefficient": 1
+        },
+        {
+          "species": 26,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwaa65a34e_fabf_4d6d_ae0b_f1d08b068f33",
+      "name": "r49",
+      "reactants": [
+        {
+          "species": 35,
+          "coefficient": 1
+        },
+        {
+          "species": 36,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 37,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw1bd186cf_4762_480a_b70d_d7a775462398",
+      "name": "r50",
+      "reactants": [
+        {
+          "species": 37,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 35,
+          "coefficient": 1
+        },
+        {
+          "species": 38,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf5573ddf_ad7f_478a_a784_557a9cddaaf2",
+      "name": "r51",
+      "reactants": [
+        {
+          "species": 35,
+          "coefficient": 1
+        },
+        {
+          "species": 38,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 39,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwb49058ff_2997_4187_abe7_4dce4ccf6ff4",
+      "name": "r52",
+      "reactants": [
+        {
+          "species": 39,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 35,
+          "coefficient": 1
+        },
+        {
+          "species": 40,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw8301b154_9463_4516_b4c5_c8f8b68691fe",
+      "name": "r53",
+      "reactants": [
+        {
+          "species": 40,
+          "coefficient": 1
+        },
+        {
+          "species": 41,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 42,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf95f743d_6108_49fe_8ffd_bdcc1a9f9a8d",
+      "name": "r54",
+      "reactants": [
+        {
+          "species": 42,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 40,
+          "coefficient": 1
+        },
+        {
+          "species": 43,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw51d9d6b8_f0c0_4763_9d11_9be61b5cf5c9",
+      "name": "r55",
+      "reactants": [
+        {
+          "species": 40,
+          "coefficient": 1
+        },
+        {
+          "species": 43,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 44,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw6fd24d16_f57d_46c6_82f5_3f00759fa16b",
+      "name": "r56",
+      "reactants": [
+        {
+          "species": 44,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 40,
+          "coefficient": 1
+        },
+        {
+          "species": 45,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw9c208e18_c70d_4231_af0b_ad17cd0bba2d",
+      "name": "r57",
+      "reactants": [
+        {
+          "species": 35,
+          "coefficient": 1
+        },
+        {
+          "species": 46,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 47,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw87711dc1_43d7_40fc_b9e9_a24e2f92419d",
+      "name": "r58",
+      "reactants": [
+        {
+          "species": 47,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 33,
+          "coefficient": 1
+        },
+        {
+          "species": 46,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw4b445876_bdce_42d0_867b_fd3c74128a6b",
+      "name": "r59",
+      "reactants": [
+        {
+          "species": 40,
+          "coefficient": 1
+        },
+        {
+          "species": 48,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 49,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw40950d59_1012_4361_8418_73e25758e367",
+      "name": "r60",
+      "reactants": [
+        {
+          "species": 49,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 38,
+          "coefficient": 1
+        },
+        {
+          "species": 48,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwbfa79c95_487d_4c6f_b437_9e579451a419",
+      "name": "r61",
+      "reactants": [
+        {
+          "species": 38,
+          "coefficient": 1
+        },
+        {
+          "species": 48,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 50,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwa4b69c77_6226_46da_b78c_3e6027d0be41",
+      "name": "r62",
+      "reactants": [
+        {
+          "species": 50,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 36,
+          "coefficient": 1
+        },
+        {
+          "species": 48,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf8bb22e2_5aa3_4c25_a022_a266b1856a48",
+      "name": "r63",
+      "reactants": [
+        {
+          "species": 45,
+          "coefficient": 1
+        },
+        {
+          "species": 51,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 53,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw61305f93_7b2d_4a2d_8d16_f7be026d8671",
+      "name": "r64",
+      "reactants": [
+        {
+          "species": 53,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 43,
+          "coefficient": 1
+        },
+        {
+          "species": 51,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwcc31b497_6c50_446c_bbc2_6c5739507252",
+      "name": "r66",
+      "reactants": [
+        {
+          "species": 52,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 41,
+          "coefficient": 1
+        },
+        {
+          "species": 51,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw1d8c2435_bb85_4352_a25f_82033250579e",
+      "name": "r65",
+      "reactants": [
+        {
+          "species": 43,
+          "coefficient": 1
+        },
+        {
+          "species": 51,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 52,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw8dec1159_1925_45d9_af25_3cb709a5017c",
+      "name": "r67",
+      "reactants": [
+        {
+          "species": 45,
+          "coefficient": 1
+        },
+        {
+          "species": 17,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 54,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwcf9f1b1d_e19a_4fa8_85ba_8f17e2cec730",
+      "name": "r68",
+      "reactants": [
+        {
+          "species": 54,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 45,
+          "coefficient": 1
+        },
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 11,
+          "coefficient": 1
+        },
+        {
+          "species": 13,
+          "coefficient": 1
+        },
+        {
+          "species": 55,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwa5c135b4_77e2_4411_98e1_2000c39d4b30",
+      "name": "r69",
+      "reactants": [
+        {
+          "species": 45,
+          "coefficient": 1
+        },
+        {
+          "species": 22,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 56,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw4685274a_2b55_429f_927f_3fd863592af6",
+      "name": "r70",
+      "reactants": [
+        {
+          "species": 56,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 45,
+          "coefficient": 1
+        },
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 13,
+          "coefficient": 1
+        },
+        {
+          "species": 55,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw8e331e43_16b4_478d_880b_d5a3244540e4",
+      "name": "r71",
+      "reactants": [
+        {
+          "species": 55,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 16,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw47dee769_daa0_4af4_978a_5ab17e504c2f",
+      "name": "r72",
+      "reactants": [
+        {
+          "species": 57,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 1,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwbd8a133e_1b70_44e8_bef8_78b14141166b",
+      "name": "r73",
+      "reactants": [
+        {
+          "species": 17,
+          "coefficient": 1
+        },
+        {
+          "species": 5,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 18,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3a87ca5a_845d_4ac4_8806_e343cbbfc630",
+      "name": "r74",
+      "reactants": [
+        {
+          "species": 18,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 58,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw363a5271_1f51_4d5e_87a7_42ea25cb5657",
+      "name": "r75",
+      "reactants": [
+        {
+          "species": 58,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 5,
+          "coefficient": 1
+        },
+        {
+          "species": 19,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        },
+        {
+          "species": 11,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw6bee0112_92dc_4169_9109_2633772b3aa4",
+      "name": "r76",
+      "reactants": [
+        {
+          "species": 22,
+          "coefficient": 1
+        },
+        {
+          "species": 5,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 23,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwbac9e6ff_2df1_45eb_b3f4_4cae74c64014",
+      "name": "r77",
+      "reactants": [
+        {
+          "species": 23,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 60,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mweb93165f_cf03_48f1_b035_59d79e324314",
+      "name": "r78",
+      "reactants": [
+        {
+          "species": 60,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 5,
+          "coefficient": 1
+        },
+        {
+          "species": 19,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw85e457d1_73f8_4236_bb61_a128d300003f",
+      "name": "r79",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 5,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 61,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw6b159c8f_eee0_4337_b711_2e230c9e2cf6",
+      "name": "r80",
+      "reactants": [
+        {
+          "species": 61,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 62,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc9b3b248_3290_452a_9b7c_8fdada3e6687",
+      "name": "r81",
+      "reactants": [
+        {
+          "species": 62,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 5,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw77484632_4e33_468a_9937_24e9bfd0e17d",
+      "name": "r82",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 63,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 64,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw2c5858f3_0988_49b0_a94a_057853b84e91",
+      "name": "r83",
+      "reactants": [
+        {
+          "species": 64,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 65,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd3a36af9_3ccc_4bb1_9867_3b9823ba4ac8",
+      "name": "r84",
+      "reactants": [
+        {
+          "species": 64,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 66,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw9f000f29_2512_4d4a_9dd9_e59aaf296d31",
+      "name": "r85",
+      "reactants": [
+        {
+          "species": 67,
+          "coefficient": 1
+        },
+        {
+          "species": 66,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 68,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw837b5ad7_4a8c_4c55_94ff_0fdd63048044",
+      "name": "r86",
+      "reactants": [
+        {
+          "species": 68,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 69,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd15926b3_069a_4b16_a6fc_c0c15083d621",
+      "name": "r87",
+      "reactants": [
+        {
+          "species": 69,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 67,
+          "coefficient": 1
+        },
+        {
+          "species": 63,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3a5e0932_d50f_4fe6_b8cb_0ad649f305b0",
+      "name": "r88",
+      "reactants": [
+        {
+          "species": 66,
+          "coefficient": 1
+        },
+        {
+          "species": 70,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 71,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw5dcc8719_3180_4bd0_8797_08e256131961",
+      "name": "r89",
+      "reactants": [
+        {
+          "species": 71,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 66,
+          "coefficient": 1
+        },
+        {
+          "species": 72,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw376b0685_ef73_4fcc_94af_2ada24cf8a8b",
+      "name": "r90",
+      "reactants": [
+        {
+          "species": 73,
+          "coefficient": 1
+        },
+        {
+          "species": 72,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 74,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwcc7cfa9c_4945_403a_938e_b237c371a5ef",
+      "name": "r91",
+      "reactants": [
+        {
+          "species": 74,
+          "coefficient": 1
+        },
+        {
+          "species": 75,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 76,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw98da32e0_b061_40c5_9d32_40744134f3fa",
+      "name": "r92",
+      "reactants": [
+        {
+          "species": 76,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 77,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw31369230_1f14_45bd_be02_a44a275c6e31",
+      "name": "r93",
+      "reactants": [
+        {
+          "species": 77,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 78,
+          "coefficient": 1
+        },
+        {
+          "species": 75,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw12311a84_3f8d_40c6_8b14_961a8a58d1b6",
+      "name": "r94",
+      "reactants": [
+        {
+          "species": 78,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 79,
+          "coefficient": 1
+        },
+        {
+          "species": 72,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf3d393e9_ae09_4eab_a39a_ed0eef0f54bc",
+      "name": "r95",
+      "reactants": [
+        {
+          "species": 80,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 81,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw2698f402_d00b_451e_8b22_93a322fe9a92",
+      "name": "r96",
+      "reactants": [
+        {
+          "species": 81,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 73,
+          "coefficient": 1
+        },
+        {
+          "species": 82,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw028e8b3e_b531_4466_9c3a_e3fcf7fc9be9",
+      "name": "r97",
+      "reactants": [
+        {
+          "species": 79,
+          "coefficient": 1
+        },
+        {
+          "species": 82,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 80,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc5e0c166_6a3a_4913_9ed1_dafe97bdb371",
+      "name": "r98",
+      "reactants": [
+        {
+          "species": 78,
+          "coefficient": 1
+        },
+        {
+          "species": 82,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 83,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw94b3bae0_4da9_4358_a5ac_a46a5cbf621b",
+      "name": "r99",
+      "reactants": [
+        {
+          "species": 83,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 84,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw362ca1b3_224a_42fb_a14b_6ff467748a5e",
+      "name": "r100",
+      "reactants": [
+        {
+          "species": 84,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 74,
+          "coefficient": 1
+        },
+        {
+          "species": 82,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3994e898_7232_4b70_9c58_b3476e8655f5",
+      "name": "r101",
+      "reactants": [
+        {
+          "species": 77,
+          "coefficient": 1
+        },
+        {
+          "species": 82,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 85,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw75acd2d1_3fdf_4c3f_8d99_6d62f825d5e2",
+      "name": "r102",
+      "reactants": [
+        {
+          "species": 85,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 86,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw4a334f7d_9bce_4690_b623_a427ed66a174",
+      "name": "r103",
+      "reactants": [
+        {
+          "species": 86,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 76,
+          "coefficient": 1
+        },
+        {
+          "species": 82,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw950485f2_4463_4309_a4e4_cc81d16ffb7f",
+      "name": "r104",
+      "reactants": [
+        {
+          "species": 35,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 88,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw62f71309_e066_47d2_9b99_01f78a51c218",
+      "name": "r105",
+      "reactants": [
+        {
+          "species": 88,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 35,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwe8647e48_f4a9_40f4_9b32_f89ded572e01",
+      "name": "r106",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 89,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 90,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw65b9e026_bc6c_4c94_8b37_8b9acdf50c8a",
+      "name": "r107",
+      "reactants": [
+        {
+          "species": 90,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 91,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw1c9d29fa_bff4_4d2f_9d5f_f1791e4882a3",
+      "name": "r108",
+      "reactants": [
+        {
+          "species": 4,
+          "coefficient": 1
+        },
+        {
+          "species": 91,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 92,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwad97bd5a_3dae_49d9_990b_2e6574740618",
+      "name": "r109",
+      "reactants": [
+        {
+          "species": 91,
+          "coefficient": 1
+        },
+        {
+          "species": 93,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 94,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwe9988e4a_083c_4f8e_b154_3e599c9307b0",
+      "name": "r110",
+      "reactants": [
+        {
+          "species": 94,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 89,
+          "coefficient": 1
+        },
+        {
+          "species": 93,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwf8bacf1a_6c1a_49b6_b344_2d3bd404a735",
+      "name": "r111",
+      "reactants": [
+        {
+          "species": 91,
+          "coefficient": 1
+        },
+        {
+          "species": 91,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 96,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc9b945cf_3a14_4bd9_b253_7064498c75e2",
+      "name": "r112",
+      "reactants": [
+        {
+          "species": 96,
+          "coefficient": 1
+        },
+        {
+          "species": 93,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 95,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw75c6078f_fb76_4ca9_9fdd_e221e3ba57ad",
+      "name": "r113",
+      "reactants": [
+        {
+          "species": 95,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 97,
+          "coefficient": 1
+        },
+        {
+          "species": 93,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw177fa7b0_f0be_4c3e_8b47_2ac4e13159a2",
+      "name": "r114",
+      "reactants": [
+        {
+          "species": 89,
+          "coefficient": 1
+        },
+        {
+          "species": 91,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 97,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwec4127b5_6bcf_4128_aff4_a6b3c470f690",
+      "name": "r115",
+      "reactants": [
+        {
+          "species": 96,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 98,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw5c806b00_59a1_491e_99a1_2c932b2d5d7a",
+      "name": "r116",
+      "reactants": [
+        {
+          "species": 99,
+          "coefficient": 1
+        },
+        {
+          "species": 99,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 98,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw26fdabae_323b_4a78_b134_4c2eb70ea6a7",
+      "name": "r117",
+      "reactants": [
+        {
+          "species": 98,
+          "coefficient": 1
+        },
+        {
+          "species": 100,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 101,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3b0c171c_6d60_41ca_8193_83cd5e6c188c",
+      "name": "r118",
+      "reactants": [
+        {
+          "species": 101,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 102,
+          "coefficient": 1
+        },
+        {
+          "species": 100,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwc38a99c8_74cf_49f2_a16b_f6610ca1a0a7",
+      "name": "r119",
+      "reactants": [
+        {
+          "species": 103,
+          "coefficient": 1
+        },
+        {
+          "species": 99,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 102,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw45d92b79_0656_4795_87d0_7a465949ca43",
+      "name": "r120",
+      "reactants": [
+        {
+          "species": 99,
+          "coefficient": 1
+        },
+        {
+          "species": 100,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 104,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwb71945c2_03a8_4fad_a995_e1caeee98525",
+      "name": "r121",
+      "reactants": [
+        {
+          "species": 104,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 103,
+          "coefficient": 1
+        },
+        {
+          "species": 100,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd189238c_e8f9_40be_b4ea_18a42bba1b4f",
+      "name": "r122",
+      "reactants": [
+        {
+          "species": 103,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 89,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw52a97dfa_4e16_4604_98ec_72a9b405ad2d",
+      "name": "r123",
+      "reactants": [
+        {
+          "species": 72,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 70,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw0fbf73ac_8427_4a8c_9b0e_c51676638be4",
+      "name": "r124",
+      "reactants": [
+        {
+          "species": 90,
+          "coefficient": 1
+        },
+        {
+          "species": 5,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 105,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw2146635b_dc09_44be_97f3_940933f38925",
+      "name": "r125",
+      "reactants": [
+        {
+          "species": 105,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 106,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3eaece15_c282_46e1_baad_ab56a5664619",
+      "name": "r126",
+      "reactants": [
+        {
+          "species": 106,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 89,
+          "coefficient": 1
+        },
+        {
+          "species": 5,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw3cf723f4_c4fe_46e2_87e1_bab6a91d4583",
+      "name": "r127",
+      "reactants": [
+        {
+          "species": 64,
+          "coefficient": 1
+        },
+        {
+          "species": 5,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 107,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mwd46c52b2_27ca_4fe0_9c59_04167b0db92a",
+      "name": "r128",
+      "reactants": [
+        {
+          "species": 107,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 108,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "mw8453434c_1b7f_429e_8902_ca15dc0ba9e1",
+      "name": "r129",
+      "reactants": [
+        {
+          "species": 108,
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "species": 63,
+          "coefficient": 1
+        },
+        {
+          "species": 59,
+          "coefficient": 1
+        }
+      ]
+    }
+  ]
+}

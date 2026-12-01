@@ -8,9 +8,9 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 COPY data/bio-verifiable-challenges.json ./data/bio-verifiable-challenges.json
-COPY data/disease-research-questions.json ./data/disease-research-questions.json
 COPY data/models/BIOMD0000000453.xml ./data/models/BIOMD0000000453.xml
 COPY data/models/BIOMD0000000453-EGF-pERK-projection.json ./data/models/BIOMD0000000453-EGF-pERK-projection.json
+COPY data/models/BIOMD0000000453-stoichiometry.json ./data/models/BIOMD0000000453-stoichiometry.json
 COPY verification/biology ./verification/biology
 COPY scripts/mcp-http-server.mjs ./scripts/mcp-http-server.mjs
 
