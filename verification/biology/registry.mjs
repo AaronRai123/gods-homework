@@ -45,6 +45,11 @@ function readPinnedStoichiometry(spec) {
     || !Array.isArray(stoichiometry.species) || !Array.isArray(stoichiometry.reactions)) {
     throw new Error(`Stoichiometry provenance mismatch for ${spec.modelId}.`);
   }
+  const modelPath = path.resolve(projectRoot, spec.modelFile);
+  if (!modelPath.startsWith(`${projectRoot}${path.sep}`)
+    || crypto.createHash("sha256").update(fs.readFileSync(modelPath)).digest("hex") !== spec.modelSha256) {
+    throw new Error(`Pinned model file hash mismatch for ${spec.modelId}.`);
+  }
   return { stoichiometry, stoichiometrySha256: sha256 };
 }
 
@@ -90,16 +95,26 @@ export function loadChallenges() {
       || !generator.source?.url || !generator.domain || !Array.isArray(generator.families)) {
       throw new Error(`Invalid challenge generator: ${generator.idPrefix || "(missing)"}`);
     }
-    const { projection, graph, projectionSha256 } = readPinnedProjection(generator.spec);
+    const graphKinds = new Set(["shortest-path", "minimum-node-cut"]);
+    const stoichiometryKinds = new Set(["conservation-law-basis", "reaction-dependency-basis", "network-deficiency"]);
+    const tasks = generator.spec.tasks;
+    if (!Array.isArray(tasks) || tasks.length === 0 || tasks.length > 100) {
+      throw new Error(`Generator ${generator.idPrefix} must define a finite, curated task list.`);
+    }
+    const hasGraphTasks = tasks.some((task) => graphKinds.has(task.kind));
+    const pinnedProjection = hasGraphTasks ? readPinnedProjection(generator.spec) : null;
+    const projection = pinnedProjection?.projection ?? null;
+    const graph = pinnedProjection?.graph ?? null;
+    const projectionSha256 = pinnedProjection?.projectionSha256 ?? null;
     const { stoichiometry, stoichiometrySha256 } = readPinnedStoichiometry(generator.spec);
-    if (graph.nodes.length < 2 || graph.nodes.length > 150 || graph.edges.length > 2_000) {
+    if (graph && (graph.nodes.length < 2 || graph.nodes.length > 150 || graph.edges.length > 2_000)) {
       throw new Error(`Graph size is outside checker limits for ${generator.spec.modelId}.`);
     }
-    const nodeIndex = new Map(graph.nodes.map((node, index) => [node, index]));
-    const edgeSet = new Set(graph.edges.map(([from, to]) => `${from}\0${to}`));
-    const inDegree = new Map(graph.nodes.map((node) => [node, 0]));
-    const outDegree = new Map(graph.nodes.map((node) => [node, 0]));
-    for (const [from, to] of graph.edges) {
+    const nodeIndex = new Map((graph?.nodes ?? []).map((node, index) => [node, index]));
+    const edgeSet = new Set((graph?.edges ?? []).map(([from, to]) => `${from}\0${to}`));
+    const inDegree = new Map((graph?.nodes ?? []).map((node) => [node, 0]));
+    const outDegree = new Map((graph?.nodes ?? []).map((node) => [node, 0]));
+    for (const [from, to] of graph?.edges ?? []) {
       outDegree.set(from, outDegree.get(from) + 1);
       inDegree.set(to, inDegree.get(to) + 1);
     }
@@ -110,15 +125,15 @@ export function loadChallenges() {
       primaryPaper: generator.source.primaryPaper,
       license: generator.source.license
     };
+    const modelId = stoichiometry.modelId;
+    const modelName = generator.modelName || stoichiometry.modelName || modelId;
     const commonModelSpec = {
-      modelId: projection.modelId,
-      modelSha256: projection.modelSha256,
-      projection: projection.projection,
-      projectionSha256
+      modelId,
+      modelName,
+      modelSha256: generator.spec.modelSha256,
+      ...(projection ? { projection: projection.projection, projectionSha256 } : {})
     };
     const families = new Map();
-    const graphKinds = new Set(["shortest-path", "minimum-node-cut"]);
-    const stoichiometryKinds = new Set(["conservation-law-basis", "reaction-dependency-basis", "network-deficiency"]);
     for (const family of generator.families) {
       if (!biologyCheckers.has(family.checker) || !family.checkerVersion || !family.kind) {
         throw new Error(`Generator ${generator.idPrefix} uses an unregistered checker family.`);
@@ -129,10 +144,6 @@ export function loadChallenges() {
       families.set(family.kind, family);
     }
 
-    const tasks = generator.spec.tasks;
-    if (!Array.isArray(tasks) || tasks.length === 0 || tasks.length > 100) {
-      throw new Error(`Generator ${generator.idPrefix} must define a finite, curated task list.`);
-    }
     const graphTasks = tasks.filter((task) => graphKinds.has(task.kind));
     const sources = [...new Set(graphTasks.map((task) => task.source))];
     const bySource = new Map(sources.map((source) => [source, shortestDistances(graph, source)]));
@@ -165,9 +176,11 @@ export function loadChallenges() {
       const distance = isGraphTask ? bySource.get(source).distances.get(target) : null;
       const endpointBranching = isGraphTask ? outDegree.get(source) + inDegree.get(target) : null;
       const title = family.title.replaceAll("{source}", source || "").replaceAll("{target}", target || "");
-      const statement = family.statement.replaceAll("{modelId}", projection.modelId)
+      const statement = family.statement.replaceAll("{modelId}", modelId)
+        .replaceAll("{modelName}", modelName)
         .replaceAll("{source}", source || "").replaceAll("{target}", target || "");
-      const verificationScope = family.verificationScope.replaceAll("{modelId}", projection.modelId);
+      const verificationScope = family.verificationScope.replaceAll("{modelId}", modelId)
+        .replaceAll("{modelName}", modelName);
       const difficulty = isGraphTask
         ? difficultyScore({ distance, maxDistance, endpointBranching, maxEndpointBranching, kind })
         : task.difficulty;
@@ -176,7 +189,7 @@ export function loadChallenges() {
       }
       challenges.push({
         id: task.id,
-        title,
+        title: title.replaceAll("{modelId}", modelId).replaceAll("{modelName}", modelName),
         statement,
         domain: generator.domain,
         kind,
@@ -190,18 +203,14 @@ export function loadChallenges() {
         ...(isGraphTask ? { shortestPathLength: distance, endpointBranching } : {}),
         verificationScope,
         answerFormat: family.answerFormat,
-        limits: { maxNodes: 150, maxEdges: 2_000 },
+        limits: isGraphTask ? { maxNodes: 150, maxEdges: 2_000 } : { maxSpecies: 500, maxReactions: 1_000 },
         spec: {
           source,
           target,
           graph,
-          modelId: projection.modelId,
-          modelSha256: projection.modelSha256,
-          projection: projection.projection,
-          projectionSha256,
+          ...commonModelSpec,
           stoichiometry,
-          stoichiometrySha256,
-          ...commonModelSpec
+          stoichiometrySha256
         }
       });
       ids.add(task.id);

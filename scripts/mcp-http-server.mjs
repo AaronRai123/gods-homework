@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { createBiologyMcpServer } from "../verification/biology/mcp-server.mjs";
+import { createBiologyMcpServer, getActivityStats } from "../verification/biology/mcp-server.mjs";
 
 const port = Number.parseInt(process.env.PORT || "8080", 10);
 const maxBodyBytes = 1_048_576;
@@ -22,6 +22,31 @@ const server = createServer(async (incoming, outgoing) => {
   if (url.pathname === "/healthz" && incoming.method === "GET") {
     outgoing.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
     outgoing.end(JSON.stringify({ status: "ok", service: "msss-biology-verifiers" }));
+    return;
+  }
+  if (url.pathname === "/activity" && incoming.method === "OPTIONS") {
+    outgoing.writeHead(204, {
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, OPTIONS",
+      "access-control-allow-headers": "content-type",
+      "access-control-max-age": "86400"
+    });
+    outgoing.end();
+    return;
+  }
+  if (url.pathname === "/activity" && incoming.method === "GET") {
+    try {
+      const activity = await getActivityStats();
+      outgoing.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "*"
+      });
+      outgoing.end(JSON.stringify(activity));
+    } catch (error) {
+      outgoing.writeHead(503, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "access-control-allow-origin": "*" });
+      outgoing.end(JSON.stringify({ error: error.message }));
+    }
     return;
   }
   if (url.pathname === "/mcp" && incoming.method === "OPTIONS") {

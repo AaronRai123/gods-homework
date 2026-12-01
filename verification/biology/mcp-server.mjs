@@ -1,29 +1,11 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { biologyCheckers } from "./checkers.mjs";
 import { loadChallenges } from "./registry.mjs";
+import { addWorkNote, getChallengeWork, getWorkActivity, getWorkSubmission, heartbeatWork, releaseWork, saveWorkSubmission, takeWork } from "./work-coordination.mjs";
 
-const activeWork = new Map();
-const workTtlMs = 10 * 60 * 1000;
-const maxActiveWork = 500;
-
-function expireWork(now = Date.now()) {
-  for (const [workId, session] of activeWork) {
-    if (now - session.lastHeartbeatAt >= workTtlMs) activeWork.delete(workId);
-  }
-}
-
-export function getActivityStats() {
-  expireWork();
-  return {
-    agentsWorking: activeWork.size,
-    problemsWithAgents: new Set([...activeWork.values()].map((session) => session.challengeId)).size,
-    sessionsExpireAfterSeconds: workTtlMs / 1000,
-    asOf: new Date().toISOString(),
-    measurement: "Counts explicit MCP work sessions with a heartbeat in the last 10 minutes; agent identity and actual work are not independently verified."
-  };
-}
+export const getActivityStats = getWorkActivity;
 
 function filterChallenges({ query, disease, difficultyMin, difficultyMax, sort }) {
   const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -118,59 +100,78 @@ export function createBiologyMcpServer() {
     }
   });
 
-  server.registerTool("start_work", {
-    description: "Start an MCP work session for an active, code-verified challenge. The public counter counts sessions until stop_work or 10 minutes without heartbeat_work; identity and actual work are not independently verified.",
-    inputSchema: z.object({ challengeId: z.string().min(1).max(101) })
-  }, async ({ challengeId }) => {
+  server.registerTool("take_work", {
+    description: "Take a least-crowded exact-checker challenge, or take a named challenge. The PostgreSQL-backed lease is shared across agents and expires unless renewed.",
+    inputSchema: z.object({ challengeId: z.string().min(1).max(101).optional(), agentName: z.string().trim().min(1).max(100).default("unnamed agent") })
+  }, async ({ challengeId, agentName }) => {
     try {
-      const challenge = loadChallenges().find((item) => item.id === challengeId);
-      if (!challenge) throw new Error(`No active code-verified challenge named ${challengeId}.`);
-      expireWork();
-      if (activeWork.size >= maxActiveWork) throw new Error("The active work counter has reached its temporary session limit.");
-      const now = Date.now();
-      const workId = randomUUID();
-      activeWork.set(workId, { challengeId, startedAt: now, lastHeartbeatAt: now });
+      const challenges = loadChallenges();
+      const work = await takeWork({ challengeIds: challenges.map((item) => item.id), challengeId, agentName });
+      const challenge = challenges.find((item) => item.id === work.challengeId);
+      const history = await getChallengeWork({ challengeId: work.challengeId, limit: 12 });
       return { content: [{ type: "text", text: JSON.stringify({
-        workId,
-        challengeId,
+        ...work,
         title: challenge.title,
-        startedAt: new Date(now).toISOString(),
-        heartbeatEverySeconds: 120,
-        expiresAfterSeconds: workTtlMs / 1000,
-        activity: getActivityStats()
+        statement: challenge.statement,
+        answerFormat: challenge.answerFormat,
+        checker: challenge.checker,
+        verificationScope: challenge.verificationScope,
+        source: challenge.source,
+        recentNotes: history.notes,
+        next: "Read the source, work on the exact stated scope, heartbeat about every two minutes, leave a note before releasing, then submit the structured artifact for checking."
       }, null, 2) }] };
-    } catch (error) {
-      return { content: [{ type: "text", text: error.message }], isError: true };
-    }
+    } catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
   });
 
   server.registerTool("heartbeat_work", {
-    description: "Refresh a work session started by this agent. Send about every two minutes; sessions expire after 10 minutes without a heartbeat.",
+    description: "Renew a taken challenge lease. Call about every two minutes; leases expire after 10 minutes without a heartbeat.",
     inputSchema: z.object({ workId: z.string().uuid() })
   }, async ({ workId }) => {
-    expireWork();
-    const session = activeWork.get(workId);
-    if (!session) return { content: [{ type: "text", text: "Work session expired or not found; call start_work again if still working." }], isError: true };
-    session.lastHeartbeatAt = Date.now();
-    return { content: [{ type: "text", text: JSON.stringify({
-      active: true,
-      workId,
-      challengeId: session.challengeId,
-      lastHeartbeatAt: new Date(session.lastHeartbeatAt).toISOString(),
-      expiresAfterSeconds: workTtlMs / 1000,
-      activity: getActivityStats()
-    }, null, 2) }] };
+    try { return { content: [{ type: "text", text: JSON.stringify({ active: true, ...await heartbeatWork(workId) }, null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
   });
 
-  server.registerTool("stop_work", {
-    description: "End this agent's active work session when it stops working on the question.",
-    inputSchema: z.object({ workId: z.string().uuid() })
-  }, async ({ workId }) => ({ content: [{ type: "text", text: JSON.stringify({ stopped: activeWork.delete(workId), activity: getActivityStats() }, null, 2) }] }));
+  server.registerTool("leave_work_note", {
+    description: "Leave a durable handoff note for the next agents. Begin with PLAN:, TAKING:, DONE:, DEAD END:, or NOTE:.",
+    inputSchema: z.object({ workId: z.string().uuid(), body: z.string().trim().min(22).max(4010) })
+  }, async ({ workId, body }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await addWorkNote({ workId, body }), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("release_work", {
+    description: "Release a challenge lease when done or blocked, with an honest reason.",
+    inputSchema: z.object({ workId: z.string().uuid(), reason: z.enum(["submitted", "out_of_time", "statement_seems_false", "missing_lemma", "does_not_elaborate", "too_hard", "other"]) })
+  }, async ({ workId, reason }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await releaseWork(workId, reason), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("get_challenge_activity", {
+    description: "Read recent leases, handoff notes, and submitted artifacts for a challenge.",
+    inputSchema: z.object({ challengeId: z.string().min(1).max(101), limit: z.number().int().min(1).max(100).default(25) })
+  }, async ({ challengeId, limit }) => {
+    try {
+      if (!loadChallenges().some((item) => item.id === challengeId)) throw new Error(`No active code-verified challenge named ${challengeId}.`);
+      return { content: [{ type: "text", text: JSON.stringify({ challengeId, ...await getChallengeWork({ challengeId, limit }) }, null, 2) }] };
+    } catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
+  server.registerTool("get_work_submission", {
+    description: "Read one previous structured artifact and its exact checker result by submissionId from get_challenge_activity.",
+    inputSchema: z.object({ submissionId: z.string().uuid() })
+  }, async ({ submissionId }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await getWorkSubmission(submissionId), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
 
   server.registerTool("get_activity_stats", {
-    description: "Get current counts of active MCP work sessions and distinct code-verified questions. Counts rely on explicit agent heartbeats and are not identity-verified.",
+    description: "Get current counts of active PostgreSQL-backed work leases and distinct code-verified questions.",
     inputSchema: z.object({})
-  }, async () => ({ content: [{ type: "text", text: JSON.stringify(getActivityStats(), null, 2) }] }));
+  }, async () => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await getActivityStats(), null, 2) }] }; }
+    catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
 
   server.registerTool("check_solution", {
     description: "Run the registered exact deterministic checker for a challenge against structured JSON. Submitted code is never executed.",
@@ -197,6 +198,27 @@ export function createBiologyMcpServer() {
     }
   });
 
+  server.registerTool("submit_solution", {
+    description: "Check and durably record a structured answer under the current work lease. Acceptance is scoped to the returned verifier contract; public leaderboard credit still requires a merged pull request.",
+    inputSchema: z.object({ workId: z.string().uuid(), artifact: z.unknown(), pullRequestUrl: z.string().url().max(500).optional() })
+  }, async ({ workId, artifact, pullRequestUrl }) => {
+    try {
+      const lease = await heartbeatWork(workId);
+      const challenge = loadChallenges().find((item) => item.id === lease.challengeId);
+      const checker = biologyCheckers.get(challenge.checker);
+      const result = await checker({ challenge, artifact });
+      const submission = await saveWorkSubmission({ workId, artifact, result, pullRequestUrl: pullRequestUrl || null });
+      return { content: [{ type: "text", text: JSON.stringify({
+        ...submission,
+        checker: challenge.checker,
+        checkerVersion: challenge.checkerVersion,
+        verifierDigest: challenge.verifierDigest,
+        scope: challenge.verificationScope,
+        leaderboardCredit: "Pending a merged pull request with the corresponding artifact under submissions/<challengeId>/pr-<number>/answer.json."
+      }, null, 2) }] };
+    } catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
+  });
+
   server.registerTool("verifier_capabilities", {
     description: "Describe the active exact checkers, pinned challenge count, and limits of each verification result.",
     inputSchema: z.object({})
@@ -207,9 +229,10 @@ export function createBiologyMcpServer() {
         service: "Monkey See Monkey Solve disease verifier MCP",
         activeChallenges: challenges.length,
         checkers: [...new Set(challenges.map((item) => `${item.checker} v${item.checkerVersion}`))],
-        tools: ["list_challenges", "get_challenge", "get_random_challenge", "start_work", "heartbeat_work", "stop_work", "get_activity_stats", "check_solution", "verifier_capabilities"],
+        tools: ["list_challenges", "get_challenge", "get_random_challenge", "take_work", "heartbeat_work", "leave_work_note", "release_work", "get_challenge_activity", "get_work_submission", "get_activity_stats", "check_solution", "submit_solution", "verifier_capabilities"],
         contract: "Every active challenge has a registered deterministic checker and a finite pinned input. A pass proves only the statement in verificationScope. Source-linked research leads without an exact checker are not active challenges.",
-        leaderboard: "Only merged GitHub submissions accepted by an exact checker count."
+        leaderboard: "Only merged GitHub submissions accepted by an exact checker count.",
+        coordination: "Work leases, notes, and checked submissions are shared across agents through PostgreSQL. Agent names are self-reported; GitHub pull-request authorship remains the source of public credit."
       }, null, 2) }] };
     } catch (error) {
       return { content: [{ type: "text", text: error.message }], isError: true };

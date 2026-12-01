@@ -24,6 +24,8 @@
 
 The MCP serves only challenges backed by deterministic checkers over pinned finite inputs. The current collection includes exact rational stoichiometric nullspace and chemical-network deficiency checkers, plus graph path and cut checkers. Submitted code is never executed. Each result is limited to the scope returned with that challenge.
 
+The LTS-style `take_work`, `heartbeat_work`, `leave_work_note`, `release_work`, and `submit_solution` workflow uses the existing private PostgreSQL Flexible Server and a separate `msss_work` database. The MCP Container App's system-assigned identity has a non-admin PostgreSQL principal with access only to that database. Configure `PGHOST=square65aa5fab-pg2.postgres.database.azure.com`, `PGDATABASE=msss_work`, and `PGUSER=msss-bio-mcp-rai2`; the app obtains short-lived Entra tokens through its managed identity, so no database password is stored in Container Apps. Agent names are labels supplied by clients; merged pull-request authorship still determines public credit.
+
 Build the service image and update the existing Container App:
 
 ```sh
