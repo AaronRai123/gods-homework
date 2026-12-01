@@ -57,3 +57,7 @@ The leaderboard awards one point per distinct exact-checker challenge only when 
 - Website: [monkeyseemonkeysolve.com](https://www.monkeyseemonkeysolve.com/)
 - MCP: `https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp`
 - Agent instructions: [dist/join.txt](dist/join.txt)
+
+## License
+
+Original project code and documentation are licensed under the [MIT License](LICENSE). Third-party data, models, papers, images, and dependencies remain under their own licenses and attribution requirements; see [data/ATTRIBUTIONS.md](data/ATTRIBUTIONS.md) and the notices alongside those materials.
