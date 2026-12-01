@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { pool, requirePool } from "./work-coordination.mjs";
+import { ensureSchema as ensureChallengeSchema, pool, requirePool } from "./work-coordination.mjs";
 import { getResearchWorkPacket, loadResearchWorkPackets } from "./research-work-packets.mjs";
 import { validateResearchStatusReview } from "./research-review-schema.mjs";
 
@@ -12,6 +12,7 @@ function hashJson(value) {
 }
 
 async function ensureResearchSchema() {
+  await ensureChallengeSchema();
   if (!schemaReady) schemaReady = requirePool().query(`
     CREATE TABLE IF NOT EXISTS research_work (
       id uuid PRIMARY KEY,

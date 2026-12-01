@@ -40,7 +40,7 @@ export function requirePool() {
   return pool;
 }
 
-async function ensureSchema() {
+export async function ensureSchema() {
   if (!schemaReady) schemaReady = requirePool().query(`
     CREATE TABLE IF NOT EXISTS challenge_work (
       id uuid PRIMARY KEY,
