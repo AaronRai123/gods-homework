@@ -1,3 +1,21 @@
+function publishedComparableNearSiblingPair() {
+  const leafGroups = [["w1", "a", "b"], ["w2", "c", "d"], ["w3", "e", "f"], ["w4", "g", "h"]];
+  const network = (internalEdges) => {
+    const leafEdges = leafGroups.flatMap(([parent, ...leaves]) => leaves.map((leaf) => [parent, leaf]));
+    const edges = [...internalEdges, ...leafEdges];
+    return {
+      nodes: [...new Set(["r", ...edges.flat()])],
+      root: "r",
+      edges,
+      taxa: leafGroups.flatMap(([, ...leaves]) => leaves.map((leaf) => ({ node: leaf, label: leaf })))
+    };
+  };
+  return [
+    network([["r", "pVL"], ["r", "pVR"], ["pVL", "w1"], ["pVL", "v"], ["pVR", "v"], ["pVR", "pU"], ["v", "qU"], ["qU", "w2"], ["qU", "u"], ["pU", "w4"], ["pU", "u"], ["u", "w3"]]),
+    network([["r", "pVp"], ["r", "pU"], ["pVp", "qV"], ["pVp", "vp"], ["pU", "vp"], ["pU", "w4"], ["vp", "pUp"], ["qV", "w1"], ["qV", "up"], ["pUp", "w3"], ["pUp", "up"], ["up", "w2"]])
+  ];
+}
+
 export const examples = [
   {
     schemaVersion: 1, profileId: "crnt-dynamics", claimType: "deficiency",
@@ -62,6 +80,12 @@ export const examples = [
     statement: "Recompute every rooted triple displayed by this finite binary normal network satisfying the no-near-sibling condition.",
     input: { nodes: ["r", "a", "b", "u", "x", "y", "z"], root: "r", edges: [["r", "a"], ["r", "b"], ["a", "x"], ["a", "u"], ["b", "y"], ["b", "u"], ["u", "z"]], taxa: [{ node: "x", label: "x" }, { node: "y", label: "y" }, { node: "z", label: "z" }] },
     certificate: { displayedTriples: ["x&z|y", "y&z|x"] }
+  },
+  {
+    schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "comparable-near-sibling-counterexample",
+    statement: "Check the published pair of normal networks with comparable near-sibling reticulations, identical rooted triples, and different graph structure.",
+    input: { networks: publishedComparableNearSiblingPair() },
+    certificate: {}
   },
   {
     schemaVersion: 1, profileId: "discrete-ecology", claimType: "box-contraction",

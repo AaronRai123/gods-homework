@@ -175,23 +175,25 @@
       "specificationMustPin": [
         "rooted or semi-directed network convention",
         "binary/normal/level/galled definitions",
+        "near-sibling pair and ancestor-comparability convention",
         "leaf labels",
         "displayed subtree definition",
         "canonical form and isomorphism convention"
       ],
-      "boundedVerifier": "Validate a rooted tree or a finite binary normal network with no near-sibling reticulations, and recompute every displayed rooted triple exactly. Pairwise reconstruction and non-isomorphism checks are not yet implemented.",
-      "proofVerifier": "Lean proof over finite labeled graph structures; the bounded network checker validates individual inputs only. A pair-comparison checker and certificate-backed bounded counterexample search remain future work.",
-      "mustNotClaim": "A non-isomorphic pair is a counterexample only after its network axioms and identical display sets are checked exactly.",
+      "boundedVerifier": "Validate rooted trees or finite binary normal networks and recompute displayed rooted triples; the single-network claim requires no near-sibling reticulations. For target #62, verify bounded counterexample pairs by checking network axioms, equality of complete rooted-triple sets, comparable near-sibling structure, and non-isomorphism.",
+      "proofVerifier": "Lean proof over finite labeled graph structures remains the theorem track. The JavaScript pair checker certifies only supplied finite witnesses; it does not characterize all comparable near-sibling configurations.",
+      "mustNotClaim": "A checked finite pair is not a general characterization or theorem about all comparable near-sibling reticulations.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.1.0",
+        "version": "1.3.0",
         "claimTypes": [
           "rooted-tree-triples",
-          "binary-normal-network-triples"
+          "binary-normal-network-triples",
+          "comparable-near-sibling-counterexample"
         ],
         "entrypoint": "/verifiers.html#phylogenetic-networks",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Recomputes every rooted triple of a finite labeled rooted tree or a binary normal network after checking tree-child, no-shortcut, and no-near-sibling conditions. It does not compare networks or prove reconstruction."
+        "boundedScope": "For a single network, recomputes every displayed rooted triple after checking a binary normal network with no near-sibling reticulations. For bounded pairs, it permits near-siblings and checks exact triple-set equality, a comparable near-sibling pair, and graph non-isomorphism. It does not characterize all networks or prove a general reconstruction theorem."
       }
     },
     {

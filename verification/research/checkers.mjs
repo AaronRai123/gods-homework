@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.2.0";
+export const VERIFIER_VERSION = "1.3.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -352,7 +352,7 @@ function verifyPhylogeneticTree(input, cert) {
   return { checkedClaim: `All ${expected.length} rooted triples of the supplied labeled rooted tree were recomputed exactly.`, scope: "This checker accepts rooted trees only, a strict subclass of phylogenetic networks. It does not validate reticulations, normality, galledness, or reconstruction theorems." };
 }
 
-function verifyBinaryNormalNetworkTriples(input, cert) {
+function analyzeBinaryNormalNetwork(input, { requireNoNearSibling = true } = {}) {
   uniqueStrings(input.nodes, "nodes");
   need(input.nodes.length <= 64, "Binary normal networks are limited to 64 vertices.");
   need(Array.isArray(input.taxa) && input.taxa.length >= 3 && input.taxa.length <= 12, "taxa must contain 3–12 labeled leaves.");
@@ -445,16 +445,21 @@ function verifyBinaryNormalNetworkTriples(input, cert) {
       need(!pathExistsWithoutEdge(parent, child, `${parent}\u0000${child}`), `Reticulation arc ${parent}→${child} is a shortcut; normal networks have no shortcuts.`);
     }
   }
+  const nearSiblingPairs = [];
   for (const node of input.nodes) {
     if (typeByNode.get(node) !== "tree") continue;
     const reticulationChildren = children.get(node).filter((child) => typeByNode.get(child) === "reticulation");
     const treeChildren = children.get(node).filter((child) => typeByNode.get(child) === "tree");
     for (const treeChild of treeChildren) {
-      if (children.get(treeChild).some((grandchild) => typeByNode.get(grandchild) === "reticulation")) {
-        need(reticulationChildren.length === 0, `Network contains near-sibling reticulations below tree vertex ${node}.`);
+      for (const grandchild of children.get(treeChild)) {
+        if (typeByNode.get(grandchild) !== "reticulation") continue;
+        for (const siblingReticulation of reticulationChildren) {
+          nearSiblingPairs.push([grandchild, siblingReticulation]);
+        }
       }
     }
   }
+  if (requireNoNearSibling) need(nearSiblingPairs.length === 0, "Network contains a pair of near-sibling reticulations.");
 
   const pathCache = new Map();
   const pathsFrom = (start, target) => {
@@ -548,11 +553,133 @@ function verifyBinaryNormalNetworkTriples(input, cert) {
     for (const display of displayed) expected.add(display);
   }
   const expectedTriples = [...expected].sort();
+  const isAncestor = (ancestor, descendant) => {
+    const seen = new Set();
+    const stack = [...children.get(ancestor)];
+    while (stack.length) {
+      const node = stack.pop();
+      if (node === descendant) return true;
+      if (seen.has(node)) continue;
+      seen.add(node);
+      stack.push(...children.get(node));
+    }
+    return false;
+  };
+  const comparableNearSiblingPairs = nearSiblingPairs.filter(([a, b]) => isAncestor(a, b) || isAncestor(b, a));
+  return {
+    expectedTriples,
+    reticulationCount: [...typeByNode.values()].filter((type) => type === "reticulation").length,
+    taxaCount: taxa.length,
+    typeByNode,
+    labelByNode,
+    children,
+    parents,
+    nearSiblingPairs,
+    comparableNearSiblingPairs
+  };
+}
+
+function verifyBinaryNormalNetworkTriples(input, cert) {
+  const analysis = analyzeBinaryNormalNetwork(input);
+  const { expectedTriples, reticulationCount, taxaCount } = analysis;
   need(Array.isArray(cert?.displayedTriples) && cert.displayedTriples.length === expectedTriples.length, "displayedTriples must list exactly the rooted triples displayed by this network.");
   const supplied = cert.displayedTriples.slice().sort();
   need(supplied.every((triple) => typeof triple === "string") && new Set(supplied).size === supplied.length && supplied.every((triple, i) => triple === expectedTriples[i]), "Rooted triples do not match the exact displayed-triple set of this network.");
-  const reticulationCount = [...typeByNode.values()].filter((type) => type === "reticulation").length;
-  return { checkedClaim: `Recomputed all ${expectedTriples.length} displayed rooted triples for a binary normal network with ${taxa.length} labeled leaves and ${reticulationCount} reticulation${reticulationCount === 1 ? "" : "s"}; the no-near-sibling condition also holds.`, scope: "This verifies one finite network instance and its displayed-triple set for target #61's graph conventions. It does not compare two networks, prove reconstruction, establish Conjecture 1.4, or imply a general theorem." };
+  return { checkedClaim: `Recomputed all ${expectedTriples.length} displayed rooted triples for a binary normal network with ${taxaCount} labeled leaves and ${reticulationCount} reticulation${reticulationCount === 1 ? "" : "s"}; the no-near-sibling condition also holds.`, scope: "This verifies one finite network instance and its displayed-triple set for target #61's graph conventions. It does not compare two networks, prove reconstruction, establish Conjecture 1.4, or imply a general theorem." };
+}
+
+function isomorphicNormalNetworks(a, b) {
+  if (a.typeByNode.size !== b.typeByNode.size) return false;
+  const graphA = [...a.typeByNode.keys()];
+  const graphB = [...b.typeByNode.keys()];
+  const signatureIds = (signatures) => {
+    const unique = [...new Set(signatures)].sort();
+    const ids = new Map(unique.map((signature, i) => [signature, i]));
+    return signatures.map((signature) => ids.get(signature));
+  };
+  const initial = (analysis, nodes) => nodes.map((node) => {
+    const type = analysis.typeByNode.get(node);
+    return `${type}|${type === "leaf" ? analysis.labelByNode.get(node) : ""}`;
+  });
+  let colorsA = signatureIds(initial(a, graphA).concat(initial(b, graphB))).slice(0, graphA.length);
+  let colorsB = signatureIds(initial(a, graphA).concat(initial(b, graphB))).slice(graphA.length);
+  for (let round = 0; round < graphA.length; round += 1) {
+    const refine = (analysis, nodes, colors) => {
+      const colorByNode = new Map(nodes.map((node, i) => [node, colors[i]]));
+      return nodes.map((node, i) => {
+        const incoming = analysis.parents.get(node).map((parent) => colorByNode.get(parent)).sort((x, y) => x - y);
+        const outgoing = analysis.children.get(node).map((child) => colorByNode.get(child)).sort((x, y) => x - y);
+        return `${colors[i]}|i:${incoming.join(",")}|o:${outgoing.join(",")}`;
+      });
+    };
+    const signaturesA = refine(a, graphA, colorsA);
+    const signaturesB = refine(b, graphB, colorsB);
+    const all = signatureIds(signaturesA.concat(signaturesB));
+    const nextA = all.slice(0, graphA.length);
+    const nextB = all.slice(graphA.length);
+    const histogram = (colors) => colors.reduce((counts, color) => counts.set(color, (counts.get(color) || 0) + 1), new Map());
+    const histA = histogram(nextA), histB = histogram(nextB);
+    if (histA.size !== histB.size || [...histA].some(([color, count]) => histB.get(color) !== count)) return false;
+    colorsA = nextA;
+    colorsB = nextB;
+  }
+
+  const colorByA = new Map(graphA.map((node, i) => [node, colorsA[i]]));
+  const colorByB = new Map(graphB.map((node, i) => [node, colorsB[i]]));
+  const candidates = new Map(graphA.map((node) => [node, graphB.filter((other) => colorByB.get(other) === colorByA.get(node))]));
+  const adjacencyA = new Set([...a.children].flatMap(([parent, children]) => [...children].map((child) => `${parent}\u0000${child}`)));
+  const adjacencyB = new Set([...b.children].flatMap(([parent, children]) => [...children].map((child) => `${parent}\u0000${child}`)));
+  const mapping = new Map();
+  const reverse = new Map();
+  let searchBudget = 0;
+  const compatible = (node, other) => {
+    for (const [mappedNode, mappedOther] of mapping) {
+      if (adjacencyA.has(`${node}\u0000${mappedNode}`) !== adjacencyB.has(`${other}\u0000${mappedOther}`)) return false;
+      if (adjacencyA.has(`${mappedNode}\u0000${node}`) !== adjacencyB.has(`${mappedOther}\u0000${other}`)) return false;
+    }
+    return true;
+  };
+  const search = () => {
+    if (mapping.size === graphA.length) return true;
+    let chosen;
+    let available;
+    for (const node of graphA) {
+      if (mapping.has(node)) continue;
+      const options = candidates.get(node).filter((other) => !reverse.has(other) && compatible(node, other));
+      if (!options.length) return false;
+      if (!available || options.length < available.length) { chosen = node; available = options; }
+    }
+    for (const other of available) {
+      searchBudget += 1;
+      need(searchBudget <= 1_000_000, "Graph-isomorphism search exceeded the bounded checker budget.");
+      mapping.set(chosen, other);
+      reverse.set(other, chosen);
+      if (search()) return true;
+      mapping.delete(chosen);
+      reverse.delete(other);
+    }
+    return false;
+  };
+  return search();
+}
+
+function verifyComparableNearSiblingCounterexample(input) {
+  need(Array.isArray(input.networks) && input.networks.length === 2, "Provide exactly two candidate networks.");
+  const [networkA, networkB] = input.networks;
+  need(networkA && networkB && Array.isArray(networkA.nodes) && Array.isArray(networkB.nodes), "Each candidate must include nodes, edges, root, and taxa.");
+  need(networkA.nodes.length <= 32 && networkB.nodes.length <= 32, "Pairwise reconstruction witnesses are limited to 32 vertices per network.");
+  const a = analyzeBinaryNormalNetwork(networkA, { requireNoNearSibling: false });
+  const b = analyzeBinaryNormalNetwork(networkB, { requireNoNearSibling: false });
+  const leavesA = [...a.labelByNode.values()].sort();
+  const leavesB = [...b.labelByNode.values()].sort();
+  need(leavesA.length === leavesB.length && leavesA.every((label, i) => label === leavesB[i]), "Both networks must have the same labeled leaf set.");
+  need(a.expectedTriples.length === b.expectedTriples.length && a.expectedTriples.every((triple, i) => triple === b.expectedTriples[i]), "The two networks do not display exactly the same rooted triples.");
+  need(a.comparableNearSiblingPairs.length > 0 || b.comparableNearSiblingPairs.length > 0, "At least one network must contain a comparable near-sibling reticulation pair.");
+  need(!isomorphicNormalNetworks(a, b), "The two networks are isomorphic; they do not witness reconstruction failure.");
+  return {
+    checkedClaim: `Verified two non-isomorphic binary normal networks on the same ${leavesA.length}-leaf set with identical complete rooted-triple sets; at least one contains comparable near-sibling reticulations.`,
+    scope: "This is a finite counterexample witness only. It does not characterize all comparable near-sibling configurations, prove a general reconstruction failure criterion, or establish a theorem beyond the checked pair."
+  };
 }
 
 function polynomialInterval(terms, box) {
@@ -642,7 +769,7 @@ const handlers = {
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
-  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : verifyPhylogeneticTree(input, cert) },
+  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support"], run: verifyThresholdLinear }
