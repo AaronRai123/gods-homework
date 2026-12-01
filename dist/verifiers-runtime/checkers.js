@@ -1,0 +1,403 @@
+import {
+  abs, add, cmp, determinant, div, eq, iadd, imul, ineg, interval, ipow,
+  isPositiveDefinite, isub, matrixRank, mul, neg, q, q0, q1, qmatrix,
+  qstr, qsum, solveLinear, sub
+} from "./rational.js";
+
+export const VERIFIER_VERSION = "1.0.0";
+export const MAX_CERTIFICATE_BYTES = 128_000;
+const MAX_DIM = 32;
+
+const fail = (message) => { throw new Error(message); };
+const need = (condition, message) => { if (!condition) fail(message); };
+const uniqueStrings = (xs, label) => {
+  need(Array.isArray(xs) && xs.length > 0 && xs.every((x) => typeof x === "string" && x.length > 0), `${label} must be a nonempty string array.`);
+  need(new Set(xs).size === xs.length, `${label} must not contain duplicates.`);
+};
+const vector = (xs, size, label) => {
+  need(Array.isArray(xs) && xs.length === size, `${label} must have ${size} entries.`);
+  return xs.map(q);
+};
+const maxSize = (value, max, label) => need(Array.isArray(value) && value.length > 0 && value.length <= max, `${label} must contain 1–${max} entries.`);
+const sameVector = (a, b) => a.length === b.length && a.every((x, i) => eq(x, b[i]));
+const isZero = (x) => x.n === 0n;
+
+function verifyCrnt(input, cert) {
+  uniqueStrings(input.species, "species");
+  need(input.species.length <= MAX_DIM, `species is limited to ${MAX_DIM}.`);
+  maxSize(input.reactions, 128, "reactions");
+  const speciesIndex = new Map(input.species.map((name, i) => [name, i]));
+  const complexes = new Map();
+  const parent = new Map();
+  const find = (x) => { if (parent.get(x) !== x) parent.set(x, find(parent.get(x))); return parent.get(x); };
+  const union = (a, b) => { a = find(a); b = find(b); if (a !== b) parent.set(b, a); };
+  const matrix = input.species.map(() => []);
+  for (const [j, reaction] of input.reactions.entries()) {
+    const sides = [reaction?.reactants, reaction?.products];
+    need(sides.every((side) => Array.isArray(side) && side.length === input.species.length), `Reaction ${j} must have reactants and products vectors matching species.`);
+    const parsed = sides.map((side) => side.map((n) => {
+      need(Number.isSafeInteger(n) && n >= 0 && n <= 100, `Reaction ${j} stoichiometries must be integers from 0 to 100.`);
+      return n;
+    }));
+    const keys = parsed.map((side) => side.join(","));
+    for (let i = 0; i < 2; i += 1) { complexes.set(keys[i], parsed[i]); if (!parent.has(keys[i])) parent.set(keys[i], keys[i]); }
+    union(keys[0], keys[1]);
+    for (let i = 0; i < input.species.length; i += 1) matrix[i][j] = q(parsed[1][i] - parsed[0][i]);
+  }
+  const rank = matrixRank(matrix);
+  const linkageClasses = new Set([...complexes.keys()].map(find)).size;
+  const deficiency = complexes.size - linkageClasses - rank;
+  need(deficiency >= 0, "Computed deficiency is negative; reaction input is malformed.");
+  need(cert?.complexCount === complexes.size && cert?.linkageClasses === linkageClasses && cert?.stoichiometricRank === rank && cert?.deficiency === deficiency,
+    "Certificate does not match the recomputed complex count, linkage classes, rank, and deficiency.");
+  return { checkedClaim: `Exact deficiency calculation for the supplied finite reaction network: δ=${deficiency} (n=${complexes.size}, l=${linkageClasses}, s=${rank}).`, scope: "This verifies the structural deficiency of the supplied finite network only; it proves no equilibrium, stability, or universal CRNT theorem." };
+}
+
+function verifyStochastic(input, cert) {
+  uniqueStrings(input.states, "states");
+  need(input.states.length <= 64, "Finite generator is limited to 64 states.");
+  const ids = new Map(input.states.map((state, i) => [state, i]));
+  need(Array.isArray(input.transitions) && input.transitions.length <= 2048, "transitions must contain at most 2,048 entries.");
+  const transitions = input.transitions.map((edge, i) => {
+    need(ids.has(edge.from) && ids.has(edge.to), `Transition ${i} references an unknown state.`);
+    const rate = q(edge.rate);
+    need(cmp(rate, q0()) >= 0, `Transition ${i} has a negative rate.`);
+    return { from: ids.get(edge.from), to: ids.get(edge.to), rate };
+  });
+  uniqueStrings(cert?.targetStates, "certificate.targetStates");
+  need(cert.targetStates.every((state) => ids.has(state)), "targetStates contains an unknown state.");
+  const target = new Set(cert.targetStates.map((state) => ids.get(state)));
+  const values = vector(cert?.lyapunovValues, input.states.length, "lyapunovValues");
+  need(values.every((value) => cmp(value, q0()) >= 0), "Lyapunov values must be nonnegative.");
+  const margin = q(cert?.driftMargin);
+  need(cmp(margin, q0()) > 0, "driftMargin must be positive.");
+  const drift = input.states.map((_, i) => qsum(transitions.filter((edge) => edge.from === i).map((edge) => mul(edge.rate, sub(values[edge.to], values[i])))));
+  for (let i = 0; i < drift.length; i += 1) {
+    if (!target.has(i)) need(cmp(drift[i], neg(margin)) <= 0, `Generator drift at state ${input.states[i]} is not at most -driftMargin.`);
+  }
+  return { checkedClaim: `Exact generator drift inequality holds on ${input.states.length} enumerated states outside the supplied target set.`, scope: "Finite-state certificate only. It does not prove nonexplosion for an infinite-state stochastic reaction network." };
+}
+
+function evaluatePolynomial(terms, theta) {
+  return qsum(terms.map((term, i) => {
+    need(Array.isArray(term.exponents) && term.exponents.length === theta.length, `Polynomial term ${i} has the wrong exponent dimension.`);
+    let value = q(term.coefficient);
+    for (let j = 0; j < theta.length; j += 1) {
+      const exponent = term.exponents[j];
+      need(Number.isSafeInteger(exponent) && exponent >= 0 && exponent <= 8, "Polynomial exponents must be integers from 0 through 8.");
+      for (let k = 0; k < exponent; k += 1) value = mul(value, theta[j]);
+    }
+    return value;
+  }));
+}
+
+function verifyIdentifiability(input, cert) {
+  uniqueStrings(input.parameters, "parameters");
+  need(input.parameters.length <= 12 && Array.isArray(input.outputs) && input.outputs.length > 0 && input.outputs.length <= 16, "Map must have 1–12 parameters and 1–16 polynomial outputs.");
+  need(input.outputs.every((terms) => Array.isArray(terms) && terms.length > 0 && terms.length <= 256), "Each polynomial output must contain 1–256 terms.");
+  const a = vector(cert?.parameterPointA, input.parameters.length, "parameterPointA");
+  const b = vector(cert?.parameterPointB, input.parameters.length, "parameterPointB");
+  if (input.parameterDomain === "positive") need([...a, ...b].every((x) => cmp(x, q0()) > 0), "Both witness points must be strictly positive.");
+  else need(input.parameterDomain === "rational", "parameterDomain must be 'positive' or 'rational'.");
+  need(!sameVector(a, b), "The two parameter points must differ.");
+  const imageA = input.outputs.map((terms) => evaluatePolynomial(terms, a));
+  const imageB = input.outputs.map((terms) => evaluatePolynomial(terms, b));
+  need(sameVector(imageA, imageB), "The two points do not have exactly equal output maps.");
+  return { checkedClaim: `The supplied rational coefficient map is noninjective: two distinct parameter points have the same ${imageA.length}-coordinate output.`, scope: "This is a concrete global nonidentifiability witness for the supplied map and domain; it does not establish generic, local, or model-wide identifiability." };
+}
+
+function stronglyConnectedComponents(adjacency) {
+  let next = 0;
+  const stack = [];
+  const onStack = new Set();
+  const index = Array(adjacency.length).fill(-1);
+  const low = Array(adjacency.length).fill(0);
+  const result = [];
+  const visit = (v) => {
+    index[v] = low[v] = next++;
+    stack.push(v); onStack.add(v);
+    for (const w of adjacency[v]) {
+      if (index[w] < 0) { visit(w); low[v] = Math.min(low[v], low[w]); }
+      else if (onStack.has(w)) low[v] = Math.min(low[v], index[w]);
+    }
+    if (low[v] === index[v]) {
+      const component = [];
+      let w;
+      do { w = stack.pop(); onStack.delete(w); component.push(w); } while (w !== v);
+      result.push(component.sort((a, b) => a - b));
+    }
+  };
+  for (let v = 0; v < adjacency.length; v += 1) if (index[v] < 0) visit(v);
+  return result;
+}
+
+function verifyBoolean(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n <= 12, "Exhaustive Boolean state graph is limited to 12 nodes (4,096 states).");
+  need(Array.isArray(input.truthTables) && input.truthTables.length === n, "Provide one truth table per node.");
+  const stateCount = 2 ** n;
+  need(input.truthTables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), `Each truth table must contain exactly ${stateCount} bits, indexed by the binary state number.`);
+  need(["asynchronous", "synchronous"].includes(input.updateSemantics), "updateSemantics must be asynchronous or synchronous.");
+  const adjacency = Array.from({ length: stateCount }, (_, state) => {
+    const updates = input.nodes.map((_, bit) => Number(input.truthTables[bit][state]));
+    if (input.updateSemantics === "synchronous") {
+      const next = updates.reduce((value, bit, i) => value | (bit << i), 0);
+      return [next];
+    }
+    const nextStates = [];
+    for (let bit = 0; bit < n; bit += 1) {
+      if (((state >> bit) & 1) !== updates[bit]) nextStates.push(state ^ (1 << bit));
+    }
+    return nextStates.length ? nextStates : [state];
+  });
+  const components = stronglyConnectedComponents(adjacency);
+  const attractors = components.filter((component) => component.every((state) => adjacency[state].every((to) => component.includes(to))))
+    .map((component) => component.map((state) => state.toString(2).padStart(n, "0")).sort());
+  const supplied = cert?.attractors;
+  need(Array.isArray(supplied) && JSON.stringify([...supplied].map((x) => [...x].sort()).sort((a, b) => a.join().localeCompare(b.join()))) === JSON.stringify([...attractors].map((x) => [...x].sort()).sort((a, b) => a.join().localeCompare(b.join()))), "Certificate attractors do not match the exhaustive closed-SCC calculation.");
+  return { checkedClaim: `Exhaustive ${input.updateSemantics} transition graph on ${n} Boolean nodes has ${attractors.length} attractor SCCs.`, scope: "Exact only for the supplied truth tables and update semantics; no conclusion follows for larger networks or other reduction conventions." };
+}
+
+function verifyEvolutionOperators(input, cert, envelope) {
+  const matrix = qmatrix(input.matrix);
+  const n = matrix.length;
+  need(n <= MAX_DIM && matrix.every((row) => row.length === n), `Operator matrix must be square and at most ${MAX_DIM} by ${MAX_DIM}.`);
+  const v = vector(cert?.eigenvector, n, "eigenvector");
+  need(v.some((x) => !isZero(x)), "Eigenvector must be nonzero.");
+  const lambda = q(cert?.eigenvalue);
+  const verified = matrix.map((row) => qsum(row.map((entry, j) => mul(entry, v[j]))));
+  need(sameVector(verified, v.map((x) => mul(lambda, x))), "The supplied vector is not an exact eigenvector for the stated eigenvalue.");
+  if (envelope.claimType === "positive-eigenpair") need(v.every((x) => cmp(x, q0()) > 0), "A positive-eigenpair claim requires every vector entry to be positive.");
+  return { checkedClaim: `Exact eigenpair verified for the supplied ${n}×${n} rational matrix at eigenvalue ${qstr(lambda)}.`, scope: "This proves an eigenpair for the finite matrix only; it does not prove spectral optimality, a Perron theorem, or an infinite-operator limit." };
+}
+
+function verifyEvolutionaryGraph(input, cert) {
+  uniqueStrings(input.states, "states");
+  const n = input.states.length;
+  need(n <= MAX_DIM, `Finite Markov chain is limited to ${MAX_DIM} states.`);
+  const p = qmatrix(input.transitionMatrix);
+  need(p.length === n && p.every((row) => row.length === n), "transitionMatrix must be square and match states.");
+  for (const [i, row] of p.entries()) {
+    need(row.every((x) => cmp(x, q0()) >= 0), `Transition probabilities in row ${i} must be nonnegative.`);
+    need(eq(qsum(row), q1()), `Transition probabilities in row ${i} must sum exactly to 1.`);
+  }
+  const absorbing = new Map();
+  for (const [label, states] of [["fixation", input.fixationStates], ["extinction", input.extinctionStates]]) {
+    uniqueStrings(states, `${label}States`);
+    for (const state of states) {
+      need(input.states.includes(state), `${label}States contains an unknown state.`);
+      const index = input.states.indexOf(state);
+      need(p[index].every((prob, j) => eq(prob, q(j === index ? 1 : 0))), `Declared ${label} state ${state} must be absorbing.`);
+      need(!absorbing.has(index), `State ${state} is declared as both fixation and extinction.`);
+      absorbing.set(index, label);
+    }
+  }
+  need(absorbing.size > 0, "At least one absorbing fixation or extinction state is required.");
+  const transient = input.states.map((_, i) => i).filter((i) => !absorbing.has(i));
+  const a = transient.map((i) => transient.map((j) => sub(q(i === j ? 1 : 0), p[i][j])));
+  const fixationValues = Array(n).fill(q0());
+  const times = Array(n).fill(q0());
+  for (const [i, type] of absorbing) fixationValues[i] = q(type === "fixation" ? 1 : 0);
+  if (transient.length) {
+    const b = transient.map((i) => qsum([...absorbing].filter(([, type]) => type === "fixation").map(([j]) => p[i][j])));
+    const solvedProbabilities = solveLinear(a, b);
+    const solvedTimes = solveLinear(a, transient.map(() => q1()));
+    transient.forEach((i, j) => { fixationValues[i] = solvedProbabilities[j]; times[i] = solvedTimes[j]; });
+  }
+  const claimedProbabilities = vector(cert?.fixationProbabilities, n, "fixationProbabilities");
+  const claimedTimes = vector(cert?.expectedAbsorptionSteps, n, "expectedAbsorptionSteps");
+  need(sameVector(claimedProbabilities, fixationValues), "fixationProbabilities do not match the exact absorbing-chain solution.");
+  need(sameVector(claimedTimes, times), "expectedAbsorptionSteps do not match the exact absorbing-chain solution.");
+  return { checkedClaim: `Exact fixation probabilities and expected absorption steps verified for a ${n}-state rational Markov chain.`, scope: "The result applies only to the finite transition matrix, initial states, and absorbing classes supplied; no asymptotic graph-family result is established." };
+}
+
+function verifyPhylogeneticTree(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  uniqueStrings(input.taxa?.map((taxon) => taxon.label), "taxa labels");
+  need(input.nodes.length <= 128 && input.taxa.length >= 3 && input.taxa.length <= 20, "Tree must have at most 128 nodes and 3–20 labeled taxa.");
+  const nodeSet = new Set(input.nodes);
+  need(nodeSet.has(input.root), "root must name a node.");
+  const children = new Map(input.nodes.map((node) => [node, []]));
+  const indegree = new Map(input.nodes.map((node) => [node, 0]));
+  need(Array.isArray(input.edges) && input.edges.length === input.nodes.length - 1, "A rooted tree must contain exactly |V|-1 directed edges.");
+  for (const [i, edge] of input.edges.entries()) {
+    need(Array.isArray(edge) && edge.length === 2 && nodeSet.has(edge[0]) && nodeSet.has(edge[1]) && edge[0] !== edge[1], `Invalid tree edge ${i}.`);
+    children.get(edge[0]).push(edge[1]);
+    indegree.set(edge[1], indegree.get(edge[1]) + 1);
+  }
+  need(indegree.get(input.root) === 0 && input.nodes.every((node) => node === input.root ? indegree.get(node) === 0 : indegree.get(node) === 1), "Every nonroot tree node must have exactly one parent.");
+  const labelsByNode = new Map();
+  for (const taxon of input.taxa) {
+    need(nodeSet.has(taxon.node) && !labelsByNode.has(taxon.node), "Each taxon must label a distinct tree node.");
+    need(typeof taxon.label === "string" && !/[&|]/.test(taxon.label), "Taxon labels must not contain the rooted-triple separators & or |.");
+    labelsByNode.set(taxon.node, taxon.label);
+  }
+  const leaves = input.nodes.filter((node) => children.get(node).length === 0);
+  need(leaves.length === input.taxa.length && leaves.every((node) => labelsByNode.has(node)), "Every leaf must be labeled exactly once and internal nodes must be unlabeled.");
+  const depth = new Map();
+  const ancestors = new Map();
+  const visit = (node, path, d) => {
+    need(!depth.has(node), "Edges contain a directed cycle or multiple root paths.");
+    depth.set(node, d); ancestors.set(node, [...path, node]);
+    for (const child of children.get(node)) visit(child, [...path, node], d + 1);
+  };
+  visit(input.root, [], 0);
+  need(depth.size === input.nodes.length, "Every node must be reachable from the root.");
+  const lcaDepth = (a, b) => {
+    let result = -1;
+    const aa = ancestors.get(a), bb = new Set(ancestors.get(b));
+    for (const node of aa) if (bb.has(node)) result = Math.max(result, depth.get(node));
+    return result;
+  };
+  const labels = input.taxa.map((taxon) => taxon.label).sort();
+  const expected = [];
+  for (let i = 0; i < labels.length; i += 1) for (let j = i + 1; j < labels.length; j += 1) for (let k = j + 1; k < labels.length; k += 1) {
+    const triple = [labels[i], labels[j], labels[k]];
+    const nodes = triple.map((label) => input.taxa.find((taxon) => taxon.label === label).node);
+    const pairs = [[0, 1, 2], [0, 2, 1], [1, 2, 0]].map(([a, b, c]) => ({ a, b, c, depth: lcaDepth(nodes[a], nodes[b]) }));
+    const max = Math.max(...pairs.map((pair) => pair.depth));
+    const deepest = pairs.filter((pair) => pair.depth === max);
+    need(deepest.length === 1, `Taxa ${triple.join(", ")} are unresolved by this tree's topology.`);
+    const [{ a, b, c }] = deepest;
+    expected.push(`${triple[a]}&${triple[b]}|${triple[c]}`);
+  }
+  need(Array.isArray(cert?.displayedTriples) && cert.displayedTriples.length === expected.length, "displayedTriples must list exactly one rooted triple for every 3-taxon subset.");
+  const expectedSorted = expected.slice().sort();
+  const supplied = cert.displayedTriples.slice().sort();
+  need(supplied.every((triple) => typeof triple === "string") && new Set(supplied).size === supplied.length && supplied.every((triple, i) => triple === expectedSorted[i]), "Rooted triplets do not match the exact tree topology.");
+  return { checkedClaim: `All ${expected.length} rooted triples of the supplied labeled rooted tree were recomputed exactly.`, scope: "This checker accepts rooted trees only, a strict subclass of phylogenetic networks. It does not validate reticulations, normality, galledness, or reconstruction theorems." };
+}
+
+function polynomialInterval(terms, box) {
+  return terms.reduce((sum, term, termIndex) => {
+    need(Array.isArray(term.exponents) && term.exponents.length === box.length, `Polynomial term ${termIndex} has the wrong dimension.`);
+    let value = { lo: q(term.coefficient), hi: q(term.coefficient) };
+    for (let j = 0; j < box.length; j += 1) value = imul(value, ipow(box[j], term.exponents[j]));
+    return iadd(sum, value);
+  }, { lo: q0(), hi: q0() });
+}
+
+function derivativeInterval(terms, variable, box) {
+  return terms.reduce((sum, term) => {
+    const exponent = term.exponents[variable];
+    if (!exponent) return sum;
+    let value = { lo: mul(q(term.coefficient), q(exponent)), hi: mul(q(term.coefficient), q(exponent)) };
+    for (let j = 0; j < box.length; j += 1) value = imul(value, ipow(box[j], term.exponents[j] - (j === variable ? 1 : 0)));
+    return iadd(sum, value);
+  }, { lo: q0(), hi: q0() });
+}
+
+function verifyDiscreteEcology(input, cert) {
+  need(Array.isArray(input.variables) && input.variables.length >= 1 && input.variables.length <= 4, "variables must contain 1–4 state variables.");
+  uniqueStrings(input.variables, "variables");
+  need(Array.isArray(input.map) && input.map.length === input.variables.length && input.map.every((terms) => Array.isArray(terms) && terms.length > 0 && terms.length <= 128), "Provide one polynomial output with 1–128 terms per state variable.");
+  need(Array.isArray(input.box) && input.box.length === input.variables.length, "box must provide an interval for every state variable.");
+  const box = input.box.map((bounds, i) => interval(bounds[0], bounds[1]));
+  const images = input.map.map((terms, i) => polynomialInterval(terms, box));
+  for (let i = 0; i < box.length; i += 1) need(cmp(images[i].lo, box[i].lo) >= 0 && cmp(images[i].hi, box[i].hi) <= 0, `Map image for ${input.variables[i]} is not contained in the supplied box.`);
+  let contraction = q0();
+  const rowSums = input.map.map((terms) => qsum(input.variables.map((_, j) => {
+    const derivative = derivativeInterval(terms, j, box);
+    return cmp(abs(derivative.lo), abs(derivative.hi)) >= 0 ? abs(derivative.lo) : abs(derivative.hi);
+  })));
+  for (const rowSum of rowSums) if (cmp(rowSum, contraction) > 0) contraction = rowSum;
+  need(cmp(contraction, q1()) < 0, "Sup-norm Jacobian row-sum bound is not strictly below 1 on the supplied box.");
+  return { checkedClaim: `The rational polynomial map sends the closed box into itself and has exact sup-norm contraction bound ${qstr(contraction)}. Banach's theorem gives a unique attracting fixed point in the box.`, scope: "Applies only to the supplied discrete recurrence and rational box. It does not establish behavior outside that box or for a different parameter set." };
+}
+
+function verifySpatialDynamics(input, cert) {
+  need(Array.isArray(input.coefficients) && input.coefficients.length >= 2 && input.coefficients.length <= 17, "Polynomial coefficients must describe degree 1–16 in ascending order.");
+  const coefficients = input.coefficients.map(q);
+  const lo = q(cert?.rootInterval?.[0]);
+  const hi = q(cert?.rootInterval?.[1]);
+  need(cmp(lo, hi) < 0, "rootInterval must have positive width.");
+  const evaluate = (x) => coefficients.reduceRight((value, coefficient) => add(mul(value, x), coefficient), q0());
+  const atLo = evaluate(lo), atHi = evaluate(hi);
+  need(isZero(atLo) || isZero(atHi) || cmp(atLo, q0()) !== cmp(atHi, q0()), "Endpoint values do not certify a sign-changing root bracket.");
+  const root = isZero(atLo) || isZero(atHi);
+  return { checkedClaim: root ? `An exact rational root lies at a bracket endpoint.` : `The supplied rational polynomial has at least one real root in [${qstr(lo)}, ${qstr(hi)}] by an exact sign change.`, scope: "This verifies a root of the supplied finite polynomial only; it is not a validated PDE continuation result or a general wavelength-selection theorem." };
+}
+
+function verifyThresholdLinear(input, cert) {
+  const w = qmatrix(input.weights);
+  const n = w.length;
+  need(n <= MAX_DIM && w.every((row) => row.length === n), `Weight matrix must be square and at most ${MAX_DIM} by ${MAX_DIM}.`);
+  const theta = vector(input.thresholds, n, "thresholds");
+  need(Array.isArray(cert?.support) && cert.support.length > 0 && cert.support.length <= n && cert.support.every((i) => Number.isInteger(i) && i >= 0 && i < n), "support must be a nonempty list of valid zero-based neuron indices.");
+  const support = [...new Set(cert.support)].sort((a, b) => a - b);
+  need(support.length === cert.support.length, "support must not contain duplicates.");
+  const inactive = Array.from({ length: n }, (_, i) => i).filter((i) => !support.includes(i));
+  const activeMatrix = support.map((i) => support.map((j) => sub(q(i === j ? 1 : 0), w[i][j])));
+  const activeRates = solveLinear(activeMatrix, support.map((i) => theta[i]));
+  need(activeRates.every((x) => cmp(x, q0()) > 0), "The active equilibrium coordinates must be strictly positive.");
+  for (const i of inactive) {
+    const drive = add(theta[i], qsum(support.map((j, k) => mul(w[i][j], activeRates[k]))));
+    need(cmp(drive, q0()) < 0, `Inactive neuron ${i} must have strictly negative input for the local stability certificate.`);
+  }
+  const a = support.map((i) => support.map((j) => sub(w[i][j], q(i === j ? 1 : 0))));
+  const p = qmatrix(cert?.lyapunovMatrix);
+  need(p.length === support.length && p.every((row) => row.length === support.length), "lyapunovMatrix must match the active support dimension.");
+  need(p.every((row, i) => row.every((value, j) => eq(value, p[j][i]))), "lyapunovMatrix must be symmetric.");
+  need(isPositiveDefinite(p), "lyapunovMatrix is not positive definite by exact Sylvester criterion.");
+  const atp = p[0].map((_, i) => p.map((row) => row[i]));
+  const product = (x, y) => x.map((row) => y[0].map((_, j) => qsum(row.map((value, k) => mul(value, y[k][j])))));
+  const pa = product(p, a);
+  const atpA = product(atp, a);
+  const negativeSymmetric = pa.map((row, i) => row.map((value, j) => neg(add(value, atpA[i][j]))));
+  need(isPositiveDefinite(negativeSymmetric), "-(AᵀP+PA) is not positive definite by exact Sylvester criterion.");
+  return { checkedClaim: `An exact fixed point with support {${support.join(",")}} is verified, and the supplied rational Lyapunov matrix proves the active Jacobian Hurwitz.`, scope: "This proves local asymptotic stability for the supplied threshold-linear system and support only; it does not establish a graph-class characterization or a target-free-clique theorem." };
+}
+
+const handlers = {
+  "crnt-dynamics": { claims: ["deficiency"], run: verifyCrnt },
+  "stochastic-nonexplosion": { claims: ["finite-generator-drift"], run: verifyStochastic },
+  "identifiability-algebra": { claims: ["nonidentifiability-witness"], run: verifyIdentifiability },
+  "boolean-attractors": { claims: ["finite-attractors"], run: verifyBoolean },
+  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
+  "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
+  "phylogenetic-networks": { claims: ["rooted-tree-triples"], run: verifyPhylogeneticTree },
+  "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
+  "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
+  "threshold-linear-networks": { claims: ["stable-support"], run: verifyThresholdLinear }
+};
+
+export function verifierCapabilities() {
+  return Object.fromEntries(Object.entries(handlers).map(([profileId, handler]) => [profileId, { verifierVersion: VERIFIER_VERSION, claimTypes: handler.claims }]));
+}
+
+export function verifyResearchCertificate(envelope) {
+  try {
+    need(envelope && typeof envelope === "object" && !Array.isArray(envelope), "Certificate envelope must be a JSON object.");
+    const byteCount = new TextEncoder().encode(JSON.stringify(envelope)).length;
+    need(byteCount <= MAX_CERTIFICATE_BYTES, `Certificate exceeds ${MAX_CERTIFICATE_BYTES} bytes.`);
+    need(envelope.schemaVersion === 1, "schemaVersion must be 1.");
+    need(typeof envelope.statement === "string" && envelope.statement.trim().length >= 12 && envelope.statement.length <= 2_000, "statement must be 12–2,000 characters describing the exact bounded claim.");
+    const handler = handlers[envelope.profileId];
+    need(handler, "Unknown verifier profile.");
+    need(handler.claims.includes(envelope.claimType), `Unsupported claimType for ${envelope.profileId}. Supported: ${handler.claims.join(", ")}.`);
+    need(envelope.input && typeof envelope.input === "object" && !Array.isArray(envelope.input), "input must be a JSON object.");
+    need(envelope.certificate && typeof envelope.certificate === "object" && !Array.isArray(envelope.certificate), "certificate must be a JSON object.");
+    const result = handler.run(envelope.input, envelope.certificate, envelope);
+    return {
+      state: "certificate_verified",
+      verifierId: envelope.profileId,
+      verifierVersion: VERIFIER_VERSION,
+      claimType: envelope.claimType,
+      checkedClaim: result.checkedClaim,
+      scope: result.scope,
+      statement: envelope.statement.trim(),
+      certificateBytes: byteCount,
+      authoritativeForGeneralTheorem: false
+    };
+  } catch (error) {
+    return {
+      state: "rejected_or_inconclusive",
+      verifierId: envelope?.profileId || null,
+      verifierVersion: VERIFIER_VERSION,
+      error: error instanceof Error ? error.message : "Certificate could not be verified.",
+      authoritativeForGeneralTheorem: false
+    };
+  }
+}
+

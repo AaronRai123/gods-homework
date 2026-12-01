@@ -6,6 +6,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcesPath = path.join(root, "data/research-sources.json");
 const profilesPath = path.join(root, "data/research-verifier-profiles.json");
 const catalogPath = path.join(root, "data/open-biological-problems.json");
+const capabilityPath = path.join(root, "data/research-verifier-capabilities.json");
+const examplesPath = path.join(root, "data/research-verifier-examples.json");
 const output = path.join(root, "dist/data");
 
 function readJson(file) {
@@ -15,6 +17,8 @@ function readJson(file) {
 const catalog = readJson(catalogPath);
 const sourceRegistry = readJson(sourcesPath);
 const verifierRegistry = readJson(profilesPath);
+const capabilities = readJson(capabilityPath);
+const examples = readJson(examplesPath);
 const sourceIds = new Set(sourceRegistry.sources.map((source) => source.id));
 const profileIds = new Set(verifierRegistry.profiles.map((profile) => profile.id));
 const targetIds = new Set();
@@ -36,6 +40,18 @@ const statuses = new Set([
 
 if (sourceIds.size !== sourceRegistry.sources.length) throw new Error("Source registry contains duplicate IDs.");
 if (profileIds.size !== verifierRegistry.profiles.length) throw new Error("Verifier profile registry contains duplicate IDs.");
+if (Object.keys(capabilities.capabilities).length !== profileIds.size) throw new Error("Every verifier profile must have a runnable checker.");
+for (const profile of verifierRegistry.profiles) {
+  const capability = capabilities.capabilities[profile.id];
+  if (!capability || capability.verifierVersion !== capabilities.verifierVersion) throw new Error(`Missing runnable capability for ${profile.id}.`);
+  if (profile.implementationStatus !== "bounded_certificate_checker_available") throw new Error(`Profile ${profile.id} is not marked as implemented.`);
+  if (JSON.stringify(profile.checker.claimTypes.slice().sort()) !== JSON.stringify(capability.claimTypes.slice().sort())) {
+    throw new Error(`Claim types differ between profile and checker for ${profile.id}.`);
+  }
+}
+if (examples.examples.length !== profileIds.size || new Set(examples.examples.map((example) => example.profileId)).size !== profileIds.size) {
+  throw new Error("Every profile must have one public runnable certificate example.");
+}
 
 if (catalog.records.length !== 100) throw new Error(`Expected 100 research targets; found ${catalog.records.length}.`);
 for (const target of catalog.records) {
@@ -66,8 +82,21 @@ fs.mkdirSync(output, { recursive: true });
 for (const [name, value] of [
   ["open-biological-problems.json", catalog],
   ["research-sources.json", sourceRegistry],
-  ["research-verifier-profiles.json", verifierRegistry]
+  ["research-verifier-profiles.json", verifierRegistry],
+  ["research-verifier-capabilities.json", capabilities],
+  ["research-verifier-examples.json", examples]
 ]) {
   fs.writeFileSync(path.join(output, name), `${JSON.stringify(value, null, 2)}\n`);
 }
-console.log(`Built ${catalog.records.length} research targets, ${sourceRegistry.sources.length} source records, and ${verifierRegistry.profiles.length} verifier profiles.`);
+
+const runtimeOutput = path.join(root, "dist/verifiers-runtime");
+fs.mkdirSync(runtimeOutput, { recursive: true });
+for (const existing of fs.readdirSync(runtimeOutput)) {
+  if (existing.endsWith(".mjs")) fs.unlinkSync(path.join(runtimeOutput, existing));
+}
+for (const name of ["checkers.mjs", "rational.mjs"]) {
+  const source = fs.readFileSync(path.join(root, "verification/research", name), "utf8");
+  const browserSource = name === "checkers.mjs" ? source.replaceAll('"./rational.mjs"', '"./rational.js"') : source;
+  fs.writeFileSync(path.join(runtimeOutput, name.replace(/\.mjs$/, ".js")), browserSource);
+}
+console.log(`Built ${catalog.records.length} research targets, ${sourceRegistry.sources.length} source records, and ${verifierRegistry.profiles.length} runnable verifier profiles.`);

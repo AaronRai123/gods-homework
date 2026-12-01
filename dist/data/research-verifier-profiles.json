@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notice": "These are verifier contracts and implementation plans. None of these profiles currently turns a broad catalog target into an automatically accepted proof. The existing MCP exact checkers remain limited to data/bio-verifiable-challenges.json.",
+  "notice": "All ten profiles have an executable bounded-certificate checker on the public verifier lab. These checkers validate only their documented finite claim types; none automatically accepts a general theorem.",
   "commonResultStates": [
     "exploratory_only",
     "bounded_result_verified",
@@ -26,7 +26,16 @@
       "boundedVerifier": "Exact rational linear algebra and graph/deficiency recomputation; for fixed networks, check polynomial equilibrium identities or real-algebraic witnesses.",
       "proofVerifier": "Lean theorem with explicit network and rate quantifiers; algebraic certificates checked in a small trusted verifier. Use interval dynamics only with a rigorous enclosure certificate for a specific finite system.",
       "mustNotClaim": "Numerical trajectories or simulations do not prove absence/existence of periodic orbits or a classification for all networks.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "deficiency"
+        ],
+        "entrypoint": "/verifiers.html#crnt-dynamics",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Recomputes complexes, linkage classes, exact stoichiometric rank, and deficiency for a finite reaction network."
+      }
     },
     {
       "id": "stochastic-nonexplosion",
@@ -42,7 +51,16 @@
       "boundedVerifier": "Exact rate/state-transition calculations for bounded truncations; these are diagnostics only.",
       "proofVerifier": "Check a supplied Foster–Lyapunov/drift certificate against the generator with exact inequalities, then reference a formally checked nonexplosion theorem. Infinite-state proof obligations must be explicit.",
       "mustNotClaim": "Long simulation without an observed explosion is not a nonexplosion proof; finite truncation cannot settle an infinite-state claim.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "finite-generator-drift"
+        ],
+        "entrypoint": "/verifiers.html#stochastic-nonexplosion",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Checks an exact rational Lyapunov drift inequality on every state in a supplied finite CTMC."
+      }
     },
     {
       "id": "identifiability-algebra",
@@ -58,7 +76,16 @@
       "boundedVerifier": "Recompute rational coefficient maps and verify Groebner-basis, rational-function, or positive-parameter witness certificates.",
       "proofVerifier": "Formalize the map and quantified fiber property; check algebraic certificates or real-closed-field certificates. Distinguish a generic result from an all-parameter result.",
       "mustNotClaim": "A numerical Jacobian rank at sample parameters does not establish structural identifiability for all parameters.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "nonidentifiability-witness"
+        ],
+        "entrypoint": "/verifiers.html#identifiability-algebra",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Evaluates a sparse rational polynomial coefficient map at two distinct rational parameter points."
+      }
     },
     {
       "id": "boolean-attractors",
@@ -75,7 +102,16 @@
       "boundedVerifier": "Enumerate every state and edge for a finite network; check SCCs, attractors, and any submitted witness with a deterministic checker.",
       "proofVerifier": "Check SAT/SMT proof certificates for bounded instances; formalize a general characterization as an induction/theorem proof. Recompute reduction-to-original transition correspondence.",
       "mustNotClaim": "A bounded exhaustive search is not a theorem for arbitrary network size.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "finite-attractors"
+        ],
+        "entrypoint": "/verifiers.html#boolean-attractors",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Enumerates all states, transitions, and closed SCC attractors for up to 12 Boolean nodes."
+      }
     },
     {
       "id": "evolution-operators",
@@ -92,7 +128,17 @@
       "boundedVerifier": "Exact rational transition matrices, characteristic polynomials, eigenvalue enclosures, and finite-population Markov-chain certificates.",
       "proofVerifier": "Lean proofs for operator inequalities and spectral statements, with explicit assumptions for positivity, irreducibility, and limits.",
       "mustNotClaim": "Eigenvalue patterns in sampled finite matrices do not imply a universal infinite-dimensional operator theorem.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "eigenpair",
+          "positive-eigenpair"
+        ],
+        "entrypoint": "/verifiers.html#evolution-operators",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Checks an exact eigenpair of a finite rational matrix; positive eigenvectors are separately required by positive-eigenpair."
+      }
     },
     {
       "id": "evolutionary-graphs",
@@ -108,7 +154,16 @@
       "boundedVerifier": "Build the exact finite Markov chain and solve absorption probabilities/expected times over rational functions; check linear-system residual certificates.",
       "proofVerifier": "Formal graph/Markov definitions and prove bounds for the stated graph family; distinguish all-graphs claims from enumerations up to n.",
       "mustNotClaim": "Enumeration up to a finite graph size does not prove an asymptotic extremal theorem.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "finite-fixation-chain"
+        ],
+        "entrypoint": "/verifiers.html#evolutionary-graphs",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Solves the exact rational absorbing-chain equations for fixation probability and absorption time."
+      }
     },
     {
       "id": "phylogenetic-networks",
@@ -125,7 +180,16 @@
       "boundedVerifier": "Validate network axioms, enumerate displayed triples/quartets exactly, and check isomorphism/canonical-form witnesses.",
       "proofVerifier": "Lean proof over finite labeled graph structures; certificate-backed exhaustive counterexample search for bounded-size falsification.",
       "mustNotClaim": "A non-isomorphic pair is a counterexample only after its network axioms and identical display sets are checked exactly.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "rooted-tree-triples"
+        ],
+        "entrypoint": "/verifiers.html#phylogenetic-networks",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Recomputes every rooted triple of a finite labeled rooted tree; reticulate networks are not accepted."
+      }
     },
     {
       "id": "discrete-ecology",
@@ -141,7 +205,16 @@
       "boundedVerifier": "Exact symbolic fixed-point/Jacobian calculations and interval enclosures for specified parameter boxes and periodic orbits.",
       "proofVerifier": "Lean proof of invariant regions and Lyapunov/contraction arguments; validated numerical certificates only prove their pinned parameter box.",
       "mustNotClaim": "A numerical orbit or finite parameter sweep cannot establish global stability.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "box-contraction"
+        ],
+        "entrypoint": "/verifiers.html#discrete-ecology",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Uses exact rational interval bounds to check an invariant box and a strict sup-norm contraction."
+      }
     },
     {
       "id": "spatial-dynamics",
@@ -158,7 +231,16 @@
       "boundedVerifier": "CAPD/interval-style validated continuation and spectral enclosures, with exact input hashes and replayable bounds.",
       "proofVerifier": "Formal analysis for theorem-level statements; proof certificates for every validated-numerics conclusion. Keep model/parameter-specific facts distinct from general selection laws.",
       "mustNotClaim": "Floating-point continuation or a simulation-selected wavelength is not a general wavelength-selection theorem.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "polynomial-root-bracket"
+        ],
+        "entrypoint": "/verifiers.html#spatial-dynamics",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Checks an exact sign-changing rational bracket for a root of a supplied finite dispersion polynomial."
+      }
     },
     {
       "id": "threshold-linear-networks",
@@ -174,7 +256,17 @@
       "boundedVerifier": "For every support, solve the active linear system exactly, check inactive inequalities, and certify Hurwitz stability; enumerate finite digraph classes.",
       "proofVerifier": "Lean proof for graph-class characterization or a checked exact algebraic counterexample. Parameter-specific counterexamples must include the full parameter inequalities.",
       "mustNotClaim": "A counterexample to the target-free-clique conjecture does not by itself solve the broader stable-support classification problem.",
-      "implementationStatus": "planned"
+      "implementationStatus": "bounded_certificate_checker_available",
+      "checker": {
+        "version": "1.0.0",
+        "claimTypes": [
+          "stable-support"
+        ],
+        "entrypoint": "/verifiers.html#threshold-linear-networks",
+        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Checks an exact active-set equilibrium, inactive inequalities, and rational Lyapunov stability witness."
+      }
     }
-  ]
+  ],
+  "receiptPolicy": "The browser receipt is unsigned and reproducible. For a public verification record, attach the JSON certificate to a GitHub pull request and require the research-certificate CI check."
 }

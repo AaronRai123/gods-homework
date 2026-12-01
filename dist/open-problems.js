@@ -83,13 +83,15 @@ function renderCard(record, catalog) {
   element(disclosure, "p", "", `Bounded verifier: ${profile.boundedVerifier}`);
   element(disclosure, "p", "", `Theorem verifier: ${profile.proofVerifier}`);
   element(disclosure, "p", "problem-verifier-limit", `Limit: ${profile.mustNotClaim}`);
-  element(disclosure, "p", "problem-verifier-limit", `Implementation status: ${profile.implementationStatus}. ${record.verificationStatus.replaceAll("_", " ")}.`);
+  element(disclosure, "p", "problem-verifier-limit", `Checker status: ${profile.implementationStatus}. ${record.verificationStatus.replaceAll("_", " ")}.`);
   if (record.statusNote) element(card, "p", "problem-status-note", record.statusNote);
   const footer = element(card, "div", "open-problem-card-bottom");
   element(footer, "p", "problem-category-description", catalog.categories[record.type]);
   const button = element(footer, "button", "button button-outline", record.suppliedPriorityRank ? "Copy scope-review brief" : "Copy research brief");
   button.type = "button";
   button.addEventListener("click", () => copyBrief(promptFor(record, catalog), button));
+  const verifierLink = element(footer, "a", "button button-outline", "Try bounded verifier");
+  verifierLink.href = `/verifiers.html#${encodeURIComponent(profile.id)}`;
 }
 
 function render(catalog) {

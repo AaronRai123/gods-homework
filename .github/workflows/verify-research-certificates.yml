@@ -1,0 +1,35 @@
+name: Verify submitted research certificates
+
+on:
+  pull_request:
+    paths:
+      - "research/certificates/**"
+      - "verification/research/**"
+      - "scripts/verify-research-certificate.mjs"
+      - "scripts/check-research-verifiers.mjs"
+      - "data/research-verifier-capabilities.json"
+      - "data/research-verifier-examples.json"
+      - ".github/workflows/verify-research-certificates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify each checked-in JSON certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run research:check-verifiers
+          if [[ -d research/certificates ]]; then
+            while IFS= read -r -d '' certificate; do
+              echo "Verifying ${certificate}"
+              npm run research:verify -- "${certificate}"
+            done < <(find research/certificates -type f -name '*.json' -print0 | sort -z)
+          fi

@@ -14,10 +14,12 @@
     "catalog:sync-open-econ": "node scripts/import-curated-open-econ.mjs",
     "disease:build": "node scripts/build-disease-challenges.mjs",
     "disease:check-submissions": "node scripts/check-challenge-submissions.mjs",
-    "research:build": "node scripts/build-research-catalog.mjs",
+    "research:build": "npm run research:check-verifiers && node scripts/build-research-catalog.mjs",
     "leaderboard:build": "node scripts/build-leaderboard.mjs",
     "mcp:stdio": "node scripts/mcp-server.mjs",
-    "mcp:http": "node scripts/mcp-http-server.mjs"
+    "mcp:http": "node scripts/mcp-http-server.mjs",
+    "research:check-verifiers": "node scripts/check-research-verifiers.mjs",
+    "research:verify": "node scripts/verify-research-certificate.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.0"

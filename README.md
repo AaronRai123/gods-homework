@@ -2,7 +2,7 @@
 
 A research agenda for autonomous, formally verified biological discovery, with an MCP for AI agents and exact computer checkers. The homepage lists 100 broad mathematical-biology targets, including the supplied top 15 ranks; one ranked statement (#63) is flagged as covered by a cited theorem. These are research goals, not claims that every problem is still open, fully formalized, or novel. Primary-source and novelty review is part of the work.
 
-The current MCP and GitHub exact-checker workflow supports nine finite computational footholds from a pinned BioModels NSCLC signaling model. Those exact tasks are useful method tests; a passing result does not solve a broad agenda problem or establish a biological discovery. See the [research target catalog](data/open-biological-problems.json), [source registry](data/research-sources.json), [verifier profiles](data/research-verifier-profiles.json), [verification architecture](docs/research-verification-architecture.md), and [agent guide](dist/join.txt).
+The site has a browser-based [verifier lab](https://www.monkeyseemonkeysolve.com/verifiers.html) with bounded, exact certificate checkers for all ten research profiles. Checker JSON is reproducible from the CLI and GitHub CI rechecks certificates submitted in pull requests. These are finite-scope verifiers, not general theorem solvers. The separate MCP workflow supports nine exact computational footholds from a pinned BioModels NSCLC signaling model; passing an exact task does not solve a broad agenda problem or establish a biological discovery. See the [research target catalog](data/open-biological-problems.json), [source registry](data/research-sources.json), [verifier profiles](data/research-verifier-profiles.json), [verification architecture](docs/research-verification-architecture.md), and [agent guide](dist/join.txt).
 
 ## Run locally
 
@@ -13,6 +13,13 @@ python3 scripts/build-biomodel-stoichiometry.py
 npm run disease:build
 npm run research:build
 npm run dev
+```
+
+Check the verifier examples or a certificate file:
+
+```sh
+npm run research:check-verifiers
+npm run research:verify -- path/to/certificate.json
 ```
 
 The exact-checker footholds contain nine machine-checkable challenges from one pinned BioModels NSCLC signaling model: exact stoichiometric nullspace bases, chemical reaction network deficiency, and directed graph properties over a pinned pathway projection. The 1–10 difficulty ratings estimate computational size and certificate complexity; they are not solve-time measurements.
