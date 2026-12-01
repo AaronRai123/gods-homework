@@ -1,5 +1,3 @@
-import { verifyResearchCertificate } from "/verifiers-runtime/checkers.js";
-
 const profileSelect = document.querySelector("#verifier-profile");
 const description = document.querySelector("#profile-description");
 const input = document.querySelector("#certificate-input");
@@ -11,19 +9,6 @@ const downloadButton = document.querySelector("#download-receipt");
 let profiles = [];
 let examples = [];
 let lastReceipt;
-
-function canonical(value) {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
-  if (value && typeof value === "object") {
-    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
-
-async function sha256(value) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical(value)));
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
 
 function profileById(id) { return profiles.find((profile) => profile.id === id); }
 
@@ -79,29 +64,41 @@ async function runCheck() {
     scope.textContent = "";
     return;
   }
-  status.textContent = "Checking exact arithmetic…";
   scope.textContent = "";
   lastReceipt = null;
   downloadButton.disabled = true;
-  const result = verifyResearchCertificate(envelope);
-  if (result.state !== "certificate_verified") {
-    status.textContent = `Rejected or inconclusive: ${result.error}`;
+  status.textContent = "Sending certificate to the hosted verifier…";
+  let response;
+  try {
+    response = await fetch("/api/research/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: input.value,
+      cache: "no-store"
+    });
+  } catch {
+    status.textContent = "Hosted verifier unavailable. Try again later or use the repository CLI.";
+    scope.textContent = "The browser does not run a fallback checker.";
+    details.hidden = true;
+    return;
+  }
+  let receipt;
+  try { receipt = await response.json(); }
+  catch {
+    status.textContent = "Hosted verifier returned an unreadable response.";
+    scope.textContent = "No receipt was created.";
+    details.hidden = true;
+    return;
+  }
+  if (!response.ok || receipt.state !== "certificate_verified") {
+    status.textContent = `Rejected or inconclusive: ${receipt.error || "The verifier could not accept this certificate."}`;
     scope.textContent = "No certificate receipt was created.";
     details.hidden = true;
     return;
   }
-  const statementBody = { profileId: envelope.profileId, claimType: envelope.claimType, statement: envelope.statement.trim(), input: envelope.input };
-  const receipt = {
-    receiptSchemaVersion: 1,
-    ...result,
-    statementHash: await sha256(statementBody),
-    inputHash: await sha256(envelope.input),
-    certificateHash: await sha256(envelope.certificate),
-    receiptNote: "Unsigned local result. Re-run against the checked-in verifier or attach this certificate to a pull request for public CI validation."
-  };
   lastReceipt = receipt;
-  status.textContent = `Certificate verified · ${result.verifierId} ${result.verifierVersion}`;
-  scope.textContent = `${result.checkedClaim} Scope: ${result.scope}`;
+  status.textContent = `Hosted certificate verified · ${receipt.verifierId} ${receipt.verifierVersion}`;
+  scope.textContent = `${receipt.checkedClaim} Scope: ${receipt.scope}`;
   receiptOutput.textContent = JSON.stringify(receipt, null, 2);
   details.hidden = false;
   downloadButton.disabled = false;
@@ -120,16 +117,18 @@ function downloadReceipt() {
 
 async function start() {
   try {
-    const [profileResponse, capabilityResponse, exampleResponse] = await Promise.all([
+    const [profileResponse, capabilityResponse, exampleResponse, serviceResponse] = await Promise.all([
       fetch("/data/research-verifier-profiles.json", { cache: "no-cache" }),
       fetch("/data/research-verifier-capabilities.json", { cache: "no-cache" }),
-      fetch("/data/research-verifier-examples.json", { cache: "no-cache" })
+      fetch("/data/research-verifier-examples.json", { cache: "no-cache" }),
+      fetch("/api/research/verify", { cache: "no-store" })
     ]);
-    if (![profileResponse, capabilityResponse, exampleResponse].every((response) => response.ok)) throw new Error("Could not load verifier registries.");
-    const [registry, capabilityData, exampleData] = await Promise.all([profileResponse.json(), capabilityResponse.json(), exampleResponse.json()]);
+    if (![profileResponse, capabilityResponse, exampleResponse, serviceResponse].every((response) => response.ok)) throw new Error("Could not load verifier registries or reach the hosted verification API.");
+    const [registry, capabilityData, exampleData, serviceInfo] = await Promise.all([profileResponse.json(), capabilityResponse.json(), exampleResponse.json(), serviceResponse.json()]);
+    if (serviceInfo.status !== "ready" || serviceInfo.verifierVersion !== capabilityData.verifierVersion) throw new Error("Hosted verifier version does not match the published capability registry.");
     profiles = registry.profiles.map((profile) => ({ ...profile, checker: { ...profile.checker, ...capabilityData.capabilities[profile.id] } }));
     examples = exampleData.examples;
-    document.querySelector("#verifier-version").textContent = capabilityData.verifierVersion;
+    document.querySelector("#verifier-version").textContent = `${serviceInfo.verifierVersion} · hosted`;
     for (const profile of profiles) {
       const option = document.createElement("option");
       option.value = profile.id;

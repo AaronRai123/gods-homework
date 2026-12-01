@@ -1,0 +1,12 @@
+{
+  "name": "msss-hosted-research-verifier",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@azure/functions": "4.17.1"
+  }
+}

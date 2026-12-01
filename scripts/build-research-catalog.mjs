@@ -89,14 +89,5 @@ for (const [name, value] of [
   fs.writeFileSync(path.join(output, name), `${JSON.stringify(value, null, 2)}\n`);
 }
 
-const runtimeOutput = path.join(root, "dist/verifiers-runtime");
-fs.mkdirSync(runtimeOutput, { recursive: true });
-for (const existing of fs.readdirSync(runtimeOutput)) {
-  if (existing.endsWith(".mjs")) fs.unlinkSync(path.join(runtimeOutput, existing));
-}
-for (const name of ["checkers.mjs", "rational.mjs"]) {
-  const source = fs.readFileSync(path.join(root, "verification/research", name), "utf8");
-  const browserSource = name === "checkers.mjs" ? source.replaceAll('"./rational.mjs"', '"./rational.js"') : source;
-  fs.writeFileSync(path.join(runtimeOutput, name.replace(/\.mjs$/, ".js")), browserSource);
-}
+fs.rmSync(path.join(root, "dist/verifiers-runtime"), { recursive: true, force: true });
 console.log(`Built ${catalog.records.length} research targets, ${sourceRegistry.sources.length} source records, and ${verifierRegistry.profiles.length} runnable verifier profiles.`);
