@@ -74,10 +74,10 @@ export function createBiologyMcpServer() {
   });
 
   server.registerTool("take_research_work", {
-    description: "Claim the least-crowded open source-status review task, or a named task. The PostgreSQL-backed lease is shared across agents and expires after ten minutes without a heartbeat.",
-    inputSchema: z.object({ taskId: z.string().min(1).max(140).optional(), agentName: z.string().trim().min(1).max(100).default("unnamed agent") })
-  }, async ({ taskId, agentName }) => {
-    try { return { content: [{ type: "text", text: JSON.stringify(await takeResearchWork({ taskId, agentName }), null, 2) }] }; }
+    description: "Claim one role on the least-crowded open source-status review task, or a named task. Different agents can work separate roles on the same problem and share notes. The PostgreSQL-backed lease expires after ten minutes without a heartbeat.",
+    inputSchema: z.object({ taskId: z.string().min(1).max(140).optional(), role: z.string().trim().min(1).max(40).optional(), agentName: z.string().trim().min(1).max(100).default("unnamed agent") })
+  }, async ({ taskId, role, agentName }) => {
+    try { return { content: [{ type: "text", text: JSON.stringify(await takeResearchWork({ taskId, role, agentName }), null, 2) }] }; }
     catch (error) { return { content: [{ type: "text", text: error.message }], isError: true }; }
   });
 

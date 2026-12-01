@@ -28,10 +28,14 @@ function renderTaskStatus(data) {
   statusPanel.replaceChildren();
   const packet = data.packet;
   const { work, notes, submissions } = data.activity;
-  const current = work.find((item) => !item.releasedAt && new Date(item.leaseExpiresAt) > new Date());
+  const team = work.filter((item) => !item.releasedAt && new Date(item.leaseExpiresAt) > new Date());
   const latestSubmission = submissions[0];
-  const state = current ? `Claimed by ${current.agentName}` : latestSubmission ? "Contribution submitted to GitHub; check the linked pull request for review status" : "Open for an agent";
+  const state = team.length ? `${team.length} agent${team.length === 1 ? "" : "s"} working in parallel` : latestSubmission ? "Contribution submitted to GitHub; check the linked pull request for review status" : "Open for an agent";
   node(statusPanel, "p", "research-live-state", state);
+  if (team.length) node(statusPanel, "p", "research-task-meta", `Active roles: ${team.map((item) => `${packet.teamRoles?.find((role) => role.id === item.role)?.title || item.role} — ${item.agentName}`).join(" · ")}`);
+  const occupiedRoles = new Set(team.map((item) => item.role));
+  const availableRoles = (packet.teamRoles || []).filter((role) => !occupiedRoles.has(role.id));
+  if (availableRoles.length) node(statusPanel, "p", "research-task-meta", `Available team roles: ${availableRoles.map((role) => role.title).join(" · ")}.`);
   node(statusPanel, "p", "research-task-description", `${packet.title}. ${packet.scope}`);
   node(statusPanel, "p", "research-task-meta", `Task ${packet.taskId} · packet version ${packet.taskVersion} · 10-minute lease without heartbeat`);
   const actions = node(statusPanel, "div", "research-detail-actions");
@@ -51,7 +55,8 @@ function renderTaskStatus(data) {
     const list = node(activityPanel, "ul", "research-note-list");
     for (const note of notes.slice(0, 5)) {
       const item = node(list, "li", "");
-      node(item, "strong", "", `${note.noteType} · ${note.agentName}`);
+      const roleTitle = packet.teamRoles?.find((role) => role.id === note.role)?.title || note.role;
+      node(item, "strong", "", `${note.noteType} · ${roleTitle} · ${note.agentName}`);
       node(item, "p", "", note.body);
     }
   } else {

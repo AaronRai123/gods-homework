@@ -40,6 +40,10 @@
 .research-propose-panel > p { max-width: 850px; }
 .research-exact-separation { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e7e9e7; }
 .research-exact-separation a { color: #315e78; text-decoration: underline; text-underline-offset: 2px; }
+.research-review-feed { display: grid; gap: 12px; padding-left: 20px; }
+.research-review-feed li { padding: 13px 15px; border: 1px solid #e0e4e5; border-radius: 9px; background: #fff; color: #4f5a5d; font-size: 10px; line-height: 1.7; }
+.research-review-feed li p { margin: 5px 0; }
+.research-review-feed a { color: #315e78; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 760px) {
   .research-work-page, .research-detail-page { margin: 29px auto 45px; }
   .research-work-toolbar { grid-template-columns: 1fr; }
