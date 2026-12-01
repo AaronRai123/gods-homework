@@ -1,7 +1,8 @@
-import { createHash } from "node:crypto";
+import { createHash, createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { app } from "@azure/functions";
 import { verifierCapabilities, verifyResearchCertificate } from "../shared/research/checkers.mjs";
 import buildInfo from "../shared/research/build-info.json" with { type: "json" };
+import verifierKey from "../shared/research/research-verifier-key.json" with { type: "json" };
 
 const { checkerBundleSha256 } = buildInfo;
 
@@ -23,17 +24,44 @@ function response(body, status = 200) {
   return { status, jsonBody: body, headers: { "Cache-Control": "no-store" } };
 }
 
+function loadSigningKey() {
+  const encodedPrivateKey = process.env.RESEARCH_VERIFIER_SIGNING_KEY_B64;
+  if (!encodedPrivateKey) throw new Error("Hosted verifier signing key is not configured.");
+  const privateKey = createPrivateKey(Buffer.from(encodedPrivateKey, "base64"));
+  const publicJwk = createPublicKey(privateKey).export({ format: "jwk" });
+  if (privateKey.asymmetricKeyType !== "ed25519" || publicJwk.x !== verifierKey.publicKey) {
+    throw new Error("Hosted verifier signing key does not match its published Ed25519 key.");
+  }
+  return privateKey;
+}
+
+function signedReceipt(payload) {
+  const privateKey = loadSigningKey();
+  return {
+    ...payload,
+    receiptSignature: {
+      algorithm: verifierKey.algorithm,
+      keyId: verifierKey.keyId,
+      value: sign(null, Buffer.from(canonical(payload), "utf8"), privateKey).toString("base64url")
+    }
+  };
+}
+
 app.http("researchVerify", {
   route: "research/verify",
   methods: ["GET", "POST"],
   authLevel: "anonymous",
   handler: async (request) => {
     if (request.method === "GET") {
+      let signingReady = true;
+      try { loadSigningKey(); }
+      catch { signingReady = false; }
       return response({
         service: "monkey-see-monkey-solve-research-verifier",
-        status: "ready",
+        status: signingReady ? "ready" : "degraded",
         verifierVersion: "1.0.0",
         checkerBundleSha256,
+        signingKey: verifierKey,
         capabilities: verifierCapabilities()
       });
     }
@@ -57,7 +85,7 @@ app.http("researchVerify", {
     const result = verifyResearchCertificate(envelope);
     if (result.state !== "certificate_verified") return response(result, 422);
 
-    const receipt = {
+    const receiptPayload = {
       receiptSchemaVersion: 1,
       ...result,
       verificationSource: "hosted-api",
@@ -66,8 +94,12 @@ app.http("researchVerify", {
       statementHash: sha256({ profileId: envelope.profileId, claimType: envelope.claimType, statement: envelope.statement.trim(), input: envelope.input }),
       inputHash: sha256(envelope.input),
       certificateHash: sha256(envelope.certificate),
-      receiptSignature: "unsigned"
     };
+    let receipt;
+    try { receipt = signedReceipt(receiptPayload); }
+    catch (error) {
+      return response({ error: error instanceof Error ? error.message : "Receipt signing failed." }, 503);
+    }
     return response(receipt);
   }
 });

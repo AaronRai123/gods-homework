@@ -7,10 +7,12 @@ on:
       - "verification/research/**"
       - "api/**"
       - "scripts/verify-research-certificate.mjs"
+      - "scripts/verify-research-receipt.mjs"
       - "scripts/build-research-api.mjs"
       - "scripts/check-research-verifiers.mjs"
       - "data/research-verifier-capabilities.json"
       - "data/research-verifier-examples.json"
+      - "data/research-verifier-key.json"
       - ".github/workflows/verify-research-certificates.yml"
 
 permissions:

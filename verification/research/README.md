@@ -7,6 +7,7 @@ The checker accepts JSON data only. It never imports a submitter's program, invo
 ```sh
 npm run research:check-verifiers
 npm run research:verify -- path/to/certificate.json
+npm run research:verify-receipt -- path/to/receipt.json
 ```
 
 The outer envelope has this shape:
@@ -43,6 +44,6 @@ All rational inputs must be JSON integers or quoted fractions such as `"-7/12"`.
 
 ## Public record workflow
 
-The verifier lab sends JSON to `POST /api/research/verify` on the same domain. The endpoint runs the repository-owned checker and returns a receipt with SHA-256 hashes, checker bundle hash, and exact checked scope. Receipts are unsigned and do not establish discovery or authorship. Anyone can reproduce the result with `npm run research:verify -- certificate.json`; submit an unchanged JSON envelope under `research/certificates/` in a GitHub pull request for a durable CI record. The checked claim and explicit scope are the acceptance boundary; neither the envelope's prose nor a green check converts a bounded result into a theorem about a broader class.
+The verifier lab sends JSON to `POST /api/research/verify` on the same domain. The endpoint runs the repository-owned checker and returns an Ed25519-signed receipt with SHA-256 hashes, checker bundle hash, and exact checked scope. The public signing key is in `data/research-verifier-key.json` and is also served by the API. Verify a downloaded receipt independently with `npm run research:verify-receipt -- receipt.json`. The signature attests that this verifier deployment accepted the bounded certificate; it does not establish discovery or authorship. Anyone can reproduce the result with `npm run research:verify -- certificate.json`; submit an unchanged JSON envelope under `research/certificates/` in a GitHub pull request for a durable CI record. The checked claim and explicit scope are the acceptance boundary; neither the envelope's prose nor a green check converts a bounded result into a theorem about a broader class.
 
-The API also serves `GET /api/research/verify`, which reports its version, supported claim types, and checker bundle hash. Certificate bodies are limited to 128 KB and are never stored by the endpoint.
+The API also serves `GET /api/research/verify`, which reports its version, supported claim types, checker bundle hash, and Ed25519 public key. Certificate bodies are limited to 128 KB and are never stored by the endpoint. Its private signing key is stored only in the Azure Static Web Apps API setting and must match the checked-in public key.

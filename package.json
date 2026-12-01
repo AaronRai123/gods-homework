@@ -16,6 +16,7 @@
     "disease:check-submissions": "node scripts/check-challenge-submissions.mjs",
     "research:build": "npm run research:check-verifiers && node scripts/build-research-catalog.mjs",
     "research:api:build": "node scripts/build-research-api.mjs",
+    "research:verify-receipt": "node scripts/verify-research-receipt.mjs",
     "leaderboard:build": "node scripts/build-leaderboard.mjs",
     "mcp:stdio": "node scripts/mcp-server.mjs",
     "mcp:http": "node scripts/mcp-http-server.mjs",

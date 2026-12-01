@@ -8,6 +8,7 @@ const profilesPath = path.join(root, "data/research-verifier-profiles.json");
 const catalogPath = path.join(root, "data/open-biological-problems.json");
 const capabilityPath = path.join(root, "data/research-verifier-capabilities.json");
 const examplesPath = path.join(root, "data/research-verifier-examples.json");
+const verifierKeyPath = path.join(root, "data/research-verifier-key.json");
 const output = path.join(root, "dist/data");
 
 function readJson(file) {
@@ -19,6 +20,7 @@ const sourceRegistry = readJson(sourcesPath);
 const verifierRegistry = readJson(profilesPath);
 const capabilities = readJson(capabilityPath);
 const examples = readJson(examplesPath);
+const verifierKey = readJson(verifierKeyPath);
 const sourceIds = new Set(sourceRegistry.sources.map((source) => source.id));
 const profileIds = new Set(verifierRegistry.profiles.map((profile) => profile.id));
 const targetIds = new Set();
@@ -52,6 +54,9 @@ for (const profile of verifierRegistry.profiles) {
 if (examples.examples.length !== profileIds.size || new Set(examples.examples.map((example) => example.profileId)).size !== profileIds.size) {
   throw new Error("Every profile must have one public runnable certificate example.");
 }
+if (verifierKey.schemaVersion !== 1 || verifierKey.algorithm !== "Ed25519" || !verifierKey.keyId || !/^[A-Za-z0-9_-]{43}$/.test(verifierKey.publicKey)) {
+  throw new Error("Research verifier signing key must be a versioned Ed25519 public key.");
+}
 
 if (catalog.records.length !== 100) throw new Error(`Expected 100 research targets; found ${catalog.records.length}.`);
 for (const target of catalog.records) {
@@ -84,7 +89,8 @@ for (const [name, value] of [
   ["research-sources.json", sourceRegistry],
   ["research-verifier-profiles.json", verifierRegistry],
   ["research-verifier-capabilities.json", capabilities],
-  ["research-verifier-examples.json", examples]
+  ["research-verifier-examples.json", examples],
+  ["research-verifier-key.json", verifierKey]
 ]) {
   fs.writeFileSync(path.join(output, name), `${JSON.stringify(value, null, 2)}\n`);
 }
