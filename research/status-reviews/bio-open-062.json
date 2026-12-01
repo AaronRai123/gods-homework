@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-062",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "uncertain",
+  "primarySource": {
+    "sourceId": "normal-networks-rooted-triples-2026",
+    "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+    "url": "https://doi.org/10.1007/s00285-026-02483-2",
+    "locator": "Section 6, open question (i); Lemma 3.1 and Figure 8",
+    "statementEvidence": "Section 6 explicitly asks to what extent excluding comparable near-sibling reticulations is necessary for reconstruction. Lemma 3.1 proves that a network with non-comparable near-sibling reticulations can be indistinguishable from a non-isomorphic network using rooted triples alone. Figure 8 gives a comparable near-sibling example with the same rooted triples, but the pair is also near-stack; the authors say that removing the near-stack relation can make the answer depend on the network context."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Springer Nature",
+      "PubMed",
+      "arXiv",
+      "scholarly web search"
+    ],
+    "queries": [
+      "site:link.springer.com/article/10.1007/s00285-026-02483-2 comparable near-sibling",
+      "comparable near-sibling reticulations rooted triples Francis Semple",
+      "near-sibling reticulations rooted triples 2026"
+    ],
+    "results": [
+      {
+        "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02483-2",
+        "relation": "Version-of-record primary source, published 2026-11-07. Its Section 6 states the comparable near-sibling problem as open and describes a finite indistinguishable pair that also has a near-stack relation."
+      },
+      {
+        "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+        "url": "https://arxiv.org/abs/2512.12969",
+        "relation": "Earlier preprint of the same work, not an independent later resolution."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "uncertain",
+    "reasoning": "The primary paper clearly leaves a general characterization open and warns that the answer may depend on network context. The published figure supplies one finite counterexample with comparable near-sibling reticulations, but it also contains a near-stack pair and does not settle the more refined case without near-stack structure. Exact-topic and follow-up searches surfaced the primary paper and its preprint, but the journal article is only a few weeks old and this search was not a comprehensive review of phylogenetic-network literature. Keep the broad target while treating novelty and current status as unconfirmed pending specialist review."
+  },
+  "recommendedNextStep": "needs_more_research"
+}

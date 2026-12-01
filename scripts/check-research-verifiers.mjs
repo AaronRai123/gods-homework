@@ -35,11 +35,28 @@ for (const example of examples) {
   else if (broken.profileId === "evolutionary-graphs") broken.certificate.fixationProbabilities[1] = "1";
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "rooted-tree-triples") broken.certificate.displayedTriples = ["a&c|b"];
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "binary-normal-network-triples") broken.certificate.displayedTriples.push("x&y|z");
+  else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "comparable-near-sibling-counterexample") broken.input.networks[1].edges.pop();
   else if (broken.profileId === "discrete-ecology") broken.input.box = [["2", "3"]];
   else if (broken.profileId === "spatial-dynamics") broken.certificate.rootInterval = ["3", "4"];
   else if (broken.profileId === "threshold-linear-networks") broken.certificate.lyapunovMatrix = [["-1"]];
   const result = verifyResearchCertificate(broken);
   if (result.state !== "rejected_or_inconclusive") throw new Error(`${example.profileId} accepted a deliberately invalid certificate.`);
+}
+
+const pairExample = examples.find((example) => example.claimType === "comparable-near-sibling-counterexample");
+const isomorphicPair = structuredClone(pairExample);
+const original = isomorphicPair.input.networks[0];
+const rename = new Map(original.nodes.map((node, index) => [node, `renamed-${index}`]));
+isomorphicPair.input.networks[1] = {
+  ...original,
+  nodes: original.nodes.map((node) => rename.get(node)),
+  root: rename.get(original.root),
+  edges: original.edges.map(([from, to]) => [rename.get(from), rename.get(to)]),
+  taxa: original.taxa.map((taxon) => ({ ...taxon, node: rename.get(taxon.node) }))
+};
+const isomorphicResult = verifyResearchCertificate(isomorphicPair);
+if (isomorphicResult.state !== "rejected_or_inconclusive" || !isomorphicResult.error.includes("isomorphic")) {
+  throw new Error("Comparable near-sibling checker did not reject an isomorphic pair with renamed vertices.");
 }
 
 const capabilitiesPath = new URL("../data/research-verifier-capabilities.json", import.meta.url);

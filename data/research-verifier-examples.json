@@ -399,6 +399,297 @@
     },
     {
       "schemaVersion": 1,
+      "profileId": "phylogenetic-networks",
+      "claimType": "comparable-near-sibling-counterexample",
+      "statement": "Check the published pair of normal networks with comparable near-sibling reticulations, identical rooted triples, and different graph structure.",
+      "input": {
+        "networks": [
+          {
+            "nodes": [
+              "r",
+              "pVL",
+              "pVR",
+              "w1",
+              "v",
+              "pU",
+              "qU",
+              "w2",
+              "u",
+              "w4",
+              "w3",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "root": "r",
+            "edges": [
+              [
+                "r",
+                "pVL"
+              ],
+              [
+                "r",
+                "pVR"
+              ],
+              [
+                "pVL",
+                "w1"
+              ],
+              [
+                "pVL",
+                "v"
+              ],
+              [
+                "pVR",
+                "v"
+              ],
+              [
+                "pVR",
+                "pU"
+              ],
+              [
+                "v",
+                "qU"
+              ],
+              [
+                "qU",
+                "w2"
+              ],
+              [
+                "qU",
+                "u"
+              ],
+              [
+                "pU",
+                "w4"
+              ],
+              [
+                "pU",
+                "u"
+              ],
+              [
+                "u",
+                "w3"
+              ],
+              [
+                "w1",
+                "a"
+              ],
+              [
+                "w1",
+                "b"
+              ],
+              [
+                "w2",
+                "c"
+              ],
+              [
+                "w2",
+                "d"
+              ],
+              [
+                "w3",
+                "e"
+              ],
+              [
+                "w3",
+                "f"
+              ],
+              [
+                "w4",
+                "g"
+              ],
+              [
+                "w4",
+                "h"
+              ]
+            ],
+            "taxa": [
+              {
+                "node": "a",
+                "label": "a"
+              },
+              {
+                "node": "b",
+                "label": "b"
+              },
+              {
+                "node": "c",
+                "label": "c"
+              },
+              {
+                "node": "d",
+                "label": "d"
+              },
+              {
+                "node": "e",
+                "label": "e"
+              },
+              {
+                "node": "f",
+                "label": "f"
+              },
+              {
+                "node": "g",
+                "label": "g"
+              },
+              {
+                "node": "h",
+                "label": "h"
+              }
+            ]
+          },
+          {
+            "nodes": [
+              "r",
+              "pVp",
+              "pU",
+              "qV",
+              "vp",
+              "w4",
+              "pUp",
+              "w1",
+              "up",
+              "w3",
+              "w2",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h"
+            ],
+            "root": "r",
+            "edges": [
+              [
+                "r",
+                "pVp"
+              ],
+              [
+                "r",
+                "pU"
+              ],
+              [
+                "pVp",
+                "qV"
+              ],
+              [
+                "pVp",
+                "vp"
+              ],
+              [
+                "pU",
+                "vp"
+              ],
+              [
+                "pU",
+                "w4"
+              ],
+              [
+                "vp",
+                "pUp"
+              ],
+              [
+                "qV",
+                "w1"
+              ],
+              [
+                "qV",
+                "up"
+              ],
+              [
+                "pUp",
+                "w3"
+              ],
+              [
+                "pUp",
+                "up"
+              ],
+              [
+                "up",
+                "w2"
+              ],
+              [
+                "w1",
+                "a"
+              ],
+              [
+                "w1",
+                "b"
+              ],
+              [
+                "w2",
+                "c"
+              ],
+              [
+                "w2",
+                "d"
+              ],
+              [
+                "w3",
+                "e"
+              ],
+              [
+                "w3",
+                "f"
+              ],
+              [
+                "w4",
+                "g"
+              ],
+              [
+                "w4",
+                "h"
+              ]
+            ],
+            "taxa": [
+              {
+                "node": "a",
+                "label": "a"
+              },
+              {
+                "node": "b",
+                "label": "b"
+              },
+              {
+                "node": "c",
+                "label": "c"
+              },
+              {
+                "node": "d",
+                "label": "d"
+              },
+              {
+                "node": "e",
+                "label": "e"
+              },
+              {
+                "node": "f",
+                "label": "f"
+              },
+              {
+                "node": "g",
+                "label": "g"
+              },
+              {
+                "node": "h",
+                "label": "h"
+              }
+            ]
+          }
+        ]
+      },
+      "certificate": {}
+    },
+    {
+      "schemaVersion": 1,
       "profileId": "discrete-ecology",
       "claimType": "box-contraction",
       "statement": "Verify that the constant recurrence x ↦ 1/2 contracts the invariant interval [0,1].",

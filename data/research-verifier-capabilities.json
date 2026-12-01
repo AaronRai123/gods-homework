@@ -1,66 +1,67 @@
 {
   "schemaVersion": 1,
-  "verifierVersion": "1.2.0",
+  "verifierVersion": "1.3.0",
   "capabilities": {
     "crnt-dynamics": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "deficiency"
       ]
     },
     "stochastic-nonexplosion": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "finite-generator-drift"
       ]
     },
     "identifiability-algebra": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "nonidentifiability-witness"
       ]
     },
     "boolean-attractors": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "finite-attractors",
         "motif-avoidant-attractors"
       ]
     },
     "evolution-operators": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "eigenpair",
         "positive-eigenpair"
       ]
     },
     "evolutionary-graphs": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "finite-fixation-chain"
       ]
     },
     "phylogenetic-networks": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "rooted-tree-triples",
-        "binary-normal-network-triples"
+        "binary-normal-network-triples",
+        "comparable-near-sibling-counterexample"
       ]
     },
     "discrete-ecology": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "box-contraction"
       ]
     },
     "spatial-dynamics": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "polynomial-root-bracket"
       ]
     },
     "threshold-linear-networks": {
-      "verifierVersion": "1.2.0",
+      "verifierVersion": "1.3.0",
       "claimTypes": [
         "stable-support"
       ]

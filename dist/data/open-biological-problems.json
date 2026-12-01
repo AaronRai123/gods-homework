@@ -2003,7 +2003,8 @@
           "relation": "primary_open_question_context"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_network_instance_checker_available",
+      "statusNote": "The primary paper explicitly asks how comparable near-sibling reticulations affect reconstruction. A new checker validates the paper's finite counterexample pair (equal complete rooted-triple sets, valid normal networks, and non-isomorphism); it does not solve the general characterization.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
