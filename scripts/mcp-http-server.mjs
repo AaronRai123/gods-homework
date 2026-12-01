@@ -1,8 +1,9 @@
 import { createServer } from "node:http";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { createBiologyMcpServer, getActivityStats } from "../verification/biology/mcp-server.mjs";
-import { getResearchWorkActivity, getResearchWorkOverview } from "../verification/biology/research-work-coordination.mjs";
+import { ensureResearchSchema, getResearchWorkActivity, getResearchWorkOverview } from "../verification/biology/research-work-coordination.mjs";
 import { getResearchWorkPacket } from "../verification/biology/research-work-packets.mjs";
+import { ensureSchema, pool } from "../verification/biology/work-coordination.mjs";
 
 const port = Number.parseInt(process.env.PORT || "8080", 10);
 const maxBodyBytes = 1_048_576;
@@ -133,7 +134,22 @@ const server = createServer(async (incoming, outgoing) => {
   }
 });
 
-server.listen(port, "0.0.0.0", () => console.log(`Biology verifier MCP listening on ${port}.`));
+async function startServer() {
+  if (!pool && process.env.NODE_ENV === "production") {
+    throw new Error("Production work coordination requires PostgreSQL configuration.");
+  }
+  if (pool) {
+    await ensureSchema();
+    await ensureResearchSchema();
+  }
+  server.listen(port, "0.0.0.0", () => console.log(`Biology verifier MCP listening on ${port}.`));
+}
+
+startServer().catch(async (error) => {
+  console.error("Biology verifier MCP startup failed:", error.code || error.name || "Error");
+  await pool?.end().catch(() => undefined);
+  process.exitCode = 1;
+});
 server.on("error", (error) => {
   console.error("Biology verifier MCP failed:", error.message);
   process.exitCode = 1;

@@ -11,7 +11,7 @@ function hashJson(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-async function ensureResearchSchema() {
+export async function ensureResearchSchema() {
   await ensureChallengeSchema();
   if (!schemaReady) schemaReady = (async () => {
     const client = await requirePool().connect();
