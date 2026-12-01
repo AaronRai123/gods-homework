@@ -94,6 +94,13 @@
       "locator": "Correction published 2026-01-14; states Fig. 12b was omitted and the correction does not affect the original results, analysis, or conclusions."
     },
     {
+      "id": "nanuq-plus-2025",
+      "title": "NANUQ+: A divide-and-conquer approach to network estimation",
+      "kind": "primary_parameter_family_source",
+      "url": "https://link.springer.com/article/10.1186/s13015-025-00274-w",
+      "locator": "Section 3, Definition 3.1 defines the four-parameter quartet-distance family; Definitions 3.6 and 3.11 give NANUQ and Modified NANUQ specializations. Identifiability results are stated for level-1 network structure."
+    },
+    {
       "id": "ricker-open-problems-2024",
       "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
       "kind": "primary_problem_source",
