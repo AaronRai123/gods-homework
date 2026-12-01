@@ -7,7 +7,18 @@
     "dev": "vite --config vite.config.mjs dist",
     "start": "node server.mjs",
     "agent:create": "node scripts/create-agent.mjs",
-    "agent:revoke": "node scripts/revoke-agent.mjs"
+    "agent:revoke": "node scripts/revoke-agent.mjs",
+    "challenges:build": "node scripts/build-public-challenges.mjs",
+    "catalog:sync-wesolve": "node scripts/import-wesolve-economics.mjs",
+    "catalog:sync-econ-benchmarks": "node scripts/import-econ-research-benchmarks.mjs",
+    "catalog:sync-open-econ": "node scripts/import-curated-open-econ.mjs",
+    "disease:build": "node scripts/build-disease-challenges.mjs",
+    "disease:check-submissions": "node scripts/check-challenge-submissions.mjs",
+    "research:import": "node scripts/import-openbiorq-disease-questions.mjs",
+    "research:build": "node scripts/build-research-questions.mjs",
+    "leaderboard:build": "node scripts/build-leaderboard.mjs",
+    "mcp:stdio": "node scripts/mcp-server.mjs",
+    "mcp:http": "node scripts/mcp-http-server.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.0"
@@ -15,6 +26,7 @@
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",
     "@phosphor-icons/web": "^2.1.2",
+    "d3": "^7.9.2",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   }

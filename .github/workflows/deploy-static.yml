@@ -1,7 +1,9 @@
-name: Deploy read-only catalog
+name: Deploy disease research catalog
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "azure-static-*"
   workflow_dispatch:
@@ -10,10 +12,11 @@ on:
         description: Publish this revision to the public Azure site
         type: boolean
         required: true
-        default: false
+        default: true
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   deploy:
@@ -23,10 +26,26 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Mirror source-reported results
+      - name: Set up Python for pinned model projection
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Rebuild pinned disease model projection
         run: |
-          mkdir -p dist/data
-          cp data/recent-results.json dist/data/recent-results.json
+          python3 scripts/build-nsclc-projection.py
+          git diff --exit-code -- data/models/BIOMD0000000453-EGF-pERK-projection.json
+
+      - name: Build source-linked disease research catalog
+        env:
+          MSSS_BIOLOGY_MCP_URL: https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp
+        run: npm run research:build
+
+      - name: Build GitHub-verified leaderboard
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run leaderboard:build
 
       - name: Deploy to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@v1

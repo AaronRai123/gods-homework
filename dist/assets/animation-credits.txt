@@ -1,0 +1,7 @@
+Homepage rotating dotted globe
+
+The canvas effect adapts the user-provided wireframe-dotted-globe component to the site's static HTML and JavaScript frontend.
+
+D3.js v7.9.2 provides geographic projection and path rendering. It is distributed under the MIT license; see D3-LICENSE.txt.
+
+The locally served coastline data is Natural Earth 110m land GeoJSON, sourced from https://github.com/martynafford/natural-earth-geojson/tree/master/110m/physical.

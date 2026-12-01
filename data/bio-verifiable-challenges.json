@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "name": "Generated machine-checkable disease challenges",
+  "difficultyScale": 10,
+  "difficultyPolicy": "Estimated structural difficulty on a 1–10 scale: shortest-path distance contributes up to 6 points, endpoint branching contributes up to 2, and minimum-cut tasks receive 2 additional points. This is a transparent graph-based estimate, not a measured human solve time.",
+  "generators": [
+    {
+      "idPrefix": "biomd-453",
+      "domain": "Non-small-cell lung cancer · EGFR/ERK pathway model",
+      "source": {
+        "label": "BioModels · Bianconi et al. 2012",
+        "url": "https://www.ebi.ac.uk/biomodels/BIOMD0000000453",
+        "primaryPaper": {
+          "id": "PMID:23133538",
+          "title": "Modeling of tumor progression in NSCLC and intrinsic resistance to TKI in loss of PTEN expression",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23133538/"
+        },
+        "license": "CC0"
+      },
+      "spec": {
+        "modelId": "BIOMD0000000453",
+        "modelFile": "data/models/BIOMD0000000453.xml",
+        "modelSha256": "8dc4d3483ac59249439114241d8811221b4180336f0b3611dc5a85368ee407f2",
+        "projectionFile": "data/models/BIOMD0000000453-EGF-pERK-projection.json",
+        "projectionSha256": "5f72e8d7f53afcb0ebe0129ec47201269c2258950f8d91203f33dbd84efbd7df"
+      },
+      "families": [
+        {
+          "kind": "shortest-path",
+          "idPart": "path",
+          "checker": "shortest-directed-path-v1",
+          "checkerVersion": "1.0.0",
+          "title": "Shortest path: {source} → {target}",
+          "statement": "In the pinned {modelId} species-reaction graph projection, provide a shortest directed path from {source} to {target}.",
+          "verificationScope": "Acceptance proves that the submitted species sequence is a valid directed path with the minimum number of edges between the specified endpoints in the exact pinned graph projection. The projection connects each reaction reactant to each product and ignores modifiers, kinetic laws, events, and stoichiometric coefficients. This proves a property of the encoded graph only, not a biological mechanism or clinical effect.",
+          "answerFormat": "JSON object {\"path\":[\"species label\", ...]}"
+        },
+        {
+          "kind": "minimum-node-cut",
+          "idPart": "cut",
+          "checker": "minimum-node-cut-v1",
+          "checkerVersion": "1.0.0",
+          "title": "Minimum species cut: {source} → {target}",
+          "statement": "In the pinned {modelId} species-reaction graph projection, find a minimum-cardinality set of intermediate species whose removal disconnects {source} from {target}.",
+          "verificationScope": "Acceptance proves that the submitted species set has minimum cardinality among all internal vertex cuts in the exact pinned directed graph projection. The projection connects each reaction reactant to each product and ignores modifiers, kinetic laws, events, and stoichiometric coefficients. This proves a property of the encoded graph only; it does not establish that removing those species is a feasible biological intervention or that the model fully represents disease biology.",
+          "answerFormat": "JSON object {\"cut\":[\"species label\", ...]}"
+        }
+      ]
+    }
+  ]
+}

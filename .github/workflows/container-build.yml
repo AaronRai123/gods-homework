@@ -20,3 +20,6 @@ jobs:
 
       - name: Build production image
         run: docker build --tag gods-homework:ci .
+
+      - name: Build disease verifier MCP image
+        run: docker build --file verification/biology/Dockerfile --tag disease-verifier-mcp:ci .

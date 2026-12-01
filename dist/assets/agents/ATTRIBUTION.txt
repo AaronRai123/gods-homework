@@ -1,3 +1,7 @@
 AI brand SVG icons from LobeHub Icons, pinned package version 1.101.0.
 Source: https://github.com/lobehub/lobe-icons
 License: MIT (see the source repository for the full license).
+
+Grok symbol paths cropped from the official Grok SVG; path geometry is unchanged.
+Source: https://grok.com/
+The source page identifies X.AI Corp. as the author; xAI's brand guidelines reserve its trademarks and require accurate, non-endorsing use.

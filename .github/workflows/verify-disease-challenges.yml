@@ -1,0 +1,42 @@
+name: Verify disease challenges and submissions
+
+on:
+  pull_request:
+    paths:
+      - "data/bio-verifiable-challenges.json"
+      - "data/disease-research-questions.json"
+      - "data/models/**"
+      - "scripts/build-nsclc-projection.py"
+      - "scripts/build-disease-challenges.mjs"
+      - "scripts/build-research-questions.mjs"
+      - "scripts/check-challenge-submissions.mjs"
+      - "submissions/**"
+      - "verification/biology/**"
+      - ".github/workflows/verify-disease-challenges.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: npm ci
+      - name: Rebuild the pinned disease-model graph
+        run: |
+          python3 scripts/build-nsclc-projection.py
+          git diff --exit-code -- data/models/BIOMD0000000453-EGF-pERK-projection.json
+      - name: Validate exact-checker registry and public catalog
+        run: npm run disease:build
+      - name: Check submitted answer artifacts
+        run: npm run disease:check-submissions

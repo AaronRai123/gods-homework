@@ -6,5 +6,8 @@ lean/.lake/
 .env
 .env.*
 !.env.example
+/data/external/
 .local-agent-token
 .logs.md.lock
+.objective-network/
+prototype/rust-objective-network/target/

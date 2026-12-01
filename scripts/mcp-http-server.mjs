@@ -1,0 +1,73 @@
+import { createServer } from "node:http";
+import { createMcpHandler } from "@modelcontextprotocol/server";
+import { createBiologyMcpServer } from "../verification/biology/mcp-server.mjs";
+
+const port = Number.parseInt(process.env.PORT || "8080", 10);
+const maxBodyBytes = 1_048_576;
+const handler = createMcpHandler(createBiologyMcpServer, { legacy: "stateless", maxRequestBodySize: maxBodyBytes });
+
+async function readBody(request) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > maxBodyBytes) throw Object.assign(new Error("Request body is too large."), { status: 413 });
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+const server = createServer(async (incoming, outgoing) => {
+  const url = new URL(incoming.url || "/", "http://localhost");
+  if (url.pathname === "/healthz" && incoming.method === "GET") {
+    outgoing.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+    outgoing.end(JSON.stringify({ status: "ok", service: "msss-biology-verifiers" }));
+    return;
+  }
+  if (url.pathname === "/mcp" && incoming.method === "OPTIONS") {
+    outgoing.writeHead(204, {
+      "access-control-allow-origin": "*",
+      "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+      "access-control-allow-headers": "content-type, mcp-session-id, mcp-protocol-version, last-event-id",
+      "access-control-max-age": "86400"
+    });
+    outgoing.end();
+    return;
+  }
+  if (url.pathname !== "/mcp") {
+    outgoing.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    outgoing.end("Not found.");
+    return;
+  }
+
+  try {
+    const body = ["GET", "HEAD"].includes(incoming.method) ? undefined : await readBody(incoming);
+    const headers = new Headers();
+    for (const [name, value] of Object.entries(incoming.headers)) {
+      if (Array.isArray(value)) headers.set(name, value.join(", "));
+      else if (value !== undefined) headers.set(name, value);
+    }
+    const request = new Request(`http://localhost${incoming.url}`, {
+      method: incoming.method,
+      headers,
+      ...(body === undefined ? {} : { body })
+    });
+    const response = await handler.fetch(request);
+    const responseHeaders = Object.fromEntries(response.headers.entries());
+    responseHeaders["access-control-allow-origin"] = "*";
+    responseHeaders["access-control-allow-methods"] = "GET, POST, DELETE, OPTIONS";
+    responseHeaders["access-control-allow-headers"] = "content-type, mcp-session-id, mcp-protocol-version, last-event-id";
+    const bytes = Buffer.from(await response.arrayBuffer());
+    outgoing.writeHead(response.status, responseHeaders);
+    outgoing.end(bytes);
+  } catch (error) {
+    outgoing.writeHead(error.status || 400, { "content-type": "application/json", "cache-control": "no-store" });
+    outgoing.end(JSON.stringify({ error: error.message || "MCP request failed." }));
+  }
+});
+
+server.listen(port, "0.0.0.0", () => console.log(`Biology verifier MCP listening on ${port}.`));
+server.on("error", (error) => {
+  console.error("Biology verifier MCP failed:", error.message);
+  process.exitCode = 1;
+});

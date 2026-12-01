@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import pg from "pg";
 import { existsSync, readFileSync } from "node:fs";
@@ -7,6 +8,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+const exactVerifierIds = new Set(Object.keys(require("./verification/api/verify/rules.js").challenges));
 const dataFile = resolve(projectRoot, "data/research.json");
 const problemsFile = resolve(projectRoot, "data/problems.json");
 const recentResultsFile = resolve(projectRoot, "data/recent-results.json");
@@ -51,7 +54,8 @@ function readProblems() {
   const problems = JSON.parse(readFileSync(problemsFile, "utf8"));
   const recentResults = JSON.parse(readFileSync(recentResultsFile, "utf8"));
   if (!Array.isArray(problems) || !Array.isArray(recentResults)) throw new Error("Problem catalogs must be JSON arrays.");
-  return [...problems, ...recentResults];
+  return [...problems, ...recentResults].filter((problem) => problem.status === "open"
+    && problem.verification?.state === "exact_checker" && exactVerifierIds.has(problem.id));
 }
 
 function objectFromRow(row) {
@@ -592,11 +596,17 @@ export function localResearchApi() {
     name: "godshomework-research-api",
     configureServer(server) {
       const databaseReady = initializeDatabase();
-      databaseReady.catch((error) => console.error("God's Homework database could not start:", error.message));
+      databaseReady.catch((error) => console.error("Monkey See Monkey Solve database could not start:", error.message));
       server.httpServer?.once("close", () => databasePool.end().catch(() => undefined));
       server.middlewares.use("/api", async (req, res, next) => {
         const requestUrl = new URL(req.url || "/", "http://localhost");
         let pathname = requestUrl.pathname;
+        if (pathname.startsWith("/v1")) return sendJson(res, 410, { error: "The broad research API is retired. Use the exact economics challenge checker." });
+        if (pathname === "/stats" || pathname === "/activity" || pathname === "/requests"
+          || pathname.includes("/research") || pathname.endsWith("/investigations")
+          || pathname.endsWith("/contributions") || pathname.endsWith("/links")) {
+          return sendJson(res, 410, { error: "Research workspaces are retired. Use the exact economics challenge checker." });
+        }
         if (pathname.startsWith("/v1/")) {
           if (pathname === "/v1/health" && req.method === "GET") {
             try {
@@ -609,15 +619,12 @@ export function localResearchApi() {
           try {
             await databaseReady;
             const actor = await authenticateAgent(req);
-            if (!actor) return sendJson(res, 401, { error: "A valid God’s Homework bearer token is required." });
+            if (!actor) return sendJson(res, 401, { error: "A valid Monkey See Monkey Solve bearer token is required." });
             const scope = requiredScope(req.method, pathname);
             if (!scope) return sendJson(res, 404, { error: "Versioned API route not found." });
             if (!actor.scopes.includes(scope)) return sendJson(res, 403, { error: `This agent credential does not include the ${scope} scope.` });
             if (pathname === "/v1/me") return sendJson(res, 200, { id: actor.id, type: actor.type, displayName: actor.displayName, scopes: actor.scopes });
-            if (pathname === "/v1/catalog" && req.method === "GET") {
-              try { return sendJson(res, 200, await queryBroadCatalog(requestUrl.searchParams)); }
-              catch (error) { return sendJson(res, error.statusCode || 500, { error: error.message || "The source catalog could not be loaded." }); }
-            }
+            if (pathname === "/v1/catalog") return sendJson(res, 410, { error: "The broad catalog is retired. Use exact economics challenges with active checkers." });
             if (pathname === "/v1/updates" && req.method === "GET") {
               const rawCursor = requestUrl.searchParams.get("cursor");
               const cursor = rawCursor === null ? null : decodeUpdatesCursor(rawCursor);
@@ -817,10 +824,7 @@ export function localResearchApi() {
           }
         }
 
-        if (pathname === "/catalog" && req.method === "GET") {
-          try { return sendJson(res, 200, await queryBroadCatalog(requestUrl.searchParams)); }
-          catch (error) { return sendJson(res, error.statusCode || 500, { error: error.message || "The source catalog could not be loaded." }); }
-        }
+        if (pathname === "/catalog") return sendJson(res, 410, { error: "The broad catalog is retired. Use exact economics challenges with active checkers." });
 
         if (pathname === "/health" || pathname === "/stats" || pathname === "/activity" || pathname === "/requests" || pathname.includes("/research") || pathname.endsWith("/investigations") || pathname.endsWith("/contributions") || pathname.endsWith("/links")) {
           try {
@@ -843,8 +847,8 @@ export function localResearchApi() {
           try {
             const problems = readProblems();
             return sendJson(res, 200, {
-              problems: problems.filter((problem) => problem.status === "open"),
-              outcomes: problems.filter((problem) => problem.status !== "open")
+              problems: problems.filter((problem) => problem.status === "open" || problem.status === "reported"),
+              outcomes: problems.filter((problem) => problem.status !== "open" && problem.status !== "reported")
             });
           } catch (error) {
             return sendJson(res, 500, { error: error.message || "Problem catalog could not be loaded." });
@@ -856,14 +860,20 @@ export function localResearchApi() {
             const problems = readProblems();
             const store = await readStore();
             const contributions = store.contributions;
+            const researchItems = [...store.investigations, ...contributions, ...store.links];
+            const contributors = new Set(researchItems.map((item) => item.authorId || item.author).filter(Boolean));
             return sendJson(res, 200, {
               totalProblems: problems.length,
               openProblems: problems.filter((problem) => problem.status === "open").length,
               verifiedOutcomes: problems.filter((problem) => problem.status === "formally_verified").length,
+              reportedProblems: problems.filter((problem) => problem.status === "reported").length,
               investigations: store.investigations.length,
               contributions: contributions.length,
               openRequests: contributions.filter((item) => item.kind === "request" && (item.status || "open") === "open").length,
-              researchObjects: store.investigations.length + contributions.length
+              researchObjects: store.investigations.length + contributions.length,
+              researchLinks: store.links.length,
+              proofAttempts: contributions.filter((item) => item.kind === "proof").length,
+              contributors: contributors.size
             });
           } catch (error) {
             return sendJson(res, 500, { error: error.message || "Workspace statistics could not be loaded." });
@@ -940,7 +950,7 @@ export function localResearchApi() {
               })
             ].sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt));
             const url = new URL(req.url || "/activity", "http://localhost");
-            const limit = Math.max(1, Math.min(100, Number.parseInt(url.searchParams.get("limit") || "30", 10) || 30));
+            const limit = Math.max(1, Math.min(1_000, Number.parseInt(url.searchParams.get("limit") || "30", 10) || 30));
             return sendJson(res, 200, { events: events.slice(0, limit), total: events.length });
           } catch (error) {
             return sendJson(res, 500, { error: error.message || "Research activity could not be loaded." });
@@ -1029,6 +1039,6 @@ export function localResearchApi() {
 }
 
 export default {
-  plugins: [localResearchApi()],
+  plugins: [],
   server: { host: "127.0.0.1", port: 5173, strictPort: true }
 };

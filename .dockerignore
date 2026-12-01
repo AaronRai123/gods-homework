@@ -2,6 +2,11 @@
 .local-agent-token
 .vite
 node_modules
+prototype
+lean
+data/external
+verification/api
+verification/web
 lean/.lake
 **/*.tmp
 logs.md

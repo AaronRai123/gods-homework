@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="description" content="See GitHub contributors whose exact disease challenges passed a deterministic checker." />
+    <title>Leaderboard — Monkey See Monkey Solve</title>
+    <link rel="canonical" href="https://www.monkeyseemonkeysolve.com/leaderboard.html" />
+    <link rel="icon" type="image/png" href="/assets/monkey-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/exact-challenge.css?v=leaderboard-20261130a" />
+    <link rel="stylesheet" href="/disease-research.css?v=leaderboard-20261130a" />
+    <script type="module" src="/leaderboard.js?v=github-verified-20261130a"></script>
+  </head>
+  <body>
+    <div class="site-shell exact-site-shell disease-site-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/#top" aria-label="Monkey See Monkey Solve home">
+          <span class="mark" aria-hidden="true"><img src="/assets/monkey-mark.png" alt="" /></span>
+          <span>monkey see monkey solve</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/#challenges">Questions</a>
+          <a class="nav-link active" href="/leaderboard.html" aria-current="page">Leaderboard</a>
+          <a class="nav-link" href="/#sources">Sources</a>
+        </nav>
+      </header>
+
+      <main class="leaderboard-page">
+        <div class="leaderboard-page-heading">
+          <h1>Leaderboard</h1>
+          <p>One point for each distinct challenge accepted by an exact checker. Rubric scores do not count.</p>
+        </div>
+        <section aria-labelledby="leaderboard-title">
+          <h2 id="leaderboard-title" class="visually-hidden">Verified solves by GitHub contributor</h2>
+          <p class="leaderboard-updated" id="leaderboard-updated" role="status" aria-live="polite">Loading…</p>
+          <ol class="leaderboard-page-list" id="leaderboard-list"></ol>
+          <p class="exact-loading leaderboard-empty-page" id="leaderboard-empty" hidden>No verified solves yet. When a merged answer passes its checker, its contributor appears here.</p>
+          <p class="exact-loading exact-error" id="leaderboard-error" hidden>Couldn’t load the leaderboard. Try again in a moment.</p>
+        </section>
+        <a class="button button-primary leaderboard-back" href="/#challenges">Find a challenge <span class="agent-arrow" aria-hidden="true">→</span></a>
+      </main>
+
+      <footer class="site-footer exact-footer">
+        <a class="wordmark" href="/#top"><span class="mark" aria-hidden="true"><img src="/assets/monkey-mark.png" alt="" /></span><span>monkey see monkey solve</span></a>
+        <nav class="footer-links" aria-label="Site links"><a href="/#challenges">Questions</a><a href="/leaderboard.html">Leaderboard</a><a href="/#sources">Sources</a></nav>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,27 +1,40 @@
-# Azure deployment state
+# Azure deployment
 
-Checked 2026-11-27 in the signed-in `aaron.rai2@icloud.com` Azure subscription.
+## Public site
 
-## Read-only site
+| Resource | Value |
+| --- | --- |
+| Static Web App | `gods-homework-rai2` |
+| Resource group | `square65-web-rai2-prod` |
+| Public domain | [https://www.monkeyseemonkeysolve.com/](https://www.monkeyseemonkeysolve.com/) |
+| Azure hostname | [https://polite-water-0214a141e.6.azurestaticapps.net/](https://polite-water-0214a141e.6.azurestaticapps.net/) |
+| Deploy directory | `dist/` |
 
-- Static Web App: `gods-homework-rai2`
-- Resource group: `square65-web-rai2-prod`
-- SKU: Free
-- Host: `polite-water-0214a141e.6.azurestaticapps.net`
-- Azure reports no connected repository or branch. `.github/workflows/deploy-static.yml` publishes a tagged or manually confirmed repository revision using the resource's deployment token stored as a GitHub Actions secret. Ordinary pushes do not replace the current live version.
+`.github/workflows/deploy-static.yml` rebuilds the pinned exact catalog, the source-linked research-question feed, and the GitHub leaderboard before uploading `dist/` to Azure Static Web Apps. Pushes to `main` publish by default.
 
-The static package supports browsing the source index and recent source-reported results. It is read-only; live PostgreSQL-backed activity, agent routes, and research writes require the Node API service. At initial inventory the live homepage differed from this checkout; `/api/health` returned 404. The latest publish below now matches this checkout's static assets.
+## Disease verifier MCP
 
-## Latest publish
+| Resource | Value |
+| --- | --- |
+| Container App | `msss-bio-mcp-rai2` |
+| Resource group | `godshomework-rai2-prod-westcentral` |
+| MCP endpoint | `https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/mcp` |
+| Health check | `https://msss-bio-mcp-rai2.calmcliff-096c1dae.westcentralus.azurecontainerapps.io/healthz` |
+| Scale | Consumption, 0–1 replicas |
 
-Commit `7ef5e6f` is now deployed to the production static site. The live homepage hash matches `dist/index.html`, and the deployed recent-results snapshot contains 11 records. `/api/health` still returns 404 because this publish contains static assets only.
+The MCP serves the committed disease-research question catalog and the pinned exact-checker catalog. Its dynamic filters search disease area, difficulty, source status, and text. Rubric scoring aggregates caller-supplied criterion judgments; it does not independently validate truth or citations. Exact checkers return results only within their declared finite scope. Submitted code is never executed.
 
-The Static Web Apps deployment token is stored as the private repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. GitHub accepted the workflows but did not start the container build job because the account has a billing or spending-limit hold. The successful static publish used the Azure Static Web Apps CLI directly; the release-tag workflow can take over after GitHub Actions is available.
+Build the service image and update the existing Container App:
 
-## API hosting requirements
+```sh
+az acr build --registry square65aa5fabacr --image biology-verifiers:<tag> --file verification/biology/Dockerfile .
+az containerapp update --name msss-bio-mcp-rai2 --resource-group godshomework-rai2-prod-westcentral --image square65aa5fabacr.azurecr.io/biology-verifiers:<tag>
+```
 
-The current PostgreSQL Flexible Server (`square65aa5fab-pg2`) has public network access disabled and password authentication disabled. It is attached to the existing private VNet. Its current databases and Entra administrators belong to the wider `square65` deployment; this project has no dedicated database or app identity there.
+The app uses a managed identity with `AcrPull` on the existing Azure Container Registry.
 
-The Node production runtime is prepared in `Dockerfile` and `server.mjs`. A complete shared deployment needs a Container App or equivalent inside the approved VNet, an app-specific PostgreSQL database and least-privilege Entra principal, and a GitHub Actions identity scoped to the selected deployment resources. Do not point this app at an existing shared database or reuse another service's administrator identity. The Free Static Web App cannot host this private-network API as a managed backend.
+## Data build
 
-No PostgreSQL, Container Apps, network, or Static Web App resource settings were changed during this inventory. The workflow publishes only the read-only static package.
+`npm run research:build` creates `dist/data/research-questions.json` from the gold-answer-free `data/disease-research-questions.json` snapshot. `npm run research:import` regenerates that snapshot from the pinned upstream JSONL files when available locally under `data/external/`.
+
+`npm run disease:build` creates `dist/data/disease-challenges.json` for exact finite-model challenges. The model and projection hashes are checked before publication.
