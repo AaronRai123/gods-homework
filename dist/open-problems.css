@@ -1,0 +1,36 @@
+.open-problems { padding: 0 0 48px; scroll-margin-top: 84px; }
+.open-problems .disease-catalog-heading { align-items: end; }
+.open-problems h2, .computational-footholds h2 { margin: 0; color: var(--ink); font-size: clamp(26px, 3vw, 36px); letter-spacing: -.06em; }
+.problem-kicker { margin: 0 0 7px; color: #747c80; font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.open-problem-notice { margin: 0 0 20px; padding: 13px 16px; border-left: 3px solid #b37a36; border-radius: 0 9px 9px 0; background: #f8f5ef; color: #66563e; font-size: 10px; line-height: 1.7; }
+.open-problem-meta { margin: 0 0 12px; color: #767e82; font-size: 9px; }
+.open-problem-list { display: grid; gap: 11px; }
+.open-problem-card { padding: 18px 19px; border: 1px solid #e1e5e8; border-radius: 15px; background: #fff; }
+.open-problem-card-top, .open-problem-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.open-problem-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.problem-domain, .problem-type, .problem-rank { color: #687176; font-size: 8px; }
+.problem-domain, .problem-type { padding: 5px 8px; border-radius: 20px; background: #f1f3f4; }
+.problem-type { font-weight: 700; }
+.type-a { background: #e9f2ec; color: #315e47; }
+.type-b { background: #edf1f7; color: #415976; }
+.type-c { background: #f5f0e8; color: #765a30; }
+.problem-rank { color: #765a30; font-weight: 700; white-space: nowrap; }
+.open-problem-card h3 { margin: 12px 0 8px; color: var(--ink); font-size: 14px; line-height: 1.55; letter-spacing: -.015em; }
+.problem-verifiers { margin: 0; color: #747c80; font-size: 9px; line-height: 1.6; }
+.problem-verifiers:first-letter { text-transform: uppercase; }
+.problem-source-links { display: flex; flex-wrap: wrap; gap: 12px; min-height: 20px; margin: 10px 0 13px; }
+.problem-source-links a, .source-review-needed { color: #285b88; font-size: 9px; font-weight: 700; }
+.source-review-needed { color: #8b6130; }
+.open-problem-card-bottom { align-items: flex-end; padding-top: 11px; border-top: 1px solid #edf0f1; }
+.problem-category-description { max-width: 720px; margin: 0; color: #747c80; font-size: 8px; line-height: 1.6; }
+.open-problem-card .button { flex: 0 0 auto; min-height: 36px; border-radius: 8px; font-size: 9px; }
+.open-problems .disease-catalog-heading .disease-filters { display: flex; gap: 8px; }
+.open-problems .disease-filters select { min-height: 40px; padding: 0 12px; border: 1px solid #e1e5e8; border-radius: 10px; background: white; color: #3c4043; font: 10px var(--sans); }
+.computational-footholds { padding-top: 30px; border-top: 1px solid #e1e5e8; }
+@media (max-width: 760px) {
+  .open-problems .disease-catalog-heading { align-items: flex-start; }
+  .open-problems .disease-catalog-heading, .open-problems .disease-filters { flex-direction: column; align-items: stretch; }
+  .open-problem-card { padding: 15px; }
+  .open-problem-card-bottom { align-items: stretch; flex-direction: column; }
+  .open-problem-card .button { width: 100%; }
+}
