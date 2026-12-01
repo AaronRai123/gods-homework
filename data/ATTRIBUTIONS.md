@@ -1,5 +1,7 @@
 # Active model sources and attribution
 
+Original software and documentation in this repository are licensed under the MIT License in `LICENSE`. That license does not replace the terms for third-party data, models, papers, images, or dependencies listed below or in their accompanying notices.
+
 ## BIOMD0000000453
 
 The active NSCLC signaling model is [BIOMD0000000453 in BioModels](https://www.ebi.ac.uk/biomodels/BIOMD0000000453). The SBML source is distributed by BioModels under CC0 as recorded in the pinned challenge catalog. The associated paper is Bianconi et al., “Modeling of tumor progression in NSCLC and intrinsic resistance to TKI in loss of PTEN expression,” [PMID 23133538](https://pubmed.ncbi.nlm.nih.gov/23133538/).
