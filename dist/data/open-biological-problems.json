@@ -55,7 +55,7 @@
         }
       ],
       "verificationStatus": "bounded_motif_avoidance_checker_available",
-      "statusNote": "A target-specific exact checker now recomputes all asynchronous attractors and inclusion-minimal trap spaces for supplied networks of at most 8 Boolean nodes. This does not characterize arbitrary regulatory architectures.",
+      "statusNote": "A target-specific exact checker recomputes all asynchronous attractors and inclusion-minimal trap spaces for supplied networks of at most 8 Boolean nodes. A frozen Lean task covers the canonical 2-node example. Neither result characterizes arbitrary regulatory architectures.",
       "requiredReview": [
         "source_statement",
         "formal_specification",

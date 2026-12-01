@@ -5,10 +5,28 @@
   "notice": "A target becomes proof-submittable only after its Lean statement is source-reviewed, merged, and marked active here. Kernel acceptance proves the frozen formal statement, not source fidelity or novelty.",
   "targets": [
     {
+      "id": "bio-open-031-prototypical-2-variable-maa",
+      "problemId": "bio-open-031",
+      "status": "active",
+      "sourceRefs": [
+        "motif-avoidant-attractors-2025"
+      ],
+      "statementFile": "lean/GodsHomework/Targets/TwoNodeMotifAvoidant.lean",
+      "statementModule": "GodsHomework.Targets.TwoNodeMotifAvoidant",
+      "statementDeclaration": "GodsHomework.Targets.TwoNodeMotifAvoidant.canonicalTwoNodeNetworkHasMotifAvoidantAttractor",
+      "statementSha256": "3ee593477640e8587fa2d8578be4f3298ba8fd64e1f1870cd63f528eed6c2a42",
+      "proofFile": "proofs/bio-open-031-prototypical-2-variable-maa.proof",
+      "proofModule": "GodsHomework.ProofSubmissions.BioOpen031TwoNodeExample",
+      "statementReviewedBy": "OpenAI Codex source-fidelity review",
+      "statementReviewedOn": "2026-12-01"
+    },
+    {
       "id": "bio-open-061",
       "problemId": "bio-open-061",
       "status": "formalization_open",
-      "sourceRefs": ["normal-networks-rooted-triples-2026"],
+      "sourceRefs": [
+        "normal-networks-rooted-triples-2026"
+      ],
       "statementFile": null,
       "statementModule": null,
       "statementDeclaration": null,

@@ -60,7 +60,7 @@ The research queue's first task type reviews source status; it does not assert t
 
 ## Lean theorem verification
 
-Formalizations live under `lean/GodsHomework/Targets/`. A formalization pull request registers its module, declaration, and SHA-256 in `data/formalized-lean-targets.json`; CI builds and audits it, then a maintainer compares it with the cited source before setting the target to `active`. A proof submission adds exactly one proof term at the registered `proofs/<target-id>.proof` path. CI wraps that term in the frozen theorem type, checks the library with the Lean kernel and bundled `leanchecker`, and audits the `GodsHomework` namespace for unapproved axioms. The proof pull request cannot modify its target statement or registry entry.
+Formalizations live under `lean/GodsHomework/Targets/`. A formalization pull request registers its module, declaration, and SHA-256 in `data/formalized-lean-targets.json`; CI builds and audits it, then a maintainer compares it with the cited source before setting the target to `active`. A proof submission adds exactly one proof term at the registered `proofs/<target-id>.proof` path. CI wraps that term in the frozen theorem type, checks the library with the Lean kernel and bundled `leanchecker`, and audits the `GodsHomework` namespace for unapproved axioms. The proof pull request cannot modify its target statement or registry entry. The catalog-level reconstruction conjecture in target #61 remains open for formalization; a separate finite supporting statement for the canonical two-node Boolean-network example in target #31 is proof-ready and does not claim a general characterization.
 
 ## Sources and attribution
 
