@@ -1,6 +1,6 @@
 import { createHash, createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { app } from "@azure/functions";
-import { verifierCapabilities, verifyResearchCertificate } from "../shared/research/checkers.mjs";
+import { VERIFIER_VERSION, verifierCapabilities, verifyResearchCertificate } from "../shared/research/checkers.mjs";
 import buildInfo from "../shared/research/build-info.json" with { type: "json" };
 import verifierKey from "../shared/research/research-verifier-key.json" with { type: "json" };
 import verifierBackends from "../shared/research/research-verifier-backends.json" with { type: "json" };
@@ -60,7 +60,7 @@ app.http("researchVerify", {
       return response({
         service: "monkey-see-monkey-solve-research-verifier",
         status: signingReady ? "ready" : "degraded",
-        verifierVersion: "1.0.0",
+        verifierVersion: VERIFIER_VERSION,
         checkerBundleSha256,
         signingKey: verifierKey,
         capabilities: verifierCapabilities(),
