@@ -54,7 +54,8 @@
           "relation": "primary_open_problem_context"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_motif_avoidance_checker_available",
+      "statusNote": "A target-specific exact checker now recomputes all asynchronous attractors and inclusion-minimal trap spaces for supplied networks of at most 8 Boolean nodes. This does not characterize arbitrary regulatory architectures.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -63,7 +64,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a finite asynchronous Boolean network and deterministic certificate; the target-specific checker exhaustively recomputes attractors, minimal trap spaces, and motif avoidance for up to 8 nodes.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

@@ -93,24 +93,26 @@
         "Gene regulatory networks and cellular decision-making"
       ],
       "specificationMustPin": [
-        "Boolean update functions",
-        "asynchronous/synchronous update semantics",
-        "state-transition graph convention",
-        "attractor and motif-avoidance definitions",
-        "network reduction semantics"
+        "Boolean update functions and truth-table indexing",
+        "single-node asynchronous update semantics",
+        "terminal strongly connected components as attractors",
+        "trap spaces as invariant Boolean subcubes and minimality by inclusion",
+        "a motif-avoidant attractor as a complex attractor contained in no minimal trap space",
+        "network reduction semantics for any reduction claim"
       ],
-      "boundedVerifier": "Enumerate every state and edge for a finite network; check SCCs, attractors, and any submitted witness with a deterministic checker.",
+      "boundedVerifier": "Enumerate every state, transition, and Boolean subcube for a finite network; recompute attractors, inclusion-minimal trap spaces, and motif-avoidant attractors for up to 8 nodes.",
       "proofVerifier": "Check SAT/SMT proof certificates for bounded instances; formalize a general characterization as an induction/theorem proof. Recompute reduction-to-original transition correspondence.",
       "mustNotClaim": "A bounded exhaustive search is not a theorem for arbitrary network size.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.2.0",
         "claimTypes": [
-          "finite-attractors"
+          "finite-attractors",
+          "motif-avoidant-attractors"
         ],
         "entrypoint": "/verifiers.html#boolean-attractors",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Enumerates all states, transitions, and closed SCC attractors for up to 12 Boolean nodes."
+        "boundedScope": "Enumerates attractor SCCs for up to 12 Boolean nodes. The motif-avoidance claim additionally enumerates every Boolean subcube and every inclusion-minimal trap space for up to 8 nodes; neither claim establishes a result for larger networks or a general architecture characterization."
       }
     },
     {

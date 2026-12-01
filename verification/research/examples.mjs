@@ -24,6 +24,16 @@ export const examples = [
     certificate: { attractors: [["00", "01"], ["10", "11"]] }
   },
   {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "motif-avoidant-attractors",
+    statement: "Exhaustively identify motif-avoidant attractors for the supplied two-node asynchronous Boolean network.",
+    input: { nodes: ["A", "B"], truthTables: ["1001", "1001"], updateSemantics: "asynchronous" },
+    certificate: {
+      attractors: [["00", "01", "10"], ["11"]],
+      minimalTrapSpaces: ["11"],
+      motifAvoidantAttractors: [["00", "01", "10"]]
+    }
+  },
+  {
     schemaVersion: 1, profileId: "evolution-operators", claimType: "positive-eigenpair",
     statement: "Verify a strictly positive eigenvector of the supplied scalar rational operator.",
     input: { matrix: [["3", "0"], ["0", "3"]] },

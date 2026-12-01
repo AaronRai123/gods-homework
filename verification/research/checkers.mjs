@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.1.0";
+export const VERIFIER_VERSION = "1.2.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -157,6 +157,89 @@ function verifyBoolean(input, cert) {
   const supplied = cert?.attractors;
   need(Array.isArray(supplied) && JSON.stringify([...supplied].map((x) => [...x].sort()).sort((a, b) => a.join().localeCompare(b.join()))) === JSON.stringify([...attractors].map((x) => [...x].sort()).sort((a, b) => a.join().localeCompare(b.join()))), "Certificate attractors do not match the exhaustive closed-SCC calculation.");
   return { checkedClaim: `Exhaustive ${input.updateSemantics} transition graph on ${n} Boolean nodes has ${attractors.length} attractor SCCs.`, scope: "Exact only for the supplied truth tables and update semantics; no conclusion follows for larger networks or other reduction conventions." };
+}
+
+function verifyMotifAvoidantAttractors(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n <= 8, "Exact motif-avoidance analysis is limited to 8 Boolean nodes (256 states and 6,561 subspaces).");
+  need(input.updateSemantics === "asynchronous", "Motif-avoidance analysis requires asynchronous update semantics.");
+  need(Array.isArray(input.truthTables) && input.truthTables.length === n, "Provide one truth table per node.");
+  const stateCount = 2 ** n;
+  need(input.truthTables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), `Each truth table must contain exactly ${stateCount} bits, indexed by the binary state number.`);
+
+  const adjacency = Array.from({ length: stateCount }, (_, state) => {
+    const nextStates = [];
+    for (let node = 0; node < n; node += 1) {
+      const current = (state >> node) & 1;
+      if (Number(input.truthTables[node][state]) !== current) nextStates.push(state ^ (1 << node));
+    }
+    return nextStates.length ? nextStates : [state];
+  });
+  const components = stronglyConnectedComponents(adjacency);
+  const attractors = components
+    .filter((component) => {
+      const members = new Set(component);
+      return component.every((state) => adjacency[state].every((to) => members.has(to)));
+    })
+    .map((component) => component.map((state) => state.toString(2).padStart(n, "0")).sort());
+  const normalizeAttractors = (value) => {
+    need(Array.isArray(value) && value.every((component) => Array.isArray(component) && component.every((state) => typeof state === "string")), "Attractor certificates must be arrays of state-label arrays.");
+    return value.map((component) => [...component].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+  };
+
+  const trapSpaces = [];
+  const pattern = Array(n).fill("*");
+  const enumerate = (index) => {
+    if (index < n) {
+      for (const value of ["*", "0", "1"]) {
+        pattern[index] = value;
+        enumerate(index + 1);
+      }
+      return;
+    }
+    const fixedMask = pattern.reduce((mask, value, i) => value === "*" ? mask : mask | (1 << (n - 1 - i)), 0);
+    const fixedValues = pattern.reduce((values, value, i) => value === "1" ? values | (1 << (n - 1 - i)) : values, 0);
+    let isTrap = true;
+    for (let state = 0; state < stateCount && isTrap; state += 1) {
+      if ((state & fixedMask) !== fixedValues) continue;
+      for (let node = 0; node < n; node += 1) {
+        const labelIndex = n - 1 - node;
+        if (pattern[labelIndex] !== "*" && input.truthTables[node][state] !== pattern[labelIndex]) {
+          isTrap = false;
+          break;
+        }
+      }
+    }
+    if (isTrap) trapSpaces.push({ pattern: pattern.join(""), fixedMask, fixedValues, stateCount: 2 ** (n - pattern.filter((value) => value !== "*").length) });
+  };
+  enumerate(0);
+
+  const minimalTrapSpaces = [];
+  for (const candidate of trapSpaces.sort((a, b) => a.stateCount - b.stateCount || a.pattern.localeCompare(b.pattern))) {
+    const containsSmallerTrap = minimalTrapSpaces.some((minimal) =>
+      minimal.stateCount < candidate.stateCount &&
+      (minimal.fixedMask & candidate.fixedMask) === candidate.fixedMask &&
+      (minimal.fixedValues & candidate.fixedMask) === candidate.fixedValues);
+    if (!containsSmallerTrap) minimalTrapSpaces.push(candidate);
+  }
+  const minimalPatterns = minimalTrapSpaces.map((space) => space.pattern).sort();
+  const motifAvoidantAttractors = attractors.filter((component) => component.length > 1 && !minimalTrapSpaces.some((space) => {
+    const mask = space.fixedMask;
+    return component.every((label) => {
+      const state = Number.parseInt(label, 2);
+      return (state & mask) === space.fixedValues;
+    });
+  }));
+
+  need(JSON.stringify(normalizeAttractors(cert?.attractors)) === JSON.stringify(normalizeAttractors(attractors)), "Certificate attractors do not match the exhaustive asynchronous closed-SCC calculation.");
+  need(Array.isArray(cert?.minimalTrapSpaces) && cert.minimalTrapSpaces.every((value) => typeof value === "string") && JSON.stringify([...cert.minimalTrapSpaces].sort()) === JSON.stringify(minimalPatterns), "Certificate minimalTrapSpaces do not match the exact inclusion-minimal trap-space set.");
+  need(JSON.stringify(normalizeAttractors(cert?.motifAvoidantAttractors)) === JSON.stringify(normalizeAttractors(motifAvoidantAttractors)), "Certificate motifAvoidantAttractors do not match the recomputed complex attractors outside every minimal trap space.");
+
+  return {
+    checkedClaim: `Exhaustively checked all ${stateCount} states and ${3 ** n} subspaces: found ${attractors.length} asynchronous attractor SCCs, ${minimalPatterns.length} inclusion-minimal trap spaces, and ${motifAvoidantAttractors.length} motif-avoidant attractors.`,
+    scope: "Exact only for the supplied Boolean truth tables under single-node asynchronous updating, with at most 8 nodes. A motif-avoidant attractor is a terminal SCC with more than one state that is not contained in any inclusion-minimal trap-space cube. This does not characterize arbitrary network architectures, prove a general rarity result, or analyze node-reduction semantics."
+  };
 }
 
 function verifyEvolutionOperators(input, cert, envelope) {
@@ -556,7 +639,7 @@ const handlers = {
   "crnt-dynamics": { claims: ["deficiency"], run: verifyCrnt },
   "stochastic-nonexplosion": { claims: ["finite-generator-drift"], run: verifyStochastic },
   "identifiability-algebra": { claims: ["nonidentifiability-witness"], run: verifyIdentifiability },
-  "boolean-attractors": { claims: ["finite-attractors"], run: verifyBoolean },
+  "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : verifyPhylogeneticTree(input, cert) },

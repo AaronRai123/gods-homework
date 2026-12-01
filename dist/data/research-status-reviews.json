@@ -3,6 +3,51 @@
   "reviews": [
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-031",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "uncertain",
+      "primarySource": {
+        "sourceId": "motif-avoidant-attractors-2025",
+        "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+        "url": "https://doi.org/10.1007/s00285-025-02235-8",
+        "locator": "Section 2 (definitions); Sections 5–6 and conclusion (frequency, reduction, and open research directions)",
+        "statementEvidence": "The paper defines an asynchronous attractor as a terminal strongly connected component and a motif-avoidant attractor as a complex attractor not contained in any minimal trap space. It reports no such attractor in the surveyed biological models, while reporting them in some reduced models and random networks. The conclusion recommends identifying large subclasses of Boolean networks without motif-avoidant attractors as a research direction. This supports the target's broad direction, not a precise universal conjecture or a claim that every proposed architecture class is still unresolved."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Springer Nature full text",
+          "PubMed/PMC",
+          "arXiv",
+          "scholarly web search"
+        ],
+        "queries": [
+          "\"motif-avoidant attractors\" 2026",
+          "\"An open problem: Why are motif-avoidant attractors so rare\" follow-up",
+          "\"motif avoidance\" \"asynchronous Boolean networks\" attractors 2026",
+          "Springer paper conclusion: large subclasses of Boolean networks without motif-avoidant attractors"
+        ],
+        "results": [
+          {
+            "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40504255/",
+            "relation": "The version-of-record article (published 2025-06-12) gives the definitions and research direction summarized above. It is the primary source for this target, not an independent later resolution."
+          },
+          {
+            "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+            "url": "https://arxiv.org/abs/2410.03976",
+            "relation": "Earlier preprint by the same authors of the version-of-record article; not independent evidence. The searches returned no clearly independent later work that resolves the broad characterization target, but this limited search does not establish that the problem remains open."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "uncertain",
+        "reasoning": "The primary paper explicitly presents the absence of motif-avoidant attractors in many biological Boolean models as an unresolved explanatory question and suggests identifying broad network subclasses with no such attractors. It also provides known necessary conditions and extensive computational observations. Exact-title, topic, and follow-up searches surfaced the primary paper and its same-author preprint but no independent later resolution. The target's wording is much broader than a single theorem, and this search is not a comprehensive review of the Boolean-network literature; retain the target as a research direction while a specialist review refines its scope and novelty."
+      },
+      "recommendedNextStep": "needs_more_research"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-061",
       "reviewedThrough": "2026-12-01",
       "verdict": "uncertain",
