@@ -77,7 +77,7 @@ function pageHtml(record) {
   <link rel="stylesheet" href="/disease-research.css?v=research-tasks-20261201" />
   <link rel="stylesheet" href="/open-problems.css?v=research-tasks-20261201" />
   <link rel="stylesheet" href="/research-work.css?v=research-tasks-20261201" />
-  <script type="module" src="/target.js?v=research-tasks-20261201"></script>
+  <script type="module" src="/target.js?v=research-review-status-20261201"></script>
 </head><body>
   <div class="site-shell exact-site-shell disease-site-shell research-task-shell" data-problem-id="${escapeHtml(record.id)}">
     <header class="topbar">

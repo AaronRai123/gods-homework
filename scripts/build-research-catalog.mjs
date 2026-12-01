@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcesPath = path.join(root, "data/research-sources.json");
 const profilesPath = path.join(root, "data/research-verifier-profiles.json");
 const catalogPath = path.join(root, "data/open-biological-problems.json");
+const statusReviewsPath = path.join(root, "research/status-reviews");
 const capabilityPath = path.join(root, "data/research-verifier-capabilities.json");
 const examplesPath = path.join(root, "data/research-verifier-examples.json");
 const verifierKeyPath = path.join(root, "data/research-verifier-key.json");
@@ -66,8 +67,14 @@ for (const profile of verifierRegistry.profiles) {
     throw new Error(`Claim types differ between profile and checker for ${profile.id}.`);
   }
 }
-if (examples.examples.length !== profileIds.size || new Set(examples.examples.map((example) => example.profileId)).size !== profileIds.size) {
-  throw new Error("Every profile must have one public runnable certificate example.");
+const exampleClaims = new Set(examples.examples.map((example) => `${example.profileId}:${example.claimType}`));
+for (const profile of verifierRegistry.profiles) {
+  for (const claimType of profile.checker.claimTypes) {
+    if (!exampleClaims.has(`${profile.id}:${claimType}`)) throw new Error(`Missing public runnable certificate example for ${profile.id}:${claimType}.`);
+  }
+}
+if (examples.examples.some((example) => !profileIds.has(example.profileId) || !capabilities.capabilities[example.profileId]?.claimTypes.includes(example.claimType))) {
+  throw new Error("Certificate example references an unknown profile or claim type.");
 }
 if (verifierKey.schemaVersion !== 1 || verifierKey.algorithm !== "Ed25519" || !verifierKey.keyId || !/^[A-Za-z0-9_-]{43}$/.test(verifierKey.publicKey)) {
   throw new Error("Research verifier signing key must be a versioned Ed25519 public key.");
@@ -98,6 +105,22 @@ for (const source of sourceRegistry.sources) {
   if (url.protocol !== "https:") throw new Error(`Source URL must use HTTPS: ${source.id}`);
 }
 
+const statusReviews = fs.existsSync(statusReviewsPath)
+  ? fs.readdirSync(statusReviewsPath)
+    .filter((name) => /^bio-open-[0-9]{3}\.json$/.test(name))
+    .map((name) => {
+      const review = JSON.parse(fs.readFileSync(path.join(statusReviewsPath, name), "utf8"));
+      if (name !== `${review.problemId}.json`) throw new Error(`Source-status review filename does not match its target: ${name}.`);
+      return review;
+    })
+  : [];
+const knownTargetIds = new Set(catalog.records.map((target) => target.id));
+for (const review of statusReviews) {
+  if (!knownTargetIds.has(review.problemId)) {
+    throw new Error(`Source-status review references an unknown target: ${review.problemId}.`);
+  }
+}
+
 fs.mkdirSync(output, { recursive: true });
 for (const [name, value] of [
   ["open-biological-problems.json", catalog],
@@ -107,7 +130,8 @@ for (const [name, value] of [
   ["research-verifier-examples.json", examples],
   ["research-verifier-key.json", verifierKey],
   ["research-verifier-backends.json", backends],
-  ["formalized-lean-targets.json", leanTargets.registry]
+  ["formalized-lean-targets.json", leanTargets.registry],
+  ["research-status-reviews.json", { schemaVersion: 1, reviews: statusReviews }]
 ]) {
   fs.writeFileSync(path.join(output, name), `${JSON.stringify(value, null, 2)}\n`);
 }

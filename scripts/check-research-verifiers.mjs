@@ -1,12 +1,17 @@
 import { writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { examples } from "../verification/research/examples.mjs";
-import { verifierCapabilities, verifyResearchCertificate } from "../verification/research/checkers.mjs";
+import { VERIFIER_VERSION, verifierCapabilities, verifyResearchCertificate } from "../verification/research/checkers.mjs";
 
 const capabilities = verifierCapabilities();
 const backendRegistry = JSON.parse(readFileSync(new URL("../data/research-verifier-backends.json", import.meta.url), "utf8"));
 const certificateBackend = backendRegistry.backends.find((backend) => backend.id === "hosted-research-certificates");
-if (examples.length !== Object.keys(capabilities).length) throw new Error("Every verifier profile must have exactly one passing example.");
+const exampleClaims = new Set(examples.map((example) => `${example.profileId}:${example.claimType}`));
+for (const [profileId, capability] of Object.entries(capabilities)) {
+  for (const claimType of capability.claimTypes) {
+    if (!exampleClaims.has(`${profileId}:${claimType}`)) throw new Error(`Missing passing example for ${profileId}:${claimType}.`);
+  }
+}
 if (!certificateBackend || JSON.stringify(certificateBackend.profiles.slice().sort()) !== JSON.stringify(Object.keys(capabilities).sort())) {
   throw new Error("Hosted research certificate backend must route every executable profile exactly once.");
 }
@@ -28,7 +33,8 @@ for (const example of examples) {
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];
   else if (broken.profileId === "evolution-operators") broken.certificate.eigenvector = ["0", "1"];
   else if (broken.profileId === "evolutionary-graphs") broken.certificate.fixationProbabilities[1] = "1";
-  else if (broken.profileId === "phylogenetic-networks") broken.certificate.displayedTriples = ["a&c|b"];
+  else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "rooted-tree-triples") broken.certificate.displayedTriples = ["a&c|b"];
+  else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "binary-normal-network-triples") broken.certificate.displayedTriples.push("x&y|z");
   else if (broken.profileId === "discrete-ecology") broken.input.box = [["2", "3"]];
   else if (broken.profileId === "spatial-dynamics") broken.certificate.rootInterval = ["3", "4"];
   else if (broken.profileId === "threshold-linear-networks") broken.certificate.lyapunovMatrix = [["-1"]];
@@ -38,6 +44,6 @@ for (const example of examples) {
 
 const capabilitiesPath = new URL("../data/research-verifier-capabilities.json", import.meta.url);
 const examplesPath = new URL("../data/research-verifier-examples.json", import.meta.url);
-await writeFile(capabilitiesPath, `${JSON.stringify({ schemaVersion: 1, verifierVersion: "1.0.0", capabilities }, null, 2)}\n`);
+await writeFile(capabilitiesPath, `${JSON.stringify({ schemaVersion: 1, verifierVersion: VERIFIER_VERSION, capabilities }, null, 2)}\n`);
 await writeFile(examplesPath, `${JSON.stringify({ schemaVersion: 1, examples }, null, 2)}\n`);
 console.log(`Checked ${examples.length} bounded verifier examples and rejected ${examples.length} altered certificates.`);

@@ -30,6 +30,12 @@ export const examples = [
     certificate: { eigenvalue: "3", eigenvector: ["1", "1"] }
   },
   {
+    schemaVersion: 1, profileId: "evolution-operators", claimType: "eigenpair",
+    statement: "Verify an exact eigenpair of the supplied one-dimensional rational operator.",
+    input: { matrix: [["-2"]] },
+    certificate: { eigenvalue: "-2", eigenvector: ["3"] }
+  },
+  {
     schemaVersion: 1, profileId: "evolutionary-graphs", claimType: "finite-fixation-chain",
     statement: "Compute fixation probability and expected absorption time for each state in the supplied three-state chain.",
     input: { states: ["fix", "transient", "ext"], transitionMatrix: [["1", "0", "0"], ["1/2", "0", "1/2"], ["0", "0", "1"]], fixationStates: ["fix"], extinctionStates: ["ext"] },
@@ -40,6 +46,12 @@ export const examples = [
     statement: "Recompute the rooted triple displayed by the rooted tree ((a,b),c).",
     input: { nodes: ["r", "ab", "a", "b", "c"], root: "r", edges: [["r", "ab"], ["r", "c"], ["ab", "a"], ["ab", "b"]], taxa: [{ node: "a", label: "a" }, { node: "b", label: "b" }, { node: "c", label: "c" }] },
     certificate: { displayedTriples: ["a&b|c"] }
+  },
+  {
+    schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "binary-normal-network-triples",
+    statement: "Recompute every rooted triple displayed by this finite binary normal network satisfying the no-near-sibling condition.",
+    input: { nodes: ["r", "a", "b", "u", "x", "y", "z"], root: "r", edges: [["r", "a"], ["r", "b"], ["a", "x"], ["a", "u"], ["b", "y"], ["b", "u"], ["u", "z"]], taxa: [{ node: "x", label: "x" }, { node: "y", label: "y" }, { node: "z", label: "z" }] },
+    certificate: { displayedTriples: ["x&z|y", "y&z|x"] }
   },
   {
     schemaVersion: 1, profileId: "discrete-ecology", claimType: "box-contraction",

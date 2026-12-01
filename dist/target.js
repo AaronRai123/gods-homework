@@ -66,13 +66,14 @@ function renderTaskStatus(data) {
 
 async function load() {
   try {
-    const [catalogResponse, sourceResponse, profileResponse] = await Promise.all([
+    const [catalogResponse, sourceResponse, profileResponse, reviewResponse] = await Promise.all([
       fetch("/data/open-biological-problems.json", { cache: "no-cache" }),
       fetch("/data/research-sources.json", { cache: "no-cache" }),
-      fetch("/data/research-verifier-profiles.json", { cache: "no-cache" })
+      fetch("/data/research-verifier-profiles.json", { cache: "no-cache" }),
+      fetch("/data/research-status-reviews.json", { cache: "no-cache" })
     ]);
-    if (![catalogResponse, sourceResponse, profileResponse].every((response) => response.ok)) throw new Error("The target source or verifier record could not be loaded.");
-    const [catalog, sourceData, profileData] = await Promise.all([catalogResponse.json(), sourceResponse.json(), profileResponse.json()]);
+    if (![catalogResponse, sourceResponse, profileResponse, reviewResponse].every((response) => response.ok)) throw new Error("The target source, review, or verifier record could not be loaded.");
+    const [catalog, sourceData, profileData, reviewData] = await Promise.all([catalogResponse.json(), sourceResponse.json(), profileResponse.json(), reviewResponse.json()]);
     const record = catalog.records.find((item) => item.id === problemId);
     if (!record) throw new Error("This research target is not in the active catalog.");
     const sourcesById = new Map(sourceData.sources.map((source) => [source.id, source]));
@@ -88,6 +89,16 @@ async function load() {
       node(item, "p", "", `${source.relation.replaceAll("_", " ")} · ${source.locator}`);
     }
     if (record.statusNote) node(sourcePanel, "p", "problem-status-note", record.statusNote);
+    const sourceReview = (reviewData.reviews || []).find((item) => item.problemId === record.id);
+    if (sourceReview) {
+      node(sourcePanel, "h3", "", `Latest source-status review · ${sourceReview.verdict} · through ${sourceReview.reviewedThrough}`);
+      node(sourcePanel, "p", "research-task-description", sourceReview.currentAssessment.reasoning);
+      node(sourcePanel, "p", "research-task-meta", `Recommended next step: ${sourceReview.recommendedNextStep.replaceAll("_", " ")}. Schema and citation structure passed; source interpretation and novelty still require human review.`);
+      const artifact = node(sourcePanel, "a", "research-submission-link", "Read the full review artifact on GitHub ↗");
+      artifact.href = `https://github.com/AaronRai123/gods-homework/blob/main/research/status-reviews/${record.id}.json`;
+      artifact.target = "_blank";
+      artifact.rel = "noopener noreferrer";
+    }
     const profile = profileData.profiles.find((item) => item.id === record.verifierProfile);
     verifierPanel.replaceChildren();
     if (profile) {
@@ -95,7 +106,10 @@ async function load() {
       node(verifierPanel, "p", "", `Bounded verifier: ${profile.boundedVerifier}`);
       node(verifierPanel, "p", "", `Theorem verifier: ${profile.proofVerifier}`);
       node(verifierPanel, "p", "research-limits", `Limit: ${profile.mustNotClaim} Checker status: ${profile.implementationStatus}.`);
-      node(verifierPanel, "p", "research-limits", `Current target status: ${record.verificationStatus.replaceAll("_", " ")}. No target-specific automated verifier is active unless a separate verifier record says otherwise.`);
+      const verifierScope = record.verificationStatus === "bounded_network_instance_checker_available"
+        ? "The bounded verifier checks binary normal network axioms and recomputes all displayed rooted triples for one finite instance. It does not compare network pairs or prove Conjecture 1.4."
+        : "No target-specific automated verifier is active.";
+      node(verifierPanel, "p", "research-limits", `Current target status: ${record.verificationStatus.replaceAll("_", " ")}. ${verifierScope}`);
     }
     const apiRoot = await serviceRoot();
     const taskId = `${record.id}-source-review`;

@@ -172,6 +172,25 @@
     },
     {
       "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "eigenpair",
+      "statement": "Verify an exact eigenpair of the supplied one-dimensional rational operator.",
+      "input": {
+        "matrix": [
+          [
+            "-2"
+          ]
+        ]
+      },
+      "certificate": {
+        "eigenvalue": "-2",
+        "eigenvector": [
+          "3"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "profileId": "evolutionary-graphs",
       "claimType": "finite-fixation-chain",
       "statement": "Compute fixation probability and expected absorption time for each state in the supplied three-state chain.",
@@ -268,6 +287,74 @@
       "certificate": {
         "displayedTriples": [
           "a&b|c"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "phylogenetic-networks",
+      "claimType": "binary-normal-network-triples",
+      "statement": "Recompute every rooted triple displayed by this finite binary normal network satisfying the no-near-sibling condition.",
+      "input": {
+        "nodes": [
+          "r",
+          "a",
+          "b",
+          "u",
+          "x",
+          "y",
+          "z"
+        ],
+        "root": "r",
+        "edges": [
+          [
+            "r",
+            "a"
+          ],
+          [
+            "r",
+            "b"
+          ],
+          [
+            "a",
+            "x"
+          ],
+          [
+            "a",
+            "u"
+          ],
+          [
+            "b",
+            "y"
+          ],
+          [
+            "b",
+            "u"
+          ],
+          [
+            "u",
+            "z"
+          ]
+        ],
+        "taxa": [
+          {
+            "node": "x",
+            "label": "x"
+          },
+          {
+            "node": "y",
+            "label": "y"
+          },
+          {
+            "node": "z",
+            "label": "z"
+          }
+        ]
+      },
+      "certificate": {
+        "displayedTriples": [
+          "x&z|y",
+          "y&z|x"
         ]
       }
     },
