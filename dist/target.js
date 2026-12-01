@@ -108,6 +108,8 @@ async function load() {
       node(verifierPanel, "p", "research-limits", `Limit: ${profile.mustNotClaim} Checker status: ${profile.implementationStatus}.`);
       const verifierScope = record.verificationStatus === "bounded_network_instance_checker_available"
         ? "The bounded verifier checks binary normal network axioms and recomputes all displayed rooted triples for one finite instance. It does not compare network pairs or prove Conjecture 1.4."
+        : record.verificationStatus === "bounded_motif_avoidance_checker_available"
+          ? "The target-specific checker recomputes all asynchronous attractors and inclusion-minimal trap-space cubes for the supplied Boolean network up to 8 nodes. It verifies finite examples only; it does not characterize arbitrary network architectures or network-reduction semantics."
         : "No target-specific automated verifier is active.";
       node(verifierPanel, "p", "research-limits", `Current target status: ${record.verificationStatus.replaceAll("_", " ")}. ${verifierScope}`);
     }
