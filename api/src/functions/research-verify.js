@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { app } from "@azure/functions";
 import { verifierCapabilities, verifyResearchCertificate } from "../shared/research/checkers.mjs";
-import { checkerBundleSha256 } from "../shared/research/build-info.json" with { type: "json" };
+import buildInfo from "../shared/research/build-info.json" with { type: "json" };
+
+const { checkerBundleSha256 } = buildInfo;
 
 const maxRequestBytes = 128_000;
 
