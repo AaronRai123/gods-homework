@@ -174,7 +174,7 @@
       "type": "A",
       "verifiers": "Lean, real algebraic geometry, symbolic algebra, certified dynamical systems analysis.",
       "priorityRank": 6,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "scope_needs_reconciliation_with_source",
       "verifierProfile": "crnt-dynamics",
       "sourceRefs": [
         {
@@ -190,8 +190,8 @@
           "relation": "recent_method_background"
         }
       ],
-      "verificationStatus": "bounded_deficiency_zero_theorem_instance_checker_available",
-      "statusNote": "A target-specific exact checker recomputes the finite network's deficiency and weak reversibility, then applies the classical deficiency-zero theorem to certify uniqueness in every positive compatibility class for all positive mass-action rates. This is a sufficient criterion only; it does not classify all networks with the uniqueness property or mechanically prove the theorem.",
+      "verificationStatus": "bounded_deficiency_zero_checker_and_lean_instance_proof_available",
+      "statusNote": "The exact checker applies the classical deficiency-zero theorem as a sufficient criterion. A separate frozen Lean statement for unit-rate A ⇌ B at unit mass now has a merged proof accepted by the pinned Lean kernel build and axiom audit. That proves only this fixed example; the source-status review says the broad catalog request still needs a precise scope and is not classified.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -201,7 +201,7 @@
       ],
       "verificationPlan": {
         "finiteTrack": "Submit a finite reaction network; the checker recomputes its complexes, linkage classes, exact stoichiometric rank, deficiency, and weak reversibility, then checks whether the deficiency-zero theorem applies. This supplies a sufficient-case certificate only, not the requested full classification.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
+        "theoremTrack": "One unit-rate A ⇌ B, unit-mass instance is already proved in Lean; formalize additional exact instances or a genuine classification theorem after defining the full class and quantifiers.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
     },
