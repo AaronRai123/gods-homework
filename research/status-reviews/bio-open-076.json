@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-076",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Problem 4",
-    "statementEvidence": "Problem 4 asks for global dynamics of the n-species non-evolutionary Ricker competition model in autonomous and periodic cases for a suitable parameter region."
+    "statementEvidence": "Problem 4 refers to the classical n-species Ricker competition map x_i(t+1)=x_i(t) exp(α_i(t)−Σ_j c_ij x_j(t)) and asks for its global dynamics for general n in autonomous and periodic settings, for suitable growth-rate parameters."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "Web of Science search index",
+      "Taylor & Francis publisher full text"
     ],
     "queries": [
-      "\"Problem 4\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Problem 4\" \"global dynamics of Model (2)\" Ricker n species",
+      "n-species Ricker competition global stability periodic parameters",
+      "Ricker competition model higher dimension periodic global dynamics 2025 2026"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Problem 4; the exact target statement and its hypotheses are recorded above."
+        "relation": "Problem 4 asks for general-n global dynamics of the classical competition map; the review reports only selected autonomous classes and sparse periodic results."
       },
       {
-        "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
-        "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "This is an evolutionary model, whereas Problem 4 concerns global dynamics of the non-evolutionary n-species competition model; it does not resolve the stated target."
+        "title": "The Ricker Competition Model of Two Species: Dynamic Modes and Phase Multistability",
+        "url": "https://doi.org/10.3390/math10071076",
+        "relation": "This gives detailed two-species classical-model dynamics, a lower-dimensional partial result that does not resolve arbitrary n or periodic forcing."
       },
       {
-        "title": "New global stability results for the planar Ricker model",
-        "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result addresses a classical planar Ricker model, a narrower low-dimensional case; it does not classify global dynamics for arbitrary species counts."
+        "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
+        "url": "https://doi.org/10.1155/ddns/7255117",
+        "relation": "This 2026 result studies a nonmonotonic two-species variant and does not settle the standard general-n periodic problem."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Problem 4 as an open problem and asks for global dynamics of the non-evolutionary Ricker competition model with general n. The 2023 periodic evolutionary paper studies a different system, and its theorems do not resolve this target. A 2026 planar Ricker result covers a narrower low-dimensional case, not arbitrary n. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The target is the classical multi-species Ricker competition map, not the trait-evolution model. The primary 2024 survey reports autonomous global-stability results only for selected parameter or monotone cases and says periodic global-stability results are sparse, citing a monotone two-species case. The 2022 planar paper and 2026 nonmonotonic two-species paper are narrower or different models. No targeted current search found a general-n autonomous-and-periodic classification. Retain as an umbrella target but split it before assigning a single theorem or verifier."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

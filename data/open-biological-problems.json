@@ -497,7 +497,7 @@
       "number": 72,
       "id": "bio-open-072",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Establish whether local stability implies global stability of periodic cycles under the conditions of Conjecture 2.",
+      "question": "Resolve the remaining cases of Conjecture 2 for the single-species periodic evolutionary Ricker system: does local stability imply global stability at the autonomous boundary σ²=1 and, for nonconstant p≥2 cycles outside known small-perturbation regimes, under 0<σ²<2, 0<α(t)<1, and c1≠0?",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": 15,
@@ -507,9 +507,17 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-periodic-ricker-global-stability-2024",
+          "relation": "restricted_periodic_global_stability_baseline"
+        },
+        {
+          "sourceId": "evolutionary-ricker-autonomous-global-stability-2024",
+          "relation": "autonomous_p1_parameter_range_partially_covered"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_p1_local_stability_checker_available; no_checker_for_p1_global_attraction_or_p>1_global_attraction",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -518,10 +526,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The exact rational p=1 checker verifies a fixed-point equation and local Schur stability for supplied rational parameters, including σ²=1 when the exact margins are strict. It does not certify global attraction, exclude other attractors, or verify a nonconstant p-periodic cycle.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "reviewTrack": "A theorem or counterexample must address the full state space and remaining periodic parameter range; a finite local-stability receipt does not resolve the target. Independent mathematical and novelty review remain required."
+      },
+      "statusNote": "Known coverage: for p=1, the autonomous local-to-global statement is proved for 0<σ²<1 by the 2024 invariant-set paper and for 1<σ²<2 by the earlier theorem; the boundary σ²=1 and nonconstant p≥2 cycles remain outside those results. The 2024 periodic theorem covers a small-perturbation regime for 1<σ²<2, not all periodic growth sequences."
     },
     {
       "number": 1,
@@ -2555,7 +2564,7 @@
       "number": 71,
       "id": "bio-open-071",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Extend the paper's single-species global stability theorems to evolution speeds below one — Conjecture 1.",
+      "question": "Extend the single-species 2-periodic global-stability perturbation theorem to 0<σ²<1, under its sufficiently-small periodic growth-rate variation hypotheses.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
@@ -2565,6 +2574,10 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-ricker-autonomous-global-stability-2024",
+          "relation": "autonomous_part_of_conjecture_1_resolved; periodic_part_not_resolved"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -2576,16 +2589,17 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "No bounded finite checker can establish the universal p=2 global-attraction theorem. Any instance-level cycle or local-stability calculation must be labeled exploratory and kept separate from the theorem claim.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "reviewTrack": "The autonomous σ²<1 portion was resolved in a 2024 primary paper; review only the remaining 2-periodic small-perturbation extension. Independent mathematical and novelty review are required before calling it solved."
+      },
+      "statusNote": "Conjecture 1 bundled the autonomous Theorem 1 and the 2-periodic perturbation Theorem 2. A 2024 primary paper establishes the autonomous local-to-global result for 0<σ²<1. The remaining target is the 2-periodic perturbation theorem below σ²=1."
     },
     {
       "number": 73,
       "id": "bio-open-073",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Extend the single-species stability theorems to periodically varying growth rates that sometimes exceed one — Problem 1.",
+      "question": "Determine whether the single-species evolutionary global-stability Theorems 1 (autonomous) and 2 (periodic) remain valid when growth rates exceed one at some times, as asked in Problem 1.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
@@ -2595,9 +2609,13 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-periodic-ricker-global-stability-2024",
+          "relation": "theorem_1_and_2_baseline_requires_growth_rates_below_one"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_p1_local_stability_checker_available_for_alpha_above_one; no_global_or_periodic_extension_verifier",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2606,10 +2624,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The exact p=1 checker can validate a supplied rational fixed point and local stability when α>1. It cannot decide global stability for all initial states or validate the periodically forced extension in Theorem 2.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "Problem 1 asks whether the evolutionary Theorems 1 and 2 extend when α(t)>1 at some times. The cited autonomous and periodic evolutionary results assume 0<α(t)<1. Classical non-evolutionary Ricker results with α>1 do not settle this evolutionary extension."
     },
     {
       "number": 74,
@@ -2625,9 +2644,13 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-ricker-autonomous-global-stability-2024",
+          "relation": "autonomous_bifurcation_baseline_not_periodic_forcing_classification"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_autonomous_neimark_sacker_linear_candidate_checker_available; no_periodic_bifurcation_checker",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2636,10 +2659,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "An exact rational checker verifies the fixed-point/Jacobian determinant and trace at one autonomous Neimark–Sacker linear candidate. It does not check transversality, resonances, the first Lyapunov coefficient, or any p-periodic bifurcation classification.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "Known analyses classify autonomous single-species bifurcations, including a Neimark–Sacker bifurcation for 0<σ²<1. The target is the nonconstant p-periodic evolutionary model; the cited 2024 paper explicitly leaves its periodic bifurcation analysis for future work."
     },
     {
       "number": 75,
@@ -2655,6 +2679,10 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-periodic-ricker-global-stability-2024",
+          "relation": "single_trait_per_species_stability_baseline_not_multiple_traits_per_species"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -2669,13 +2697,14 @@
         "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "Problem 3 asks for local and global stability in autonomous and periodic single-species evolutionary Ricker models with multiple evolving traits. The known global-stability theorem covers one evolving trait per species; that is a related baseline, not a solution for multiple traits per species."
     },
     {
       "number": 76,
       "id": "bio-open-076",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Characterize global dynamics for arbitrary numbers of competing species — Problem 4.",
+      "question": "For the classical n-species Ricker competition map xᵢ(t+1)=xᵢ(t) exp(αᵢ(t)−Σⱼ cᵢⱼxⱼ(t)), characterize global dynamics for general n in autonomous and periodic environments, including parameter conditions for global convergence.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
@@ -2696,16 +2725,17 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Exact finite instances can check equilibria and local multipliers, but cannot establish global convergence for arbitrary initial conditions. Keep numerical trajectories separate from global-attraction claims.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "The source reports autonomous global-stability results for selected low-dimensional or monotone cases and a sparse periodic literature, including monotone two-species cases. It leaves global dynamics for general n and suitable parameter regions open. This target is the classical competition map without evolving traits."
     },
     {
       "number": 77,
       "id": "bio-open-077",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Extend the multispecies stability theorem to slower evolutionary change — Conjecture 3.",
+      "question": "For the n-species, single-evolving-trait-per-species autonomous evolutionary Ricker model, extend Theorem 3's local-to-global stability result from 1<σᵢ²<2 to slower evolution with 0<σᵢ²<1, under 0<αᵢ<1 and cᵢ≠0.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
@@ -2715,6 +2745,10 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-periodic-ricker-global-stability-2024",
+          "relation": "autonomous_theorem_3_baseline_for_1_less_than_sigma_squared_less_than_2"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -2726,16 +2760,17 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "A finite local-stability calculation can check a supplied equilibrium but cannot establish the universal autonomous global-attraction theorem for n species.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "The known autonomous multi-species theorem assumes 1<σᵢ²<2, 0<αᵢ<1, cᵢ≠0, and local stability. Conjecture 3 proposes extending it to σᵢ²<1. The single-species 2024 result does not establish this multi-species theorem."
     },
     {
       "number": 78,
       "id": "bio-open-078",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Extend multispecies stability results to periodically varying growth rates exceeding one — Problem 5.",
+      "question": "For the evolutionary n-species Ricker model, determine whether the autonomous and periodic global-stability theorems extend when some growth rates αᵢ(t)>1 at some times (not necessarily all times), as asked in Problem 5.",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
@@ -2745,6 +2780,10 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-periodic-ricker-global-stability-2024",
+          "relation": "theorems_3_and_4_baseline_assumes_growth_rates_below_one"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -2759,13 +2798,14 @@
         "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "Theorem 3 and Theorem 4 require 0<αᵢ(t)<1. Problem 5 asks whether their conclusions survive occasional αᵢ(t)>1. Classical non-evolutionary Ricker results do not resolve this evolutionary n-species extension."
     },
     {
       "number": 79,
       "id": "bio-open-079",
       "area": "Evolutionary ecology and population dynamics",
-      "question": "Establish whether local stability implies global stability in the multispecies periodic setting specified by Conjecture 4.",
+      "question": "In the n-species periodic evolutionary Ricker model with 1<σᵢ²<2, cᵢ≠0, and 0<αⱼ(t)<1, prove or refute Conjecture 4: does local asymptotic stability of the p-periodic interior cycle imply its global asymptotic stability in the sign-consistent orthant?",
       "type": "A",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
@@ -2775,6 +2815,10 @@
         {
           "sourceId": "ricker-open-problems-2024",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "evolutionary-periodic-ricker-global-stability-2024",
+          "relation": "periodic_small_parameter_perturbation_baseline_not_full_conjecture_4"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -2786,10 +2830,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The existing single-species periodic perturbation theorem does not certify the n-species local-to-global implication. Finite orbit checks cannot prove global attraction over the interior state space.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "The source's Theorem 4 proves global stability only for sufficiently small periodic perturbations around stable component maps. Conjecture 4 asks for the local-to-global implication across its full stated periodic parameter regime."
     },
     {
       "number": 80,
@@ -2799,15 +2844,15 @@
       "type": "C",
       "verifiers": "Lean, nonlinear dynamics, symbolic algebra, certified numerical analysis.",
       "priorityRank": null,
-      "sourceStatus": "source_reviewed_appears_open",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "discrete-ecology",
       "sourceRefs": [
         {
           "sourceId": "ricker-open-problems-2024",
-          "relation": "primary_problem_source"
+          "relation": "duplicate_statement_of_bio_open_079"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "duplicate_of_bio_open_079; no_separate_target_specific_checker",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2819,7 +2864,8 @@
         "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "This catalog row restates the same Conjecture 4 already represented by target #79. It is retained for identifier stability but should not be presented as a separate open problem or solver slot."
     },
     {
       "number": 82,

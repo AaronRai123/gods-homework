@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-075",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Problem 3",
-    "statementEvidence": "Problem 3 asks for local and global stability of autonomous and periodic evolutionary Ricker models with multiple traits."
+    "statementEvidence": "Problem 3 asks for local and global stability of the autonomous and periodic evolutionary Ricker model when individuals have multiple evolving traits. It follows the single-trait model and does not specify a single finite trait dimension or parameter class."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "PubMed"
     ],
     "queries": [
-      "\"Problem 3\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Problem 3\" \"multiple traits\" evolutionary Ricker",
+      "evolutionary Ricker model multiple evolving traits stability",
+      "multi-trait Ricker evolutionary model global stability 2025 2026"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Problem 3; the exact target statement and its hypotheses are recorded above."
+        "relation": "Problem 3 explicitly asks for local and global stability in the multiple-trait autonomous and periodic model."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "The cited theorem studies one mean trait per species; it does not provide the multiple-trait stability analysis posed here."
+        "relation": "This treats one evolving trait per species and proves selected stability results; it is a related baseline, not a multiple-trait-per-species result."
       },
       {
-        "title": "New global stability results for the planar Ricker model",
-        "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "title": "A bifurcation theorem for evolutionary matrix models with multiple traits",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28062892/",
+        "relation": "This studies a broader evolutionary matrix model and an Allee-effect Ricker application, not the full autonomous and periodic multiple-trait model in Problem 3."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Problem 3 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "Problem 3 is broader than the single-trait model treated by the known periodic Ricker stability paper. The 2017 evolutionary matrix-model result with multiple traits and an Allee component is adjacent but has different model assumptions and does not establish the requested Ricker stability theory. Targeted publisher and PubMed/Crossref searches through 2026-12-02 found no direct result covering both autonomous and periodic multiple-trait stability. The target needs mathematical scoping before a theorem claim can be frozen."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-074",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Problem 2",
-    "statementEvidence": "Problem 2 asks for the bifurcation scenario of the p-periodic single-species evolutionary Ricker model, beyond the autonomous period-doubling and Neimark–Sacker results summarized earlier."
+    "statementEvidence": "Problem 2 asks for the bifurcation scenario of the p-periodic evolutionary single-species model. The source contrasts this with known autonomous period-doubling and Neimark–Sacker bifurcations."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "Google Scholar index"
     ],
     "queries": [
-      "\"Problem 2\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Problem 2\" \"p-periodic evolutionary Model\" Ricker bifurcation",
+      "\"periodic evolutionary Ricker\" bifurcation",
+      "evolutionary Ricker seasonal periodic bifurcation 2025 2026"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Problem 2; the exact target statement and its hypotheses are recorded above."
+        "relation": "Problem 2 explicitly asks for bifurcation analysis of the p-periodic evolutionary model."
+      },
+      {
+        "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+        "url": "https://doi.org/10.3390/sym16091139",
+        "relation": "This classifies autonomous single-species behavior for a stated parameter regime and identifies periodic environments as future work; it does not classify p-periodic forcing."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "It supplies global-stability results for a restricted periodic perturbation setting, not a complete bifurcation analysis of the p-periodic evolutionary model."
-      },
-      {
-        "title": "New global stability results for the planar Ricker model",
-        "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "relation": "This proves global stability in selected periodic perturbation regimes, not a bifurcation classification for the p-periodic model."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Problem 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The 2024 problem source explicitly leaves the bifurcation scenario for p-periodic forcing open. The 2024 Symmetry paper provides an autonomous single-species bifurcation analysis and says seasonal parameter variation is future work. The 2023/2024 periodic Ricker paper establishes global stability for restricted perturbations, which is not a bifurcation classification. Targeted publisher and scholarly-index searches through 2026-12-02 found no direct periodic bifurcation classification for this model. This remains an appears-open assessment pending specialist novelty review."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

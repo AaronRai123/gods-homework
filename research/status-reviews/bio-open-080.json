@@ -1,44 +1,44 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-080",
-  "reviewedThrough": "2026-12-01",
-  "verdict": "appears_open",
+  "reviewedThrough": "2026-12-02",
+  "verdict": "scope_differs",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Conjecture 4 and Problems 4–5",
-    "statementEvidence": "The article explicitly proposes open global-stability questions for multi-species autonomous and periodic evolutionary Ricker models. Conjecture 4 asks whether local asymptotic stability of the periodic interior cycle implies global asymptotic stability under stated parameter assumptions."
+    "statementEvidence": "The statement is a restatement of Conjecture 4 from the same 2024 source and is semantically equivalent to target #79; it does not identify a separate source conjecture or a distinct parameter regime."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "arXiv",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "PubMed/PMC",
-      "publisher search"
+      "Google Scholar index"
     ],
     "queries": [
-      "evolutionary periodic Ricker competition Conjecture 4 global stability local implies global",
-      "n species periodic evolutionary Ricker global asymptotic stability conjecture",
-      "global stability periodic Ricker competition model parameter assumptions"
+      "compare bio-open-079 and bio-open-080 against \"Conjecture 4\" evolutionary Ricker",
+      "\"Conjecture 4\" \"evolutionary Ricker\" local stability global stability",
+      "n-species evolutionary periodic Ricker local-to-global stability"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
-        "url": "https://www.mdpi.com/2075-1680/13/4/246",
-        "relation": "Primary source explicitly formulates the n-species periodic-cycle conjecture and identifies incomplete parameter regimes."
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "relation": "This is the sole primary statement for the duplicated target; Conjecture 4 is already cataloged as bio-open-079."
       },
       {
-        "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
-        "url": "https://onlinelibrary.wiley.com/doi/10.1155/ddns/7255117",
-        "relation": "A recent two-species local/bifurcation analysis concerns a different Ricker variant and does not settle the cited global periodic-cycle conjecture."
+        "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+        "url": "https://doi.org/10.1080/10236198.2023.2281552",
+        "relation": "The restricted periodic perturbation theorem is relevant background for the canonical target #79, not a distinct result for #80."
       }
     ]
   },
   "currentAssessment": {
-    "status": "appears_open",
-    "reasoning": "The former target asked to generalize Ricker stability results to broad ecological competition maps, which could mean many unrelated model classes. The 2024 source states a precise open conjecture for the n-species periodic evolutionary Ricker model. The target now follows that quantifier and parameter regime. No automated verifier can prove a global stability theorem for the full state space."
+    "status": "scope_differs",
+    "reasoning": "Direct comparison with Section 4 of the primary source shows that both #79 and #80 represent the same Conjecture 4 with the same model and parameter conditions. The 2024 periodic theorem supplies only a restricted perturbation result and does not create a separate conjecture. #80 is retained for identifier stability but should be hidden from active problem distribution or linked as a duplicate alias to #79. This is a catalog-scope reconciliation, not evidence that Conjecture 4 is solved."
   },
-  "recommendedNextStep": "retain_as_open_target"
+  "recommendedNextStep": "revise_target_scope"
 }

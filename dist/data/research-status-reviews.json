@@ -3245,75 +3245,82 @@
     {
       "schemaVersion": 1,
       "problemId": "bio-open-071",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "locator": "Section 4, Conjecture 1",
-        "statementEvidence": "The source conjectures that its single-species Theorems 1 and 2 remain valid when the evolution speed σ² is below 1; its proved case uses 1<σ²<2."
+        "locator": "Section 4.1, Conjecture 1; Theorems 1–2 in Section 2",
+        "statementEvidence": "Conjecture 1 asks whether both single-species global-stability Theorems 1 and 2 remain valid below σ²=1. Theorem 1 is autonomous; Theorem 2 is a 2-periodic result proved only for 1<σ²<2 and sufficiently small growth-rate variation."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
           "Scholarly web search index"
         ],
         "queries": [
-          "\"Conjecture 1\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Conjecture 1\" \"evolutionary Ricker\" global stability sigma",
+          "\"Invariant Sets, Global Dynamics\" evolutionary Ricker sigma squared below one",
+          "\"2-periodic\" evolutionary Ricker global stability 0<sigma squared<1",
+          "evolutionary periodic Ricker competition global stability 2025 2026"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Conjecture 1; the exact target statement and its hypotheses are recorded above."
+            "relation": "Primary source for Conjecture 1; it separates the autonomous theorem from the small-perturbation 2-periodic theorem."
+          },
+          {
+            "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+            "url": "https://doi.org/10.3390/sym16091139",
+            "relation": "The authors state that they solve the autonomous part of Conjecture 1 for 0<σ²<1 and prove global attraction of the interior fixed point when it is locally stable. The paper does not establish the 2-periodic perturbation theorem."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "It proves global stability for a specified periodic evolutionary Ricker setting with 1<σ²<2 and restricted growth-rate conditions; that does not establish the conjectured σ²<1 extension."
+            "relation": "The 2-periodic theorem assumes 1<σ²<2 and sufficiently small periodic variation. This is the known baseline whose extension below σ²=1 remains open."
           },
           {
             "title": "New global stability results for the planar Ricker model",
             "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "relation": "This 2026 result concerns a non-evolutionary two-species Ricker map, so it does not resolve the evolutionary 2-periodic theorem."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Conjecture 1 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The original catalog wording treated Conjecture 1 as wholly open. The 2024 Symmetry paper resolves its autonomous Theorem 1 extension for 0<σ²<1. The remaining target is the 2-periodic small-perturbation theorem under σ²<1. The cited periodic theorem only establishes a restricted regime with 1<σ²<2; the current targeted publisher/Crossref search found no source extending that result below one. This is a bounded search, not proof of absence."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-072",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "locator": "Section 4, Conjecture 2",
-        "statementEvidence": "The source asks whether a locally asymptotically stable p-periodic cycle is globally asymptotically stable for the single-species periodic evolutionary model when 0<α(t)<1, 0<σ²<2, and c₁≠0."
+        "locator": "Section 2, System (1); Section 4, Conjecture 2",
+        "statementEvidence": "For the single-species map x(t+1)=x(t) exp(α(t)−u(t)^2/2−c0 x(t)), u(t+1)=(1−σ²)u(t)−c1σ²x(t), Conjecture 2 asks whether local asymptotic stability of a p-periodic cycle implies global asymptotic stability for every p when α(t+p)=α(t), 0<α(t)<1, 0<σ²<2, and c1≠0. Later work covers the autonomous p=1 cases for 0<σ²<1 and 1<σ²<2, and a small-perturbation periodic subset; the open scope is nonconstant p≥2 cycles outside those regimes, plus the σ²=1 boundary."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
           "Publisher full text",
-          "Zenodo DOI records",
           "Crossref",
-          "Scholarly web search index"
+          "Scholarly web search index",
+          "Taylor & Francis publisher site"
         ],
         "queries": [
           "\"Conjecture 2\" \"evolutionary Ricker\" global stability",
           "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "evolutionary periodic Ricker local stability implies global stability 2025 2026",
           "10.3390/axioms13040246 later result"
         ],
         "results": [
@@ -3325,7 +3332,12 @@
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "It proves global stability for a perturbative periodic case under 1<σ²<2 and sufficiently small parameter variation; it does not prove local stability implies global stability throughout Conjecture 2’s range."
+            "relation": "The 2-periodic theorem assumes 1<σ²<2 and sufficiently small periodic growth-rate perturbations around a common value. It does not cover every period or Conjecture 2's full 0<σ²<2 local-to-global implication."
+          },
+          {
+            "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+            "url": "https://doi.org/10.3390/sym16091139",
+            "relation": "This proves the autonomous p=1 local-to-global result for 0<σ²<1; it does not prove the nonconstant periodic-cycle claim."
           },
           {
             "title": "New global stability results for the planar Ricker model",
@@ -3336,396 +3348,396 @@
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Conjecture 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The 2024 primary source poses the all-period local-to-global statement as Conjecture 2. The autonomous p=1 cases are now covered for 0<σ²<1 by the 2024 invariant-set paper and for 1<σ²<2 by the earlier theorem. A 2-periodic small-perturbation theorem covers only a subset of 1<σ²<2. The 2026 planar Ricker result studies a different non-evolutionary map. A targeted publisher/Crossref/search-index review through 2026-12-02 found no result settling nonconstant p≥2 cycles outside those perturbative regimes or the σ²=1 boundary. The exact checker verifies only a p=1 local-stability premise; it provides no evidence for global attraction. This is a bounded literature search, not proof of absence."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-073",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Problem 1",
-        "statementEvidence": "Problem 1 asks whether the source’s single-species Theorems 1 and 2 extend when periodic growth rates exceed 1 at some, but not necessarily all, times."
+        "statementEvidence": "Problem 1 asks whether the evolutionary single-species Theorems 1 and 2 extend when α(t)>1 at some, but not necessarily all, times. Theorem 1 is autonomous and Theorem 2 concerns a 2-periodic system; both theorem statements in the cited survey assume 0<α(t)<1."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "PubMed/PMC"
         ],
         "queries": [
-          "\"Problem 1\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Problem 1\" \"evolutionary Ricker\" alpha(t)>1",
+          "\"evolutionary Ricker\" growth rates exceed one global stability",
+          "10.3390/axioms13040246 Problem 1 later work"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Problem 1; the exact target statement and its hypotheses are recorded above."
+            "relation": "Problem 1 asks about occasional growth rates above one; the cited global-stability theorems assume rates below one."
+          },
+          {
+            "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+            "url": "https://doi.org/10.3390/sym16091139",
+            "relation": "The autonomous result is proved for 0<α<1 and 0<σ²<1; it does not cover α>1 or periodic forcing."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "Its theorem assumes each periodic growth rate lies below 1, so it does not settle the stated above-one extension."
-          },
-          {
-            "title": "New global stability results for the planar Ricker model",
-            "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "relation": "The single-species autonomous and periodic theorems provide the baseline, with their assumptions restricted to growth rates below one."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Problem 1 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The primary source explicitly poses Problem 1 because its evolutionary global-stability theorems require 0<α(t)<1. The 2024 invariant-set paper extends the autonomous result to σ²<1 but still assumes α<1; it does not settle occasional α(t)>1. Classical non-evolutionary Ricker results at larger growth rates concern a different model. Targeted publisher and Crossref searches through 2026-12-02 found no direct resolution. This is a bounded search, not proof of absence."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-074",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Problem 2",
-        "statementEvidence": "Problem 2 asks for the bifurcation scenario of the p-periodic single-species evolutionary Ricker model, beyond the autonomous period-doubling and Neimark–Sacker results summarized earlier."
+        "statementEvidence": "Problem 2 asks for the bifurcation scenario of the p-periodic evolutionary single-species model. The source contrasts this with known autonomous period-doubling and Neimark–Sacker bifurcations."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "Google Scholar index"
         ],
         "queries": [
-          "\"Problem 2\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Problem 2\" \"p-periodic evolutionary Model\" Ricker bifurcation",
+          "\"periodic evolutionary Ricker\" bifurcation",
+          "evolutionary Ricker seasonal periodic bifurcation 2025 2026"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Problem 2; the exact target statement and its hypotheses are recorded above."
+            "relation": "Problem 2 explicitly asks for bifurcation analysis of the p-periodic evolutionary model."
+          },
+          {
+            "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+            "url": "https://doi.org/10.3390/sym16091139",
+            "relation": "This classifies autonomous single-species behavior for a stated parameter regime and identifies periodic environments as future work; it does not classify p-periodic forcing."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "It supplies global-stability results for a restricted periodic perturbation setting, not a complete bifurcation analysis of the p-periodic evolutionary model."
-          },
-          {
-            "title": "New global stability results for the planar Ricker model",
-            "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "relation": "This proves global stability in selected periodic perturbation regimes, not a bifurcation classification for the p-periodic model."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Problem 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The 2024 problem source explicitly leaves the bifurcation scenario for p-periodic forcing open. The 2024 Symmetry paper provides an autonomous single-species bifurcation analysis and says seasonal parameter variation is future work. The 2023/2024 periodic Ricker paper establishes global stability for restricted perturbations, which is not a bifurcation classification. Targeted publisher and scholarly-index searches through 2026-12-02 found no direct periodic bifurcation classification for this model. This remains an appears-open assessment pending specialist novelty review."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-075",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Problem 3",
-        "statementEvidence": "Problem 3 asks for local and global stability of autonomous and periodic evolutionary Ricker models with multiple traits."
+        "statementEvidence": "Problem 3 asks for local and global stability of the autonomous and periodic evolutionary Ricker model when individuals have multiple evolving traits. It follows the single-trait model and does not specify a single finite trait dimension or parameter class."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "PubMed"
         ],
         "queries": [
-          "\"Problem 3\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Problem 3\" \"multiple traits\" evolutionary Ricker",
+          "evolutionary Ricker model multiple evolving traits stability",
+          "multi-trait Ricker evolutionary model global stability 2025 2026"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Problem 3; the exact target statement and its hypotheses are recorded above."
+            "relation": "Problem 3 explicitly asks for local and global stability in the multiple-trait autonomous and periodic model."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "The cited theorem studies one mean trait per species; it does not provide the multiple-trait stability analysis posed here."
+            "relation": "This treats one evolving trait per species and proves selected stability results; it is a related baseline, not a multiple-trait-per-species result."
           },
           {
-            "title": "New global stability results for the planar Ricker model",
-            "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "title": "A bifurcation theorem for evolutionary matrix models with multiple traits",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28062892/",
+            "relation": "This studies a broader evolutionary matrix model and an Allee-effect Ricker application, not the full autonomous and periodic multiple-trait model in Problem 3."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Problem 3 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "Problem 3 is broader than the single-trait model treated by the known periodic Ricker stability paper. The 2017 evolutionary matrix-model result with multiple traits and an Allee component is adjacent but has different model assumptions and does not establish the requested Ricker stability theory. Targeted publisher and PubMed/Crossref searches through 2026-12-02 found no direct result covering both autonomous and periodic multiple-trait stability. The target needs mathematical scoping before a theorem claim can be frozen."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-076",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Problem 4",
-        "statementEvidence": "Problem 4 asks for global dynamics of the n-species non-evolutionary Ricker competition model in autonomous and periodic cases for a suitable parameter region."
+        "statementEvidence": "Problem 4 refers to the classical n-species Ricker competition map x_i(t+1)=x_i(t) exp(α_i(t)−Σ_j c_ij x_j(t)) and asks for its global dynamics for general n in autonomous and periodic settings, for suitable growth-rate parameters."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "Web of Science search index",
+          "Taylor & Francis publisher full text"
         ],
         "queries": [
-          "\"Problem 4\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Problem 4\" \"global dynamics of Model (2)\" Ricker n species",
+          "n-species Ricker competition global stability periodic parameters",
+          "Ricker competition model higher dimension periodic global dynamics 2025 2026"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Problem 4; the exact target statement and its hypotheses are recorded above."
+            "relation": "Problem 4 asks for general-n global dynamics of the classical competition map; the review reports only selected autonomous classes and sparse periodic results."
           },
           {
-            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
-            "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "This is an evolutionary model, whereas Problem 4 concerns global dynamics of the non-evolutionary n-species competition model; it does not resolve the stated target."
+            "title": "The Ricker Competition Model of Two Species: Dynamic Modes and Phase Multistability",
+            "url": "https://doi.org/10.3390/math10071076",
+            "relation": "This gives detailed two-species classical-model dynamics, a lower-dimensional partial result that does not resolve arbitrary n or periodic forcing."
           },
           {
-            "title": "New global stability results for the planar Ricker model",
-            "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result addresses a classical planar Ricker model, a narrower low-dimensional case; it does not classify global dynamics for arbitrary species counts."
+            "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
+            "url": "https://doi.org/10.1155/ddns/7255117",
+            "relation": "This 2026 result studies a nonmonotonic two-species variant and does not settle the standard general-n periodic problem."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Problem 4 as an open problem and asks for global dynamics of the non-evolutionary Ricker competition model with general n. The 2023 periodic evolutionary paper studies a different system, and its theorems do not resolve this target. A 2026 planar Ricker result covers a narrower low-dimensional case, not arbitrary n. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The target is the classical multi-species Ricker competition map, not the trait-evolution model. The primary 2024 survey reports autonomous global-stability results only for selected parameter or monotone cases and says periodic global-stability results are sparse, citing a monotone two-species case. The 2022 planar paper and 2026 nonmonotonic two-species paper are narrower or different models. No targeted current search found a general-n autonomous-and-periodic classification. Retain as an umbrella target but split it before assigning a single theorem or verifier."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-077",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Conjecture 3",
-        "statementEvidence": "The source conjectures that its multispecies global-stability Theorem 3 remains valid when σ² is below 1; the proved theorem uses 1<σ²<2."
+        "statementEvidence": "Conjecture 3 proposes that Theorem 3, the autonomous n-species single-evolving-trait-per-species global-stability result, remains valid for σ_i²<1. Theorem 3 assumes local stability, 0<α_i<1, 1<σ_i²<2, and c_i≠0 for each species."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "Google Scholar index"
         ],
         "queries": [
-          "\"Conjecture 3\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Conjecture 3\" \"evolutionary Ricker\" sigma squared",
+          "multi-species evolutionary Ricker global stability sigma_i below one",
+          "10.3390/axioms13040246 Conjecture 3 later result"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Conjecture 3; the exact target statement and its hypotheses are recorded above."
+            "relation": "Conjecture 3 states the slower-evolution extension; Theorem 3 records the existing σ_i²∈(1,2) baseline and other hypotheses."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "It supports stability in a restricted periodic regime with 1<σᵢ²<2; it does not establish the σ²<1 extension."
+            "relation": "The primary theorem paper supplies the autonomous single- and multi-species global-stability framework, but not the stated extension to σ_i²<1."
           },
           {
-            "title": "New global stability results for the planar Ricker model",
-            "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+            "url": "https://doi.org/10.3390/sym16091139",
+            "relation": "This resolves the corresponding autonomous single-species case for σ²<1, not the n-species theorem."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Conjecture 3 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The source states a precise gap: Theorem 3 gives autonomous global stability for n species under 1<σ_i²<2, 0<α_i<1, nonzero trait-coupling coefficients, and local stability; Conjecture 3 asks for σ_i²<1. The 2024 invariant-set paper resolves the analogous single-species case only. Targeted publisher, Crossref, and scholarly-index searches through 2026-12-02 found no direct multi-species extension. The target remains open within those explicit model assumptions."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-078",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Problem 5",
-        "statementEvidence": "Problem 5 asks whether the source’s multispecies Theorems 3 and 4 extend when some periodic species growth rates αᵢ(t) exceed 1."
+        "statementEvidence": "Problem 5 asks whether both multi-species global-stability theorems (autonomous Theorem 3 and periodic Theorem 4) extend when some α_i(t)>1 at some times, not necessarily all times. The theorems in the source require each growth rate to lie between zero and one."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "Google Scholar index"
         ],
         "queries": [
-          "\"Problem 5\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "\"Problem 5\" \"evolutionary Ricker\" alpha_i(t)>1",
+          "evolutionary multi-species Ricker growth rates above one global stability",
+          "periodic evolutionary Ricker competition alpha above one 2025 2026"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Problem 5; the exact target statement and its hypotheses are recorded above."
+            "relation": "Problem 5 asks about extending Theorems 3 and 4 to occasional growth rates above one."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "Its periodic global-stability theorem assumes all αⱼ(t)<1 and small parameter changes, so the above-one extension remains outside its scope."
+            "relation": "The multi-species autonomous and periodic theorems provide the baseline, with 0<α_i(t)<1; they do not cover the requested extension."
           },
           {
-            "title": "New global stability results for the planar Ricker model",
-            "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
+            "url": "https://doi.org/10.1155/ddns/7255117",
+            "relation": "This is a non-evolutionary two-species variant and does not resolve the multi-species evolutionary extension."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Problem 5 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "Problem 5 concerns the evolutionary multi-species model. The known Theorems 3 and 4 assume 0<α_i(t)<1, and the problem asks about occasional values above one. Results on classical or non-evolutionary Ricker models do not imply this evolutionary result. Targeted publisher and Crossref searches through 2026-12-02 found no direct resolution; retain the claim as open but require narrower parameter hypotheses before proof work."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-079",
-      "reviewedThrough": "2026-12-01",
+      "reviewedThrough": "2026-12-02",
       "verdict": "appears_open",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Conjecture 4",
-        "statementEvidence": "Conjecture 4 asks whether local stability gives global stability for a p-periodic multispecies cycle under 1<σᵢ²<2 and 0<αⱼ(t)<1."
+        "statementEvidence": "Conjecture 4 states that for 1<σ_i²<2, c_i≠0, p-periodic α_j(t) with 0<α_j(t)<1, a locally asymptotically stable p-cycle of the n-species evolutionary Ricker system should be globally asymptotically stable in the sign-consistent interior orthant."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "Publisher full text",
-          "Zenodo DOI records",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "Scholarly web search index"
+          "Google Scholar index"
         ],
         "queries": [
           "\"Conjecture 4\" \"evolutionary Ricker\" global stability",
-          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-          "10.3390/axioms13040246 later result"
+          "n-species periodic evolutionary Ricker local stability implies global",
+          "evolutionary periodic Ricker multi-species global attraction 2025 2026"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
             "url": "https://doi.org/10.3390/axioms13040246",
-            "relation": "Primary source explicitly poses Conjecture 4; the exact target statement and its hypotheses are recorded above."
+            "relation": "Conjecture 4 gives the exact parameter and sign conditions for the n-species local-to-global question."
           },
           {
             "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
             "url": "https://doi.org/10.1080/10236198.2023.2281552",
-            "relation": "It proves global stability for a perturbative periodic multi-species setting subject to extra hypotheses; it does not establish the full local-to-global implication in Conjecture 4."
+            "relation": "Theorem 4 proves a small-periodic-perturbation result assuming stable component maps; this restricted theorem does not establish the full Conjecture 4 implication."
           },
           {
             "title": "New global stability results for the planar Ricker model",
             "url": "https://doi.org/10.1080/10236198.2026.2636481",
-            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+            "relation": "This studies a classical non-evolutionary planar Ricker model, not the evolutionary n-species periodic system."
           }
         ]
       },
       "currentAssessment": {
         "status": "appears_open",
-        "reasoning": "The 2024 source explicitly labels Conjecture 4 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+        "reasoning": "The primary source gives the exact n-species periodic local-to-global conjecture. The related Theorem 4 proves global stability only for sufficiently small periodic perturbations under additional component-map stability hypotheses; it does not show that every locally stable periodic cycle in Conjecture 4 is globally stable. The 2026 planar Ricker result concerns a different non-evolutionary system. Targeted publisher and scholarly-index searches through 2026-12-02 found no direct resolution. The catalog contains a duplicate wording of this conjecture at #80, which is being marked as an alias rather than a second independent open problem."
       },
       "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
       "problemId": "bio-open-080",
-      "reviewedThrough": "2026-12-01",
-      "verdict": "appears_open",
+      "reviewedThrough": "2026-12-02",
+      "verdict": "scope_differs",
       "primarySource": {
         "sourceId": "ricker-open-problems-2024",
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
         "locator": "Section 4, Conjecture 4 and Problems 4–5",
-        "statementEvidence": "The article explicitly proposes open global-stability questions for multi-species autonomous and periodic evolutionary Ricker models. Conjecture 4 asks whether local asymptotic stability of the periodic interior cycle implies global asymptotic stability under stated parameter assumptions."
+        "statementEvidence": "The statement is a restatement of Conjecture 4 from the same 2024 source and is semantically equivalent to target #79; it does not identify a separate source conjecture or a distinct parameter regime."
       },
       "literatureSearch": {
-        "searchedThrough": "2026-12-01",
+        "searchedThrough": "2026-12-02",
         "databases": [
-          "arXiv",
+          "MDPI publisher full text",
+          "Taylor & Francis publisher full text",
           "Crossref",
-          "PubMed/PMC",
-          "publisher search"
+          "Google Scholar index"
         ],
         "queries": [
-          "evolutionary periodic Ricker competition Conjecture 4 global stability local implies global",
-          "n species periodic evolutionary Ricker global asymptotic stability conjecture",
-          "global stability periodic Ricker competition model parameter assumptions"
+          "compare bio-open-079 and bio-open-080 against \"Conjecture 4\" evolutionary Ricker",
+          "\"Conjecture 4\" \"evolutionary Ricker\" local stability global stability",
+          "n-species evolutionary periodic Ricker local-to-global stability"
         ],
         "results": [
           {
             "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
-            "url": "https://www.mdpi.com/2075-1680/13/4/246",
-            "relation": "Primary source explicitly formulates the n-species periodic-cycle conjecture and identifies incomplete parameter regimes."
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "This is the sole primary statement for the duplicated target; Conjecture 4 is already cataloged as bio-open-079."
           },
           {
-            "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
-            "url": "https://onlinelibrary.wiley.com/doi/10.1155/ddns/7255117",
-            "relation": "A recent two-species local/bifurcation analysis concerns a different Ricker variant and does not settle the cited global periodic-cycle conjecture."
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "The restricted periodic perturbation theorem is relevant background for the canonical target #79, not a distinct result for #80."
           }
         ]
       },
       "currentAssessment": {
-        "status": "appears_open",
-        "reasoning": "The former target asked to generalize Ricker stability results to broad ecological competition maps, which could mean many unrelated model classes. The 2024 source states a precise open conjecture for the n-species periodic evolutionary Ricker model. The target now follows that quantifier and parameter regime. No automated verifier can prove a global stability theorem for the full state space."
+        "status": "scope_differs",
+        "reasoning": "Direct comparison with Section 4 of the primary source shows that both #79 and #80 represent the same Conjecture 4 with the same model and parameter conditions. The 2024 periodic theorem supplies only a restricted perturbation result and does not create a separate conjecture. #80 is retained for identifier stability but should be hidden from active problem distribution or linked as a duplicate alias to #79. This is a catalog-scope reconciliation, not evidence that Conjecture 4 is solved."
       },
-      "recommendedNextStep": "retain_as_open_target"
+      "recommendedNextStep": "revise_target_scope"
     },
     {
       "schemaVersion": 1,

@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-078",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Problem 5",
-    "statementEvidence": "Problem 5 asks whether the source’s multispecies Theorems 3 and 4 extend when some periodic species growth rates αᵢ(t) exceed 1."
+    "statementEvidence": "Problem 5 asks whether both multi-species global-stability theorems (autonomous Theorem 3 and periodic Theorem 4) extend when some α_i(t)>1 at some times, not necessarily all times. The theorems in the source require each growth rate to lie between zero and one."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "Google Scholar index"
     ],
     "queries": [
-      "\"Problem 5\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Problem 5\" \"evolutionary Ricker\" alpha_i(t)>1",
+      "evolutionary multi-species Ricker growth rates above one global stability",
+      "periodic evolutionary Ricker competition alpha above one 2025 2026"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Problem 5; the exact target statement and its hypotheses are recorded above."
+        "relation": "Problem 5 asks about extending Theorems 3 and 4 to occasional growth rates above one."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "Its periodic global-stability theorem assumes all αⱼ(t)<1 and small parameter changes, so the above-one extension remains outside its scope."
+        "relation": "The multi-species autonomous and periodic theorems provide the baseline, with 0<α_i(t)<1; they do not cover the requested extension."
       },
       {
-        "title": "New global stability results for the planar Ricker model",
-        "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
+        "url": "https://doi.org/10.1155/ddns/7255117",
+        "relation": "This is a non-evolutionary two-species variant and does not resolve the multi-species evolutionary extension."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Problem 5 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "Problem 5 concerns the evolutionary multi-species model. The known Theorems 3 and 4 assume 0<α_i(t)<1, and the problem asks about occasional values above one. Results on classical or non-evolutionary Ricker models do not imply this evolutionary result. Targeted publisher and Crossref searches through 2026-12-02 found no direct resolution; retain the claim as open but require narrower parameter hypotheses before proof work."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

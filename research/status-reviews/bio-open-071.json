@@ -1,49 +1,55 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-071",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
-    "locator": "Section 4, Conjecture 1",
-    "statementEvidence": "The source conjectures that its single-species Theorems 1 and 2 remain valid when the evolution speed σ² is below 1; its proved case uses 1<σ²<2."
+    "locator": "Section 4.1, Conjecture 1; Theorems 1–2 in Section 2",
+    "statementEvidence": "Conjecture 1 asks whether both single-species global-stability Theorems 1 and 2 remain valid below σ²=1. Theorem 1 is autonomous; Theorem 2 is a 2-periodic result proved only for 1<σ²<2 and sufficiently small growth-rate variation."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
       "Scholarly web search index"
     ],
     "queries": [
-      "\"Conjecture 1\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Conjecture 1\" \"evolutionary Ricker\" global stability sigma",
+      "\"Invariant Sets, Global Dynamics\" evolutionary Ricker sigma squared below one",
+      "\"2-periodic\" evolutionary Ricker global stability 0<sigma squared<1",
+      "evolutionary periodic Ricker competition global stability 2025 2026"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Conjecture 1; the exact target statement and its hypotheses are recorded above."
+        "relation": "Primary source for Conjecture 1; it separates the autonomous theorem from the small-perturbation 2-periodic theorem."
+      },
+      {
+        "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+        "url": "https://doi.org/10.3390/sym16091139",
+        "relation": "The authors state that they solve the autonomous part of Conjecture 1 for 0<σ²<1 and prove global attraction of the interior fixed point when it is locally stable. The paper does not establish the 2-periodic perturbation theorem."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "It proves global stability for a specified periodic evolutionary Ricker setting with 1<σ²<2 and restricted growth-rate conditions; that does not establish the conjectured σ²<1 extension."
+        "relation": "The 2-periodic theorem assumes 1<σ²<2 and sufficiently small periodic variation. This is the known baseline whose extension below σ²=1 remains open."
       },
       {
         "title": "New global stability results for the planar Ricker model",
         "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "relation": "This 2026 result concerns a non-evolutionary two-species Ricker map, so it does not resolve the evolutionary 2-periodic theorem."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Conjecture 1 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The original catalog wording treated Conjecture 1 as wholly open. The 2024 Symmetry paper resolves its autonomous Theorem 1 extension for 0<σ²<1. The remaining target is the 2-periodic small-perturbation theorem under σ²<1. The cited periodic theorem only establishes a restricted regime with 1<σ²<2; the current targeted publisher/Crossref search found no source extending that result below one. This is a bounded search, not proof of absence."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

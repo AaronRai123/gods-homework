@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.24.0";
+export const VERIFIER_VERSION = "1.26.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -2474,6 +2474,74 @@ function verifyDiscreteEcology(input, cert) {
   return { checkedClaim: `The rational polynomial map sends the closed box into itself and has exact sup-norm contraction bound ${qstr(contraction)}. Banach's theorem gives a unique attracting fixed point in the box.`, scope: "Applies only to the supplied discrete recurrence and rational box. It does not establish behavior outside that box or for a different parameter set." };
 }
 
+function verifyRickerPeriodOneLocalStability(input, cert) {
+  const alpha = q(input?.alpha);
+  const sigmaSquared = q(input?.sigmaSquared);
+  const c0 = q(input?.c0);
+  const c1 = q(input?.c1);
+  const x = q(input?.fixedPoint?.x);
+  const u = q(input?.fixedPoint?.u);
+  need(cmp(alpha, q0()) > 0, "The single-species autonomous model requires alpha > 0.");
+  need(cmp(sigmaSquared, q0()) > 0 && cmp(sigmaSquared, q(2)) < 0, "Conjecture 2 requires 0 < sigmaSquared < 2.");
+  need(!isZero(c1), "Conjecture 2 requires c1 != 0.");
+  need(cmp(x, q0()) > 0, "The candidate fixed-point population x must be positive.");
+  const exponent = sub(sub(alpha, div(mul(u, u), q(2))), mul(c0, x));
+  need(isZero(exponent), "The Ricker population coordinate is fixed only if alpha - u^2/2 - c0*x = 0.");
+  need(isZero(sub(u, neg(mul(c1, x)))), "The trait coordinate is fixed only if u = -c1*x for sigmaSquared > 0.");
+
+  const jacobian = [
+    [sub(q1(), mul(c0, x)), neg(mul(x, u))],
+    [neg(mul(c1, sigmaSquared)), sub(q1(), sigmaSquared)]
+  ];
+  const trace = add(jacobian[0][0], jacobian[1][1]);
+  const determinantValue = sub(mul(jacobian[0][0], jacobian[1][1]), mul(jacobian[0][1], jacobian[1][0]));
+  const schurMargins = [sub(add(q1(), determinantValue), trace), add(add(q1(), determinantValue), trace), sub(q1(), determinantValue)];
+  need(schurMargins.every((margin) => cmp(margin, q0()) > 0), "The exact 2×2 Jury/Schur inequalities fail; this fixed point is not certified locally asymptotically stable.");
+
+  const suppliedJacobian = qmatrix(cert?.jacobian);
+  need(suppliedJacobian.length === 2 && suppliedJacobian.every((row) => row.length === 2) && suppliedJacobian.every((row, i) => row.every((value, j) => eq(value, jacobian[i][j]))), "certificate.jacobian does not match the exact derivative of the supplied Ricker map at the candidate fixed point.");
+  const suppliedMargins = vector(cert?.schurMargins, 3, "certificate.schurMargins");
+  need(suppliedMargins.every((value, i) => eq(value, schurMargins[i])), "certificate.schurMargins do not match the recomputed exact Jury/Schur inequalities.");
+  need(cert?.locallyAsymptoticallyStable === true, "certificate.locallyAsymptoticallyStable must be true.");
+  return {
+    checkedClaim: `Verified an exact p=1 fixed point of the single-species evolutionary Ricker map and strict local-stability margins ${schurMargins.map(qstr).join(", ")}.`,
+    scope: "This checks only one rational-parameter p=1 fixed point with alpha > 0 and its exact local asymptotic stability using the 2×2 Jury test. It does not establish global attraction, rule out other attractors, verify p>1 cycles, or prove an extension theorem for alpha above one."
+  };
+}
+
+function verifyRickerNeimarkSackerCandidate(input, cert) {
+  const alpha = q(input?.alpha);
+  const sigmaSquared = q(input?.sigmaSquared);
+  const c0 = q(input?.c0);
+  const c1 = q(input?.c1);
+  const x = q(input?.fixedPoint?.x);
+  const u = q(input?.fixedPoint?.u);
+  need(cmp(alpha, q0()) > 0 && cmp(alpha, q1()) < 0, "The cited autonomous bifurcation result assumes 0 < alpha < 1.");
+  need(cmp(sigmaSquared, q0()) > 0 && cmp(sigmaSquared, q1()) < 0, "This claim is bounded to 0 < sigmaSquared < 1.");
+  need(cmp(c0, q0()) > 0 && !isZero(c1), "Require positive c0 and nonzero c1.");
+  need(cmp(x, q0()) > 0, "The candidate fixed-point population x must be positive.");
+  const exponent = sub(sub(alpha, div(mul(u, u), q(2))), mul(c0, x));
+  need(isZero(exponent), "The population coordinate is fixed only if alpha - u^2/2 - c0*x = 0.");
+  need(isZero(sub(u, neg(mul(c1, x)))), "The trait coordinate is fixed only if u = -c1*x for sigmaSquared > 0.");
+
+  const jacobian = [
+    [sub(q1(), mul(c0, x)), neg(mul(x, u))],
+    [neg(mul(c1, sigmaSquared)), sub(q1(), sigmaSquared)]
+  ];
+  const trace = add(jacobian[0][0], jacobian[1][1]);
+  const determinantValue = sub(mul(jacobian[0][0], jacobian[1][1]), mul(jacobian[0][1], jacobian[1][0]));
+  need(eq(determinantValue, q1()) && cmp(trace, q(-2)) > 0 && cmp(trace, q(2)) < 0,
+    "A Neimark–Sacker linear candidate requires exact determinant 1 and trace strictly between −2 and 2.");
+  const suppliedJacobian = qmatrix(cert?.jacobian);
+  need(suppliedJacobian.length === 2 && suppliedJacobian.every((row) => row.length === 2) && suppliedJacobian.every((row, i) => row.every((value, j) => eq(value, jacobian[i][j]))), "certificate.jacobian does not match the exact derivative of the supplied Ricker map at the candidate fixed point.");
+  need(eq(q(cert?.trace), trace) && eq(q(cert?.determinant), determinantValue), "Supplied trace/determinant do not match the recomputed Jacobian.");
+  need(cert?.complexUnitMultipliers === true, "certificate.complexUnitMultipliers must be true.");
+  return {
+    checkedClaim: `Verified a rational p=1 fixed point with exact determinant 1 and trace ${qstr(trace)} in (−2, 2), so the linearization has a complex-conjugate unit-modulus pair.`,
+    scope: "This verifies only the linear candidate condition at one rational autonomous parameter point. It does not check parameter transversality, nonresonance, the first Lyapunov coefficient, existence or direction of a Neimark–Sacker bifurcation, or stability of an invariant curve."
+  };
+}
+
 function verifySpatialDynamics(input, cert) {
   need(Array.isArray(input.coefficients) && input.coefficients.length >= 2 && input.coefficients.length <= 17, "Polynomial coefficients must describe degree 1–16 in ascending order.");
   const coefficients = input.coefficients.map(q);
@@ -2607,7 +2675,7 @@ const handlers = {
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition", "nanuq-plus-sunlet-distance-matrix", "level-k-based-finite-recognition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : envelope.claimType === "nanuq-plus-sunlet-distance-matrix" ? verifyNanuqPlusSunletDistanceMatrix(input, cert) : envelope.claimType === "level-k-based-finite-recognition" ? verifyLevelKBasedRecognition(input, cert) : verifyPhylogeneticTree(input, cert) },
-  "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
+  "discrete-ecology": { claims: ["box-contraction", "ricker-period-one-local-stability", "ricker-neimark-sacker-linear-candidate"], run: (input, cert, envelope) => envelope.claimType === "ricker-period-one-local-stability" ? verifyRickerPeriodOneLocalStability(input, cert) : envelope.claimType === "ricker-neimark-sacker-linear-candidate" ? verifyRickerNeimarkSackerCandidate(input, cert) : verifyDiscreteEcology(input, cert) },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support", "target-free-clique-counterexample"], run: (input, cert, envelope) => envelope.claimType === "target-free-clique-counterexample" ? verifyCtlmCounterexample(input, cert) : verifyThresholdLinear(input, cert) }
 };
