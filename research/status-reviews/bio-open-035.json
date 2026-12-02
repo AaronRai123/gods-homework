@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-035",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "scope_differs",
   "primarySource": {
     "sourceId": "positive-circuit-attractor-bounds-2009",
@@ -11,7 +11,7 @@
     "statementEvidence": "The paper gives upper bounds on fixed points and more generally attractors of asynchronous discrete networks using the structure of positive circuits, so several broad graph-only bounds are already known."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
       "arXiv",
       "Crossref",
@@ -21,7 +21,8 @@
     "queries": [
       "asynchronous Boolean network cyclic attractor count signed interaction graph bounds",
       "positive circuit attractor bounds discrete dynamical systems",
-      "Boolean network maximum period signed graph feedback structure"
+      "Boolean network maximum period signed graph feedback structure",
+      "2025 AND-NOT Boolean networks asynchronous attractor upper bounds strong even cycles dominating sets maximum period"
     ],
     "results": [
       {
@@ -33,12 +34,17 @@
         "title": "Attractor separation and signed cycles in asynchronous Boolean networks",
         "url": "https://arxiv.org/abs/2206.11651",
         "relation": "Derives additional necessary signed-cycle conditions for separation properties of attractors, not sharp period bounds for every signed graph."
+      },
+      {
+        "title": "On the Number of Asynchronous Attractors in AND-NOT Boolean Networks",
+        "url": "https://arxiv.org/abs/2503.19147",
+        "relation": "Adds two attractor-count upper bounds for the AND-NOT subclass using strong even cycles and dominating sets; does not settle maximum periods or arbitrary signed-rule networks."
       }
     ]
   },
   "currentAssessment": {
     "status": "scope_differs",
-    "reasoning": "The original target could be read as asking for all cyclic-attractor bounds, but positive-circuit theorems already constrain fixed points and asynchronous attractors. The unresolved part needs a specified graph family and a metric such as attractor count or maximum period. The revised target makes both explicit. No symbolic verifier currently proves such arbitrary-family bounds."
+    "reasoning": "The 2009 source gives attractor-count bounds based on positive-circuit topology. The 2025 AND-NOT paper adds two upper bounds for a restricted rule class, but does not establish maximum-period bounds or cover arbitrary signed Boolean rules. The target therefore still needs a precisely stated graph family and period metric. The finite checker verifies one supplied network only. This literature search is bounded and does not prove absence of a direct result."
   },
   "recommendedNextStep": "revise_target_scope"
 }

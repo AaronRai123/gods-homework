@@ -945,6 +945,14 @@
       "kind": "primary_construction_result",
       "url": "https://doi.org/10.1162/neco_a_01638",
       "locator": "Construction rules: shows an attractor network can implement arbitrary finite-state machines with vector-symbolic state and stimulus representations; does not establish minimal neuron or synapse counts."
+    },
+    {
+      "id": "and-not-asynchronous-attractor-bounds-2025",
+      "title": "On the Number of Asynchronous Attractors in AND-NOT Boolean Networks",
+      "year": 2025,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2503.19147",
+      "locator": "Abstract: two upper bounds on asynchronous attractor count for the AND-NOT subclass, based on strong even cycles and dominating sets."
     }
   ]
 }

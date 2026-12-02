@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.26.0";
+export const VERIFIER_VERSION = "1.27.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -827,6 +827,109 @@ function verifyFiniteSignedArchitectureFixedPoints(input, cert) {
   return {
     checkedClaim: `Exhaustively enumerated all ${candidateNetworkCount} essential signed-monotone Boolean rule networks for this ${n}-node architecture; the exact sharp maximum is ${maximumFixedPoints} fixed points, attained by the supplied witness.`,
     scope: "The rule class is explicitly defined as local functions that are monotone with each signed edge and essentially depend on every listed regulator. This is an exact maximum only for the supplied architecture and this rule class, with at most 5 nodes, indegree 3, and 50,000 candidate networks; it is not a general graph-family theorem."
+  };
+}
+
+function maximumSimpleCycleLength(adjacency, component) {
+  const members = new Set(component);
+  let maximum = 0;
+  for (const start of component) {
+    const visited = new Set([start]);
+    const visit = (current, pathLength) => {
+      for (const next of adjacency[current]) {
+        if (!members.has(next)) continue;
+        if (next === start) {
+          maximum = Math.max(maximum, pathLength);
+        } else if (!visited.has(next)) {
+          visited.add(next);
+          visit(next, pathLength + 1);
+          visited.delete(next);
+        }
+      }
+    };
+    visit(start, 1);
+  }
+  return maximum;
+}
+
+function verifyFiniteSignedAsyncAttractors(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n <= 4, "Signed asynchronous attractor and simple-cycle checks are limited to 1–4 nodes (at most 16 states).");
+  need(input.ruleClass === "essential-signed-monotone", "ruleClass must be essential-signed-monotone: each listed regulator is essential and each local rule is monotone with its edge sign.");
+  need(input.updateSemantics === "asynchronous", "This claim checks single-node asynchronous updating only.");
+  const stateCount = 2 ** n;
+  need(Array.isArray(input.truthTables) && input.truthTables.length === n && input.truthTables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), `Provide one ${stateCount}-bit truth table per node, indexed by the integer state with node 0 as the least-significant bit.`);
+  need(Array.isArray(input.edges) && input.edges.length <= n * n, `edges must contain at most ${n * n} signed interactions.`);
+
+  const nodeIndex = new Map(input.nodes.map((node, index) => [node, index]));
+  const seenEdges = new Set();
+  const regulators = input.nodes.map(() => []);
+  for (const [edgeIndex, edge] of input.edges.entries()) {
+    need(Array.isArray(edge) && edge.length === 3, `edges[${edgeIndex}] must be [source, target, sign].`);
+    const [source, target, sign] = edge;
+    need(nodeIndex.has(source) && nodeIndex.has(target), `edges[${edgeIndex}] references an unknown node.`);
+    need(sign === "positive" || sign === "negative", `edges[${edgeIndex}] sign must be positive or negative.`);
+    const key = `${source}\0${target}`;
+    need(!seenEdges.has(key), `Duplicate signed interaction ${source} → ${target}.`);
+    seenEdges.add(key);
+    regulators[nodeIndex.get(target)].push({ source, sourceIndex: nodeIndex.get(source), sign });
+  }
+
+  for (let target = 0; target < n; target += 1) {
+    const localRegulators = regulators[target].sort((a, b) => a.sourceIndex - b.sourceIndex);
+    const localOutputs = Array(2 ** localRegulators.length).fill(null);
+    for (let state = 0; state < stateCount; state += 1) {
+      const assignment = localRegulators.reduce((value, regulator, localIndex) =>
+        value | (((state >> regulator.sourceIndex) & 1) << localIndex), 0);
+      const output = Number(input.truthTables[target][state]);
+      need(localOutputs[assignment] === null || localOutputs[assignment] === output, `Rule for ${input.nodes[target]} depends on an input absent from its signed interaction graph.`);
+      localOutputs[assignment] = output;
+    }
+    need(localOutputs.every((output) => output !== null), `Rule for ${input.nodes[target]} is not defined for every regulator assignment.`);
+    for (let regulatorIndex = 0; regulatorIndex < localRegulators.length; regulatorIndex += 1) {
+      const regulator = localRegulators[regulatorIndex];
+      let essential = false;
+      for (let assignment = 0; assignment < localOutputs.length; assignment += 1) {
+        if ((assignment >> regulatorIndex) & 1) continue;
+        const low = localOutputs[assignment];
+        const high = localOutputs[assignment | (1 << regulatorIndex)];
+        if (regulator.sign === "positive") need(low <= high, `Rule for ${input.nodes[target]} is not monotone with positive edge ${regulator.source} → ${input.nodes[target]}.`);
+        else need(low >= high, `Rule for ${input.nodes[target]} is not monotone with negative edge ${regulator.source} → ${input.nodes[target]}.`);
+        if (low !== high) essential = true;
+      }
+      need(essential, `Signed edge ${regulator.source} → ${input.nodes[target]} is not essential in the supplied rule.`);
+    }
+  }
+
+  const adjacency = Array.from({ length: stateCount }, (_, state) => {
+    const updates = input.nodes.map((_, bit) => Number(input.truthTables[bit][state]));
+    const nextStates = [];
+    for (let bit = 0; bit < n; bit += 1) {
+      if (((state >> bit) & 1) !== updates[bit]) nextStates.push(state ^ (1 << bit));
+    }
+    return nextStates.length ? nextStates : [state];
+  });
+  const terminalComponents = stronglyConnectedComponents(adjacency)
+    .filter((component) => component.every((state) => adjacency[state].every((next) => component.includes(next))));
+  const attractorResults = terminalComponents.map((component) => {
+    const attractor = component.map((state) => state.toString(2).padStart(n, "0")).sort();
+    return { attractor, maxSimpleCycleLength: maximumSimpleCycleLength(adjacency, component) };
+  }).sort((a, b) => a.attractor.join(",").localeCompare(b.attractor.join(",")));
+  const attractors = attractorResults.map((result) => result.attractor);
+  const maxSimpleCycleLengthsByAttractor = attractorResults.map((result) => result.maxSimpleCycleLength);
+  const cyclicAttractorCount = maxSimpleCycleLengthsByAttractor.filter((length) => length > 1).length;
+  const maximumSimpleCycle = Math.max(0, ...maxSimpleCycleLengthsByAttractor.filter((length) => length > 1));
+  const normalizeAttractors = (xs) => Array.isArray(xs)
+    ? JSON.stringify(xs.map((attractor) => [...attractor].sort()).sort((a, b) => a.join(",").localeCompare(b.join(","))))
+    : "";
+  need(normalizeAttractors(cert?.attractors) === normalizeAttractors(attractors), "Certificate attractors do not match the exact asynchronous terminal-SCC calculation.");
+  need(JSON.stringify(cert?.maxSimpleCycleLengthsByAttractor) === JSON.stringify(maxSimpleCycleLengthsByAttractor), "Certificate maxSimpleCycleLengthsByAttractor does not match the exact simple-cycle enumeration for each terminal SCC.");
+  need(Number.isSafeInteger(cert?.cyclicAttractorCount) && cert.cyclicAttractorCount === cyclicAttractorCount, "Certificate cyclicAttractorCount does not match the supplied signed network.");
+  need(Number.isSafeInteger(cert?.maximumSimpleCycleLength) && cert.maximumSimpleCycleLength === maximumSimpleCycle, "Certificate maximumSimpleCycleLength does not match the exact cycle enumeration.");
+  return {
+    checkedClaim: `For this ${n}-node sign-consistent Boolean network, exhaustive asynchronous state-graph analysis finds ${attractors.length} terminal SCC attractors, of which ${cyclicAttractorCount} are cyclic; the maximum simple directed cycle length among cyclic SCCs is ${maximumSimpleCycle}.`,
+    scope: "Exact for one supplied network with at most 4 nodes. The checker verifies that each truth table depends only on its listed regulators, is monotone with every supplied edge sign, and essentially uses every listed edge; it then exhausts all states, terminal SCCs, and simple cycles. The maximum simple-cycle length is a finite-instance metric, not a universal period bound. This does not establish sharp bounds for graph families, or biological relevance."
   };
 }
 
@@ -2671,7 +2774,7 @@ const handlers = {
   "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "finite-generator-stationary-distribution", "finite-reversible-generator-spectral-gap", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert, envelope) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness", "linear-realization-similarity-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : envelope.claimType === "linear-realization-similarity-witness" ? verifyLinearRealizationSimilarity(input, cert) : verifyIdentifiability(input, cert) },
-  "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
+  "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-signed-async-attractors", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-signed-async-attractors" ? verifyFiniteSignedAsyncAttractors(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition", "nanuq-plus-sunlet-distance-matrix", "level-k-based-finite-recognition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : envelope.claimType === "nanuq-plus-sunlet-distance-matrix" ? verifyNanuqPlusSunletDistanceMatrix(input, cert) : envelope.claimType === "level-k-based-finite-recognition" ? verifyLevelKBasedRecognition(input, cert) : verifyPhylogeneticTree(input, cert) },

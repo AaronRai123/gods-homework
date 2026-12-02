@@ -41,6 +41,7 @@ for (const example of examples) {
   else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-update-schedule-attractor-comparison") broken.certificate.sameAttractorStateSet = true;
   else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-node-deletion-attractor-comparison") broken.certificate.projectionIsBijection = true;
   else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-signed-architecture-fixed-point-extrema") broken.certificate.maxFixedPoints += 1;
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-signed-async-attractors") broken.certificate.maximumSimpleCycleLength += 1;
   else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-uniform-motif-avoidance-probability") broken.certificate.networksWithMotifAvoidance += 1;
   else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-intervention-observational-equivalence") broken.certificate.experimentResults[0].equivalent = false;
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];

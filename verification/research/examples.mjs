@@ -137,6 +137,18 @@ export const examples = [
     certificate: { attractors: [["00", "01"], ["10", "11"]] }
   },
   {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-signed-async-attractors",
+    statement: "For bio-open-035, verify the finite asynchronous attractor and simple-cycle result for a one-node negative-feedback Boolean network.",
+    input: {
+      nodes: ["x"], edges: [["x", "x", "negative"]], ruleClass: "essential-signed-monotone",
+      truthTables: ["10"], updateSemantics: "asynchronous"
+    },
+    certificate: {
+      attractors: [["0", "1"]], maxSimpleCycleLengthsByAttractor: [2],
+      cyclicAttractorCount: 1, maximumSimpleCycleLength: 2
+    }
+  },
+  {
     schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-realization-witness",
     statement: "Verify that a two-node Boolean network realizes this complete asynchronous transition graph under a one-input-per-node limit.",
     input: {
