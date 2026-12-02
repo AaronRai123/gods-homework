@@ -38,7 +38,7 @@
   },
   "currentAssessment": {
     "status": "scope_differs",
-    "reasoning": "“Minimal realization” and “observational equivalence” require choices of continuous versus discrete time, admissible input signals, initial states, degree bound, and allowed state-coordinate transformations. Algebraic identifiability theory supplies methods and partial characterizations, but the original statement implied one universal classification. The revised target pins the model and equivalence relation. No bounded-degree certificate checker is available."
+    "reasoning": "“Minimal realization” and “observational equivalence” require choices of continuous versus discrete time, admissible input signals, initial states, degree bound, and allowed state-coordinate transformations. Algebraic identifiability theory supplies methods and partial characterizations, but the original statement implied one universal classification. The revised target pins the model and equivalence relation. A new exact checker verifies one rational state-similarity witness for continuous-time linear systems (degree one); it does not check minimality or classify nonlinear polynomial realizations."
   },
-  "recommendedNextStep": "revise_target_scope"
+  "recommendedNextStep": "retain_as_open_target"
 }

@@ -1163,7 +1163,7 @@
           "relation": "primary_theory_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_rational_linear_realization_similarity_witness_checker_available; no_nonlinear_minimal_realization_classification",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1172,7 +1172,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit two rational continuous-time linear state-space models and an invertible rational state transform. The checker verifies exact input-output equivalence for this degree-one pair only; it does not establish minimality or classify nonlinear realizations.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1231,7 +1231,7 @@
           "relation": "primary_methodology_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_rational_linear_realization_similarity_witness_checker_available; no_complete_invariant_for_polynomial_models",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1240,7 +1240,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit two rational continuous-time linear state-space models and an invertible rational state transform. The checker verifies this finite similarity witness; it does not construct a complete invariant or classify polynomial models.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
