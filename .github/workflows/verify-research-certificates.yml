@@ -39,4 +39,8 @@ jobs:
               echo "Verifying ${certificate}"
               npm run research:verify -- "${certificate}"
             done < <(find research/certificates -type f -name '*.json' -print0 | sort -z)
+            while IFS= read -r -d '' receipt; do
+              echo "Verifying signed receipt ${receipt}"
+              npm run research:verify-receipt -- "${receipt}"
+            done < <(find research/certificates -type f -name '*.receipt' -print0 | sort -z)
           fi

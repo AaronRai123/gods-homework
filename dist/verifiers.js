@@ -73,6 +73,7 @@ function renderProfiles() {
     const card = document.createElement("article");
     card.className = "verifier-profile-card";
     const title = document.createElement("h3");
+    card.id = profile.id;
     title.textContent = profile.id.replaceAll("-", " ");
     card.append(title);
     const area = document.createElement("p");

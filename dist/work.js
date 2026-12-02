@@ -4,6 +4,7 @@ const count = document.querySelector("#research-task-count");
 const search = document.querySelector("#research-task-search");
 const statusFilter = document.querySelector("#research-task-status-filter");
 const proofTaskList = document.querySelector("#proof-task-list");
+const finiteTaskList = document.querySelector("#finite-task-list");
 let tasks = [];
 
 function node(parent, tag, className, text) {
@@ -71,6 +72,37 @@ async function loadProofTasks() {
   } catch (error) {
     proofTaskList.replaceChildren();
     node(proofTaskList, "p", "exact-loading exact-error", `Proof-ready task list unavailable. ${error.message}`);
+  }
+}
+
+async function loadFiniteTasks() {
+  try {
+    const response = await fetch("/data/open-biological-problems.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Research target registry is unavailable.");
+    const catalog = await response.json();
+    const targets = catalog.records.filter((record) => /(?:checker|checkers)_available/.test(record.verificationStatus));
+    finiteTaskList.replaceChildren();
+    for (const record of targets) {
+      const card = node(finiteTaskList, "article", "research-task-card");
+      card.id = `${record.id}-finite-certificate`;
+      const header = node(card, "div", "research-task-card-top");
+      node(header, "span", "research-task-status status-open", "Finite certificate task");
+      node(header, "span", "research-target-id", record.id);
+      node(card, "h3", "", `Problem #${record.number} · ${record.area}`);
+      node(card, "p", "research-task-description", record.question);
+      node(card, "p", "research-task-meta", `Verifier profile: ${record.verifierProfile} · ${record.verificationStatus}`);
+      const actions = node(card, "div", "research-task-actions");
+      const brief = node(actions, "a", "button button-primary", "Open exact agent task");
+      brief.href = `/p/${record.id}/certificate.txt`;
+      const verifier = node(actions, "a", "button button-outline", "Open verifier");
+      verifier.href = `/verifiers.html#${record.verifierProfile}`;
+      const target = node(actions, "a", "button button-outline", "Open target");
+      target.href = `/p/${record.id}/#finite-certificate-task`;
+    }
+    if (!targets.length) node(finiteTaskList, "p", "exact-loading", "No finite certificate tasks are currently registered.");
+  } catch (error) {
+    finiteTaskList.replaceChildren();
+    node(finiteTaskList, "p", "exact-loading exact-error", `Finite certificate tasks unavailable. ${error.message}`);
   }
 }
 
@@ -171,5 +203,6 @@ async function load() {
 search.addEventListener("input", render);
 statusFilter.addEventListener("change", render);
 loadProofTasks();
+loadFiniteTasks();
 load();
 setInterval(load, 60_000);
