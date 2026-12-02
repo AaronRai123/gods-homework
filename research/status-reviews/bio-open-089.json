@@ -1,44 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-089",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "scope_differs",
   "primarySource": {
     "sourceId": "pattern-selection-criterion-rd-2014",
     "title": "A Selection Criterion for Patterns in Reaction-Diffusion Systems",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3925790/",
-    "locator": "Abstract and analytical criteria",
-    "statementEvidence": "The authors give rigorous spot-versus-stripe selection criteria in restricted settings and numerically study broader systems; separate work describes far-from-onset wavelength mechanisms only for selected classes."
+    "locator": "Abstract (Results and Conclusions); Results, ‘Gierer-Meinhardt case with one morphogen in two spatial dimensions’; Conclusions",
+    "statementEvidence": "The paper studies spot-versus-stripe pattern selection, not upper or lower wavelength bounds. Its abstract says the criterion is proved rigorously only in some situations and numerically investigated in more complex settings; the broader Fokker–Planck criterion is stated as a conjecture in the Conclusions, where further analysis for varying domain size and heterogeneous boundary conditions is left open."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "arXiv",
       "Crossref",
+      "APS Physical Review E",
       "PubMed/PMC",
-      "publisher search"
+      "arXiv"
     ],
     "queries": [
-      "sharp wavelength bounds reaction diffusion activator inhibitor parameters domain size",
-      "stable periodic pattern wavelength upper lower bounds reaction diffusion",
-      "Turing pattern wavelength selection rigorous bounds"
+      "sharp upper lower wavelength bounds stable periodic patterns activator inhibitor reaction diffusion bounded parameters",
+      "Pattern Selection in Reaction-Diffusion Systems Subramanian Murray wavelength selection",
+      "Coarsening and Wavelength Selection Far from Equilibrium nearly mass-conserving two-component reaction-diffusion"
     ],
     "results": [
       {
+        "title": "A Selection Criterion for Patterns in Reaction-Diffusion Systems",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3925790/",
+        "relation": "Theoretical and numerical spot/stripe criterion; rigorous only in selected settings, with the broader criterion left conjectural. It does not give sharp wavelength bounds."
+      },
+      {
         "title": "Pattern Selection in Reaction-Diffusion Systems",
         "url": "https://doi.org/10.1103/PhysRevE.103.012215",
-        "relation": "Provides a mass-minimization mechanism in selected far-from-onset systems and explicitly notes that a general pattern-selection theory is lacking."
+        "relation": "Analyzes peak positioning/coarsening in a specified one-dimensional two-component model using a singularly perturbed, well-separated-spike regime; Sec. IX says a general theory of far-from-onset pattern dynamics and selection is lacking."
       },
       {
         "title": "Coarsening and Wavelength Selection Far from Equilibrium: A Unifying Framework Based on Singular Perturbation Theory",
-        "url": "https://arxiv.org/abs/2203.03892",
-        "relation": "Develops a unifying result for nearly mass-conserving two-component systems, narrower than arbitrary reaction-diffusion models."
+        "url": "https://doi.org/10.1103/PhysRevE.108.064202",
+        "relation": "Provides quantitative wavelength-selection analysis for nearly mass-conserving two-component reaction-diffusion systems under the paper’s structural and asymptotic assumptions; it does not establish sharp universal upper/lower bounds for the broader target class."
       }
     ]
   },
   "currentAssessment": {
     "status": "scope_differs",
-    "reasoning": "No model-independent finite wavelength limit exists from the phrase “reaction-diffusion systems” alone: boundary conditions, domain, reaction rates, and diffusion coefficients all matter. Existing results bound or predict wavelengths in selected classes. The revised target specifies activator-inhibitor structure and coefficient bounds and seeks sharp parameter-dependent inequalities. No automated verifier currently certifies such PDE bounds."
+    "reasoning": "Target #89 asks for sharp, parameter-dependent upper and lower wavelength bounds for stable periodic patterns in a specified activator-inhibitor class with bounded rates and diffusion. The cited 2014 paper instead treats spot-versus-stripe selection: its abstract limits rigorous proof to some situations, its general two-dimensional Fokker–Planck criterion is conjectural, and its conclusion leaves broader domain and boundary-condition analysis open. Subramanian and Murray study one one-dimensional model in a well-separated-spike regime and explicitly say a general far-from-onset theory is lacking. Weyer, Brauns, and Frey provide a substantive partial result for nearly mass-conserving two-component systems, but under additional structural/asymptotic assumptions and without the target’s universal sharp bounds. These sources therefore support a scope mismatch and show relevant partial coverage, not coverage of the target as stated. The precise parameter set, domain, boundary conditions, and stability notion should be made explicit; lack of a located result does not establish novelty or biological relevance."
   },
   "recommendedNextStep": "revise_target_scope"
 }
