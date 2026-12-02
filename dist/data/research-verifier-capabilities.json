@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "verifierVersion": "1.27.0",
+  "verifierVersion": "1.28.0",
   "capabilities": {
     "crnt-dynamics": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "deficiency",
         "weakly-reversible-existence-guarantee",
@@ -13,7 +13,7 @@
       ]
     },
     "stochastic-nonexplosion": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "finite-generator-drift",
         "finite-generator-stationary-distribution",
@@ -23,7 +23,7 @@
       ]
     },
     "identifiability-algebra": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "nonidentifiability-witness",
         "mammillary-unidentifiability-finite-witness",
@@ -31,7 +31,7 @@
       ]
     },
     "boolean-attractors": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "finite-attractors",
         "motif-avoidant-attractors",
@@ -45,7 +45,7 @@
       ]
     },
     "evolution-operators": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "eigenpair",
         "positive-eigenpair",
@@ -58,7 +58,7 @@
       ]
     },
     "evolutionary-graphs": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "finite-fixation-chain",
         "finite-fixation-conditional-time",
@@ -67,7 +67,7 @@
       ]
     },
     "phylogenetic-networks": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "rooted-tree-triples",
         "binary-normal-network-triples",
@@ -78,21 +78,22 @@
       ]
     },
     "discrete-ecology": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "box-contraction",
         "ricker-period-one-local-stability",
-        "ricker-neimark-sacker-linear-candidate"
+        "ricker-neimark-sacker-linear-candidate",
+        "classical-ricker-period-one-local-stability"
       ]
     },
     "spatial-dynamics": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "polynomial-root-bracket"
       ]
     },
     "threshold-linear-networks": {
-      "verifierVersion": "1.27.0",
+      "verifierVersion": "1.28.0",
       "claimTypes": [
         "stable-support",
         "target-free-clique-counterexample"

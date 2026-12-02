@@ -237,20 +237,21 @@
         "fixed/periodic point definition",
         "local/global stability claim"
       ],
-      "boundedVerifier": "Exact symbolic fixed-point/Jacobian calculations and interval enclosures for specified parameter boxes and periodic orbits. For target #72, an exact rational checker validates one p=1 local-stability premise for the single-species evolutionary Ricker map.",
+      "boundedVerifier": "Exact symbolic fixed-point/Jacobian calculations and interval enclosures for specified parameter boxes and periodic orbits. For evolutionary Ricker targets, exact rational checkers validate one p=1 fixed point or linear bifurcation candidate. For target #76, an exact rational checker verifies an autonomous classical competition-map equilibrium and its local stability for up to two species.",
       "proofVerifier": "Lean proof of invariant regions and Lyapunov/contraction arguments; validated numerical certificates only prove their pinned parameter box.",
       "mustNotClaim": "A numerical orbit or finite parameter sweep cannot establish global stability. The p=1 Ricker checkers prove neither global attraction nor a periodic-family theorem. The Neimark–Sacker claim checks only a necessary exact linear candidate condition, not a bifurcation theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.2.0",
+        "version": "1.3.0",
         "claimTypes": [
           "box-contraction",
           "ricker-period-one-local-stability",
-          "ricker-neimark-sacker-linear-candidate"
+          "ricker-neimark-sacker-linear-candidate",
+          "classical-ricker-period-one-local-stability"
         ],
         "entrypoint": "/verifiers.html#discrete-ecology",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Uses exact rational interval bounds to check an invariant box and a strict sup-norm contraction. The p=1 Ricker claims check exact fixed-point/Jacobian equations for one rational instance and either Jury/Schur local-stability margins or the linear determinant/trace condition for a Neimark–Sacker candidate. The bifurcation-candidate claim does not check transversality, nonresonance, the first Lyapunov coefficient, or invariant-curve stability; neither claim establishes global attraction or a parameter-family theorem."
+        "boundedScope": "Uses exact rational interval bounds to check an invariant box and a strict sup-norm contraction. The single-species evolutionary p=1 Ricker claims check exact fixed-point/Jacobian equations for one rational instance and either Jury/Schur local-stability margins or the linear determinant/trace condition for a Neimark–Sacker candidate. The classical Ricker claim verifies Cx=alpha for one positive equilibrium, computes its exact Jacobian, and applies the one- or two-dimensional Jury/Schur test. The bifurcation-candidate claim does not check transversality, nonresonance, the first Lyapunov coefficient, or invariant-curve stability; none of these claims establishes global attraction or a parameter-family theorem."
       }
     },
     {
