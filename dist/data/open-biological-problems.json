@@ -1476,9 +1476,13 @@
         {
           "sourceId": "boolean-reduction-neg-autoregulation-2023",
           "relation": "primary_theory_result"
+        },
+        {
+          "sourceId": "and-not-asynchronous-attractor-bounds-2025",
+          "relation": "restricted_subclass_asynchronous_attractor_count_bounds"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_signed_async_attractor_and_max_simple_cycle_checker_available_up_to_4_nodes; no_graph_family_sharp_bound_verifier",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1487,10 +1491,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The signed asynchronous attractor checker verifies one supplied network of at most 4 nodes: each rule must depend only on its signed regulators, be monotone with each edge sign, and use every listed edge essentially. It exhaustively checks terminal SCCs and maximum simple-cycle lengths. It does not prove sharp attractor-count or period bounds for graph families; the simple-cycle length is an explicit finite-instance metric.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "The 2009 positive-circuit result bounds attractor counts using interaction-graph structure. A 2025 result adds two upper bounds for the restricted AND-NOT rule class, using strong even cycles and dominating sets; it does not settle the general signed-network problem or maximum-period classification. The new checker validates exact signed-rule consistency and recurrent behavior only for one network of at most 4 nodes. The graph-family bounds remain open and require a precise period definition."
     },
     {
       "number": 36,
