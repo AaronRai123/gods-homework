@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.19.0";
+export const VERIFIER_VERSION = "1.20.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -1011,6 +1011,9 @@ function verifyMotifAvoidantAttractors(input, cert) {
 }
 
 function verifyEvolutionOperators(input, cert, envelope) {
+  if (envelope.claimType === "finite-mixed-operator-derivative") {
+    return verifyFiniteMixedOperatorDerivative(input, cert);
+  }
   if (envelope.claimType === "finite-wright-fisher-hitting-time-comparison") {
     return verifyFiniteWrightFisherHittingTimeComparison(input, cert);
   }
@@ -1033,6 +1036,57 @@ function verifyEvolutionOperators(input, cert, envelope) {
   need(sameVector(verified, v.map((x) => mul(lambda, x))), "The supplied vector is not an exact eigenvector for the stated eigenvalue.");
   if (envelope.claimType === "positive-eigenpair") need(v.every((x) => cmp(x, q0()) > 0), "A positive-eigenpair claim requires every vector entry to be positive.");
   return { checkedClaim: `Exact eigenpair verified for the supplied ${n}×${n} rational matrix at eigenvalue ${qstr(lambda)}.`, scope: "This proves an eigenpair for the finite matrix only; it does not prove spectral optimality, a Perron theorem, or an infinite-operator limit." };
+}
+
+function verifyFiniteMixedOperatorDerivative(input, cert) {
+  const matrix2 = (value, label) => {
+    const matrix = qmatrix(value);
+    need(matrix.length === 2 && matrix.every((row) => row.length === 2), `${label} must be a 2×2 rational matrix.`);
+    need(matrix.every((row) => row.every((entry) => cmp(entry, q0()) >= 0)), `${label} must be nonnegative.`);
+    need(matrix.every((row) => eq(qsum(row), q1())), `${label} must be row-stochastic.`);
+    need(cmp(matrix[0][1], q0()) > 0 && cmp(matrix[1][0], q0()) > 0, `${label} must be irreducible.`);
+    return matrix;
+  };
+  const a = matrix2(input.operatorA, "operatorA");
+  const b = matrix2(input.operatorB, "operatorB");
+  const fitness = vector(input.fitnessWeights, 2, "fitnessWeights");
+  need(fitness.every((value) => cmp(value, q0()) > 0), "fitnessWeights must be strictly positive.");
+  need(!eq(fitness[0], fitness[1]), "fitnessWeights must be nonconstant.");
+  const mu = q(input.intensity);
+  need(cmp(mu, q0()) >= 0 && cmp(mu, q1()) <= 0, "intensity must lie in [0,1].");
+
+  const oneMinusMu = sub(q1(), mu);
+  const mix = (i, j) => add(mul(oneMinusMu, a[i][j]), mul(mu, b[i][j]));
+  const m00 = mix(0, 0), m01 = mix(0, 1), m10 = mix(1, 0), m11 = mix(1, 1);
+  const trace = add(mul(m00, fitness[0]), mul(m11, fitness[1]));
+  const fitnessProduct = mul(fitness[0], fitness[1]);
+  const determinant = mul(sub(mul(m00, m11), mul(m01, m10)), fitnessProduct);
+  const discriminant = sub(mul(trace, trace), mul(q(4), determinant));
+  need(cmp(discriminant, q0()) > 0, "The Perron eigenvalue must be simple; computed discriminant is not positive.");
+
+  const delta00 = sub(b[0][0], a[0][0]);
+  const delta10 = sub(b[1][0], a[1][0]);
+  const traceDerivative = sub(mul(delta00, fitness[0]), mul(delta10, fitness[1]));
+  const determinantDerivative = mul(sub(delta00, delta10), fitnessProduct);
+  const radicalTerm = sub(mul(trace, traceDerivative), mul(q(2), determinantDerivative));
+
+  // For λ=(trace+sqrt(discriminant))/2, sign(λ′) equals
+  // sign(trace′*sqrt(discriminant)+radicalTerm). Compare its terms by exact squares.
+  const traceSign = cmp(traceDerivative, q0());
+  const radicalSign = cmp(radicalTerm, q0());
+  let derivativeSign;
+  if (traceSign === 0) derivativeSign = radicalSign;
+  else if (radicalSign === 0 || traceSign === radicalSign) derivativeSign = traceSign;
+  else {
+    const squareComparison = cmp(mul(mul(traceDerivative, traceDerivative), discriminant), mul(radicalTerm, radicalTerm));
+    derivativeSign = traceSign > 0 ? squareComparison : -squareComparison;
+  }
+  const signName = derivativeSign < 0 ? "negative" : derivativeSign > 0 ? "positive" : "zero";
+  need(cert?.derivativeSign === signName, `Perron spectral-radius derivative is exactly ${signName} at the supplied intensity.`);
+  return {
+    checkedClaim: `For the supplied irreducible 2×2 row-stochastic operators and positive nonconstant fitness weights, the exact derivative of ρ(((1−μ)A+μB)W) is ${signName} at μ=${qstr(mu)}.`,
+    scope: "This checks one rational intensity for one 2×2 finite matrix pair. It can verify a pointwise derivative sign or counterexample witness, but it does not prove monotonicity on an interval, classify higher-dimensional operators, check a two-intensity product, or settle either general Altenberg open question."
+  };
 }
 
 function characteristicPolynomial(matrix) {
@@ -2201,7 +2255,7 @@ const handlers = {
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "finite-generator-stationary-distribution", "finite-reversible-generator-spectral-gap", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert, envelope) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
-  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound"], run: verifyEvolutionOperators },
+  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
