@@ -13,8 +13,16 @@ by
   · unfold GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalAEquilibrium GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalBEquilibrium
     field_simp [hden]
   · intro x' y' hx' hy' hsum heq
-    have hxmul : x' * (kf + kr) = kf * total := by linear_combination kf * hsum - heq
-    have hymul : y' * (kf + kr) = kr * total := by linear_combination kr * hsum + heq
+    have hxmul : x' * (kf + kr) = kf * total := by
+      calc
+        x' * (kf + kr) = kf * x' + kr * x' := by ring
+        _ = kf * x' + kf * y' := by rw [← heq]
+        _ = kf * total := by rw [← hsum]; ring
+    have hymul : y' * (kf + kr) = kr * total := by
+      calc
+        y' * (kf + kr) = kf * y' + kr * y' := by ring
+        _ = kr * x' + kr * y' := by rw [heq]
+        _ = kr * total := by rw [← hsum]; ring
     constructor
     · unfold GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalAEquilibrium
       rw [eq_div_iff hden]
