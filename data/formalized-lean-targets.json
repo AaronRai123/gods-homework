@@ -30,7 +30,7 @@
       "statementFile": "lean/GodsHomework/Targets/ReversibleTwoSpeciesEquilibrium.lean",
       "statementModule": "GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium",
       "statementDeclaration": "GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.reversibleTwoSpeciesHasUniquePositiveEquilibrium",
-      "statementSha256": "1d860d46b54783efa5c862103a6a8b24677d5cd7876148c68f1b695e817e6288",
+      "statementSha256": "6e807d1656e88ce0a33ef8f067323ab9f93a171828425ad567c54ef22581614d",
       "proofFile": "proofs/bio-open-002-reversible-two-species-equilibrium.proof",
       "proofModule": "GodsHomework.ProofSubmissions.BioOpen002ReversibleTwoSpeciesEquilibrium",
       "statementReviewedBy": "OpenAI Codex source-fidelity review",
