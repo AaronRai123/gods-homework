@@ -52,18 +52,20 @@
         "parameter domain and critical boundary",
         "nonexplosion definition and probability quantifier"
       ],
-      "boundedVerifier": "Exact rate/state-transition calculations for bounded truncations; these are diagnostics only.",
+      "boundedVerifier": "Exact rational finite CTMC drift checks, a complete Equation 7 generator-row checker under a pinned split law, and a critical one-catalyst projection-row checker for exact rational retention probabilities; all have bounded scope.",
       "proofVerifier": "Check a supplied Foster–Lyapunov/drift certificate against the generator with exact inequalities, then reference a formally checked nonexplosion theorem. Infinite-state proof obligations must be explicit.",
       "mustNotClaim": "Long simulation without an observed explosion is not a nonexplosion proof; finite truncation cannot settle an infinite-state claim.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.2.0",
         "claimTypes": [
-          "finite-generator-drift"
+          "finite-generator-drift",
+          "compartment-model-7-generator-row",
+          "critical-one-catalyst-projection-row"
         ],
         "entrypoint": "/verifiers.html#stochastic-nonexplosion",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks an exact rational Lyapunov drift inequality on every state in a supplied finite CTMC."
+        "boundedScope": "Checks an exact rational Lyapunov drift inequality on every state in a supplied finite CTMC; recomputes one complete finite generator row for the published Equation 7 model under a supplied split law; or checks one exact one-catalyst critical projection row for a rational retention probability. None proves an infinite-state nonexplosion result."
       }
     },
     {

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-012",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "compartment-fragmentation-2026",
+    "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+    "url": "https://doi.org/10.1007/s11538-026-01659-7",
+    "locator": "Section 3.1, Open Problem 3.8 (Equation 7); Section 2.2 gives the admissible class of ψ",
+    "statementEvidence": "Open Problem 3.8 asks whether the Equation 7 compartment model is explosive, but Equation 7 does not name a fragmentation law. The general model allows any probability kernel ψ supported on valid daughter pairs, including empty daughters."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Publisher full text",
+      "Zenodo DOI records",
+      "Crossref",
+      "Scholarly web search index"
+    ],
+    "queries": [
+      "\"Open Problem 3.8\" fragmentation law explosion",
+      "10.5281/zenodo.22333940",
+      "Equation 7 compartment model binomial empty budding explosion"
+    ],
+    "results": [
+      {
+        "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+        "url": "https://doi.org/10.1007/s11538-026-01659-7",
+        "relation": "Published source statement for Equation 7 and Open Problem 3.8; the equation leaves ψ unspecified."
+      },
+      {
+        "title": "Fragmentation-law dependence of explosion in a stochastic compartment model",
+        "url": "https://doi.org/10.5281/zenodo.22333940",
+        "relation": "The unrefereed manuscript claims nonexplosion for independent binomial splitting with p in (0,1), and almost-sure explosion for symmetric empty-budding from states with substrate; it does not classify all admissible kernels."
+      },
+      {
+        "title": "How molecule allocation changes explosion in a compartment model",
+        "url": "https://woongworks.com/en-fragmentation-law-explosion/",
+        "relation": "Project record summarizes why the answer depends on daughter allocation and flags the result as a preprint rather than an accepted theorem."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "There is no single yes-or-no answer until ψ is fixed. The source permits arbitrary valid splitting laws, and the preprint claims opposite outcomes for two admissible laws: independent binomial allocation is nonexplosive, while symmetric empty-budding is almost surely explosive when substrate is present. I replayed the archived exact generator and certificate checks; they passed, but finite checks do not establish either infinite-state theorem. The catalog question therefore needs to be reframed as a classification by fragmentation kernel, and the two claims still need independent mathematical review."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

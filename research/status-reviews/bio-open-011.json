@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-011",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_covered",
+  "primarySource": {
+    "sourceId": "compartment-fragmentation-2026",
+    "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+    "url": "https://doi.org/10.1007/s11538-026-01659-7",
+    "locator": "Section 3.1, Conjecture 3.6; Sections 2.1–2.2 define the allowed fragmentation kernel ψ",
+    "statementEvidence": "Conjecture 3.6 says that if the chemistry associated with a compartment model is nonexplosive, then the compartment model is nonexplosive. The source defines ψ as a probability distribution on coordinatewise daughter splits and does not require positive mixing or exclude empty daughters."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Publisher full text",
+      "Zenodo DOI records",
+      "Crossref",
+      "Scholarly web search index"
+    ],
+    "queries": [
+      "\"Conjecture 3.6\" interacting compartments explosion counterexample",
+      "10.5281/zenodo.22728357",
+      "Anderson Howells Rojas La Luz Conjecture 3.6 empty budding"
+    ],
+    "results": [
+      {
+        "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+        "url": "https://doi.org/10.1007/s11538-026-01659-7",
+        "relation": "Published source statement for Conjecture 3.6 and its admissible fragmentation-kernel class."
+      },
+      {
+        "title": "Fragmentation perturbations and explosion in interacting compartments",
+        "url": "https://doi.org/10.5281/zenodo.22728357",
+        "relation": "Version 1.1.0 claims an admissible empty-budding counterexample to the universal implication, with the model chemistry itself nonexplosive; it also states results for restricted split laws."
+      },
+      {
+        "title": "How molecule allocation changes explosion in a compartment model",
+        "url": "https://woongworks.com/en-fragmentation-law-explosion/",
+        "relation": "Author project page explains the kernel-specific claim and explicitly limits it to stated fragmentation laws; it describes the manuscript as not peer reviewed."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_covered",
+    "reasoning": "The preprint’s stated empty-budding rule is a probability law supported on valid daughter splits, which the source allows. It claims the internal chemistry is nonexplosive and the compartment process explodes, so if the analytical argument survives independent review it disproves Conjecture 3.6 as stated. I reran its deposited finite generator, algebraic-certificate, and diversion checks; they passed, but the authors themselves say these checks do not prove the infinite-state lifetime theorem. This target asks to prove or disprove the implication, so the claimed counterexample appears to answer it. Keep the target pending an independent probability-theory review and a check of the chemistry comparison and probability argument; do not label the result established."
+  },
+  "recommendedNextStep": "mark_covered_pending_human_review"
+}

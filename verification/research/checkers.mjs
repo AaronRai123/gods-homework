@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.6.0";
+export const VERIFIER_VERSION = "1.8.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -109,6 +109,157 @@ function verifyStochastic(input, cert) {
     if (!target.has(i)) need(cmp(drift[i], neg(margin)) <= 0, `Generator drift at state ${input.states[i]} is not at most -driftMargin.`);
   }
   return { checkedClaim: `Exact generator drift inequality holds on ${input.states.length} enumerated states outside the supplied target set.`, scope: "Finite-state certificate only. It does not prove nonexplosion for an infinite-state stochastic reaction network." };
+}
+
+function verifyCompartmentModel7Generator(input, cert) {
+  const compartments = input?.compartments;
+  need(Array.isArray(compartments) && compartments.length >= 1 && compartments.length <= 24,
+    "compartments must contain 1–24 [enzyme, substrate] pairs.");
+  const validateCompartment = (value, label) => {
+    need(Array.isArray(value) && value.length === 2 && value.every((count) => Number.isSafeInteger(count) && count >= 0 && count <= 1_000_000),
+      `${label} must be a pair of nonnegative integer enzyme and substrate counts (each at most 1,000,000).`);
+    return [value[0], value[1]];
+  };
+  const state = compartments.map((value, index) => validateCompartment(value, `compartments[${index}]`));
+  const compareCompartment = (left, right) => left[0] - right[0] || left[1] - right[1];
+  const canonical = (value) => value.map((item) => [...item]).sort(compareCompartment);
+  const keyOf = (value) => JSON.stringify(canonical(value));
+
+  const requiredParents = new Map();
+  for (const item of state) {
+    if (item[1] > 0) requiredParents.set(JSON.stringify(item), item);
+  }
+  need(Array.isArray(input.kernel) && input.kernel.length === requiredParents.size,
+    "kernel must specify exactly one split distribution for each distinct compartment state with positive substrate.");
+  const kernels = new Map();
+  for (const [index, row] of input.kernel.entries()) {
+    const parent = validateCompartment(row?.parent, `kernel[${index}].parent`);
+    const parentKey = JSON.stringify(parent);
+    need(requiredParents.has(parentKey), `kernel[${index}] refers to a state that is not a positive-substrate compartment in this input.`);
+    need(!kernels.has(parentKey), `kernel specifies parent state ${parentKey} more than once.`);
+    need(Array.isArray(row.outcomes) && row.outcomes.length >= 1 && row.outcomes.length <= 128,
+      `kernel[${index}].outcomes must contain 1–128 daughter allocations.`);
+    let probabilityTotal = q0();
+    const outcomes = row.outcomes.map((outcome, outcomeIndex) => {
+      const daughter = validateCompartment(outcome?.daughter, `kernel[${index}].outcomes[${outcomeIndex}].daughter`);
+      need(daughter[0] <= parent[0] && daughter[1] <= parent[1], "A daughter compartment cannot contain more molecules than its parent.");
+      const probability = q(outcome.probability);
+      need(cmp(probability, q0()) >= 0, "Fragmentation probabilities must be nonnegative.");
+      probabilityTotal = add(probabilityTotal, probability);
+      return { daughter, probability };
+    });
+    need(eq(probabilityTotal, q1()), `Fragmentation probabilities for parent ${parentKey} must sum exactly to 1.`);
+    kernels.set(parentKey, outcomes);
+  }
+  for (const parentKey of requiredParents.keys()) need(kernels.has(parentKey), `Missing fragmentation distribution for parent ${parentKey}.`);
+
+  const transitions = new Map();
+  const addTransition = (destination, rate) => {
+    if (cmp(rate, q0()) <= 0) return;
+    const destinationKey = keyOf(destination);
+    transitions.set(destinationKey, transitions.has(destinationKey) ? add(transitions.get(destinationKey), rate) : rate);
+  };
+
+  // Equation 7: each compartment receives enzyme at rate 1 and produces S at rate e*s.
+  for (let index = 0; index < state.length; index += 1) {
+    const [enzyme, substrate] = state[index];
+    const enzymeBirth = state.map((item, i) => i === index ? [enzyme + 1, substrate] : [...item]);
+    addTransition(enzymeBirth, q1());
+    const substrateRate = enzyme * substrate;
+    if (substrateRate > 0) {
+      const substrateBirth = state.map((item, i) => i === index ? [enzyme, substrate + 1] : [...item]);
+      addTransition(substrateBirth, q(String(substrateRate)));
+    }
+    if (substrate > 0) {
+      const fragmentationRate = q(String(substrate));
+      for (const { daughter, probability } of kernels.get(JSON.stringify([enzyme, substrate]))) {
+        const complement = [enzyme - daughter[0], substrate - daughter[1]];
+        const destination = state.filter((_, i) => i !== index).map((item) => [...item]);
+        destination.push(daughter, complement);
+        addTransition(destination, mul(fragmentationRate, probability));
+      }
+    }
+  }
+
+  // Each unordered pair of compartments coagulates at the source model's rate 2.
+  for (let left = 0; left < state.length; left += 1) {
+    for (let right = left + 1; right < state.length; right += 1) {
+      const merged = [state[left][0] + state[right][0], state[left][1] + state[right][1]];
+      const destination = state.filter((_, index) => index !== left && index !== right).map((item) => [...item]);
+      destination.push(merged);
+      addTransition(destination, q("2"));
+    }
+  }
+
+  need(Array.isArray(cert?.transitions) && cert.transitions.length <= 2_048,
+    "certificate.transitions must list at most 2,048 destination/rate rows.");
+  const submitted = new Map();
+  for (const [index, row] of cert.transitions.entries()) {
+    need(Array.isArray(row?.to) && row.to.length <= 48, `certificate.transitions[${index}].to must be a compartment-state array.`);
+    const destination = row.to.map((item, compartmentIndex) => validateCompartment(item, `certificate.transitions[${index}].to[${compartmentIndex}]`));
+    const destinationKey = keyOf(destination);
+    need(!submitted.has(destinationKey), "certificate.transitions must not repeat a destination state.");
+    const rate = q(row.rate);
+    need(cmp(rate, q0()) > 0, "Submitted transition rates must be positive.");
+    submitted.set(destinationKey, rate);
+  }
+  need(submitted.size === transitions.size, `Submitted ${submitted.size} generator destinations; the exact model generator has ${transitions.size}.`);
+  for (const [destinationKey, exactRate] of transitions) {
+    need(submitted.has(destinationKey), `Missing exact generator transition to ${destinationKey}.`);
+    need(eq(submitted.get(destinationKey), exactRate), `Incorrect exact transition rate for destination ${destinationKey}.`);
+  }
+  return {
+    checkedClaim: `The complete Equation 7 generator row is exact for this state and supplied fragmentation kernel (${transitions.size} distinct destinations).`,
+    scope: "One finite generator row for the published Equation 7 model only. This does not verify explosion or nonexplosion for the infinite-state chain, validate a general kernel family, or prove any of the source's conjectures."
+  };
+}
+
+function binomialCoefficient(n, k) {
+  let result = 1n;
+  for (let index = 1; index <= k; index += 1) {
+    result = result * BigInt(n - index + 1) / BigInt(index);
+  }
+  return result;
+}
+
+function rationalPower(base, exponent) {
+  let result = q1();
+  for (let index = 0; index < exponent; index += 1) result = mul(result, base);
+  return result;
+}
+
+function verifyCriticalOneCatalystProjectionRow(input, cert) {
+  need(Number.isSafeInteger(input?.substrate) && input.substrate >= 0 && input.substrate <= 32,
+    "substrate must be an integer from 0 through 32.");
+  need(typeof input.retentionProbability === "string" && input.retentionProbability.length <= 40,
+    "retentionProbability must be a short exact rational string.");
+  const p = q(input.retentionProbability);
+  need(cmp(p, q0()) > 0 && cmp(p, q1()) < 0, "retentionProbability p must lie strictly between 0 and 1.");
+  need(p.n.toString().length <= 3 && p.d.toString().length <= 3,
+    "Exact p numerator and denominator are limited to three digits so every bounded rate remains within rational-checker limits.");
+  const s = input.substrate;
+  const birthCoefficient = q(String(s * (s - 1)));
+  need(cert?.criticalBirthRate && typeof cert.criticalBirthRate === "object",
+    "criticalBirthRate must give the constant and log(1/p) coefficients.");
+  need(eq(q(cert.criticalBirthRate.constant), q1()), "The one-catalyst substrate immigration rate must have constant part 1.");
+  need(eq(q(cert.criticalBirthRate.logInverseRetentionCoefficient), birthCoefficient),
+    `At the critical parameter, the log(1/p) coefficient must be s(s-1)=${s * (s - 1)}.`);
+
+  need(Array.isArray(cert.fragmentationMarkRates) && cert.fragmentationMarkRates.length === s + 1,
+    `fragmentationMarkRates must list every retained-substrate mark y=0,...,${s}.`);
+  const failureProbability = sub(q1(), p);
+  for (let retained = 0; retained <= s; retained += 1) {
+    const row = cert.fragmentationMarkRates[retained];
+    need(row?.retained === retained, `Fragmentation mark row ${retained} must correspond to retained substrate y=${retained}.`);
+    const choose = q(String(binomialCoefficient(s, retained)));
+    const probability = mul(choose, mul(rationalPower(p, retained), rationalPower(failureProbability, s - retained)));
+    const exactRate = mul(q(String(s)), probability);
+    need(eq(q(row.rate), exactRate), `Incorrect exact rate for binomial fragmentation mark y=${retained}.`);
+  }
+  return {
+    checkedClaim: `The one-catalyst projected row is exact at the critical boundary: substrate birth rate 1+s(s-1)log(1/p), with all ${s + 1} binomial fragmentation-mark rates checked for p=${qstr(p)}.`,
+    scope: "One finite row of the one-catalyst substrate projection for the stated rational p and critical parameter. It does not verify the full compartment population, its lifetime, or Conjecture 3.14's infinite-state nonexplosion claim."
+  };
 }
 
 function evaluatePolynomial(terms, theta) {
@@ -901,7 +1052,7 @@ function verifyThresholdLinear(input, cert) {
 
 const handlers = {
   "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
-  "stochastic-nonexplosion": { claims: ["finite-generator-drift"], run: verifyStochastic },
+  "stochastic-nonexplosion": { claims: ["finite-generator-drift", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },

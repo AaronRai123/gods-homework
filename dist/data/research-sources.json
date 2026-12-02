@@ -47,6 +47,32 @@
       "locator": "Conjecture 3.6, Open Problem 3.8, and Conjecture 3.14. Check later literature before using open-status language."
     },
     {
+      "id": "compartment-fragmentation-law-preprint-2026",
+      "title": "Fragmentation-law dependence of explosion in a stochastic compartment model",
+      "year": 2026,
+      "kind": "public_preprint_claimed_counterexample",
+      "url": "https://doi.org/10.5281/zenodo.22333940",
+      "locator": "Unrefereed manuscript on equation (7), Open Problem 3.8: claims nonexplosion for independent binomial splitting and almost-sure explosion for symmetric empty-budding; exact scope and kernel qualifications are stated in the paper."
+    },
+    {
+      "id": "compartment-fragmentation-perturbations-preprint-2026",
+      "title": "Fragmentation perturbations and explosion in interacting compartments",
+      "authors": "Byungwoong Yoo",
+      "year": 2026,
+      "kind": "public_preprint_claimed_counterexample",
+      "url": "https://doi.org/10.5281/zenodo.22728357",
+      "locator": "Version 1.1.0, Theorem 1 and reproducibility package: claims explosion/nonexplosion results for specified fragmentation laws and perturbations; finite code replay is not a proof of the infinite-state claims."
+    },
+    {
+      "id": "compartment-critical-classification-preprint-2026",
+      "title": "Critical nonexplosion and phase transitions in finite-catalyst compartment systems",
+      "authors": "Anonymous",
+      "year": 2026,
+      "kind": "public_preprint_claimed_resolution",
+      "url": "https://doi.org/10.5281/zenodo.23505123",
+      "locator": "Version 1.0.0-candidate, Corollary 1 / critical compartment conjecture: claims Conjecture 3.14 under its stated finite-catalyst, binomial-retention and rate assumptions; unrefereed and AI-assisted."
+    },
+    {
       "id": "mammillary-identifiability-2025",
       "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
       "kind": "primary_problem_source",
