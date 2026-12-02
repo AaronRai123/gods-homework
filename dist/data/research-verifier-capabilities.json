@@ -38,7 +38,8 @@
       "verifierVersion": "1.8.0",
       "claimTypes": [
         "eigenpair",
-        "positive-eigenpair"
+        "positive-eigenpair",
+        "finite-wright-fisher-hitting-time-comparison"
       ]
     },
     "evolutionary-graphs": {

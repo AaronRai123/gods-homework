@@ -139,14 +139,15 @@
       "mustNotClaim": "Eigenvalue patterns in sampled finite matrices do not imply a universal infinite-dimensional operator theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "claimTypes": [
           "eigenpair",
-          "positive-eigenpair"
+          "positive-eigenpair",
+          "finite-wright-fisher-hitting-time-comparison"
         ],
         "entrypoint": "/verifiers.html#evolution-operators",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks an exact eigenpair of a finite rational matrix; positive eigenvectors are separately required by positive-eigenpair."
+        "boundedScope": "Checks exact eigenpairs for finite rational matrices. The target-specific Wright–Fisher claim reconstructs the finite population transition chain from a positive fitness vector and up to 8 submitted rational uniparental transmission matrices, then compares exact expected hitting times for populations of at most 24 states. It compares only the submitted candidates and one initial population; it proves no optimality over all operators or infinite-population theorem."
       }
     },
     {

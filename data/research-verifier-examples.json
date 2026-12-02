@@ -525,6 +525,87 @@
     },
     {
       "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "finite-wright-fisher-hitting-time-comparison",
+      "statement": "Compare exact expected times for three supplied transmission operators to produce a globally fittest genotype.",
+      "input": {
+        "genotypes": [
+          "A",
+          "B"
+        ],
+        "fitnesses": [
+          "1",
+          "2"
+        ],
+        "populationSize": 2,
+        "initialPopulation": [
+          2,
+          0
+        ],
+        "operators": [
+          {
+            "name": "no-mutation",
+            "transmissionMatrix": [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ]
+          },
+          {
+            "name": "symmetric-mutation",
+            "transmissionMatrix": [
+              [
+                "1/2",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ]
+          },
+          {
+            "name": "always-B",
+            "transmissionMatrix": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      },
+      "certificate": {
+        "expectedHittingTimes": [
+          {
+            "operator": "no-mutation",
+            "expectedSteps": null
+          },
+          {
+            "operator": "symmetric-mutation",
+            "expectedSteps": "4/3"
+          },
+          {
+            "operator": "always-B",
+            "expectedSteps": "1"
+          }
+        ],
+        "bestOperators": [
+          "always-B"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "profileId": "evolutionary-graphs",
       "claimType": "finite-fixation-chain",
       "statement": "Compute fixation probability and expected absorption time for each state in the supplied three-state chain.",

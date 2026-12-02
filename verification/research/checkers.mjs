@@ -485,6 +485,9 @@ function verifyMotifAvoidantAttractors(input, cert) {
 }
 
 function verifyEvolutionOperators(input, cert, envelope) {
+  if (envelope.claimType === "finite-wright-fisher-hitting-time-comparison") {
+    return verifyFiniteWrightFisherHittingTimeComparison(input, cert);
+  }
   const matrix = qmatrix(input.matrix);
   const n = matrix.length;
   need(n <= MAX_DIM && matrix.every((row) => row.length === n), `Operator matrix must be square and at most ${MAX_DIM} by ${MAX_DIM}.`);
@@ -495,6 +498,123 @@ function verifyEvolutionOperators(input, cert, envelope) {
   need(sameVector(verified, v.map((x) => mul(lambda, x))), "The supplied vector is not an exact eigenvector for the stated eigenvalue.");
   if (envelope.claimType === "positive-eigenpair") need(v.every((x) => cmp(x, q0()) > 0), "A positive-eigenpair claim requires every vector entry to be positive.");
   return { checkedClaim: `Exact eigenpair verified for the supplied ${n}×${n} rational matrix at eigenvalue ${qstr(lambda)}.`, scope: "This proves an eigenpair for the finite matrix only; it does not prove spectral optimality, a Perron theorem, or an infinite-operator limit." };
+}
+
+function verifyFiniteWrightFisherHittingTimeComparison(input, cert) {
+  uniqueStrings(input.genotypes, "genotypes");
+  const genotypeCount = input.genotypes.length;
+  need(genotypeCount <= 6, "This exact Wright–Fisher checker is limited to 6 genotypes.");
+  const fitnesses = vector(input.fitnesses, genotypeCount, "fitnesses");
+  need(fitnesses.every((fitness) => cmp(fitness, q0()) > 0), "All genotype fitnesses must be strictly positive.");
+  need(Number.isSafeInteger(input.populationSize) && input.populationSize >= 1 && input.populationSize <= 32, "populationSize must be an integer from 1 to 32.");
+  const chooseCount = (n, k, limit) => {
+    k = Math.min(k, n - k);
+    let value = 1n;
+    for (let i = 1; i <= k; i += 1) {
+      value = value * BigInt(n - k + i) / BigInt(i);
+      if (value > BigInt(limit)) return limit + 1;
+    }
+    return Number(value);
+  };
+  const stateCount = chooseCount(input.populationSize + genotypeCount - 1, genotypeCount - 1, 24);
+  need(stateCount <= 24, "The exact population state space exceeds the 24-state checker limit.");
+
+  const populations = [];
+  const enumerate = (prefix, remaining, slots) => {
+    if (slots === 1) { populations.push([...prefix, remaining]); return; }
+    for (let count = 0; count <= remaining; count += 1) enumerate([...prefix, count], remaining - count, slots - 1);
+  };
+  enumerate([], input.populationSize, genotypeCount);
+  const initial = input.initialPopulation;
+  need(Array.isArray(initial) && initial.length === genotypeCount && initial.every((count) => Number.isSafeInteger(count) && count >= 0), "initialPopulation must be a nonnegative integer count for each genotype.");
+  need(initial.reduce((sum, count) => sum + count, 0) === input.populationSize, "initialPopulation counts must sum to populationSize.");
+  const initialIndex = populations.findIndex((population) => population.every((count, i) => count === initial[i]));
+  need(initialIndex >= 0, "initialPopulation is not in the generated population state space.");
+  const bestFitness = fitnesses.reduce((best, value) => cmp(value, best) > 0 ? value : best, fitnesses[0]);
+  const globallyOptimalGenotypes = fitnesses.map((value, i) => eq(value, bestFitness) ? i : -1).filter((i) => i >= 0);
+  const isTargetPopulation = populations.map((population) => globallyOptimalGenotypes.some((i) => population[i] > 0));
+
+  maxSize(input.operators, 8, "operators");
+  need(input.operators.length >= 2, "At least two candidate transmission operators are required for a comparison.");
+  const names = input.operators.map((operator) => operator?.name);
+  uniqueStrings(names, "operator names");
+  const factorials = [1n];
+  for (let i = 1; i <= input.populationSize; i += 1) factorials[i] = factorials[i - 1] * BigInt(i);
+  const power = (base, exponent) => {
+    let result = q1();
+    for (let i = 0; i < exponent; i += 1) result = mul(result, base);
+    return result;
+  };
+  const multinomial = (probabilities, counts) => {
+    let coefficient = factorials[input.populationSize];
+    for (const count of counts) coefficient /= factorials[count];
+    let probability = q(coefficient.toString());
+    for (let i = 0; i < probabilities.length; i += 1) probability = mul(probability, power(probabilities[i], counts[i]));
+    return probability;
+  };
+  const expectedTimes = [];
+  for (const operator of input.operators) {
+    const transmission = qmatrix(operator.transmissionMatrix);
+    need(transmission.length === genotypeCount && transmission.every((row) => row.length === genotypeCount), `Operator ${operator.name} transmissionMatrix must be ${genotypeCount}×${genotypeCount}.`);
+    for (let parent = 0; parent < genotypeCount; parent += 1) {
+      const column = transmission.map((row) => row[parent]);
+      need(column.every((probability) => cmp(probability, q0()) >= 0) && eq(qsum(column), q1()), `Operator ${operator.name} column ${parent} must contain nonnegative probabilities summing exactly to 1.`);
+    }
+    const transition = populations.map((population) => {
+      const totalFitness = qsum(population.map((count, i) => mul(q(count), fitnesses[i])));
+      const selectedParentProbabilities = population.map((count, i) => div(mul(q(count), fitnesses[i]), totalFitness));
+      const offspringProbabilities = transmission.map((row) => qsum(row.map((probability, parent) => mul(probability, selectedParentProbabilities[parent]))));
+      return populations.map((offspringCounts) => multinomial(offspringProbabilities, offspringCounts));
+    });
+    need(transition.every((row) => eq(qsum(row), q1())), `Generated Wright–Fisher transition rows for ${operator.name} do not sum exactly to 1.`);
+
+    if (isTargetPopulation[initialIndex]) { expectedTimes.push(q0()); continue; }
+    const reachable = new Set([initialIndex]);
+    const queue = [initialIndex];
+    while (queue.length) {
+      const from = queue.shift();
+      for (let to = 0; to < stateCount; to += 1) {
+        if (!isTargetPopulation[to] && cmp(transition[from][to], q0()) > 0 && !reachable.has(to)) {
+          reachable.add(to);
+          queue.push(to);
+        }
+      }
+    }
+    const transientStates = [...reachable].sort((a, b) => a - b);
+    const position = new Map(transientStates.map((state, i) => [state, i]));
+    const adjacency = transientStates.map((state) => transientStates
+      .filter((next) => cmp(transition[state][next], q0()) > 0)
+      .map((next) => position.get(next)));
+    const components = stronglyConnectedComponents(adjacency);
+    const hasNonHittingClosedClass = components.some((component) => {
+      const componentSet = new Set(component.map((index) => transientStates[index]));
+      return component.every((index) => {
+        const state = transientStates[index];
+        return transition[state].every((probability, next) => cmp(probability, q0()) === 0 || componentSet.has(next));
+      });
+    });
+    if (hasNonHittingClosedClass) { expectedTimes.push(null); continue; }
+    const system = transientStates.map((state, i) => transientStates.map((next, j) => sub(q(i === j ? 1 : 0), transition[state][next])));
+    const times = solveLinear(system, transientStates.map(() => q1()));
+    expectedTimes.push(times[position.get(initialIndex)]);
+  }
+
+  const finite = expectedTimes.map((time, i) => time === null ? -1 : i).filter((i) => i >= 0);
+  need(finite.length > 0, "At least one candidate operator must have finite expected time to reach a globally fittest genotype.");
+  const minimum = finite.map((i) => expectedTimes[i]).reduce((best, value) => cmp(value, best) < 0 ? value : best);
+  const winners = names.filter((_, i) => expectedTimes[i] !== null && eq(expectedTimes[i], minimum)).sort();
+  need(Array.isArray(cert?.expectedHittingTimes) && cert.expectedHittingTimes.length === input.operators.length, "expectedHittingTimes must list every candidate operator in input order.");
+  for (let i = 0; i < input.operators.length; i += 1) {
+    const entry = cert.expectedHittingTimes[i];
+    need(entry?.operator === names[i], `expectedHittingTimes entry ${i} must name ${names[i]}.`);
+    if (expectedTimes[i] === null) need(entry.expectedSteps === null, `Expected time for ${names[i]} must be null because its chain has a reachable non-hitting closed class.`);
+    else need(eq(q(entry.expectedSteps), expectedTimes[i]), `Expected time for ${names[i]} is incorrect; recomputed exact value is ${qstr(expectedTimes[i])}.`);
+  }
+  need(Array.isArray(cert?.bestOperators) && [...cert.bestOperators].sort().join("\0") === winners.join("\0"), `bestOperators must list exactly the candidate minimum set: ${winners.join(", ")}.`);
+  return {
+    checkedClaim: `Rebuilt the exact ${stateCount}-state Wright–Fisher chains for ${names.length} supplied operators. From the stated initial population, the minimum exact expected first-hitting time is ${qstr(minimum)} generation(s), attained by ${winners.join(", ")}.`,
+    scope: "This compares only the submitted rational transmission matrices in a finite uniparental Wright–Fisher model with the supplied fitness vector and initial population. A null time denotes a positive-probability path into a closed class that never reaches a globally fittest genotype. It does not prove optimality over unsubmitted operators, the infinite-population rapid-first-hitting questions, or any general spectral theorem."
+  };
 }
 
 function verifyEvolutionaryGraph(input, cert) {
@@ -1055,7 +1175,7 @@ const handlers = {
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
-  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
+  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
