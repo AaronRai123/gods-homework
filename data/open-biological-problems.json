@@ -1095,7 +1095,7 @@
           "relation": "primary_theory_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_n5_leak_free_mammillary_nonidentifiability_witness_checker_available; no_all_placements_classification",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1104,7 +1104,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The exact mammillary witness checker recomputes one n=5, leak-free, center-1/input-2/output-3 coefficient map and verifies two positive rate points with identical outputs. It does not classify other placements, leaks, or compartment counts.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

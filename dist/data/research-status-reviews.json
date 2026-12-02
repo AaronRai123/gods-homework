@@ -1012,9 +1012,9 @@
       },
       "currentAssessment": {
         "status": "scope_differs",
-        "reasoning": "The supplied wording asked for arbitrary mammillary inputs, outputs, and leaks without distinguishing global, generic global, or generic local identifiability. Recent work resolves several important placements and shows unidentifiable parameters in others. The target is narrowed to classification by placement and identifiability notion. No checker currently proves the classification for arbitrary model size."
+        "reasoning": "The supplied wording asked for arbitrary mammillary inputs, outputs, and leaks without distinguishing global, generic global, or generic local identifiability. Recent work resolves several important placements and shows unidentifiable parameters in others. The target is narrowed to classification by placement and identifiability notion. The exact checker verifies one n=5, leak-free, center-1/input-2/output-3 positive-rate fiber pair; it does not classify arbitrary model size, placements, or leaks."
       },
-      "recommendedNextStep": "revise_target_scope"
+      "recommendedNextStep": "retain_as_open_target"
     },
     {
       "schemaVersion": 1,
