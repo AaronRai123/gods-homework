@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-003",
-  "reviewedThrough": "2026-12-02",
+  "reviewedThrough": "2026-12-01",
   "verdict": "scope_differs",
   "primarySource": {
     "sourceId": "crnt-feinberg-1987",
@@ -11,7 +11,7 @@
     "statementEvidence": "The Deficiency Zero Theorem states that a weakly reversible network of deficiency zero under mass-action kinetics has exactly one positive steady state in each positive stoichiometric compatibility class, and that state is asymptotically stable, for every choice of positive rate constants. The theorem gives a precise sufficient family; it does not claim to classify every network whose positive equilibria are stable."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-02",
+    "searchedThrough": "2026-12-01",
     "databases": [
       "SIAM Journals",
       "arXiv",
