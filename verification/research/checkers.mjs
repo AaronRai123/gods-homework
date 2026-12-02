@@ -488,6 +488,9 @@ function verifyEvolutionOperators(input, cert, envelope) {
   if (envelope.claimType === "finite-wright-fisher-hitting-time-comparison") {
     return verifyFiniteWrightFisherHittingTimeComparison(input, cert);
   }
+  if (envelope.claimType === "finite-wright-fisher-spectrum-comparison") {
+    return verifyFiniteWrightFisherSpectrumComparison(input, cert);
+  }
   const matrix = qmatrix(input.matrix);
   const n = matrix.length;
   need(n <= MAX_DIM && matrix.every((row) => row.length === n), `Operator matrix must be square and at most ${MAX_DIM} by ${MAX_DIM}.`);
@@ -498,6 +501,81 @@ function verifyEvolutionOperators(input, cert, envelope) {
   need(sameVector(verified, v.map((x) => mul(lambda, x))), "The supplied vector is not an exact eigenvector for the stated eigenvalue.");
   if (envelope.claimType === "positive-eigenpair") need(v.every((x) => cmp(x, q0()) > 0), "A positive-eigenpair claim requires every vector entry to be positive.");
   return { checkedClaim: `Exact eigenpair verified for the supplied ${n}×${n} rational matrix at eigenvalue ${qstr(lambda)}.`, scope: "This proves an eigenpair for the finite matrix only; it does not prove spectral optimality, a Perron theorem, or an infinite-operator limit." };
+}
+
+function characteristicPolynomial(matrix) {
+  const n = matrix.length;
+  let b = matrix.map((_, i) => matrix.map((__, j) => q(i === j ? 1 : 0)));
+  const coefficients = [q1()];
+  for (let k = 1; k <= n; k += 1) {
+    const product = matrix.map((row) => b[0].map((_, j) => qsum(row.map((value, t) => mul(value, b[t][j])))));
+    const trace = qsum(product.map((row, i) => row[i]));
+    const coefficient = neg(div(trace, q(k)));
+    coefficients.push(coefficient);
+    b = product.map((row, i) => row.map((value, j) => i === j ? add(value, coefficient) : value));
+  }
+  return coefficients;
+}
+
+function verifyFiniteWrightFisherSpectrumComparison(input, cert) {
+  uniqueStrings(input.genotypes, "genotypes");
+  const n = input.genotypes.length;
+  need(n <= 6, "This exact spectrum checker is limited to 6 genotypes.");
+  const fitnesses = vector(input.fitnesses, n, "fitnesses");
+  need(fitnesses.every((fitness) => cmp(fitness, q0()) > 0), "All genotype fitnesses must be strictly positive.");
+  need(Number.isSafeInteger(input.populationSize) && input.populationSize >= 1 && input.populationSize <= 32, "populationSize must be an integer from 1 to 32.");
+  const transmission = qmatrix(input.transmissionMatrix);
+  need(transmission.length === n && transmission.every((row) => row.length === n), `transmissionMatrix must be ${n}×${n}.`);
+  for (let parent = 0; parent < n; parent += 1) {
+    const column = transmission.map((row) => row[parent]);
+    need(column.every((probability) => cmp(probability, q0()) >= 0) && eq(qsum(column), q1()), `Transmission column ${parent} must contain nonnegative probabilities summing exactly to 1.`);
+  }
+  const chooseCount = (total, parts, limit) => {
+    let value = 1n;
+    for (let i = 1; i < parts; i += 1) {
+      value = value * BigInt(total + i) / BigInt(i);
+      if (value > BigInt(limit)) return limit + 1;
+    }
+    return Number(value);
+  };
+  need(chooseCount(input.populationSize, n, 24) <= 24, "The exact Wright–Fisher state space exceeds the 24-state checker limit.");
+  const populations = [];
+  const enumerate = (prefix, remaining, slots) => {
+    if (slots === 1) { populations.push([...prefix, remaining]); return; }
+    for (let count = 0; count <= remaining; count += 1) enumerate([...prefix, count], remaining - count, slots - 1);
+  };
+  enumerate([], input.populationSize, n);
+  const factorials = [1n];
+  for (let i = 1; i <= input.populationSize; i += 1) factorials[i] = factorials[i - 1] * BigInt(i);
+  const power = (base, exponent) => {
+    let result = q1();
+    for (let i = 0; i < exponent; i += 1) result = mul(result, base);
+    return result;
+  };
+  const transition = populations.map((population) => {
+    const totalFitness = qsum(population.map((count, i) => mul(q(count), fitnesses[i])));
+    const selectedParents = population.map((count, i) => div(mul(q(count), fitnesses[i]), totalFitness));
+    const offspring = transmission.map((row) => qsum(row.map((probability, parent) => mul(probability, selectedParents[parent]))));
+    return populations.map((next) => {
+      let coefficient = factorials[input.populationSize];
+      for (const count of next) coefficient /= factorials[count];
+      let probability = q(coefficient.toString());
+      for (let i = 0; i < n; i += 1) probability = mul(probability, power(offspring[i], next[i]));
+      return probability;
+    });
+  });
+  need(transition.every((row) => eq(qsum(row), q1())), "Generated Wright–Fisher transition rows do not sum exactly to 1.");
+  const operator = transmission.map((row) => row.map((entry, parent) => mul(entry, fitnesses[parent])));
+  const operatorPolynomial = characteristicPolynomial(operator);
+  const populationPolynomial = characteristicPolynomial(transition);
+  const claimedOperator = vector(cert?.operatorCharacteristicPolynomial, n + 1, "operatorCharacteristicPolynomial");
+  const claimedPopulation = vector(cert?.populationCharacteristicPolynomial, populations.length + 1, "populationCharacteristicPolynomial");
+  need(sameVector(claimedOperator, operatorPolynomial), `operatorCharacteristicPolynomial is incorrect; recomputed coefficients are [${operatorPolynomial.map(qstr).join(", ")}].`);
+  need(sameVector(claimedPopulation, populationPolynomial), `populationCharacteristicPolynomial is incorrect; recomputed coefficients are [${populationPolynomial.map(qstr).join(", ")}].`);
+  return {
+    checkedClaim: `Reconstructed the deterministic ${n}×${n} operator TW and the ${populations.length}×${populations.length} Wright–Fisher transition matrix M, then verified both exact characteristic polynomials.`,
+    scope: "The characteristic polynomials give the exact eigenvalue multisets for this one rational fitness/transmission instance and population size. This does not establish a general spectral relationship, a limit as population size grows, or rapid hitting-time bounds."
+  };
 }
 
 function verifyFiniteWrightFisherHittingTimeComparison(input, cert) {
@@ -1175,7 +1253,7 @@ const handlers = {
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
-  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison"], run: verifyEvolutionOperators },
+  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },

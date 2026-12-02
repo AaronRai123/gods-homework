@@ -606,6 +606,46 @@
     },
     {
       "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "finite-wright-fisher-spectrum-comparison",
+      "statement": "Compare the exact spectra of a two-genotype deterministic operator and its finite Wright-Fisher chain.",
+      "input": {
+        "genotypes": [
+          "A",
+          "B"
+        ],
+        "fitnesses": [
+          "1",
+          "2"
+        ],
+        "populationSize": 2,
+        "transmissionMatrix": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ]
+      },
+      "certificate": {
+        "operatorCharacteristicPolynomial": [
+          "1",
+          "-3/2",
+          "0"
+        ],
+        "populationCharacteristicPolynomial": [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "profileId": "evolutionary-graphs",
       "claimType": "finite-fixation-chain",
       "statement": "Compute fixation probability and expected absorption time for each state in the supplied three-state chain.",

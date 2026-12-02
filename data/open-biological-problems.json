@@ -1529,7 +1529,8 @@
           "relation": "primary_statement"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_wright_fisher_spectrum_comparison_checker_available",
+      "statusNote": "A target-specific exact checker reconstructs the deterministic TW operator and finite Wright–Fisher population matrix M for one rational model, then checks both characteristic polynomials. It is limited to one model with at most 24 population states and does not prove a general spectral relationship or a population-size limit.",
       "requiredReview": [
         "source_statement",
         "formal_specification",

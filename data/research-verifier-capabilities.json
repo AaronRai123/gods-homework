@@ -39,7 +39,8 @@
       "claimTypes": [
         "eigenpair",
         "positive-eigenpair",
-        "finite-wright-fisher-hitting-time-comparison"
+        "finite-wright-fisher-hitting-time-comparison",
+        "finite-wright-fisher-spectrum-comparison"
       ]
     },
     "evolutionary-graphs": {

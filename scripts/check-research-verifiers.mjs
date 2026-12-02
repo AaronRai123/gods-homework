@@ -36,6 +36,7 @@ for (const example of examples) {
   else if (broken.profileId === "identifiability-algebra") broken.certificate.parameterPointB = ["3", "1"];
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-wright-fisher-hitting-time-comparison") broken.certificate.bestOperators = ["no-mutation"];
+  else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-wright-fisher-spectrum-comparison") broken.certificate.populationCharacteristicPolynomial[1] = "0";
   else if (broken.profileId === "evolution-operators") broken.certificate.eigenvector = ["0", "1"];
   else if (broken.profileId === "evolutionary-graphs") broken.certificate.fixationProbabilities[1] = "1";
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "rooted-tree-triples") broken.certificate.displayedTriples = ["a&c|b"];
