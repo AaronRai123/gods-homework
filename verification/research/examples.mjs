@@ -403,6 +403,19 @@ export const examples = [
     certificate: { distances: [["0", "24", "28", "28", "24"], ["24", "0", "20", "24", "26"], ["28", "20", "0", "22", "24"], ["28", "24", "22", "0", "20"], ["24", "26", "24", "20", "0"]] }
   },
   {
+    schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "level-k-based-finite-recognition",
+    statement: "Compute the exact minimum support-network level for the published two-taxon rooted almost-binary network.",
+    input: {
+      nodes: ["r", "a", "b", "c", "d", "e", "f", "x1", "x2"], root: "r",
+      edges: [["r", "a"], ["r", "c"], ["a", "b"], ["a", "d"], ["b", "c"], ["b", "e"], ["c", "f"], ["d", "e"], ["d", "x2"], ["e", "f"], ["f", "x1"]],
+      taxa: [{ node: "x1", label: "1" }, { node: "x2", label: "2" }], k: 0
+    },
+    certificate: {
+      baseLevel: 1, levelKBased: false,
+      supportEdges: [["r", "a"], ["r", "c"], ["a", "b"], ["a", "d"], ["b", "e"], ["c", "f"], ["d", "x2"], ["e", "f"], ["f", "x1"]]
+    }
+  },
+  {
     schemaVersion: 1, profileId: "discrete-ecology", claimType: "box-contraction",
     statement: "Verify that the constant recurrence x ↦ 1/2 contracts the invariant interval [0,1].",
     input: { variables: ["x"], map: [[{ coefficient: "1/2", exponents: [0] }]], box: [["0", "1"]] },

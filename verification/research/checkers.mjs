@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.23.0";
+export const VERIFIER_VERSION = "1.24.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -2258,6 +2258,185 @@ function verifyNanuqPlusSunletDistanceMatrix(input, cert) {
   };
 }
 
+function analyzeLevelKBasedInput(input) {
+  uniqueStrings(input?.nodes, "nodes");
+  need(input.nodes.length <= 20, "Level-k-based exhaustive recognition is limited to 20 vertices.");
+  need(Array.isArray(input.taxa) && input.taxa.length >= 1 && input.taxa.length <= 20, "taxa must contain 1–20 labeled leaves.");
+  uniqueStrings(input.taxa.map((taxon) => taxon?.label), "taxa labels");
+  const nodeIndex = new Map(input.nodes.map((node, index) => [node, index]));
+  need(nodeIndex.has(input.root), "root must name a node.");
+  const root = nodeIndex.get(input.root);
+  const taxonByNode = new Map();
+  for (const taxon of input.taxa) {
+    need(taxon && nodeIndex.has(taxon.node) && !taxonByNode.has(taxon.node), "Each taxon must label a distinct network node.");
+    taxonByNode.set(taxon.node, taxon.label);
+  }
+  need(!taxonByNode.has(input.root), "The root cannot be a taxon.");
+  need(Array.isArray(input.edges) && input.edges.length >= 1 && input.edges.length <= 20, "The exhaustive search is limited to networks with 1–20 directed edges.");
+  const edges = [];
+  const edgeIndexByKey = new Map();
+  const parents = input.nodes.map(() => []);
+  const children = input.nodes.map(() => []);
+  for (const [edgeIndex, edge] of input.edges.entries()) {
+    need(Array.isArray(edge) && edge.length === 2 && nodeIndex.has(edge[0]) && nodeIndex.has(edge[1]) && edge[0] !== edge[1], `Invalid network edge ${edgeIndex}.`);
+    const key = JSON.stringify(edge);
+    need(!edgeIndexByKey.has(key), `Network edge ${edgeIndex} is duplicated.`);
+    edgeIndexByKey.set(key, edgeIndex);
+    const [from, to] = edge.map((node) => nodeIndex.get(node));
+    edges.push([from, to]);
+    children[from].push(to);
+    parents[to].push(from);
+  }
+  for (const [node, index] of nodeIndex) {
+    const indegree = parents[index].length;
+    const outdegree = children[index].length;
+    if (index === root) {
+      need(indegree === 0 && (outdegree === 1 || outdegree === 2), "The rooted almost-binary network's root must have in-degree 0 and out-degree 1 or 2.");
+    } else if (taxonByNode.has(node)) {
+      need(indegree === 1 && outdegree === 0, `Taxon ${taxonByNode.get(node)} must have in-degree 1 and out-degree 0.`);
+    } else {
+      need((indegree === 1 && outdegree === 2) || (indegree === 2 && outdegree === 1), `Internal vertex ${node} does not have a rooted-binary tree or reticulation degree.`);
+    }
+  }
+  need(input.nodes.filter((node) => taxonByNode.has(node)).length === input.taxa.length, "Every network leaf must be labeled exactly once.");
+  const indegreeRemaining = parents.map((row) => row.length);
+  const queue = input.nodes.map((_, index) => index).filter((index) => indegreeRemaining[index] === 0);
+  let visited = 0;
+  while (queue.length) {
+    const node = queue.pop();
+    visited += 1;
+    for (const child of children[node]) {
+      indegreeRemaining[child] -= 1;
+      if (indegreeRemaining[child] === 0) queue.push(child);
+    }
+  }
+  need(visited === input.nodes.length, "Network edges must form a directed acyclic graph.");
+  const reachable = new Set([root]);
+  const pending = [root];
+  while (pending.length) {
+    const node = pending.pop();
+    for (const child of children[node]) if (!reachable.has(child)) { reachable.add(child); pending.push(child); }
+  }
+  need(reachable.size === input.nodes.length, "Every network vertex must be reachable from the root.");
+  need(Number.isSafeInteger(input.k) && input.k >= 0 && input.k <= 20, "k must be an integer from 0 to 20.");
+  return { nodes: input.nodes, nodeIndex, edgeIndexByKey, edges, parents, root, taxonByNode, k: input.k };
+}
+
+function biconnectedEdgeBlocks(nodeCount, edges) {
+  const adjacency = Array.from({ length: nodeCount }, () => []);
+  edges.forEach(([u, v], edgeId) => {
+    adjacency[u].push([v, edgeId]);
+    adjacency[v].push([u, edgeId]);
+  });
+  const discovery = Array(nodeCount).fill(-1);
+  const low = Array(nodeCount).fill(-1);
+  const edgeStack = [];
+  const blocks = [];
+  let clock = 0;
+  const emitBlockThrough = (lastEdgeId) => {
+    const block = [];
+    while (edgeStack.length) {
+      const edgeId = edgeStack.pop();
+      block.push(edgeId);
+      if (edgeId === lastEdgeId) break;
+    }
+    if (block.length) blocks.push(block);
+  };
+  const visit = (node, parentEdgeId) => {
+    discovery[node] = low[node] = clock;
+    clock += 1;
+    for (const [neighbor, edgeId] of adjacency[node]) {
+      if (discovery[neighbor] === -1) {
+        edgeStack.push(edgeId);
+        visit(neighbor, edgeId);
+        low[node] = Math.min(low[node], low[neighbor]);
+        if (low[neighbor] >= discovery[node]) emitBlockThrough(edgeId);
+      } else if (edgeId !== parentEdgeId && discovery[neighbor] < discovery[node]) {
+        edgeStack.push(edgeId);
+        low[node] = Math.min(low[node], discovery[neighbor]);
+      }
+    }
+  };
+  for (let node = 0; node < nodeCount; node += 1) if (discovery[node] === -1) visit(node, -1);
+  return blocks;
+}
+
+function levelOfSupportNetwork(network, selectedEdgeIds) {
+  const indegree = Array(network.nodeIndex.size).fill(0);
+  const outdegree = Array(network.nodeIndex.size).fill(0);
+  const children = Array.from({ length: network.nodeIndex.size }, () => []);
+  const selectedEdges = [];
+  for (const edgeId of selectedEdgeIds) {
+    const [from, to] = network.edges[edgeId];
+    indegree[to] += 1;
+    outdegree[from] += 1;
+    children[from].push(to);
+    selectedEdges.push([from, to]);
+  }
+  for (let node = 0; node < network.nodes.length; node += 1) {
+    if (node === network.root) {
+      if (indegree[node] !== 0 || outdegree[node] < 1 || outdegree[node] > 2) return null;
+    } else if (network.taxonByNode.has(network.nodes[node])) {
+      if (indegree[node] !== 1 || outdegree[node] !== 0) return null;
+    } else if (indegree[node] < 1 || indegree[node] > 2 || outdegree[node] < 1 || outdegree[node] > 2) return null;
+  }
+  const reachable = new Set([network.root]);
+  const pending = [network.root];
+  while (pending.length) {
+    const node = pending.pop();
+    for (const child of children[node]) if (!reachable.has(child)) { reachable.add(child); pending.push(child); }
+  }
+  if (reachable.size !== network.nodeIndex.size) return null;
+  const blocks = biconnectedEdgeBlocks(network.nodeIndex.size, selectedEdges);
+  let level = 0;
+  for (const block of blocks) {
+    const vertices = new Set(block.flatMap((edgeId) => selectedEdges[edgeId]));
+    let reticulationCount = 0;
+    for (const vertex of vertices) if (indegree[vertex] === 2) reticulationCount += 1;
+    level = Math.max(level, reticulationCount);
+  }
+  return level;
+}
+
+function verifyLevelKBasedRecognition(input, cert) {
+  const network = analyzeLevelKBasedInput(input);
+  const subsetCount = 2 ** network.edges.length;
+  let baseLevel = Infinity;
+  let bestSupport = null;
+  for (let mask = 1; mask < subsetCount; mask += 1) {
+    const selected = [];
+    for (let edgeId = 0; edgeId < network.edges.length; edgeId += 1) if (mask & (1 << edgeId)) selected.push(edgeId);
+    const level = levelOfSupportNetwork(network, selected);
+    if (level !== null && level < baseLevel) {
+      baseLevel = level;
+      bestSupport = selected;
+      if (baseLevel === 0) break;
+    }
+  }
+  need(Number.isFinite(baseLevel), "The supplied network has no spanning almost-binary support network; the input or pinned definition is inconsistent.");
+  need(Number.isSafeInteger(cert?.baseLevel) && cert.baseLevel === baseLevel, `Certificate baseLevel must equal the recomputed minimum ${baseLevel}.`);
+  const levelKBased = baseLevel <= network.k;
+  need(cert?.levelKBased === levelKBased, `Certificate levelKBased must equal the recomputed decision ${levelKBased}.`);
+  need(Array.isArray(cert?.supportEdges) && cert.supportEdges.length > 0, "supportEdges must give one minimum-level spanning support-network witness.");
+  const supportIds = [];
+  const seenSupport = new Set();
+  for (const [i, edge] of cert.supportEdges.entries()) {
+    need(Array.isArray(edge) && edge.length === 2, `supportEdges[${i}] must be a directed edge pair.`);
+    const key = JSON.stringify(edge);
+    need(network.edgeIndexByKey.has(key), `supportEdges[${i}] is not an edge of the submitted network.`);
+    const edgeId = network.edgeIndexByKey.get(key);
+    need(!seenSupport.has(edgeId), `supportEdges[${i}] is duplicated.`);
+    seenSupport.add(edgeId);
+    supportIds.push(edgeId);
+  }
+  const witnessLevel = levelOfSupportNetwork(network, supportIds);
+  need(witnessLevel === baseLevel, "supportEdges must define a spanning support network whose level equals the exhaustively recomputed minimum.");
+  return {
+    checkedClaim: `Exhaustively checked all ${subsetCount - 1} nonempty spanning edge subsets of this ${network.edges.length}-edge rooted almost-binary network. Its minimum support-network level is ${baseLevel}; it is ${levelKBased ? "" : "not "}level-${network.k}-based.`,
+    scope: "This exactly computes the base level for one supplied rooted almost-binary network with at most 20 vertices and 20 edges. It is exponential finite-instance enumeration, not a structural characterization, fixed-parameter algorithm, or proof of complexity for the general level-k-based recognition problem."
+  };
+}
+
 function polynomialInterval(terms, box) {
   return terms.reduce((sum, term, termIndex) => {
     need(Array.isArray(term.exponents) && term.exponents.length === box.length, `Polynomial term ${termIndex} has the wrong dimension.`);
@@ -2427,7 +2606,7 @@ const handlers = {
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
-  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition", "nanuq-plus-sunlet-distance-matrix"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : envelope.claimType === "nanuq-plus-sunlet-distance-matrix" ? verifyNanuqPlusSunletDistanceMatrix(input, cert) : verifyPhylogeneticTree(input, cert) },
+  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition", "nanuq-plus-sunlet-distance-matrix", "level-k-based-finite-recognition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : envelope.claimType === "nanuq-plus-sunlet-distance-matrix" ? verifyNanuqPlusSunletDistanceMatrix(input, cert) : envelope.claimType === "level-k-based-finite-recognition" ? verifyLevelKBasedRecognition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support", "target-free-clique-counterexample"], run: (input, cert, envelope) => envelope.claimType === "target-free-clique-counterexample" ? verifyCtlmCounterexample(input, cert) : verifyThresholdLinear(input, cert) }

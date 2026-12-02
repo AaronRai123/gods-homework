@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-065",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "level-k-based-network-recognition-2026",
     "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
     "url": "https://link.springer.com/article/10.1007/s11538-026-01789-y",
-    "locator": "Introduction and complexity results",
-    "statementEvidence": "The paper proves a formal recognition problem for level-k-based networks is NP-complete and explicitly identifies combinatorial characterizations as a direction for further work. NP-completeness does not rule out useful characterizations or parameterized algorithms."
+    "locator": "Definitions 2.2–2.3; Section 3; Sections 5–7",
+    "statementEvidence": "The paper defines a support network as a spanning rooted almost-binary subgraph preserving the root and leaf set; its level is the maximum reticulation count in a block of the underlying undirected graph, and a network is level-k-based when some support network has level at most k. It states that k=0 is the linearly solvable tree-based case and proves NP-completeness for every fixed k≥1, even for binary inputs, with ETH lower bounds. The exact complexity component of the old catalog wording is therefore covered; structural characterization and useful parameterized criteria remain open."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
       "arXiv",
       "Crossref",
@@ -21,7 +21,9 @@
     "queries": [
       "level-k-based phylogenetic networks structural characterization",
       "recognizing level-k-based networks NP complete",
-      "combinatorial characterization level-k-based phylogenetic network"
+      "combinatorial characterization level-k-based phylogenetic network",
+      "level-k-based support network maximal zig-zag trail structure theorem 2025",
+      "level-k-based base level fixed-parameter algorithm rooted binary network"
     ],
     "results": [
       {
@@ -33,12 +35,17 @@
         "title": "A Structure Theorem for Rooted Binary Phylogenetic Networks and Its Implications for Tree-Based Networks",
         "url": "https://doi.org/10.1007/s11538-020-00794-z",
         "relation": "Provides a structure theorem for tree-based networks, a related class; it does not give the requested level-k-based characterization."
+      },
+      {
+        "title": "Which Phylogenetic Networks Are Level-k Networks with Additional Arcs? Structure and Algorithms",
+        "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.WABI.2025.19",
+        "relation": "Provides a maximal-zig-zag-trail product characterization of all/minimal/minimum support networks and exact/heuristic exponential algorithms for minimum level. It is an existing algorithmic baseline; it does not settle the later NP-complete decision problem or give a general fixed-parameter algorithm."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "This item is explicitly supported as an open structural question by a 2026 primary source. The new wording fixes rooted binary networks and level k and acknowledges that the source has established an NP-complete recognition problem. The target remains open as a structural-characterization problem; source review alone does not establish novelty or a proof."
+    "reasoning": "The 2026 paper resolves the exact classical complexity branch of the earlier target wording: deciding level-k-basedness is NP-complete for each fixed k≥1, while k=0 is linear-time tree-based recognition. The 2025 paper already gives a maximal-zig-zag-trail product characterization of support-network families and exponential exact/heuristic minimum-level algorithms. The remaining question is narrower: find a useful structural characterization or parameterized method despite NP-completeness. The catalog target has been revised accordingly. The new finite checker computes the exact base level by exhausting all spanning edge-subsets only for one input with at most 20 edges; it is not a general algorithmic or structural result."
   },
   "recommendedNextStep": "retain_as_open_target"
 }
