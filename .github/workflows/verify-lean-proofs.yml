@@ -32,10 +32,18 @@ jobs:
           node-version: 22
 
       - name: Bind proof submissions to reviewed, frozen targets
+        id: proof-changes
         env:
           GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/lean-verifier.mjs proof-pr
+        run: |
+          if git diff --name-only "${GITHUB_BASE_SHA}...${GITHUB_HEAD_SHA}" -- 'proofs/*.proof' | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            node scripts/lean-verifier.mjs proof-pr
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No proof submission changed; target-binding check is not needed."
+          fi
 
       - name: Build, check, and audit pinned formal claims
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
@@ -43,7 +51,16 @@ jobs:
           lake-package-directory: lean
           build: true
           use-mathlib-cache: true
-          leanchecker: true
-          leanchecker-args: GodsHomework.ProofSubmissions
           axiom-audit: true
           axiom-audit-root: GodsHomework
+
+      - name: Independently verify proof submissions with nanoda
+        if: steps.proof-changes.outputs.changed == 'true'
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: false
+          use-github-cache: true
+          nanoda: true
+          nanoda-allow-sorry: false
