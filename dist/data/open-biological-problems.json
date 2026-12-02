@@ -2026,7 +2026,7 @@
       "number": 64,
       "id": "bio-open-064",
       "area": "Mathematical phylogenetics",
-      "question": "Extend level-2 phylogenetic identifiability results to the parametric distance families proposed in recent research.",
+      "question": "Determine which level-2 circular-decomposability and canonical-form identifiability results extend to the four-parameter quartet-distance family ρ=(ρc, ρs, ρa, ρo) introduced in NANUQ+.",
       "type": "A",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
       "priorityRank": null,
@@ -2036,6 +2036,10 @@
         {
           "sourceId": "level2-quartets-2025",
           "relation": "primary_open_extension"
+        },
+        {
+          "sourceId": "nanuq-plus-2025",
+          "relation": "defines_parametric_distance_family"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -2047,10 +2051,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Use exact finite distance matrices and pinned parameter tuples; the circular-split checker validates a proposed decomposition only. A network-to-distance calculator and checks for the parametric family remain to be built.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "Section 6 of the level-2 paper asks whether some results extend to a parametric distance family. NANUQ+ defines the four-parameter family for level-1 networks; its established identifiability results focus on the NANUQ and Modified NANUQ specializations. No level-2 extension is claimed."
     },
     {
       "number": 65,
