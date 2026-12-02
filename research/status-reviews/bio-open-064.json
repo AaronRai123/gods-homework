@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "problemId": "bio-open-064",
   "reviewedThrough": "2026-12-01",
-  "verdict": "uncertain",
+  "verdict": "appears_open",
   "primarySource": {
     "sourceId": "level2-quartets-2025",
     "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
-    "locator": "Section 6 final open problem; Theorems 4.7 and 5.5(b)",
-    "statementEvidence": "Section 6 asks whether some results of the level-2 paper extend to the parametric distance family introduced in NANUQ+. Theorem 4.7 proves circular decomposability for the NANUQ metric on level-2 bloblets, and Theorem 5.5(b) gives a canonical-form identifiability result using NANUQ distances. NANUQ+ defines a four-parameter quartet-distance family for level-1 networks and establishes selected results for the NANUQ and Modified NANUQ specializations; it does not claim the level-2 extensions."
+    "locator": "Theorem 4.7; Theorem 5.5(b); Section 6 final open problem; correction notice dated 2026-01-14",
+    "statementEvidence": "Theorem 4.7 states that the NANUQ metric on the paper's level-2 bloblet class is circular decomposable with support equal to the displayed-tree splits. Theorem 5.5(b) states that pairwise NANUQ distances distinguish canonical forms for level-2 bloblets on at least four leaves. Section 6 explicitly leaves open whether results extend to the parametric family from NANUQ+. NANUQ+ Definition 3.1 defines four nonnegative parameters for unrooted level-1 networks; its Lemmas 3.2–3.3 give exact formulas for level-1 sunlets. The level-2 paper's correction restores Figure 12b and says it does not change the original results or conclusions."
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
@@ -21,7 +21,9 @@
     "queries": [
       "NANUQ+ level-2 parametric network distances",
       "parametric quartet distance phylogenetic level-2 bloblet circular decomposition",
-      "NANUQ distance parametric family level-2 network identifiability extension"
+      "NANUQ distance parametric family level-2 network identifiability extension",
+      "NANUQ+ level-2 canonical form circular decomposability extension",
+      "NANUQ level-2 four parameter quartet distance results extension after 2025"
     ],
     "results": [
       {
@@ -33,12 +35,17 @@
         "title": "NANUQ+: A divide-and-conquer approach to network estimation",
         "url": "https://link.springer.com/article/10.1186/s13015-025-00274-w",
         "relation": "Defines the four-parameter quartet-distance family on level-1 networks and proves selected identifiability properties for NANUQ and Modified NANUQ specializations. It is the parameter-family source, not a level-2 resolution."
+      },
+      {
+        "title": "Correction: Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+        "url": "https://doi.org/10.1007/s11538-025-01564-5",
+        "relation": "The 2026 correction restores an omitted figure and explicitly states that the correction does not affect the paper's results, analysis, or conclusions; it does not resolve the parametric-family open problem."
       }
     ]
   },
   "currentAssessment": {
-    "status": "uncertain",
-    "reasoning": "The level-2 article explicitly calls this an open problem, and the cited NANUQ+ paper supplies the parameter family but limits its proved identifiability results to level-1 networks and particular parameter choices. Exact searches surfaced those primary papers but no independent level-2 extension or refutation. The target now names two concrete candidate properties, but the primary source itself leaves open which of its results extend; a specialist review should refine this scope and check later literature before claiming novelty or continuing to label the entire family open."
+    "status": "appears_open",
+    "reasoning": "The level-2 paper proves circular decomposability (Theorem 4.7) and canonical-form identification from pairwise NANUQ distances (Theorem 5.5(b)) for its level-2 bloblet class, and Section 6 explicitly asks whether results extend to the NANUQ+ parametric family. NANUQ+ defines that four-parameter family on unrooted level-1 networks and gives exact sunlet formulas, but does not supply level-2 results. Searches through 2026-12-01 found the original primary papers and a correction that restores Figure 12b without changing results or conclusions, but no later level-2 extension or counterexample. The target's two named properties are a useful, narrower formulation of the source's broader open question; the general extension remains unresolved and still needs specialist mathematical review."
   },
-  "recommendedNextStep": "needs_more_research"
+  "recommendedNextStep": "retain_as_open_target"
 }

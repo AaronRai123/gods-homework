@@ -397,6 +397,12 @@ export const examples = [
     certificate: { cyclicOrder: ["a", "b", "c", "d"], splits: [{ side: ["a"], weight: "1" }, { side: ["b"], weight: "1" }, { side: ["c"], weight: "1" }, { side: ["d"], weight: "1" }, { side: ["a", "b"], weight: "2" }] }
   },
   {
+    schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "nanuq-plus-sunlet-distance-matrix",
+    statement: "Recompute the exact four-parameter quartet-distance matrix for a five-taxon level-1 sunlet.",
+    input: { cyclicOrder: ["x1-hybrid", "x2", "x3", "x4", "x5"], rho: { c: "1", s: "2", a: "3", o: "4" } },
+    certificate: { distances: [["0", "24", "28", "28", "24"], ["24", "0", "20", "24", "26"], ["28", "20", "0", "22", "24"], ["28", "24", "22", "0", "20"], ["24", "26", "24", "20", "0"]] }
+  },
+  {
     schemaVersion: 1, profileId: "discrete-ecology", claimType: "box-contraction",
     statement: "Verify that the constant recurrence x ↦ 1/2 contracts the invariant interval [0,1].",
     input: { variables: ["x"], map: [[{ coefficient: "1/2", exponents: [0] }]], box: [["0", "1"]] },

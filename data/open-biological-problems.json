@@ -2319,7 +2319,7 @@
       "type": "A",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
       "priorityRank": null,
-      "sourceStatus": "source_reviewed_uncertain_pending_broader_review",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "phylogenetic-networks",
       "sourceRefs": [
         {
@@ -2329,9 +2329,13 @@
         {
           "sourceId": "nanuq-plus-2025",
           "relation": "defines_parametric_distance_family"
+        },
+        {
+          "sourceId": "level2-quartets-2026-correction",
+          "relation": "figure_restoration_no_change_to_results"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_level1_sunlet_parameter_family_checker_available; no_level2_extension_checker_or_theorem",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2340,11 +2344,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Use exact finite distance matrices and pinned parameter tuples; the circular-split checker validates a proposed decomposition only. A network-to-distance calculator and checks for the parametric family remain to be built.",
+        "finiteTrack": "The NANUQ+ sunlet checker exactly recomputes the published four-parameter distance formulas for a level-1 sunlet with 4–64 leaves and nonnegative rational parameters. It is a control case only; it does not evaluate level-2 networks, test circular decomposability of their family distances, or compare their canonical forms.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       },
-      "statusNote": "Section 6 of the level-2 paper asks whether some results extend to a parametric distance family. NANUQ+ defines the four-parameter family for level-1 networks; its established identifiability results focus on the NANUQ and Modified NANUQ specializations. No level-2 extension is claimed."
+      "statusNote": "The level-2 paper proves circular decomposability and canonical-form identification from pairwise NANUQ distances for level-2 bloblets, then explicitly leaves extension to the NANUQ+ parametric family open. NANUQ+ defines the four nonnegative parameters for level-1 networks and gives exact sunlet formulas. The correction restores Figure 12b and states that the original analysis and conclusions are unchanged. The checker covers only this level-1 sunlet control case."
     },
     {
       "number": 65,

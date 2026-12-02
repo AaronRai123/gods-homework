@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.22.0";
+export const VERIFIER_VERSION = "1.23.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -2209,6 +2209,55 @@ function verifyCircularSplitDecomposition(input, cert) {
   };
 }
 
+function verifyNanuqPlusSunletDistanceMatrix(input, cert) {
+  uniqueStrings(input?.cyclicOrder, "cyclicOrder");
+  const taxa = input.cyclicOrder;
+  need(taxa.length >= 4 && taxa.length <= 64, "An n-sunlet example must contain 4–64 taxa.");
+  need(input.rho && typeof input.rho === "object" && !Array.isArray(input.rho), "rho must be an object with c, s, a, and o entries.");
+  need(JSON.stringify(Object.keys(input.rho).sort()) === JSON.stringify(["a", "c", "o", "s"]), "rho must contain exactly c, s, a, and o.");
+  const rho = Object.fromEntries(["c", "s", "a", "o"].map((kind) => [kind, q(input.rho[kind])]));
+  need(Object.values(rho).every((value) => cmp(value, q0()) >= 0), "Every rho parameter must be nonnegative.");
+  const choose2 = (count) => q(count * (count - 1) / 2);
+  const n = taxa.length;
+  const expected = taxa.map(() => taxa.map(() => q0()));
+  for (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) {
+    let weightedQuartetSum;
+    if (i === 0) {
+      // NANUQ+ Lemma 3.2; x_1 is the hybrid taxon.
+      const k = j + 1;
+      weightedQuartetSum = add(
+        mul(rho.a, add(choose2(n - k), choose2(k - 2))),
+        mul(rho.o, q((k - 2) * (n - k)))
+      );
+    } else {
+      // NANUQ+ Lemma 3.3; j and k are one-based positions of nonhybrid taxa.
+      const left = i + 1;
+      const right = j + 1;
+      const before = left - 2;
+      const between = right - left - 1;
+      const after = n - right;
+      weightedQuartetSum = qsum([
+        mul(rho.a, q(before + after)),
+        mul(rho.c, add(choose2(before), choose2(after))),
+        mul(rho.o, q(between)),
+        mul(rho.s, q(before * after + between * (n + left - right - 2) + (between * (between - 1)) / 2))
+      ]);
+    }
+    const distance = add(mul(q(2), weightedQuartetSum), q(2 * n - 4));
+    expected[i][j] = distance;
+    expected[j][i] = distance;
+  }
+  const supplied = qmatrix(cert?.distances);
+  need(supplied.length === n && supplied.every((row) => row.length === n), "certificate.distances must be an n×n exact rational matrix matching cyclicOrder.");
+  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) {
+    need(eq(supplied[i][j], expected[i][j]), `Distance entry ${taxa[i]}–${taxa[j]} does not match the exact NANUQ+ sunlet formula.`);
+  }
+  return {
+    checkedClaim: `Recomputed every pairwise four-parameter quartet distance for the supplied ${n}-taxon unrooted level-1 sunlet, with the first taxon designated as the hybrid taxon.`,
+    scope: "This checks the exact n-sunlet formulas in NANUQ+ Lemmas 3.2–3.3 for one supplied nonnegative rational parameter tuple. It does not evaluate level-2 networks, prove circular decomposability, establish canonical-form identifiability, or determine which level-2 results extend to this family."
+  };
+}
+
 function polynomialInterval(terms, box) {
   return terms.reduce((sum, term, termIndex) => {
     need(Array.isArray(term.exponents) && term.exponents.length === box.length, `Polynomial term ${termIndex} has the wrong dimension.`);
@@ -2378,7 +2427,7 @@ const handlers = {
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
-  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
+  "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition", "nanuq-plus-sunlet-distance-matrix"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : envelope.claimType === "nanuq-plus-sunlet-distance-matrix" ? verifyNanuqPlusSunletDistanceMatrix(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support", "target-free-clique-counterexample"], run: (input, cert, envelope) => envelope.claimType === "target-free-clique-counterexample" ? verifyCtlmCounterexample(input, cert) : verifyThresholdLinear(input, cert) }
