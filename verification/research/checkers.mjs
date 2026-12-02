@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.21.0";
+export const VERIFIER_VERSION = "1.22.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
