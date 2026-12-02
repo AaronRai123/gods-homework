@@ -339,19 +339,27 @@
       "number": 51,
       "id": "bio-open-051",
       "area": "Evolutionary graph theory",
-      "question": "Determine the sharp trade-off between fixation probability and expected fixation time in graph-structured populations.",
+      "question": "Under the standard Birth-death Moran process with constant mutant fitness and uniform initial placement, answer the two questions left open by Tkadlec et al. (2019): can a fixed-size amplifier have a shorter conditional fixation time than the complete graph, and can a suppressing graph family have asymptotically shorter fixation time?",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": 11,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
           "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "relation": "explicit_open_questions"
+        },
+        {
+          "sourceId": "fast-strong-amplifiers-2021",
+          "relation": "related_asymptotic_result"
+        },
+        {
+          "sourceId": "moran-fixation-times-symmetry-2026",
+          "relation": "later_fixation_time_context"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_fixation_and_conditional_time_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -360,10 +368,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "Submit the exact rational transition matrix for a finite model with identified fixation/extinction states. The checker recomputes fixation probability, mean absorption time, and mean time conditional on fixation for each state (up to 32 chain states). This cannot prove an asymptotic graph-family result or establish that a proposed matrix matches a graph model.",
+        "theoremTrack": "Prove one of the two stated claims for the specified Birth-death Moran model, with the quantifiers over graph size, fitness, and uniform mutant initialization stated explicitly; formalize a theorem-sized result after independent review.",
+        "reviewTrack": "Keep separate review of the 2019 question, later constant-fitness results, and frequency-dependent variants. Do not infer that a question remains open solely because the original paper asked it."
+      },
+      "statusNote": "The 2019 source explicitly asks both questions after proving trade-off bounds. Later work on strong amplifiers sharpens the amplification/slowdown trade-off but does not settle these two questions as stated; results under frequency-dependent ecology use a different model. The checker handles only exact finite chains, not either asymptotic claim."
     },
     {
       "number": 45,
@@ -1793,19 +1802,27 @@
       "number": 52,
       "id": "bio-open-052",
       "area": "Evolutionary graph theory",
-      "question": "Establish tight computational complexity bounds for calculating fixation probabilities on general directed graphs.",
+      "question": "Determine the exact computational complexity of calculating fixation probability in the standard constant-fitness Birth-death Moran process on a strongly connected directed graph with rational edge weights and rational relative fitness r ≥ 1. Separate exact computation from approximation.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "positional-moran-complexity-2022",
+          "relation": "explicit_complexity_gap_in_generalization"
+        },
+        {
+          "sourceId": "moran-fixation-fpras-2012",
+          "relation": "approximation_result_for_undirected_graphs"
+        },
+        {
+          "sourceId": "moran-exact-finite-graphs-2016",
+          "relation": "finite_exact_algorithm"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_fixation_chain_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1814,28 +1831,37 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "Supply a finite rational absorbing-chain matrix obtained from a directed graph model. The checker computes exact values for that finite matrix; it establishes no complexity class or scaling bound.",
+        "theoremTrack": "Prove a complexity upper/lower bound for the explicitly encoded directed-graph decision/function problem. Specify binary encodings, exact versus approximate output, and whether the initial mutant is a node or a distribution.",
+        "reviewTrack": "Have a complexity-theory reviewer check reduction validity and a population-genetics reviewer check that the formal chain matches the standard update model."
+      },
+      "statusNote": "The 2022 positional-Moran paper states that exact fixation-probability complexity is unknown even when every node is active. It also reports an FPRAS for undirected graphs; approximation results do not answer exact complexity on directed graphs. The standard directed model, encoding of rational weights/fitness, and exact output representation are now specified."
     },
     {
       "number": 53,
       "id": "bio-open-053",
       "area": "Evolutionary graph theory",
-      "question": "Characterize population graphs that extremize fixation probability under specified connectivity constraints.",
+      "question": "For the standard constant-fitness Birth-death Moran process with a uniformly placed single mutant, determine the largest and smallest fixation probabilities among strongly connected simple directed graphs on n vertices at fixed r > 1, and characterize all extremizers.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "evolutionary-graphs-universe-2019",
+          "relation": "bounded_graph_search_and_structural_analysis"
+        },
+        {
+          "sourceId": "moran-amplifiers-2017",
+          "relation": "amplifier_theory"
+        },
+        {
+          "sourceId": "dB-amplifier-limits-2020",
+          "relation": "update_specific_extremal_bounds"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_candidate_graph_chains_supported_no_extremal_enumerator",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1844,28 +1870,33 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "For submitted candidate graphs, provide their exact transition matrices and use the finite-chain checker to compare values. This compares only submitted candidates and cannot certify that no omitted graph is more extreme.",
+        "theoremTrack": "Seek all-graph bounds and equality cases for each n and r in the fixed class. A finite enumeration is supporting evidence only.",
+        "reviewTrack": "Review independently whether the extremal problem is already known for the selected graph class and whether a simpler equivalence or counterexample resolves it."
+      },
+      "statusNote": "The supplied challenge previously said “specified connectivity constraints” without naming the graph class, update rule, initial distribution, or fitness. The revised formulation fixes these. Existing amplifier/suppressor theorems and computational surveys cover important subfamilies but do not establish the requested complete extremal classification as stated. No exhaustive directed-graph extremum checker is available yet."
     },
     {
       "number": 54,
       "id": "bio-open-054",
       "area": "Evolutionary graph theory",
-      "question": "Determine when different population graphs generate identical fixation-probability functions for every relative fitness value.",
+      "question": "Classify pairs of nonisomorphic finite weighted directed graphs whose standard Birth-death Moran fixation probability for a uniformly placed single mutant is the same function of relative fitness r > 0; distinguish this averaged curve from equality of fixation probabilities from every mutant set.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "moran-amplifiers-2017",
+          "relation": "isothermal_theorem_and_counterexample"
+        },
+        {
+          "sourceId": "moran-exact-finite-graphs-2016",
+          "relation": "exact_finite_chain_method"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_instance_exact_chains_available_symbolic_function_comparison_not_implemented",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1874,28 +1905,41 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "For a chosen rational r and graph, provide an exact finite transition matrix and check the resulting fixation profile. Current checker does not prove equality as a symbolic function over all r or compare graph isomorphism classes.",
+        "theoremTrack": "Characterize equivalence under the averaged single-mutant curve for all r, separately from the stronger all-mutant-sets ρ-equivalence. State graph weights and isomorphism conventions.",
+        "reviewTrack": "Check the relevant isothermal theorem’s quantifiers and search for subsequent graph-equivalence results before promoting the derived classification as novel."
+      },
+      "statusNote": "The original target did not specify the update rule or mutant initial distribution. The isothermal theorem characterizes equality with the well-mixed Moran fixation probability from every mutant set; a three-vertex non-isothermal weighted example has the same averaged single-mutant curve. Thus the two notions of “same fixation function” must not be conflated. The full pairwise classification remains a derived challenge whose novelty is not established."
     },
     {
       "number": 55,
       "id": "bio-open-055",
       "area": "Evolutionary graph theory",
-      "question": "Establish sharp fixation-time bounds in terms of graph expansion and connectivity.",
+      "question": "For the standard Birth-death Moran process on strongly connected directed graphs, derive sharp bounds on conditional fixation time for a single mutant, as a function of n, r, and an explicitly chosen directed expansion measure.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
           "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "relation": "absorption_and_fixation_time_tradeoffs"
+        },
+        {
+          "sourceId": "fixation-times-directed-graphs-2024",
+          "relation": "directed_graph_fixation_time_bounds"
+        },
+        {
+          "sourceId": "moran-colonization-times-2025",
+          "relation": "distinct_colonization_time_bound"
+        },
+        {
+          "sourceId": "moran-fixation-times-symmetry-2026",
+          "relation": "conditional_fixation_time_definitions"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_conditional_fixation_time_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1904,28 +1948,37 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "For a supplied finite rational chain, calculate absorption and conditional fixation time exactly. This does not prove a bound in n, r, conductance, or another graph statistic.",
+        "theoremTrack": "Choose and define one directed expansion/connectivity measure, then prove a sharp upper/lower bound for conditional fixation time under the stated model and initialization.",
+        "reviewTrack": "Check consistency among conditional fixation time, unconditional absorption time, generations versus individual update steps, and colonization time."
+      },
+      "statusNote": "“Expansion and connectivity” named no directed expansion statistic or time measure. Later work proves polynomial fixation-time upper bounds for broad directed-graph classes; a 2025 cubic theorem concerns the r→∞ colonization process, not finite-r conditional fixation time. The revised target explicitly requires the model and an expansion statistic to be selected before any theorem claim."
     },
     {
       "number": 56,
       "id": "bio-open-056",
       "area": "Evolutionary graph theory",
-      "question": "Characterize when alternative population updating mechanisms produce equivalent evolutionary processes.",
+      "question": "For a fixed finite population graph, characterize when two specified update rules (Birth-death and death-Birth) induce identical transition kernels on mutant subsets, and separately when they merely have the same fixation probabilities.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "update-mechanisms-metapopulations-2023",
+          "relation": "update_rule_taxonomy"
+        },
+        {
+          "sourceId": "structural-symmetry-evolutionary-games-2015",
+          "relation": "process_equivalence_conditions"
+        },
+        {
+          "sourceId": "moran-exact-finite-graphs-2016",
+          "relation": "exact_transition_matrix_method"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_transition_kernel_supplied_as_chain_not_graph_generated",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1934,28 +1987,37 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "Submit the transition matrix produced by each rule for the same labeled state space; exact entries can be compared by the finite-chain certificate workflow. This checks only the supplied matrices and does not validate the model derivation.",
+        "theoremTrack": "Characterize the graph, fitness, and mutation conditions under which the two full kernels agree up to a specified state relabeling; treat equality of fixation probabilities as a separate weaker statement.",
+        "reviewTrack": "Audit rule definitions (which node dies/births first, how neighbors are chosen, self-loops, weights, and mutation) before comparing results."
+      },
+      "statusNote": "The original phrase “equivalent evolutionary processes” could mean identical transition kernels, same fixation probability, same stationary distribution, or equality after relabeling. The 2023 taxonomy documents distinct update mechanisms; the revised challenge pins one precise notion and keeps fixation-only equivalence separate. Full graph-generated comparison tooling is not yet implemented."
     },
     {
       "number": 57,
       "id": "bio-open-057",
       "area": "Evolutionary graph theory",
-      "question": "Derive exact relationships between graph symmetries and the symmetry of conditional fixation times.",
+      "question": "For the standard constant-fitness Birth-death Moran process, characterize when two mutant subsets have equal conditional fixation-time distributions, and determine which equalities follow from automorphisms of the graph versus additional symmetries of the mutant-state transition graph.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "moran-fixation-times-symmetry-2026",
+          "relation": "state_induced_symmetry_results"
+        },
+        {
+          "sourceId": "structural-symmetry-evolutionary-games-2015",
+          "relation": "process_level_equivalence"
+        },
+        {
+          "sourceId": "moran-exact-finite-graphs-2016",
+          "relation": "finite_exact_chain_method"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_conditional_fixation_time_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1964,28 +2026,33 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "For a finite rational chain, verify the exact conditional mean fixation time of each state. Equality of means is weaker than equality of full conditional distributions and proves no graph-wide characterization.",
+        "theoremTrack": "Characterize state pairs under the exact graph automorphism and state-space symmetry definitions, and state whether the claim concerns means or full conditional distributions.",
+        "reviewTrack": "Check the 2026 theorem’s hypotheses and distinguish graph automorphisms from symmetries of the induced Markov chain."
+      },
+      "statusNote": "The 2026 paper shows that the classical fixation-time symmetry depends on the graph induced by each mutant state and, in its setting, global Maruyama–Kimura symmetry survives only on cliques and cycles. This substantially narrows the original vague target; the checker now computes exact statewise conditional means on a supplied finite chain, but not full distributions or a general graph classification."
     },
     {
       "number": 58,
       "id": "bio-open-058",
       "area": "Evolutionary graph theory",
-      "question": "Determine the minimum structural information sufficient to reconstruct a population graph from evolutionary observations.",
+      "question": "Determine which population-graph properties are identifiable from specified evolutionary observations: first, the fixation-probability curve for a uniformly placed single mutant over all r > 0; second, node-specific fixation curves; and third, fixation probabilities from every mutant subset.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "moran-amplifiers-2017",
+          "relation": "aggregate_nonidentifiability_and_all_states_characterization"
+        },
+        {
+          "sourceId": "moran-exact-finite-graphs-2016",
+          "relation": "finite_observation_calculation"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_exact_chain_tools_do_not_solve_inverse_identifiability",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1994,28 +2061,37 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "Finite exact chains can compute data for a submitted graph and support bounded searches over a declared candidate list. They do not establish uniqueness over all graphs or symbolic-r identifiability.",
+        "theoremTrack": "For each observation regime, prove an identifiability or non-identifiability result with graph size, weights, relabeling, and relative-fitness domain explicit.",
+        "reviewTrack": "Search graph inverse-problem and Moran-process identifiability literature; do not treat a finite collision as a complete classification."
+      },
+      "statusNote": "The original “minimum structural information” question left the observations unspecified. A published three-vertex example proves that an aggregate single-mutant curve does not identify isothermal structure; the all-mutant-sets condition has a stronger characterization. The revised inverse problem separates these data regimes. General identifiability and novelty remain unestablished."
     },
     {
       "number": 59,
       "id": "bio-open-059",
       "area": "Evolutionary graph theory",
-      "question": "Establish necessary and sufficient conditions for frequency-dependent evolutionary dynamics on graphs to converge.",
+      "question": "For finite graph-based evolutionary Markov chains, specify conditions on the graph, update rule, payoff-to-fitness map, and mutation rates that guarantee (a) almost-sure absorption without mutation or (b) a unique stationary distribution with recurrent mutation; separate these from convergence of deterministic infinite-population equations.",
       "type": "C",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
-          "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "sourceId": "structural-symmetry-evolutionary-games-2015",
+          "relation": "finite_markov_chain_and_frequency_dependence_scope"
+        },
+        {
+          "sourceId": "finite-population-frequency-dependent-moran-2004",
+          "relation": "frequency_dependent_finite_population_model"
+        },
+        {
+          "sourceId": "graph-long-term-mutation-selection-2025",
+          "relation": "mutation_selection_stationarity_context"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_absorbing_chain_and_stationary_distribution_checkers_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2024,28 +2100,37 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "Use the exact absorbing-chain or stationary-distribution checker on a supplied rational finite transition matrix. The matrix’s derivation and a deterministic infinite-population limit remain outside the checker.",
+        "theoremTrack": "State separate stochastic and deterministic theorems, including positivity, connectedness, mutation, update, and payoff assumptions. Prove necessary and sufficient conditions only for a fixed declared model class.",
+        "reviewTrack": "Review whether transition probabilities remain positive at every relevant state and whether the claim is almost-sure absorption, convergence in distribution, or deterministic trajectory convergence."
+      },
+      "statusNote": "“Converge” was ambiguous across stochastic sample paths, absorption probabilities, stationary distributions, and deterministic trajectories. In a finite connected process with strictly positive transition opportunities, no mutation yields absorbing homogeneous states; recurrent mutation can instead produce an irreducible chain with a unique stationary distribution, not pathwise convergence to one fixed genotype. The revision identifies the distinct claims but does not classify all game/payoff models."
     },
     {
       "number": 60,
       "id": "bio-open-060",
       "area": "Evolutionary graph theory",
-      "question": "Derive a general theory connecting population structure to long-term evolutionary fitness under recurrent mutation.",
+      "question": "For finite graph-structured populations with recurrent mutation and selection, determine when the stationary mean fitness exceeds that of the well-mixed population under the same mutation kernel, fitness distribution, update rule, and initialization convention.",
       "type": "B",
       "verifiers": "Exact Markov-chain computation, graph theory, combinatorial optimization, Lean.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "evolutionary-graphs",
       "sourceRefs": [
         {
+          "sourceId": "graph-long-term-mutation-selection-2025",
+          "relation": "graph_specific_long_term_results_and_open_general_conditions"
+        },
+        {
+          "sourceId": "neutral-stationary-frequency-spatial-structure-2018",
+          "relation": "neutral_mutation_stationary_result"
+        },
+        {
           "sourceId": "fixation-tradeoff-2019",
-          "relation": "field_background"
+          "relation": "fixation_rate_context"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_stationary_distribution_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2054,10 +2139,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+        "finiteTrack": "Supply the finite rational mutation-selection transition matrix and candidate stationary distribution. The verifier checks exact uniqueness and stationarity; fitness values and the graph-to-matrix derivation must be specified and independently reviewed.",
+        "theoremTrack": "Prove a graph-versus-well-mixed stationary mean-fitness criterion under a fixed mutation kernel, selection model, and update rule; retain graph-family and asymptotic quantifiers explicitly.",
+        "reviewTrack": "Check the distinction between origin-fixation approximations and recurrent-mutation full-state Markov chains, as well as the role of deleterious mutations."
+      },
+      "statusNote": "The 2025 study derives long-term mutation-selection results for star graphs under explicit update and initialization schemes and numerically studies random graphs of size 8; it states that general conditions for higher steady-state fitness are difficult. Neutral stationary-frequency results are model-specific and do not settle selected recurrent-mutation fitness. The target is narrowed to a stationary-mean comparison, not a universal “fitness theory.”"
     },
     {
       "number": 62,

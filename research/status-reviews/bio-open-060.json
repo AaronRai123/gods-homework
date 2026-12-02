@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-060",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "graph-long-term-mutation-selection-2025",
+    "title": "Graph-structured populations elucidate the role of deleterious mutations in long-term evolution",
+    "url": "https://doi.org/10.1038/s41467-025-57552-9",
+    "locator": "Long-term mutation-selection dynamics, especially the results for star graphs and the Discussion on general conditions",
+    "statementEvidence": "The study derives steady-state fitness distributions for specific star-graph update schemes, computes examples on small random graphs, and states that general conditions for higher steady-state fitness are difficult. Its conclusions depend on explicit mutation, selection, and update assumptions."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "long-term mutation selection stationary mean fitness evolutionary graph structure recurrent mutation",
+      "graph structured populations deleterious mutations long term steady state general conditions",
+      "neutral drift stationary frequencies spatial structure mutation selection graph"
+    ],
+    "results": [
+      {
+        "title": "Stationary frequencies and mixing times for neutral drift processes with spatial structure",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237506/",
+        "relation": "Shows a neutral stationary-frequency invariance under stated assumptions; does not cover selected fitness comparisons."
+      },
+      {
+        "title": "The role of migration in mutant dynamics in fragmented populations",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10108075/",
+        "relation": "Analyzes mutation, selection, migration and stationary behavior for a particular fragmented-population model."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The original request for a “general theory” was too broad. It is narrowed to when stationary mean fitness on a graph exceeds the well-mixed reference under the same recurrent mutation kernel, fitness distribution, update rule, and initialization convention. The 2025 primary study gives analytical star-graph results and numerical results for random graphs of size eight, while explicitly noting that general conditions are difficult. A 2018 neutral-drift result shows mutation-stationary marginal frequencies can be independent of structure under its assumptions, but does not settle selected mutation-selection dynamics. Treat the narrowed comparison as a research direction, not a proven published open conjecture."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

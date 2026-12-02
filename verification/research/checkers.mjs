@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.9.0";
+export const VERIFIER_VERSION = "1.10.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -816,7 +816,7 @@ function verifyFiniteWrightFisherHittingTimeComparison(input, cert) {
   };
 }
 
-function verifyEvolutionaryGraph(input, cert) {
+function verifyEvolutionaryGraph(input, cert, envelope) {
   uniqueStrings(input.states, "states");
   const n = input.states.length;
   need(n <= MAX_DIM, `Finite Markov chain is limited to ${MAX_DIM} states.`);
@@ -825,6 +825,28 @@ function verifyEvolutionaryGraph(input, cert) {
   for (const [i, row] of p.entries()) {
     need(row.every((x) => cmp(x, q0()) >= 0), `Transition probabilities in row ${i} must be nonnegative.`);
     need(eq(qsum(row), q1()), `Transition probabilities in row ${i} must sum exactly to 1.`);
+  }
+  if (envelope?.claimType === "finite-stationary-distribution") {
+    const stationary = vector(cert?.stationaryDistribution, n, "stationaryDistribution");
+    need(stationary.every((value) => cmp(value, q0()) > 0), "stationaryDistribution must be strictly positive for an irreducible chain.");
+    need(eq(qsum(stationary), q1()), "stationaryDistribution must sum exactly to 1.");
+    for (let start = 0; start < n; start += 1) {
+      const reachable = new Set([start]);
+      const pending = [start];
+      while (pending.length) {
+        const state = pending.pop();
+        p[state].forEach((probability, next) => {
+          if (cmp(probability, q0()) > 0 && !reachable.has(next)) { reachable.add(next); pending.push(next); }
+        });
+      }
+      need(reachable.size === n, "transitionMatrix must be irreducible so the stationary distribution is unique.");
+    }
+    const advanced = p[0].map((_, target) => qsum(p.map((row, source) => mul(stationary[source], row[target]))));
+    need(sameVector(advanced, stationary), "stationaryDistribution does not satisfy πP = π exactly.");
+    return {
+      checkedClaim: `The strictly positive rational distribution is the unique stationary distribution of the supplied irreducible ${n}-state chain.`,
+      scope: "This checks one finite rational transition matrix only. It does not derive the matrix from a biological graph, model mutation or selection for you, or prove an asymptotic claim about populations."
+    };
   }
   const absorbing = new Map();
   for (const [label, states] of [["fixation", input.fixationStates], ["extinction", input.extinctionStates]]) {
@@ -853,6 +875,25 @@ function verifyEvolutionaryGraph(input, cert) {
   const claimedTimes = vector(cert?.expectedAbsorptionSteps, n, "expectedAbsorptionSteps");
   need(sameVector(claimedProbabilities, fixationValues), "fixationProbabilities do not match the exact absorbing-chain solution.");
   need(sameVector(claimedTimes, times), "expectedAbsorptionSteps do not match the exact absorbing-chain solution.");
+  if (envelope?.claimType === "finite-fixation-conditional-time") {
+    need(Array.isArray(cert?.expectedConditionalFixationSteps) && cert.expectedConditionalFixationSteps.length === n,
+      `expectedConditionalFixationSteps must have ${n} entries.`);
+    const conditionalMoments = Array(n).fill(q0());
+    if (transient.length) {
+      const solvedMoments = solveLinear(a, transient.map((i) => fixationValues[i]));
+      transient.forEach((i, j) => { conditionalMoments[i] = solvedMoments[j]; });
+    }
+    const conditionalTimes = conditionalMoments.map((moment, i) => cmp(fixationValues[i], q0()) === 0 ? null : div(moment, fixationValues[i]));
+    for (let i = 0; i < n; i += 1) {
+      const claim = cert.expectedConditionalFixationSteps[i];
+      if (conditionalTimes[i] === null) need(claim === null, `Conditional fixation time for ${input.states[i]} must be null because fixation probability is zero.`);
+      else need(eq(q(claim), conditionalTimes[i]), `Conditional fixation time for ${input.states[i]} is incorrect; recomputed exact value is ${qstr(conditionalTimes[i])}.`);
+    }
+    return {
+      checkedClaim: `Exact fixation probabilities, absorption times, and conditional-on-fixation times verified for a ${n}-state rational Markov chain.`,
+      scope: "This applies only to the supplied finite transition matrix and absorbing classes. It does not establish a graph-family theorem or check how the matrix was derived."
+    };
+  }
   return { checkedClaim: `Exact fixation probabilities and expected absorption steps verified for a ${n}-state rational Markov chain.`, scope: "The result applies only to the finite transition matrix, initial states, and absorbing classes supplied; no asymptotic graph-family result is established." };
 }
 
@@ -1375,7 +1416,7 @@ const handlers = {
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound"], run: verifyEvolutionOperators },
-  "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
+  "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution"], run: verifyEvolutionaryGraph },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },

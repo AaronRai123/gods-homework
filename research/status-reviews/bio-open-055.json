@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-055",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "fixation-times-directed-graphs-2024",
+    "title": "Fixation times on directed graphs",
+    "url": "https://doi.org/10.1371/journal.pcbi.1012299",
+    "locator": "Abstract and main theorems on polynomial fixation-time upper bounds for directed graphs",
+    "statementEvidence": "The paper constructs an efficient upper bound for fixation time on directed graphs and identifies broad classes with polynomial fixation times. It does not give the requested sharp dependence on a named directed expansion statistic, and its fixation-time definition must be kept distinct from colonization time."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "directed graph expansion conductance conditional fixation time Moran bounds",
+      "fixation time directed graphs polynomial upper bound Moran process",
+      "colonization time versus fixation time Moran graph"
+    ],
+    "results": [
+      {
+        "title": "Colonization times in Moran process on graphs",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052132/",
+        "relation": "Proves a tight cubic bound for a distinct r→∞ colonization-time statistic."
+      },
+      {
+        "title": "Population structure determines the tradeoff between fixation probability and fixation time",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/",
+        "relation": "Establishes important bounds and graph families under specified initialization; does not provide a conductance-based sharp general theorem."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Sharp bounds in terms of graph expansion and connectivity” did not name an expansion statistic, update rule, mutant initialization, or whether time meant conditional fixation, unconditional absorption, or colonization. The 2024 paper already proves general upper-bound and graph-class results for fixation time. A 2025 theorem gives a tight cubic colonization-time bound in the r→∞ process, which is not finite-fitness conditional fixation time. The target has therefore been narrowed to a specific missing relationship, but the statistic must still be selected before it can be a theorem-ready challenge."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

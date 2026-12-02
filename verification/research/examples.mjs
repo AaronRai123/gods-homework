@@ -187,6 +187,18 @@ export const examples = [
     certificate: { fixationProbabilities: ["1", "1/2", "0"], expectedAbsorptionSteps: ["0", "1", "0"] }
   },
   {
+    schemaVersion: 1, profileId: "evolutionary-graphs", claimType: "finite-fixation-conditional-time",
+    statement: "Compute exact fixation probability, absorption time, and conditional fixation time for a three-state chain.",
+    input: { states: ["fix", "transient", "ext"], transitionMatrix: [["1", "0", "0"], ["1/2", "0", "1/2"], ["0", "0", "1"]], fixationStates: ["fix"], extinctionStates: ["ext"] },
+    certificate: { fixationProbabilities: ["1", "1/2", "0"], expectedAbsorptionSteps: ["0", "1", "0"], expectedConditionalFixationSteps: ["0", "1", null] }
+  },
+  {
+    schemaVersion: 1, profileId: "evolutionary-graphs", claimType: "finite-stationary-distribution",
+    statement: "Verify the exact stationary distribution of a finite irreducible mutation-selection chain.",
+    input: { states: ["A", "B"], transitionMatrix: [["3/4", "1/4"], ["1/2", "1/2"]] },
+    certificate: { stationaryDistribution: ["2/3", "1/3"] }
+  },
+  {
     schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "rooted-tree-triples",
     statement: "Recompute the rooted triple displayed by the rooted tree ((a,b),c).",
     input: { nodes: ["r", "ab", "a", "b", "c"], root: "r", edges: [["r", "ab"], ["r", "c"], ["ab", "a"], ["ab", "b"]], taxa: [{ node: "a", label: "a" }, { node: "b", label: "b" }, { node: "c", label: "c" }] },

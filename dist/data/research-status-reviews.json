@@ -889,6 +889,456 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-051",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "fixation-tradeoff-2019",
+        "title": "Population structure determines the tradeoff between fixation probability and fixation time",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/",
+        "locator": "Discussion, final paragraph; also results for uniform initialization, Sections “Tradeoff under uniform initialization” and “Tradeoff under temperature initialization”",
+        "statementEvidence": "After proving asymptotic trade-off bounds and constructing balanced bipartite graphs, the authors explicitly ask whether a fixed-size amplifier can have a shorter fixation time than well-mixed and whether a suppressing graph family can be asymptotically faster."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "\"fixed-size amplifier\" \"fixation time\" Moran graph",
+          "\"asymptotically shorter\" suppressor fixation time graph",
+          "strong amplifiers slowdown fixation time Moran graph"
+        ],
+        "results": [
+          {
+            "title": "Fast and strong amplifiers of natural selection",
+            "url": "https://doi.org/10.1038/s41467-021-24271-w",
+            "relation": "Proves strong amplification incurs slowdown but shows only marginal slowdown is sufficient; related trade-off theorem, not a resolution of the two 2019 questions."
+          },
+          {
+            "title": "The eco-evolutionary properties of spatial structure affecting axes of adaptation",
+            "url": "https://doi.org/10.1371/journal.pcbi.1012542",
+            "relation": "Finds frequency-dependent ecological selection can yield shorter fixation times on some networks; model differs from the constant-fitness question."
+          },
+          {
+            "title": "Absorption and fixation times for evolutionary processes on graphs",
+            "url": "https://doi.org/10.1098/rsos.260131",
+            "relation": "Recent exact fixation-time symmetry analysis; does not state a resolution of the two 2019 trade-off questions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2019 paper proves substantial trade-off results but leaves two specific questions: a fixed-size amplifier that is faster than well-mixed, and an asymptotically faster suppressor. The 2021 strong-amplifier paper sharpens the slowdown trade-off for a different amplification regime, but the literature located here does not settle those two questions as stated. A 2024 frequency-dependent ecological model reports shorter times in a different model, so that does not resolve the constant-fitness Birth-death Moran question. Keep these as source-stated questions, with current status subject to continuing review."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-052",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "positional-moran-complexity-2022",
+        "title": "Fixation Maximization in the Positional Moran Process",
+        "url": "https://arxiv.org/abs/2201.02248",
+        "locator": "Section 1, “Computing the fixation probability,” and discussion of exact computation complexity",
+        "statementEvidence": "The paper states that the complexity of computing fixation probability is unknown even when every node is active. It separately gives an FPRAS on undirected graphs, which is an approximation result and does not settle exact complexity on general directed graphs."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "exact computational complexity fixation probability directed graph standard Moran process",
+          "fixation probability Moran graph FPRAS undirected exact complexity",
+          "positional Moran process fixation probability complexity unknown"
+        ],
+        "results": [
+          {
+            "title": "Approximating Fixation Probabilities in the Generalized Moran Process",
+            "url": "https://doi.org/10.1137/1.9781611973099.76",
+            "relation": "Gives an FPRAS for undirected graphs under stated fitness assumptions; approximation does not resolve exact directed complexity."
+          },
+          {
+            "title": "Exact numerical calculation of fixation probability and time on graphs",
+            "url": "https://doi.org/10.1016/j.biosystems.2016.08.010",
+            "relation": "Builds and solves the full state-space transition chain for small directed or undirected graphs; this is a finite algorithm, not a polynomial-complexity characterization."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The target now specifies the standard constant-fitness directed Birth-death model and asks for exact complexity, separate from approximation. The 2022 primary paper explicitly says that fixation-probability computation complexity is unknown even in the all-nodes-active positional Moran case. The 2012 SODA paper gives an FPRAS for undirected graphs at r ≥ 1, while the 2016 full-state method computes exact values for small graphs but requires an exponentially large state space in general. This is evidence for an open algorithmic gap, not a proof of hardness or a complete current-literature survey."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-053",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "evolutionary-graphs-universe-2019",
+        "title": "Exploring and mapping the universe of evolutionary graphs identifies structural properties affecting fixation probability and time",
+        "url": "https://doi.org/10.1038/s42003-019-0374-x",
+        "locator": "Main text and computational survey of graph classes; compare explicit update-rule bounds in Tkadlec et al. (2020)",
+        "statementEvidence": "The survey searches finite graph classes computationally and identifies structural correlates of fixation probability and time. It does not state an all-graph extremal theorem for every connectivity constraint; the original target supplied no graph class, update rule, seed distribution, or fitness regime."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "extremal fixation probability strongly connected directed graphs Moran process",
+          "evolutionary graphs fixation probability graph enumeration extrema directed",
+          "amplifiers suppressors all directed graph fixation bounds Moran"
+        ],
+        "results": [
+          {
+            "title": "Limits on amplifiers of natural selection under death-Birth updating",
+            "url": "https://doi.org/10.1371/journal.pcbi.1007494",
+            "relation": "Proves update-specific bounds for death-Birth and mixed processes; not the requested Birth-death all-graph extremal characterization."
+          },
+          {
+            "title": "Amplifiers for the Moran Process",
+            "url": "https://doi.org/10.1145/3019609",
+            "relation": "Develops rigorous amplifier results for particular graph families, not complete extrema under the revised constraints."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original target referred to unspecified “connectivity constraints,” so it was not a falsifiable problem. It has now been narrowed to the maximum and minimum fixation probabilities on strongly connected simple directed graphs under a named Birth-death Moran process and uniform single-mutant placement. Existing amplifier and death-Birth bounds address important but different graph/update classes; computational maps over finite graph sizes do not prove this complete extremal classification. The revised challenge is mathematically explicit, but it is derived rather than a published open problem, and novelty has not been established."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-054",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "moran-amplifiers-2017",
+        "title": "Amplifiers for the Moran Process",
+        "url": "https://doi.org/10.1145/3019609",
+        "locator": "Section 8, “Weighted graphs,” Proposition 1.12 and discussion of the isothermal theorem",
+        "statementEvidence": "The paper gives a non-isothermal weighted graph with the same fixation curve as a well-mixed graph for a uniformly placed single mutant. It also explains that isothermal structure is equivalent to the well-mixed formula from every mutant set, a strictly stronger observation."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "same fixation probability function nonisomorphic Moran graphs all fitness values",
+          "isothermal theorem converse uniformly random single mutant counterexample graph",
+          "rho equivalent graphs Moran process fixation functions"
+        ],
+        "results": [
+          {
+            "title": "Amplifiers for the Moran Process",
+            "url": "https://doi.org/10.1145/3019609",
+            "relation": "Proves the all-mutant-sets isothermal characterization and gives a non-isothermal graph with the same averaged single-mutant curve as the complete graph."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original target did not specify graph weights, update rule, or mutant seeding. The literature distinguishes two inverse questions. For all mutant subsets, the isothermal theorem gives a structural characterization relative to the well-mixed process. For a uniformly placed single mutant, the converse fails: a published non-isothermal three-node weighted graph has the same fixation curve. The revised target asks for pairwise graph equivalence across all r; this is a useful derived challenge, but the cited theorem does not solve its full classification and novelty remains unreviewed."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-055",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "fixation-times-directed-graphs-2024",
+        "title": "Fixation times on directed graphs",
+        "url": "https://doi.org/10.1371/journal.pcbi.1012299",
+        "locator": "Abstract and main theorems on polynomial fixation-time upper bounds for directed graphs",
+        "statementEvidence": "The paper constructs an efficient upper bound for fixation time on directed graphs and identifies broad classes with polynomial fixation times. It does not give the requested sharp dependence on a named directed expansion statistic, and its fixation-time definition must be kept distinct from colonization time."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "directed graph expansion conductance conditional fixation time Moran bounds",
+          "fixation time directed graphs polynomial upper bound Moran process",
+          "colonization time versus fixation time Moran graph"
+        ],
+        "results": [
+          {
+            "title": "Colonization times in Moran process on graphs",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052132/",
+            "relation": "Proves a tight cubic bound for a distinct r→∞ colonization-time statistic."
+          },
+          {
+            "title": "Population structure determines the tradeoff between fixation probability and fixation time",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/",
+            "relation": "Establishes important bounds and graph families under specified initialization; does not provide a conductance-based sharp general theorem."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Sharp bounds in terms of graph expansion and connectivity” did not name an expansion statistic, update rule, mutant initialization, or whether time meant conditional fixation, unconditional absorption, or colonization. The 2024 paper already proves general upper-bound and graph-class results for fixation time. A 2025 theorem gives a tight cubic colonization-time bound in the r→∞ process, which is not finite-fitness conditional fixation time. The target has therefore been narrowed to a specific missing relationship, but the statistic must still be selected before it can be a theorem-ready challenge."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-056",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "update-mechanisms-metapopulations-2023",
+        "title": "Categorizing update mechanisms for graph-structured metapopulations",
+        "url": "https://doi.org/10.1098/rsif.2022.0769",
+        "locator": "Sections 1–2 and appendices comparing Birth-death and death-Birth update mechanisms",
+        "statementEvidence": "The article classifies multiple update mechanisms for graph-structured metapopulations and shows that where selection acts and the order of birth and death change transition probabilities. It does not claim these mechanisms are generally equivalent."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "Birth-death death-Birth Moran process equivalent transition kernel graph conditions",
+          "categorizing update mechanisms graph structured populations equivalence",
+          "isothermal theorem death birth birth death equivalence graph"
+        ],
+        "results": [
+          {
+            "title": "Structural symmetry in evolutionary games",
+            "url": "https://doi.org/10.1098/rsif.2015.0420",
+            "relation": "Shows that process equivalence depends on the whole evolutionary process and metric; graph regularity alone does not make all update rules equivalent."
+          },
+          {
+            "title": "Limits on amplifiers of natural selection under death-Birth updating",
+            "url": "https://doi.org/10.1371/journal.pcbi.1007494",
+            "relation": "Demonstrates that changing from Birth-death to death-Birth can alter fixation outcomes substantially."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Equivalent evolutionary processes” could mean identical labeled transition kernels, equivalence after relabeling, same fixation probability, or same stationary distribution. The 2023 taxonomy shows that update-rule choice is substantive, while McAvoy and Hauert give process-level symmetry conditions for selected metrics. The catalog now asks separately for full-kernel equivalence of Birth-death and death-Birth on the same graph and equality of fixation probabilities. This is a narrowed derived classification, not an open problem attributed to the taxonomy."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-057",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "moran-fixation-times-symmetry-2026",
+        "title": "Absorption and fixation times for evolutionary processes on graphs",
+        "url": "https://doi.org/10.1098/rsos.260131",
+        "locator": "Sections 5 and 7; Theorems on graph-induced state symmetries and the Maruyama–Kimura relation",
+        "statementEvidence": "The 2026 paper shows that fixation-time symmetry depends on the graph induced by each mutant configuration; its global r versus 1/r symmetry holds only for cliques and cycles in the analyzed Moran setting. It does not classify all state pairs with equal conditional-time distributions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "Maruyama Kimura symmetry conditional fixation time graph induced mutant set 2026",
+          "conditional fixation time equal graph automorphism Moran process states",
+          "fixation-time distribution symmetry evolutionary graphs"
+        ],
+        "results": [
+          {
+            "title": "Structural symmetry in evolutionary games",
+            "url": "https://doi.org/10.1098/rsif.2015.0420",
+            "relation": "Proves process-level equivalence conditions for evolutionary success metrics and warns that fixation probability and times need not share symmetries."
+          },
+          {
+            "title": "Exact numerical calculation of fixation probability and time on graphs",
+            "url": "https://doi.org/10.1016/j.biosystems.2016.08.010",
+            "relation": "Computes finite statewise fixation/absorption quantities for small graphs; it does not prove a symmetry classification."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The 2026 paper directly answers part of the original research direction: graph automorphism alone does not give the usual fixation-time symmetry, and induced mutant-state structure matters; cliques and cycles retain the global symmetry described. The target has been revised to a finer problem about equality of statewise conditional fixation-time distributions and the distinction between graph automorphism orbits and additional Markov-chain symmetries. Our new exact finite checker verifies conditional means only, not full distributions. The broader classification is therefore not covered by the cited theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-058",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "moran-amplifiers-2017",
+        "title": "Amplifiers for the Moran Process",
+        "url": "https://doi.org/10.1145/3019609",
+        "locator": "Section 8, Proposition 1.12 and the corrected statement of the isothermal theorem",
+        "statementEvidence": "The source exhibits a non-isothermal weighted graph whose uniformly averaged single-mutant fixation curve equals the well-mixed curve, proving that this observation alone does not identify isothermal structure. It gives a stronger characterization when fixation probabilities are known from every mutant set."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "reconstruct population graph from Moran fixation probability observations",
+          "graph identifiability Moran fixation curve all fitness values",
+          "nonisothermal same averaged fixation probability curve graph"
+        ],
+        "results": [
+          {
+            "title": "Amplifiers for the Moran Process",
+            "url": "https://doi.org/10.1145/3019609",
+            "relation": "Provides an explicit aggregate-observation collision and an all-mutant-sets isothermal characterization."
+          },
+          {
+            "title": "Universality of fixation probabilities in randomly structured populations",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4209402/",
+            "relation": "Studies approximate fixation curves over random graph ensembles; it is not a graph reconstruction theorem."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original question did not say what evolutionary observations are available, so “minimum structural information” had no precise inverse problem. The revised target separates an aggregate single-mutant fixation curve, location-specific curves, and fixation probabilities from every mutant subset. The source supplies a concrete non-identifiability example for aggregate observations and a structural characterization for the stronger all-subsets condition. A full graph-reconstruction theory from these data is still unestablished; novelty requires additional review."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-059",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "structural-symmetry-evolutionary-games-2015",
+        "title": "Structural symmetry in evolutionary games",
+        "url": "https://doi.org/10.1098/rsif.2015.0420",
+        "locator": "Introduction and Sections 2–4; finite graph-based processes are treated as Markov chains and frequency dependence can change absorption/time behavior",
+        "statementEvidence": "The paper defines graph evolutionary processes as finite-state Markov chains, shows that the isothermal fixation result does not extend to arbitrary frequency-dependent games, and separates fixation probability from absorption time. The catalog’s original “converge” did not specify stochastic or deterministic convergence."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "frequency dependent evolutionary game graph finite Moran absorption almost surely mutation",
+          "finite population frequency dependent Moran graph convergence stationary distribution mutation",
+          "graph structured evolutionary games isothermal theorem frequency dependent absorption time"
+        ],
+        "results": [
+          {
+            "title": "Evolutionary game dynamics in finite populations",
+            "url": "https://doi.org/10.1016/j.bulm.2004.03.004",
+            "relation": "Defines finite frequency-dependent Moran dynamics and analyzes fixation under a specified payoff-matrix model."
+          },
+          {
+            "title": "Graph-structured populations elucidate the role of deleterious mutations in long-term evolution",
+            "url": "https://doi.org/10.1038/s41467-025-57552-9",
+            "relation": "Studies recurrent-mutation stationary behavior in specified graph/update models; it does not give universal convergence conditions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The target conflated several different outcomes. In a finite connected Moran-type process without mutation and with strictly positive state-to-state reproduction opportunities, the homogeneous states are absorbing and are reached almost surely. With recurrent mutation and an irreducible transition chain, the distribution converges to a unique stationary distribution, while sample paths generally keep changing. Deterministic infinite-population trajectories are a separate question and may have different limit behavior. The revised target makes these cases explicit, but a universal necessary-and-sufficient classification over all payoff and update models remains too broad."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-060",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "graph-long-term-mutation-selection-2025",
+        "title": "Graph-structured populations elucidate the role of deleterious mutations in long-term evolution",
+        "url": "https://doi.org/10.1038/s41467-025-57552-9",
+        "locator": "Long-term mutation-selection dynamics, especially the results for star graphs and the Discussion on general conditions",
+        "statementEvidence": "The study derives steady-state fitness distributions for specific star-graph update schemes, computes examples on small random graphs, and states that general conditions for higher steady-state fitness are difficult. Its conclusions depend on explicit mutation, selection, and update assumptions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "publisher full text"
+        ],
+        "queries": [
+          "long-term mutation selection stationary mean fitness evolutionary graph structure recurrent mutation",
+          "graph structured populations deleterious mutations long term steady state general conditions",
+          "neutral drift stationary frequencies spatial structure mutation selection graph"
+        ],
+        "results": [
+          {
+            "title": "Stationary frequencies and mixing times for neutral drift processes with spatial structure",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237506/",
+            "relation": "Shows a neutral stationary-frequency invariance under stated assumptions; does not cover selected fitness comparisons."
+          },
+          {
+            "title": "The role of migration in mutant dynamics in fragmented populations",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10108075/",
+            "relation": "Analyzes mutation, selection, migration and stationary behavior for a particular fragmented-population model."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The original request for a “general theory” was too broad. It is narrowed to when stationary mean fitness on a graph exceeds the well-mixed reference under the same recurrent mutation kernel, fitness distribution, update rule, and initialization convention. The 2025 primary study gives analytical star-graph results and numerical results for random graphs of size eight, while explicitly noting that general conditions are difficult. A 2018 neutral-drift result shows mutation-stationary marginal frequencies can be independent of structure under its assumptions, but does not settle selected mutation-selection dynamics. Treat the narrowed comparison as a research direction, not a proven published open conjecture."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-061",
       "reviewedThrough": "2026-12-01",
       "verdict": "uncertain",

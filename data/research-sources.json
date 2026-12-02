@@ -3,43 +3,441 @@
   "reviewedOn": "2026-12-01",
   "notice": "Sources are classified by how directly they support each catalog record. A field-background source is not evidence that a derived item was proposed or remains open. Status checks are point-in-time and need continuing review.",
   "sources": [
-    {"id":"crnt-feinberg-1987","title":"Chemical reaction network structure and the stability of complex isothermal reactors—I","authors":"Martin Feinberg","year":1987,"kind":"foundational_background","url":"https://doi.org/10.1016/0009-2509(87)80099-4","locator":"Deficiency zero and deficiency one theorems; general relation between network structure and dynamics."},
-    {"id":"crnt-deficiency-zero-1974","title":"Dynamics of open chemical systems and the algebraic structure of the underlying reaction network","authors":"Martin Feinberg and Friedrich J. M. Horn","year":1974,"kind":"foundational_background","url":"https://web.mit.edu/~jadbabai/www/ESE680/FeiH74.pdf","locator":"Section 5, Zero Deficiency Theorem; particularly the weakly reversible mass-action case."},
-    {"id":"crnt-weakly-reversible-existence-2019","title":"Existence of Positive Steady States for Weakly Reversible Mass-Action Systems","authors":"Boris Boros","year":2019,"kind":"primary_result","url":"https://doi.org/10.1137/17M115534X","locator":"Theorem 5.8: a positive steady state exists in every positive stoichiometric class of a weakly reversible mass-action system."},
-    {"id":"crnt-positive-equilibria-2026","title":"Positive equilibria in mass action networks: geometry and bounds","kind":"recent_background","url":"https://link.springer.com/article/10.1007/s00285-026-02429-8","locator":"Recent semialgebraic methods for equilibrium existence and counts; not a resolution of the universal classifications listed here."},
-    {"id":"compartment-fragmentation-2026","title":"Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation","authors":"David F. Anderson, Aidan S. Howells, Diego Rojas La Luz","year":2025,"kind":"primary_problem_source","url":"https://doi.org/10.1007/s11538-026-01659-7","locator":"Conjecture 3.6, Open Problem 3.8, and Conjecture 3.14. Check later literature before using open-status language."},
-    {"id":"compartment-fragmentation-law-preprint-2026","title":"Fragmentation-law dependence of explosion in a stochastic compartment model","year":2026,"kind":"public_preprint_claimed_counterexample","url":"https://doi.org/10.5281/zenodo.22333940","locator":"Unrefereed manuscript on equation (7), Open Problem 3.8: claims nonexplosion for independent binomial splitting and almost-sure explosion for symmetric empty-budding; exact scope and kernel qualifications are stated in the paper."},
-    {"id":"compartment-fragmentation-perturbations-preprint-2026","title":"Fragmentation perturbations and explosion in interacting compartments","authors":"Byungwoong Yoo","year":2026,"kind":"public_preprint_claimed_counterexample","url":"https://doi.org/10.5281/zenodo.22728357","locator":"Version 1.1.0, Theorem 1 and reproducibility package: claims explosion/nonexplosion results for specified fragmentation laws and perturbations; finite code replay is not a proof of the infinite-state claims."},
-    {"id":"compartment-critical-classification-preprint-2026","title":"Critical nonexplosion and phase transitions in finite-catalyst compartment systems","authors":"Anonymous","year":2026,"kind":"public_preprint_claimed_resolution","url":"https://doi.org/10.5281/zenodo.23505123","locator":"Version 1.0.0-candidate, Corollary 1 / critical compartment conjecture: claims Conjecture 3.14 under its stated finite-catalyst, binomial-retention and rate assumptions; unrefereed and AI-assisted."},
-    {"id":"mammillary-identifiability-2025","title":"Parameter Identifiability of Linear-Compartmental Mammillary Models","kind":"primary_problem_source","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/","locator":"Definitions 2.15–2.18 and Conjecture 3.18; input, output, leak, coefficient-map, and identifiability assumptions are explicit."},
-    {"id":"mammillary-unidentifiability-preprint-2026","title":"Rational fibres and parameter unidentifiability in leak-free mammillary models","authors":"Byungwoong Yoo","year":2026,"kind":"public_preprint_claimed_resolution","url":"https://doi.org/10.5281/zenodo.22322213","locator":"Theorem 1 and Sections 2–5; public manuscript and exact-arithmetic reproducibility package. Submitted to Bulletin of Mathematical Biology; peer review pending."},
-    {"id":"motif-avoidant-attractors-2025","title":"An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?","kind":"primary_problem_source","url":"https://doi.org/10.1007/s00285-025-02235-8","locator":"Definitions and finite network experiments on rarity, asynchronous update, and network reduction; supports the research direction, not the supplied universal characterization as a conjecture."},
-    {"id":"boolean-reduction-2011","title":"A Reduction Method for Boolean Network Models Proven to Conserve Attractors","kind":"foundational_background","url":"https://doi.org/10.1137/13090537X","locator":"Attractor-preserving reduction under the specified asynchronous Boolean model."},
-    {"id":"altenberg-spectral-open-problems-2004","title":"Open Problems in the Spectral Analysis of Evolutionary Dynamics","authors":"Lee Altenberg","year":2004,"kind":"primary_problem_source","url":"https://www.dynamics.org/Altenberg/PAPERS/OPSAED/","locator":"Explicit questions on operator optimization, finite/infinite population spectra, and extending Karlin's operator-intensity theorem to mixed genetic operators."},
-    {"id":"wright-fisher-moment-closure-2026","title":"General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics","kind":"field_background","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/","locator":"Explains moment nonclosure under selection/recombination and scopes a neutral two-locus closure result; does not settle the broad target #45."},
-    {"id":"fixation-tradeoff-2019","title":"Population structure determines the tradeoff between fixation probability and fixation time","kind":"field_background","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/","locator":"Exact Moran-process definitions and proved tradeoff bounds; a starting point for broader extremal questions, not their solution."},
-    {"id":"normal-networks-rooted-triples-2026","title":"Binary normal networks without near reticulations can be reconstructed from their rooted triples","kind":"primary_problem_source","url":"https://doi.org/10.1007/s00285-026-02483-2","locator":"Theorem 1.3; Conjecture 1.4; Lemma 3.1; Section 6 (open questions on comparable near-sibling reticulations and near-stack reticulations)."},
-    {"id":"level2-quartets-2025","title":"Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances","kind":"resolution_and_problem_source","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/","locator":"Theorem 5.5(a) proves quartet distinguishability via canonical forms for the stated outer-labeled planar, galled, level-2 class; the discussion gives open extensions relevant to #64."},
-    {"id":"level2-quartets-2026-correction","title":"Correction: Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances","kind":"correction_notice","url":"https://doi.org/10.1007/s11538-025-01564-5","locator":"Correction published 2026-01-14; states Fig. 12b was omitted and the correction does not affect the original results, analysis, or conclusions."},
-    {"id":"nanuq-plus-2025","title":"NANUQ+: A divide-and-conquer approach to network estimation","kind":"primary_parameter_family_source","url":"https://link.springer.com/article/10.1186/s13015-025-00274-w","locator":"Section 3, Definition 3.1 defines the four-parameter quartet-distance family; Definitions 3.6 and 3.11 give NANUQ and Modified NANUQ specializations. Identifiability results are stated for level-1 network structure."},
-    {"id":"ricker-open-problems-2024","title":"Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model","kind":"primary_problem_source","url":"https://doi.org/10.3390/axioms13040246","locator":"Section 4 explicitly poses Conjectures 1–4 and Problems 1–5; map supplied items #71–79 to these exact statements."},
-    {"id":"travelling-wave-wavelength-2026","title":"Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem","kind":"primary_problem_source","url":"https://doi.org/10.1007/s11538-025-01576-1","locator":"Surveys wavelength selection and states an open problem for periodic travelling waves; numerical evidence is not a general selection theorem."},
-    {"id":"ctlm-stable-supports-2023","title":"Stable fixed points of combinatorial threshold-linear networks","kind":"primary_problem_source","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10795766/","locator":"Defines CTLN fixed-point supports and proves classes of cases for a target-free-clique conjecture."},
-    {"id":"ctlm-counterexample-2026","title":"A six-neuron counterexample to the target-free clique conjecture","kind":"status_update_preprint","url":"https://arxiv.org/abs/2607.21396","locator":"Preprint reports a counterexample to the narrow target-free-clique conjecture. Problem #91 is broader; narrow it and review this result before assigning work."},
-    {"id":"lean-reference","title":"The Lean Language Reference","kind":"official_tool_documentation","url":"https://lean-lang.org/doc/reference/latest/","locator":"Lean proof terms are checked by the kernel; pin the toolchain and dependencies for reproducible proof builds."},
-    {"id":"sage-groebner-docs","title":"SageMath: Ideals in multivariate polynomial rings","kind":"official_tool_documentation","url":"https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/multi_polynomial_ideal.html","locator":"Exact Groebner-basis algorithms; generated output is exploratory until its certificate is checked independently."},
-    {"id":"capd-dynsys-docs","title":"CAPD DynSys Library: Getting started","kind":"tool_documentation","url":"https://capd.sourceforge.net/capdDynSys/docs/html/a05219.html","locator":"Rigorous interval-enclosure computations and validated tools for dynamical systems; certificates need pinned versions and reproducible inputs."},
-    {"id":"unified-reduction-principle-2017","title":"Unified reduction principle for the evolution of mutation, migration, and recombination","authors":"Lee Altenberg, Uri Liberman, and Marcus W. Feldman","year":2017,"kind":"related_primary_result","url":"https://doi.org/10.1073/pnas.1619655114","locator":"Abstract and Theorem 3; unifies modifier-model reduction results for mutation, migration, and recombination under stated assumptions."},
-    {"id":"recombination-stochastic-transmission-2026","title":"Recombination Rate Modifiers under Stochastic Transmission","year":2026,"kind":"public_preprint_related_result","url":"https://arxiv.org/abs/2603.02496","locator":"Abstract; reports reversal of deterministic recombination-reduction predictions under temporally stochastic transmission."},
-    {"id":"ethier-norman-wf-diffusion-error-1977","title":"Error estimate for the diffusion approximation of the Wright–Fisher model","authors":"Stewart N. Ethier and M. F. Norman","year":1977,"kind":"related_primary_result","url":"https://doi.org/10.1073/pnas.74.11.5096","locator":"Theorem and abstract; bounds expectation differences for a smooth function in a single-locus model without selection."},
-    {"id":"multilocus-multiplicative-selection-equilibria-2003","title":"The multilocus multiplicative selection equilibria","authors":"V. Kirzhner and Y. Lyubich","year":2003,"kind":"related_primary_result","url":"https://doi.org/10.1016/S0893-9659(03)90007-3","locator":"Abstract; generic finiteness and an upper bound on equilibrium counts under monomial selection."},
-    {"id":"multilocus-levene-convergence-2010","title":"Evolution and polymorphism in the multilocus Levene model with no or weak epistasis","authors":"Reinhard Bürger","year":2010,"kind":"related_primary_result","url":"https://doi.org/10.1016/j.tpb.2010.06.002","locator":"Abstract and Theorem 3.1; proves global convergence to linkage equilibrium without epistasis and quasi-linkage equilibrium for weak epistasis under the Levene model."},
-    {"id":"graphfla-landscape-accessibility-2025","title":"Augmenting Biological Fitness Prediction Benchmarks with Landscapes Features from GraphFLA","authors":"Mingyu Huang, Shasha Zhou, and Ke Li","year":2025,"kind":"related_primary_result","url":"https://doi.org/10.52202/085713-1180","locator":"Appendix C.2.1 defines adaptive-walk accessibility and global-optimum accessibility as a basin-size fraction."},
-    {"id":"higher-order-epistasis-fitness-peaks-2017","title":"Higher order epistasis and fitness peaks","authors":"Kristina Crona and Mengming Luo","year":2017,"kind":"related_preprint_result","url":"https://arxiv.org/abs/1708.02063","locator":"Abstract; classifies four-locus fitness graphs and identifies graphs with six or more peaks, relating them to four-way epistasis."},
-    {"id":"peaks-reciprocal-sign-epistasis-2022","title":"Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions","authors":"Raimundo Saona, Fyodor A. Kondrashov, and Ksenia A. Khudiakova","year":2022,"kind":"related_primary_result","url":"https://doi.org/10.1007/s11538-022-01029-z","locator":"Theorem 1 and its stated assumptions; for binary landscapes without neutral single mutations, the number of reciprocal sign epistatic interactions is at least the number of peaks minus one. A 2023 correction adds assumptions and completes the proof."},
-    {"id":"peaks-reciprocal-sign-epistasis-correction-2023","title":"Correction to: Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions","authors":"Raimundo Saona, Fyodor A. Kondrashov, and Ksenia A. Khudiakova","year":2023,"kind":"correction_to_primary_result","url":"https://doi.org/10.1007/s11538-022-01118-z","locator":"Adds necessary assumptions to the cited discrete Morse theorem and completes the proof that those assumptions hold in the fitness-landscape application."},
-    {"id":"adaptive-walk-high-peaks-2025","title":"On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks","authors":"Yang Li and Jianzhi Zhang","year":2025,"kind":"related_primary_result","url":"https://academic.oup.com/mbe/article/42/4/msaf066/8090479","locator":"Estimates probabilities of reaching the highest 1%, 5%, 14%, and 25% of peaks in empirical and Rough Mount Fuji landscapes under specified adaptive-walk dynamics; finds substantial variation among landscapes."},
-    {"id":"gimelfarb-stable-equilibria-1998","title":"Stable equilibria in multilocus genetic systems: a statistical investigation","authors":"A. Gimelfarb","year":1998,"kind":"related_primary_result","url":"https://pubmed.ncbi.nlm.nih.gov/9733655/","locator":"Numerical study of stable equilibria for systems up to five diallelic loci over sampled fitness sets, recombination values, and initial conditions; this is not a sharp theorem or general bound."},
-    {"id":"neutral-r-allele-wf-diffusion-error-2024","title":"Quantitative diffusion approximation for the Neutral r-Alleles Wright-Fisher Model with Mutations","year":2024,"kind":"related_primary_result","url":"https://arxiv.org/abs/2407.09102","locator":"Extends quantitative diffusion approximation error bounds to the neutral r-allele Wright–Fisher model with mutation; it does not provide bounds for selected multilocus moment closure."}
+    {
+      "id": "crnt-feinberg-1987",
+      "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+      "authors": "Martin Feinberg",
+      "year": 1987,
+      "kind": "foundational_background",
+      "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+      "locator": "Deficiency zero and deficiency one theorems; general relation between network structure and dynamics."
+    },
+    {
+      "id": "crnt-deficiency-zero-1974",
+      "title": "Dynamics of open chemical systems and the algebraic structure of the underlying reaction network",
+      "authors": "Martin Feinberg and Friedrich J. M. Horn",
+      "year": 1974,
+      "kind": "foundational_background",
+      "url": "https://web.mit.edu/~jadbabai/www/ESE680/FeiH74.pdf",
+      "locator": "Section 5, Zero Deficiency Theorem; particularly the weakly reversible mass-action case."
+    },
+    {
+      "id": "crnt-weakly-reversible-existence-2019",
+      "title": "Existence of Positive Steady States for Weakly Reversible Mass-Action Systems",
+      "authors": "Boris Boros",
+      "year": 2019,
+      "kind": "primary_result",
+      "url": "https://doi.org/10.1137/17M115534X",
+      "locator": "Theorem 5.8: a positive steady state exists in every positive stoichiometric class of a weakly reversible mass-action system."
+    },
+    {
+      "id": "crnt-positive-equilibria-2026",
+      "title": "Positive equilibria in mass action networks: geometry and bounds",
+      "kind": "recent_background",
+      "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+      "locator": "Recent semialgebraic methods for equilibrium existence and counts; not a resolution of the universal classifications listed here."
+    },
+    {
+      "id": "compartment-fragmentation-2026",
+      "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+      "authors": "David F. Anderson, Aidan S. Howells, Diego Rojas La Luz",
+      "year": 2025,
+      "kind": "primary_problem_source",
+      "url": "https://doi.org/10.1007/s11538-026-01659-7",
+      "locator": "Conjecture 3.6, Open Problem 3.8, and Conjecture 3.14. Check later literature before using open-status language."
+    },
+    {
+      "id": "compartment-fragmentation-law-preprint-2026",
+      "title": "Fragmentation-law dependence of explosion in a stochastic compartment model",
+      "year": 2026,
+      "kind": "public_preprint_claimed_counterexample",
+      "url": "https://doi.org/10.5281/zenodo.22333940",
+      "locator": "Unrefereed manuscript on equation (7), Open Problem 3.8: claims nonexplosion for independent binomial splitting and almost-sure explosion for symmetric empty-budding; exact scope and kernel qualifications are stated in the paper."
+    },
+    {
+      "id": "compartment-fragmentation-perturbations-preprint-2026",
+      "title": "Fragmentation perturbations and explosion in interacting compartments",
+      "authors": "Byungwoong Yoo",
+      "year": 2026,
+      "kind": "public_preprint_claimed_counterexample",
+      "url": "https://doi.org/10.5281/zenodo.22728357",
+      "locator": "Version 1.1.0, Theorem 1 and reproducibility package: claims explosion/nonexplosion results for specified fragmentation laws and perturbations; finite code replay is not a proof of the infinite-state claims."
+    },
+    {
+      "id": "compartment-critical-classification-preprint-2026",
+      "title": "Critical nonexplosion and phase transitions in finite-catalyst compartment systems",
+      "authors": "Anonymous",
+      "year": 2026,
+      "kind": "public_preprint_claimed_resolution",
+      "url": "https://doi.org/10.5281/zenodo.23505123",
+      "locator": "Version 1.0.0-candidate, Corollary 1 / critical compartment conjecture: claims Conjecture 3.14 under its stated finite-catalyst, binomial-retention and rate assumptions; unrefereed and AI-assisted."
+    },
+    {
+      "id": "mammillary-identifiability-2025",
+      "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+      "kind": "primary_problem_source",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+      "locator": "Definitions 2.15–2.18 and Conjecture 3.18; input, output, leak, coefficient-map, and identifiability assumptions are explicit."
+    },
+    {
+      "id": "mammillary-unidentifiability-preprint-2026",
+      "title": "Rational fibres and parameter unidentifiability in leak-free mammillary models",
+      "authors": "Byungwoong Yoo",
+      "year": 2026,
+      "kind": "public_preprint_claimed_resolution",
+      "url": "https://doi.org/10.5281/zenodo.22322213",
+      "locator": "Theorem 1 and Sections 2–5; public manuscript and exact-arithmetic reproducibility package. Submitted to Bulletin of Mathematical Biology; peer review pending."
+    },
+    {
+      "id": "motif-avoidant-attractors-2025",
+      "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+      "kind": "primary_problem_source",
+      "url": "https://doi.org/10.1007/s00285-025-02235-8",
+      "locator": "Definitions and finite network experiments on rarity, asynchronous update, and network reduction; supports the research direction, not the supplied universal characterization as a conjecture."
+    },
+    {
+      "id": "boolean-reduction-2011",
+      "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+      "kind": "foundational_background",
+      "url": "https://doi.org/10.1137/13090537X",
+      "locator": "Attractor-preserving reduction under the specified asynchronous Boolean model."
+    },
+    {
+      "id": "altenberg-spectral-open-problems-2004",
+      "title": "Open Problems in the Spectral Analysis of Evolutionary Dynamics",
+      "authors": "Lee Altenberg",
+      "year": 2004,
+      "kind": "primary_problem_source",
+      "url": "https://www.dynamics.org/Altenberg/PAPERS/OPSAED/",
+      "locator": "Explicit questions on operator optimization, finite/infinite population spectra, and extending Karlin's operator-intensity theorem to mixed genetic operators."
+    },
+    {
+      "id": "wright-fisher-moment-closure-2026",
+      "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
+      "kind": "field_background",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
+      "locator": "Explains moment nonclosure under selection/recombination and scopes a neutral two-locus closure result; does not settle the broad target #45."
+    },
+    {
+      "id": "fixation-tradeoff-2019",
+      "title": "Population structure determines the tradeoff between fixation probability and fixation time",
+      "kind": "primary_problem_source",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/",
+      "locator": "Abstract, main results, and Discussion; explicitly asks whether a fixed-size amplifier can have a shorter fixation time than the well-mixed population and whether a suppressing family can be asymptotically faster."
+    },
+    {
+      "id": "normal-networks-rooted-triples-2026",
+      "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+      "kind": "primary_problem_source",
+      "url": "https://doi.org/10.1007/s00285-026-02483-2",
+      "locator": "Theorem 1.3; Conjecture 1.4; Lemma 3.1; Section 6 (open questions on comparable near-sibling reticulations and near-stack reticulations)."
+    },
+    {
+      "id": "level2-quartets-2025",
+      "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+      "kind": "resolution_and_problem_source",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
+      "locator": "Theorem 5.5(a) proves quartet distinguishability via canonical forms for the stated outer-labeled planar, galled, level-2 class; the discussion gives open extensions relevant to #64."
+    },
+    {
+      "id": "level2-quartets-2026-correction",
+      "title": "Correction: Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+      "kind": "correction_notice",
+      "url": "https://doi.org/10.1007/s11538-025-01564-5",
+      "locator": "Correction published 2026-01-14; states Fig. 12b was omitted and the correction does not affect the original results, analysis, or conclusions."
+    },
+    {
+      "id": "nanuq-plus-2025",
+      "title": "NANUQ+: A divide-and-conquer approach to network estimation",
+      "kind": "primary_parameter_family_source",
+      "url": "https://link.springer.com/article/10.1186/s13015-025-00274-w",
+      "locator": "Section 3, Definition 3.1 defines the four-parameter quartet-distance family; Definitions 3.6 and 3.11 give NANUQ and Modified NANUQ specializations. Identifiability results are stated for level-1 network structure."
+    },
+    {
+      "id": "ricker-open-problems-2024",
+      "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+      "kind": "primary_problem_source",
+      "url": "https://doi.org/10.3390/axioms13040246",
+      "locator": "Section 4 explicitly poses Conjectures 1–4 and Problems 1–5; map supplied items #71–79 to these exact statements."
+    },
+    {
+      "id": "travelling-wave-wavelength-2026",
+      "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+      "kind": "primary_problem_source",
+      "url": "https://doi.org/10.1007/s11538-025-01576-1",
+      "locator": "Surveys wavelength selection and states an open problem for periodic travelling waves; numerical evidence is not a general selection theorem."
+    },
+    {
+      "id": "ctlm-stable-supports-2023",
+      "title": "Stable fixed points of combinatorial threshold-linear networks",
+      "kind": "primary_problem_source",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10795766/",
+      "locator": "Defines CTLN fixed-point supports and proves classes of cases for a target-free-clique conjecture."
+    },
+    {
+      "id": "ctlm-counterexample-2026",
+      "title": "A six-neuron counterexample to the target-free clique conjecture",
+      "kind": "status_update_preprint",
+      "url": "https://arxiv.org/abs/2607.21396",
+      "locator": "Preprint reports a counterexample to the narrow target-free-clique conjecture. Problem #91 is broader; narrow it and review this result before assigning work."
+    },
+    {
+      "id": "lean-reference",
+      "title": "The Lean Language Reference",
+      "kind": "official_tool_documentation",
+      "url": "https://lean-lang.org/doc/reference/latest/",
+      "locator": "Lean proof terms are checked by the kernel; pin the toolchain and dependencies for reproducible proof builds."
+    },
+    {
+      "id": "sage-groebner-docs",
+      "title": "SageMath: Ideals in multivariate polynomial rings",
+      "kind": "official_tool_documentation",
+      "url": "https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/multi_polynomial_ideal.html",
+      "locator": "Exact Groebner-basis algorithms; generated output is exploratory until its certificate is checked independently."
+    },
+    {
+      "id": "capd-dynsys-docs",
+      "title": "CAPD DynSys Library: Getting started",
+      "kind": "tool_documentation",
+      "url": "https://capd.sourceforge.net/capdDynSys/docs/html/a05219.html",
+      "locator": "Rigorous interval-enclosure computations and validated tools for dynamical systems; certificates need pinned versions and reproducible inputs."
+    },
+    {
+      "id": "unified-reduction-principle-2017",
+      "title": "Unified reduction principle for the evolution of mutation, migration, and recombination",
+      "authors": "Lee Altenberg, Uri Liberman, and Marcus W. Feldman",
+      "year": 2017,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.1073/pnas.1619655114",
+      "locator": "Abstract and Theorem 3; unifies modifier-model reduction results for mutation, migration, and recombination under stated assumptions."
+    },
+    {
+      "id": "recombination-stochastic-transmission-2026",
+      "title": "Recombination Rate Modifiers under Stochastic Transmission",
+      "year": 2026,
+      "kind": "public_preprint_related_result",
+      "url": "https://arxiv.org/abs/2603.02496",
+      "locator": "Abstract; reports reversal of deterministic recombination-reduction predictions under temporally stochastic transmission."
+    },
+    {
+      "id": "ethier-norman-wf-diffusion-error-1977",
+      "title": "Error estimate for the diffusion approximation of the Wright–Fisher model",
+      "authors": "Stewart N. Ethier and M. F. Norman",
+      "year": 1977,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.1073/pnas.74.11.5096",
+      "locator": "Theorem and abstract; bounds expectation differences for a smooth function in a single-locus model without selection."
+    },
+    {
+      "id": "multilocus-multiplicative-selection-equilibria-2003",
+      "title": "The multilocus multiplicative selection equilibria",
+      "authors": "V. Kirzhner and Y. Lyubich",
+      "year": 2003,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.1016/S0893-9659(03)90007-3",
+      "locator": "Abstract; generic finiteness and an upper bound on equilibrium counts under monomial selection."
+    },
+    {
+      "id": "multilocus-levene-convergence-2010",
+      "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
+      "authors": "Reinhard Bürger",
+      "year": 2010,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.1016/j.tpb.2010.06.002",
+      "locator": "Abstract and Theorem 3.1; proves global convergence to linkage equilibrium without epistasis and quasi-linkage equilibrium for weak epistasis under the Levene model."
+    },
+    {
+      "id": "graphfla-landscape-accessibility-2025",
+      "title": "Augmenting Biological Fitness Prediction Benchmarks with Landscapes Features from GraphFLA",
+      "authors": "Mingyu Huang, Shasha Zhou, and Ke Li",
+      "year": 2025,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.52202/085713-1180",
+      "locator": "Appendix C.2.1 defines adaptive-walk accessibility and global-optimum accessibility as a basin-size fraction."
+    },
+    {
+      "id": "higher-order-epistasis-fitness-peaks-2017",
+      "title": "Higher order epistasis and fitness peaks",
+      "authors": "Kristina Crona and Mengming Luo",
+      "year": 2017,
+      "kind": "related_preprint_result",
+      "url": "https://arxiv.org/abs/1708.02063",
+      "locator": "Abstract; classifies four-locus fitness graphs and identifies graphs with six or more peaks, relating them to four-way epistasis."
+    },
+    {
+      "id": "peaks-reciprocal-sign-epistasis-2022",
+      "title": "Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions",
+      "authors": "Raimundo Saona, Fyodor A. Kondrashov, and Ksenia A. Khudiakova",
+      "year": 2022,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.1007/s11538-022-01029-z",
+      "locator": "Theorem 1 and its stated assumptions; for binary landscapes without neutral single mutations, the number of reciprocal sign epistatic interactions is at least the number of peaks minus one. A 2023 correction adds assumptions and completes the proof."
+    },
+    {
+      "id": "peaks-reciprocal-sign-epistasis-correction-2023",
+      "title": "Correction to: Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions",
+      "authors": "Raimundo Saona, Fyodor A. Kondrashov, and Ksenia A. Khudiakova",
+      "year": 2023,
+      "kind": "correction_to_primary_result",
+      "url": "https://doi.org/10.1007/s11538-022-01118-z",
+      "locator": "Adds necessary assumptions to the cited discrete Morse theorem and completes the proof that those assumptions hold in the fitness-landscape application."
+    },
+    {
+      "id": "adaptive-walk-high-peaks-2025",
+      "title": "On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks",
+      "authors": "Yang Li and Jianzhi Zhang",
+      "year": 2025,
+      "kind": "related_primary_result",
+      "url": "https://academic.oup.com/mbe/article/42/4/msaf066/8090479",
+      "locator": "Estimates probabilities of reaching the highest 1%, 5%, 14%, and 25% of peaks in empirical and Rough Mount Fuji landscapes under specified adaptive-walk dynamics; finds substantial variation among landscapes."
+    },
+    {
+      "id": "gimelfarb-stable-equilibria-1998",
+      "title": "Stable equilibria in multilocus genetic systems: a statistical investigation",
+      "authors": "A. Gimelfarb",
+      "year": 1998,
+      "kind": "related_primary_result",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9733655/",
+      "locator": "Numerical study of stable equilibria for systems up to five diallelic loci over sampled fitness sets, recombination values, and initial conditions; this is not a sharp theorem or general bound."
+    },
+    {
+      "id": "neutral-r-allele-wf-diffusion-error-2024",
+      "title": "Quantitative diffusion approximation for the Neutral r-Alleles Wright-Fisher Model with Mutations",
+      "year": 2024,
+      "kind": "related_primary_result",
+      "url": "https://arxiv.org/abs/2407.09102",
+      "locator": "Extends quantitative diffusion approximation error bounds to the neutral r-allele Wright–Fisher model with mutation; it does not provide bounds for selected multilocus moment closure."
+    },
+    {
+      "id": "moran-fixation-fpras-2012",
+      "title": "Approximating Fixation Probabilities in the Generalized Moran Process",
+      "authors": "Josep Díaz, Leslie Ann Goldberg, George B. Mertzios, David Richerby, Maria Serna, and Paul G. Spirakis",
+      "year": 2012,
+      "kind": "primary_algorithmic_result",
+      "url": "https://doi.org/10.1137/1.9781611973099.76",
+      "locator": "SODA 2012; gives an FPRAS for fixation probability on undirected graphs when r ≥ 1 and explains why exact Markov-chain solution is exponential in graph order."
+    },
+    {
+      "id": "moran-exact-finite-graphs-2016",
+      "title": "Exact numerical calculation of fixation probability and time on graphs",
+      "authors": "Laura Hindersin, Marius Möller, Arne Traulsen, and Benedikt Bauer",
+      "year": 2016,
+      "kind": "primary_algorithmic_result",
+      "url": "https://doi.org/10.1016/j.biosystems.2016.08.010",
+      "locator": "Builds the full finite transition matrix and solves linear systems for arbitrary small directed or undirected graphs under Birth-death or death-Birth updating."
+    },
+    {
+      "id": "positional-moran-complexity-2022",
+      "title": "Fixation Maximization in the Positional Moran Process",
+      "authors": "Joachim Brendborg, Panagiotis Karras, Andreas Pavlogiannis, Asger Ullersted Rasmussen, and Josef Tkadlec",
+      "year": 2022,
+      "kind": "primary_complexity_result",
+      "url": "https://arxiv.org/abs/2201.02248",
+      "locator": "Section 1 and Theorem 1: the positional fixation maximization problem is NP-hard; the paper states that the complexity of computing fixation probability itself is unknown even when all nodes are active."
+    },
+    {
+      "id": "fast-strong-amplifiers-2021",
+      "title": "Fast and strong amplifiers of natural selection",
+      "authors": "Josef Tkadlec, Andreas Pavlogiannis, Krishnendu Chatterjee, and Martin A. Nowak",
+      "year": 2021,
+      "kind": "primary_asymptotic_result",
+      "url": "https://doi.org/10.1038/s41467-021-24271-w",
+      "locator": "Proves a slowdown lower bound for strong amplifiers and constructs strong amplifiers with only marginal slowdown; it does not settle the two sharper questions in the 2019 trade-off paper."
+    },
+    {
+      "id": "evolutionary-graphs-universe-2019",
+      "title": "Exploring and mapping the universe of evolutionary graphs identifies structural properties affecting fixation probability and time",
+      "year": 2019,
+      "kind": "primary_computational_survey",
+      "url": "https://doi.org/10.1038/s42003-019-0374-x",
+      "locator": "Exhaustive/computational exploration of graph structures and fixation probability/time; search results are bounded and do not establish a general extremal theorem."
+    },
+    {
+      "id": "moran-amplifiers-2017",
+      "title": "Amplifiers for the Moran Process",
+      "authors": "Andreas Galanis, Andreas Göbel, Leslie Ann Goldberg, John Lapinskas, and David Richerby",
+      "year": 2017,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1145/3019609",
+      "locator": "Corrects the common overstatement of the isothermal theorem: isothermal graphs are characterized by fixation probabilities from every mutant set; equality for a uniformly placed single mutant alone does not imply isothermal structure."
+    },
+    {
+      "id": "update-mechanisms-metapopulations-2023",
+      "title": "Categorizing update mechanisms for graph-structured metapopulations",
+      "authors": "Sedigheh Yagoobi, Nikhil Sharma, and Arne Traulsen",
+      "year": 2023,
+      "kind": "primary_review_and_taxonomy",
+      "url": "https://doi.org/10.1098/rsif.2022.0769",
+      "locator": "Classifies update mechanisms in graph-structured metapopulations and notes that the order of birth/death and where selection acts can substantially change dynamics."
+    },
+    {
+      "id": "structural-symmetry-evolutionary-games-2015",
+      "title": "Structural symmetry in evolutionary games",
+      "authors": "Alex McAvoy and Christoph Hauert",
+      "year": 2015,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1098/rsif.2015.0420",
+      "locator": "Shows fixation probability and absorption time need not share graph symmetries; gives process-level conditions for evolutionary equivalence and shows graph regularity alone is insufficient for frequency-dependent games and times."
+    },
+    {
+      "id": "fixation-times-directed-graphs-2024",
+      "title": "Fixation times on directed graphs",
+      "authors": "David A. Brewster, Andreas Pavlogiannis, and Josef Tkadlec",
+      "year": 2024,
+      "kind": "primary_theory_and_algorithmic_result",
+      "url": "https://doi.org/10.1371/journal.pcbi.1012299",
+      "locator": "Theorems on fixation-time upper bounds for directed graphs and efficient approximation; distinguishes fixation time from other time-to-spread definitions."
+    },
+    {
+      "id": "moran-colonization-times-2025",
+      "title": "Colonization times in Moran process on graphs",
+      "year": 2025,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052132/",
+      "locator": "Theorem 1 gives a tight cubic upper bound for colonization time; colonization time is the r → ∞ process and is not the same quantity as finite-fitness conditional fixation time."
+    },
+    {
+      "id": "moran-fixation-times-symmetry-2026",
+      "title": "Absorption and fixation times for evolutionary processes on graphs",
+      "authors": "Fernando Alcalde Cuesta, Gustavo Guerberoff, and Álvaro Lozano Rojo",
+      "year": 2026,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1098/rsos.260131",
+      "locator": "Sections 5 and 7: fixation-time symmetry depends on the graph induced by each mutant state; the Maruyama–Kimura/r versus 1/r symmetry holds globally only for cliques and cycles in the analyzed setting. Published 2026-11-04."
+    },
+    {
+      "id": "finite-population-frequency-dependent-moran-2004",
+      "title": "Evolutionary game dynamics in finite populations",
+      "authors": "C. Taylor, D. Fudenberg, A. Sasaki, and M. A. Nowak",
+      "year": 2004,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1016/j.bulm.2004.03.004",
+      "locator": "Defines frequency-dependent Moran dynamics and classifies finite-population selection scenarios under the stated payoff-matrix model; it does not classify all spatial graph models."
+    },
+    {
+      "id": "graph-long-term-mutation-selection-2025",
+      "title": "Graph-structured populations elucidate the role of deleterious mutations in long-term evolution",
+      "year": 2025,
+      "kind": "primary_theory_and_computational_result",
+      "url": "https://doi.org/10.1038/s41467-025-57552-9",
+      "locator": "Sections on long-term mutation-selection: derives star-graph results under named update/initialization schemes, studies random graphs of size 8, and states that general conditions for higher steady-state fitness remain difficult."
+    },
+    {
+      "id": "neutral-stationary-frequency-spatial-structure-2018",
+      "title": "Stationary frequencies and mixing times for neutral drift processes with spatial structure",
+      "year": 2018,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237506/",
+      "locator": "Shows under minimal assumptions that neutral stationary marginal trait frequencies are determined by the mutation process and are independent of population size, spatial structure, and update rule."
+    },
+    {
+      "id": "dB-amplifier-limits-2020",
+      "title": "Limits on amplifiers of natural selection under death-Birth updating",
+      "authors": "Josef Tkadlec, Andreas Pavlogiannis, Krishnendu Chatterjee, and Martin A. Nowak",
+      "year": 2020,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007494",
+      "locator": "Theorems 1–4: under death-Birth updating, amplification is transient and bounded; results are update-rule-specific and do not give an all-graph extremum for Birth-death fixation."
+    }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-057",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "moran-fixation-times-symmetry-2026",
+    "title": "Absorption and fixation times for evolutionary processes on graphs",
+    "url": "https://doi.org/10.1098/rsos.260131",
+    "locator": "Sections 5 and 7; Theorems on graph-induced state symmetries and the Maruyama–Kimura relation",
+    "statementEvidence": "The 2026 paper shows that fixation-time symmetry depends on the graph induced by each mutant configuration; its global r versus 1/r symmetry holds only for cliques and cycles in the analyzed Moran setting. It does not classify all state pairs with equal conditional-time distributions."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "Maruyama Kimura symmetry conditional fixation time graph induced mutant set 2026",
+      "conditional fixation time equal graph automorphism Moran process states",
+      "fixation-time distribution symmetry evolutionary graphs"
+    ],
+    "results": [
+      {
+        "title": "Structural symmetry in evolutionary games",
+        "url": "https://doi.org/10.1098/rsif.2015.0420",
+        "relation": "Proves process-level equivalence conditions for evolutionary success metrics and warns that fixation probability and times need not share symmetries."
+      },
+      {
+        "title": "Exact numerical calculation of fixation probability and time on graphs",
+        "url": "https://doi.org/10.1016/j.biosystems.2016.08.010",
+        "relation": "Computes finite statewise fixation/absorption quantities for small graphs; it does not prove a symmetry classification."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The 2026 paper directly answers part of the original research direction: graph automorphism alone does not give the usual fixation-time symmetry, and induced mutant-state structure matters; cliques and cycles retain the global symmetry described. The target has been revised to a finer problem about equality of statewise conditional fixation-time distributions and the distinction between graph automorphism orbits and additional Markov-chain symmetries. Our new exact finite checker verifies conditional means only, not full distributions. The broader classification is therefore not covered by the cited theorem."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-058",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "moran-amplifiers-2017",
+    "title": "Amplifiers for the Moran Process",
+    "url": "https://doi.org/10.1145/3019609",
+    "locator": "Section 8, Proposition 1.12 and the corrected statement of the isothermal theorem",
+    "statementEvidence": "The source exhibits a non-isothermal weighted graph whose uniformly averaged single-mutant fixation curve equals the well-mixed curve, proving that this observation alone does not identify isothermal structure. It gives a stronger characterization when fixation probabilities are known from every mutant set."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "reconstruct population graph from Moran fixation probability observations",
+      "graph identifiability Moran fixation curve all fitness values",
+      "nonisothermal same averaged fixation probability curve graph"
+    ],
+    "results": [
+      {
+        "title": "Amplifiers for the Moran Process",
+        "url": "https://doi.org/10.1145/3019609",
+        "relation": "Provides an explicit aggregate-observation collision and an all-mutant-sets isothermal characterization."
+      },
+      {
+        "title": "Universality of fixation probabilities in randomly structured populations",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4209402/",
+        "relation": "Studies approximate fixation curves over random graph ensembles; it is not a graph reconstruction theorem."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original question did not say what evolutionary observations are available, so “minimum structural information” had no precise inverse problem. The revised target separates an aggregate single-mutant fixation curve, location-specific curves, and fixation probabilities from every mutant subset. The source supplies a concrete non-identifiability example for aggregate observations and a structural characterization for the stronger all-subsets condition. A full graph-reconstruction theory from these data is still unestablished; novelty requires additional review."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}
