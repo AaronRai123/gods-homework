@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-046",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "ethier-norman-wf-diffusion-error-1977",
+    "title": "Error estimate for the diffusion approximation of the Wright–Fisher model",
+    "url": "https://doi.org/10.1073/pnas.74.11.5096",
+    "locator": "Abstract and equations 4–7",
+    "statementEvidence": "For a single diallelic locus without selection, the paper bounds the difference between expectations of a smooth function under the finite Wright–Fisher model and its diffusion approximation by terms involving mutation and inverse population size."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": ["PNAS", "PMC", "arXiv", "Crossref", "PubMed"],
+    "queries": [
+      "Wright-Fisher finite-dimensional moment closure error bound selection recombination",
+      "uniform error bounds truncated moment hierarchy Wright-Fisher diffusion",
+      "quantitative diffusion approximation neutral r allele Wright-Fisher"
+    ],
+    "results": [
+      {
+        "title": "Quantitative diffusion approximation for the Neutral r-Alleles Wright-Fisher Model with Mutations",
+        "url": "https://arxiv.org/abs/2407.09102",
+        "relation": "Extends quantitative finite-population-to-diffusion bounds to neutral r-allele models with mutation; it concerns diffusion approximation rather than selected multilocus moment closure."
+      },
+      {
+        "title": "Convergence of likelihood ratios and estimators for selection in nonneutral Wright–Fisher diffusions",
+        "url": "https://arxiv.org/abs/2001.03527",
+        "relation": "Establishes uniform statistical asymptotics for selected diffusion models, not a uniform error bound for a finite-order moment-closure approximation."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The target's phrase 'finite-dimensional moment approximations' is not defined. The cited Ethier–Norman result is a diffusion-approximation bound for a single neutral locus, not a bound for truncating a moment hierarchy; newer neutral multi-allele diffusion bounds have the same distinction. The target should specify which approximation is being bounded, the number of loci, selection and recombination assumptions, time horizon, and norm or test-function class. No result found here settles that selected multilocus problem, but the wording needs reconciliation before it can be assigned as a theorem target."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

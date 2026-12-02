@@ -597,6 +597,298 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-044",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "altenberg-spectral-open-problems-2004",
+        "title": "Open Problems in the Spectral Analysis of Evolutionary Dynamics",
+        "url": "https://www.dynamics.org/Altenberg/PAPERS/OPSAED/",
+        "locator": "Sections 3.3–3.4, Open Questions 3.1 and 3.2",
+        "statementEvidence": "Open Question 3.1 asks when the spectral radius of ((1−μ)A+μB)W decreases for irreducible Markov matrices A and B and a positive, nonconstant diagonal fitness matrix W. Open Question 3.2 asks for conditions on a related two-intensity product."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Primary source full text",
+          "PNAS",
+          "arXiv",
+          "Crossref",
+          "PubMed"
+        ],
+        "queries": [
+          "Altenberg Open Question 3.1 mixed genetic operators spectral radius monotonicity",
+          "reduction principle mixed transmission selection operators conditions",
+          "recombination rate modifiers stochastic transmission reversal"
+        ],
+        "results": [
+          {
+            "title": "Unified reduction principle for the evolution of mutation, migration, and recombination",
+            "url": "https://doi.org/10.1073/pnas.1619655114",
+            "relation": "Unifies modifier-model reduction results under its stated assumptions, but does not give the requested classification for arbitrary irreducible Markov matrices A and B."
+          },
+          {
+            "title": "Recombination Rate Modifiers under Stochastic Transmission",
+            "url": "https://arxiv.org/abs/2603.02496",
+            "relation": "A 2026 preprint proves reversal of the deterministic reduction prediction in one model with temporally random recombination; this differs from the deterministic mixed-operator conditions in Altenberg's questions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The catalog's prior wording asked for general conditions under which simultaneous transmission processes reverse the reduction principle. Altenberg's exact questions instead ask for conditions ensuring spectral-radius monotonicity for a convex mixture of two irreducible Markov matrices and a two-intensity product. Later results located here address restricted modifier models or a specific temporally stochastic model, not that deterministic classification. The target should keep the source's matrices, positivity, irreducibility, and operator order explicit. The search was bounded and does not establish novelty or prove the question remains open today."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-045",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "wright-fisher-moment-closure-2026",
+        "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
+        "locator": "Abstract; Introduction paragraphs on nonclosure; Discussion, lines on three-locus extensions",
+        "statementEvidence": "The preprint constructs a closed canonical-moment system for neutral two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It states that general selection dynamics do not close in the known system and treats selected variants and more loci as future extensions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PMC full text",
+          "bioRxiv",
+          "Crossref",
+          "scholarly search index"
+        ],
+        "queries": [
+          "multilocus Wright-Fisher moment closure selection recombination exact",
+          "selected Wright-Fisher diffusion moment closure canonical moments",
+          "Wright-Fisher moment closure recombination selection 2025"
+        ],
+        "results": [
+          {
+            "title": "A model for background selection in non-equilibrium populations",
+            "url": "https://doi.org/10.1101/2025.02.19.639084",
+            "relation": "The source preprint cites this 2025 bioRxiv work for model-specific approximations involving negative selection; it does not establish exact general closure for selected multilocus dynamics."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2026 paper is explicitly a bioRxiv preprint and establishes a substantial special case: neutral, two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It does not prove exact closure under general selection or for more loci; its discussion says a closed selected system may not exist and proposes numerical closure as a useful alternative. The catalog target includes both selection and multilocus scope, so the preprint does not cover it. The search found no result establishing a general selected multilocus closure theorem, but this is a bounded literature search rather than a novelty proof."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-046",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "ethier-norman-wf-diffusion-error-1977",
+        "title": "Error estimate for the diffusion approximation of the Wright–Fisher model",
+        "url": "https://doi.org/10.1073/pnas.74.11.5096",
+        "locator": "Abstract and equations 4–7",
+        "statementEvidence": "For a single diallelic locus without selection, the paper bounds the difference between expectations of a smooth function under the finite Wright–Fisher model and its diffusion approximation by terms involving mutation and inverse population size."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PNAS",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "PubMed"
+        ],
+        "queries": [
+          "Wright-Fisher finite-dimensional moment closure error bound selection recombination",
+          "uniform error bounds truncated moment hierarchy Wright-Fisher diffusion",
+          "quantitative diffusion approximation neutral r allele Wright-Fisher"
+        ],
+        "results": [
+          {
+            "title": "Quantitative diffusion approximation for the Neutral r-Alleles Wright-Fisher Model with Mutations",
+            "url": "https://arxiv.org/abs/2407.09102",
+            "relation": "Extends quantitative finite-population-to-diffusion bounds to neutral r-allele models with mutation; it concerns diffusion approximation rather than selected multilocus moment closure."
+          },
+          {
+            "title": "Convergence of likelihood ratios and estimators for selection in nonneutral Wright–Fisher diffusions",
+            "url": "https://arxiv.org/abs/2001.03527",
+            "relation": "Establishes uniform statistical asymptotics for selected diffusion models, not a uniform error bound for a finite-order moment-closure approximation."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The target's phrase 'finite-dimensional moment approximations' is not defined. The cited Ethier–Norman result is a diffusion-approximation bound for a single neutral locus, not a bound for truncating a moment hierarchy; newer neutral multi-allele diffusion bounds have the same distinction. The target should specify which approximation is being bounded, the number of loci, selection and recombination assumptions, time horizon, and norm or test-function class. No result found here settles that selected multilocus problem, but the wording needs reconciliation before it can be assigned as a theorem target."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-047",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "multilocus-multiplicative-selection-equilibria-2003",
+        "title": "The multilocus multiplicative selection equilibria",
+        "url": "https://doi.org/10.1016/S0893-9659(03)90007-3",
+        "locator": "Abstract",
+        "statementEvidence": "For multilocus multiallele populations under monomial selection, the paper proves that the equilibrium set is generically finite and gives an upper bound on the number of equilibria; the abstract does not restrict that count to stable equilibria."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "ScienceDirect",
+          "PubMed",
+          "Crossref",
+          "scholarly search index"
+        ],
+        "queries": [
+          "sharp upper bound asymptotically stable multilocus equilibria epistasis",
+          "monomial selection multilocus multiallele equilibrium count stability",
+          "stable equilibria multilocus genetic systems maximum count theorem"
+        ],
+        "results": [
+          {
+            "title": "Stable equilibria in multilocus genetic systems: a statistical investigation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9733655/",
+            "relation": "Numerically studies stable equilibria for systems up to five diallelic loci over sampled fitnesses and recombination rates; this is empirical exploration, not a sharp mathematical upper bound."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The catalog asks for a maximum number of stable equilibria as a function of genetic interaction structure. Kirzhner and Lyubich establish generic finiteness and an upper bound on all equilibria in the monomial-selection model, which is a related but different count. Gimelfarb's study is a numerical survey on small systems and does not establish an extremal theorem. The revised target now names the monomial-selection model, but still needs the selection exponents, equilibrium domain, stability definition, and whether the desired bound is generic or uniform. The searched literature does not resolve that narrower stability-count question."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-048",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "multilocus-levene-convergence-2010",
+        "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
+        "url": "https://doi.org/10.1016/j.tpb.2010.06.002",
+        "locator": "Abstract and Theorem 3.1",
+        "statementEvidence": "For the multilocus Levene model with soft selection, the paper proves convergence to linkage equilibrium without epistasis under mild generic conditions and global convergence to quasi-linkage equilibrium for weak epistasis."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "PubMed",
+          "Crossref",
+          "scholarly search index"
+        ],
+        "queries": [
+          "global convergence multilocus Levene model epistasis recombination",
+          "necessary sufficient global convergence multilocus selection recombination dynamics",
+          "multilocus evolutionary dynamics global convergence mutation selection recombination theorem"
+        ],
+        "results": [
+          {
+            "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2965013/",
+            "relation": "Provides model-specific convergence theorems for no or weak epistasis, while the catalog had stated a necessary-and-sufficient classification for general systems."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The source proves important sufficient convergence results for the multilocus Levene model under no or weak epistasis and specific soft-selection assumptions. It does not provide necessary and sufficient conditions for arbitrary mutation-selection-recombination systems. The revised catalog question correctly narrows to the Levene model and asks about regimes beyond those already covered. The literature search did not find a general classification of those additional regimes; the target still needs its allowed epistasis measure and parameter domain specified."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-049",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "graphfla-landscape-accessibility-2025",
+        "title": "Augmenting Biological Fitness Prediction Benchmarks with Landscapes Features from GraphFLA",
+        "url": "https://doi.org/10.52202/085713-1180",
+        "locator": "Appendix C.2.1, Definitions C.9–C.11",
+        "statementEvidence": "GraphFLA defines a genotype as accessible when at least one strictly fitness-increasing adaptive walk reaches the target, and reports global-optimum accessibility as the fraction of genotypes in that basin. Its stochastic-walk basin is based on existence of a path, not the probability that a specified random walk follows one."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "NeurIPS proceedings",
+          "PubMed",
+          "PMC",
+          "Crossref",
+          "scholarly search index"
+        ],
+        "queries": [
+          "fitness landscape global optimum adaptive walk hitting probability random start",
+          "GraphFLA global optima accessibility basin definition probability",
+          "probability reaching high peaks adaptive walks empirical landscapes 2025"
+        ],
+        "results": [
+          {
+            "title": "On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks",
+            "url": "https://doi.org/10.1093/molbev/msaf066",
+            "relation": "Studies hitting probabilities under specified adaptive-walk dynamics in empirical and Rough Mount Fuji landscapes and finds substantial variation among landscapes; it is not a universal asymptotic classification."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The initial target used 'asymptotic probability' without specifying dynamics or a limit. GraphFLA's global-optimum accessibility is a path-existence basin fraction, which equals a random-start probability of reaching the optimum only under a deterministic basin-assignment rule; it is not generally the hitting probability under stochastic adaptive walks. A 2025 study estimates actual high-peak probabilities under specified walk rules and reports strong landscape dependence, not a universal law. The revised target now requests an explicit rule and a uniform random start; the finite checker reports both path reachability and the exact probability under uniform choice among improving mutations. A general classification remains open."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-050",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "peaks-reciprocal-sign-epistasis-2022",
+        "title": "Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions",
+        "url": "https://doi.org/10.1007/s11538-022-01029-z",
+        "locator": "Theorem 1; Definitions 1–3; read together with the 2023 correction",
+        "statementEvidence": "For a binary fitness landscape with no neutral single-mutation edges, the corrected theorem gives a lower bound: the number of reciprocal sign-epistatic interactions is at least the number of local peaks minus one. It does not classify peak arrangements by general Möbius interaction order."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "PMC",
+          "arXiv",
+          "Crossref",
+          "PubMed"
+        ],
+        "queries": [
+          "epistasis order binary fitness landscape local peaks sharp bound",
+          "higher order epistasis fitness peaks four locus classification",
+          "number of peaks reciprocal sign epistatic interactions correction"
+        ],
+        "results": [
+          {
+            "title": "Higher order epistasis and fitness peaks",
+            "url": "https://arxiv.org/abs/1708.02063",
+            "relation": "Classifies four-locus fitness graphs and identifies those with six or more peaks; it is a finite-locus classification, not a general sharp bound by interaction order."
+          },
+          {
+            "title": "Correction to: Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions",
+            "url": "https://doi.org/10.1007/s11538-022-01118-z",
+            "relation": "The 2023 correction adds missing assumptions to the discrete Morse theorem used in the proof and completes the argument; it must accompany the 2022 result."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The catalog target asks for sharp bounds relating interaction order to peak counts and arrangements. Crona and Luo give a detailed four-locus fitness-graph classification. Saona, Kondrashov, and Khudiakova prove a general lower bound on reciprocal sign-epistatic pairs versus peaks for binary landscapes with no neutral single-step edges, and their 2023 correction supplies required assumptions and completes the proof. These are meaningful solved subcases, but they do not provide a general sharp classification in terms of Möbius interaction degree. The finite checker recomputes one landscape's quantities and checks the corrected inequality; it does not verify the paper's general proof."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-061",
       "reviewedThrough": "2026-12-01",
       "verdict": "uncertain",

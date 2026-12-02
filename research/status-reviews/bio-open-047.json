@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-047",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "multilocus-multiplicative-selection-equilibria-2003",
+    "title": "The multilocus multiplicative selection equilibria",
+    "url": "https://doi.org/10.1016/S0893-9659(03)90007-3",
+    "locator": "Abstract",
+    "statementEvidence": "For multilocus multiallele populations under monomial selection, the paper proves that the equilibrium set is generically finite and gives an upper bound on the number of equilibria; the abstract does not restrict that count to stable equilibria."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": ["ScienceDirect", "PubMed", "Crossref", "scholarly search index"],
+    "queries": [
+      "sharp upper bound asymptotically stable multilocus equilibria epistasis",
+      "monomial selection multilocus multiallele equilibrium count stability",
+      "stable equilibria multilocus genetic systems maximum count theorem"
+    ],
+    "results": [
+      {
+        "title": "Stable equilibria in multilocus genetic systems: a statistical investigation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9733655/",
+        "relation": "Numerically studies stable equilibria for systems up to five diallelic loci over sampled fitnesses and recombination rates; this is empirical exploration, not a sharp mathematical upper bound."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The catalog asks for a maximum number of stable equilibria as a function of genetic interaction structure. Kirzhner and Lyubich establish generic finiteness and an upper bound on all equilibria in the monomial-selection model, which is a related but different count. Gimelfarb's study is a numerical survey on small systems and does not establish an extremal theorem. The revised target now names the monomial-selection model, but still needs the selection exponents, equilibrium domain, stability definition, and whether the desired bound is generic or uniform. The searched literature does not resolve that narrower stability-count question."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

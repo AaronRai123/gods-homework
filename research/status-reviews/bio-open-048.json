@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-048",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "multilocus-levene-convergence-2010",
+    "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
+    "url": "https://doi.org/10.1016/j.tpb.2010.06.002",
+    "locator": "Abstract and Theorem 3.1",
+    "statementEvidence": "For the multilocus Levene model with soft selection, the paper proves convergence to linkage equilibrium without epistasis under mild generic conditions and global convergence to quasi-linkage equilibrium for weak epistasis."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": ["Publisher full text", "PubMed", "Crossref", "scholarly search index"],
+    "queries": [
+      "global convergence multilocus Levene model epistasis recombination",
+      "necessary sufficient global convergence multilocus selection recombination dynamics",
+      "multilocus evolutionary dynamics global convergence mutation selection recombination theorem"
+    ],
+    "results": [
+      {
+        "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2965013/",
+        "relation": "Provides model-specific convergence theorems for no or weak epistasis, while the catalog had stated a necessary-and-sufficient classification for general systems."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The source proves important sufficient convergence results for the multilocus Levene model under no or weak epistasis and specific soft-selection assumptions. It does not provide necessary and sufficient conditions for arbitrary mutation-selection-recombination systems. The revised catalog question correctly narrows to the Levene model and asks about regimes beyond those already covered. The literature search did not find a general classification of those additional regimes; the target still needs its allowed epistasis measure and parameter domain specified."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}
