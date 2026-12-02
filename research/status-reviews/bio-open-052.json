@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-052",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "positional-moran-complexity-2022",
+    "title": "Fixation Maximization in the Positional Moran Process",
+    "url": "https://arxiv.org/abs/2201.02248",
+    "locator": "Section 1, “Computing the fixation probability,” and discussion of exact computation complexity",
+    "statementEvidence": "The paper states that the complexity of computing fixation probability is unknown even when every node is active. It separately gives an FPRAS on undirected graphs, which is an approximation result and does not settle exact complexity on general directed graphs."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "exact computational complexity fixation probability directed graph standard Moran process",
+      "fixation probability Moran graph FPRAS undirected exact complexity",
+      "positional Moran process fixation probability complexity unknown"
+    ],
+    "results": [
+      {
+        "title": "Approximating Fixation Probabilities in the Generalized Moran Process",
+        "url": "https://doi.org/10.1137/1.9781611973099.76",
+        "relation": "Gives an FPRAS for undirected graphs under stated fitness assumptions; approximation does not resolve exact directed complexity."
+      },
+      {
+        "title": "Exact numerical calculation of fixation probability and time on graphs",
+        "url": "https://doi.org/10.1016/j.biosystems.2016.08.010",
+        "relation": "Builds and solves the full state-space transition chain for small directed or undirected graphs; this is a finite algorithm, not a polynomial-complexity characterization."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The target now specifies the standard constant-fitness directed Birth-death model and asks for exact complexity, separate from approximation. The 2022 primary paper explicitly says that fixation-probability computation complexity is unknown even in the all-nodes-active positional Moran case. The 2012 SODA paper gives an FPRAS for undirected graphs at r ≥ 1, while the 2016 full-state method computes exact values for small graphs but requires an exponentially large state space in general. This is evidence for an open algorithmic gap, not a proof of hardness or a complete current-literature survey."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

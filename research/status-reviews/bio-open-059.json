@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-059",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "structural-symmetry-evolutionary-games-2015",
+    "title": "Structural symmetry in evolutionary games",
+    "url": "https://doi.org/10.1098/rsif.2015.0420",
+    "locator": "Introduction and Sections 2–4; finite graph-based processes are treated as Markov chains and frequency dependence can change absorption/time behavior",
+    "statementEvidence": "The paper defines graph evolutionary processes as finite-state Markov chains, shows that the isothermal fixation result does not extend to arbitrary frequency-dependent games, and separates fixation probability from absorption time. The catalog’s original “converge” did not specify stochastic or deterministic convergence."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "frequency dependent evolutionary game graph finite Moran absorption almost surely mutation",
+      "finite population frequency dependent Moran graph convergence stationary distribution mutation",
+      "graph structured evolutionary games isothermal theorem frequency dependent absorption time"
+    ],
+    "results": [
+      {
+        "title": "Evolutionary game dynamics in finite populations",
+        "url": "https://doi.org/10.1016/j.bulm.2004.03.004",
+        "relation": "Defines finite frequency-dependent Moran dynamics and analyzes fixation under a specified payoff-matrix model."
+      },
+      {
+        "title": "Graph-structured populations elucidate the role of deleterious mutations in long-term evolution",
+        "url": "https://doi.org/10.1038/s41467-025-57552-9",
+        "relation": "Studies recurrent-mutation stationary behavior in specified graph/update models; it does not give universal convergence conditions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The target conflated several different outcomes. In a finite connected Moran-type process without mutation and with strictly positive state-to-state reproduction opportunities, the homogeneous states are absorbing and are reached almost surely. With recurrent mutation and an irreducible transition chain, the distribution converges to a unique stationary distribution, while sample paths generally keep changing. Deterministic infinite-population trajectories are a separate question and may have different limit behavior. The revised target makes these cases explicit, but a universal necessary-and-sufficient classification over all payoff and update models remains too broad."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -164,18 +164,20 @@
         "initial mutant distribution",
         "fixation probability and conditional-time definitions"
       ],
-      "boundedVerifier": "Build the exact finite Markov chain and solve absorption probabilities/expected times over rational functions; check linear-system residual certificates.",
+      "boundedVerifier": "For an exact rational transition matrix, solve fixation probabilities and absorption times, conditional-on-fixation times, or the stationary distribution of a finite irreducible chain.",
       "proofVerifier": "Formal graph/Markov definitions and prove bounds for the stated graph family; distinguish all-graphs claims from enumerations up to n.",
       "mustNotClaim": "Enumeration up to a finite graph size does not prove an asymptotic extremal theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "claimTypes": [
-          "finite-fixation-chain"
+          "finite-fixation-chain",
+          "finite-fixation-conditional-time",
+          "finite-stationary-distribution"
         ],
         "entrypoint": "/verifiers.html#evolutionary-graphs",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Solves the exact rational absorbing-chain equations for fixation probability and absorption time."
+        "boundedScope": "Recomputes exact rational fixation probabilities and absorption times, conditional-on-fixation times, or a unique stationary distribution from a supplied finite transition matrix. The checker does not derive a matrix from a graph or mutation-selection model; the biological model and its transition probabilities must be supplied and independently justified."
       }
     },
     {

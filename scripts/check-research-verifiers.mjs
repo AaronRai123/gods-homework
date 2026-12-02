@@ -40,6 +40,8 @@ for (const example of examples) {
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-adaptive-walk-accessibility") broken.certificate.meanUniformImprovingWalkHitProbability = "0";
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-binary-landscape-epistasis-peak-bound") broken.certificate.localPeakCount += 1;
   else if (broken.profileId === "evolution-operators") broken.certificate.eigenvector = ["0", "1"];
+  else if (broken.profileId === "evolutionary-graphs" && broken.claimType === "finite-stationary-distribution") broken.certificate.stationaryDistribution[0] = "1/2";
+  else if (broken.profileId === "evolutionary-graphs" && broken.claimType === "finite-fixation-conditional-time") broken.certificate.expectedConditionalFixationSteps[1] = "2";
   else if (broken.profileId === "evolutionary-graphs") broken.certificate.fixationProbabilities[1] = "1";
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "rooted-tree-triples") broken.certificate.displayedTriples = ["a&c|b"];
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "binary-normal-network-triples") broken.certificate.displayedTriples.push("x&y|z");

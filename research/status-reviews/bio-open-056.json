@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-056",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "update-mechanisms-metapopulations-2023",
+    "title": "Categorizing update mechanisms for graph-structured metapopulations",
+    "url": "https://doi.org/10.1098/rsif.2022.0769",
+    "locator": "Sections 1–2 and appendices comparing Birth-death and death-Birth update mechanisms",
+    "statementEvidence": "The article classifies multiple update mechanisms for graph-structured metapopulations and shows that where selection acts and the order of birth and death change transition probabilities. It does not claim these mechanisms are generally equivalent."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "Birth-death death-Birth Moran process equivalent transition kernel graph conditions",
+      "categorizing update mechanisms graph structured populations equivalence",
+      "isothermal theorem death birth birth death equivalence graph"
+    ],
+    "results": [
+      {
+        "title": "Structural symmetry in evolutionary games",
+        "url": "https://doi.org/10.1098/rsif.2015.0420",
+        "relation": "Shows that process equivalence depends on the whole evolutionary process and metric; graph regularity alone does not make all update rules equivalent."
+      },
+      {
+        "title": "Limits on amplifiers of natural selection under death-Birth updating",
+        "url": "https://doi.org/10.1371/journal.pcbi.1007494",
+        "relation": "Demonstrates that changing from Birth-death to death-Birth can alter fixation outcomes substantially."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Equivalent evolutionary processes” could mean identical labeled transition kernels, equivalence after relabeling, same fixation probability, or same stationary distribution. The 2023 taxonomy shows that update-rule choice is substantive, while McAvoy and Hauert give process-level symmetry conditions for selected metrics. The catalog now asks separately for full-kernel equivalence of Birth-death and death-Birth on the same graph and equality of fixation probabilities. This is a narrowed derived classification, not an open problem attributed to the taxonomy."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

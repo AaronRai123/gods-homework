@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-054",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "moran-amplifiers-2017",
+    "title": "Amplifiers for the Moran Process",
+    "url": "https://doi.org/10.1145/3019609",
+    "locator": "Section 8, “Weighted graphs,” Proposition 1.12 and discussion of the isothermal theorem",
+    "statementEvidence": "The paper gives a non-isothermal weighted graph with the same fixation curve as a well-mixed graph for a uniformly placed single mutant. It also explains that isothermal structure is equivalent to the well-mixed formula from every mutant set, a strictly stronger observation."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "same fixation probability function nonisomorphic Moran graphs all fitness values",
+      "isothermal theorem converse uniformly random single mutant counterexample graph",
+      "rho equivalent graphs Moran process fixation functions"
+    ],
+    "results": [
+      {
+        "title": "Amplifiers for the Moran Process",
+        "url": "https://doi.org/10.1145/3019609",
+        "relation": "Proves the all-mutant-sets isothermal characterization and gives a non-isothermal graph with the same averaged single-mutant curve as the complete graph."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original target did not specify graph weights, update rule, or mutant seeding. The literature distinguishes two inverse questions. For all mutant subsets, the isothermal theorem gives a structural characterization relative to the well-mixed process. For a uniformly placed single mutant, the converse fails: a published non-isothermal three-node weighted graph has the same fixation curve. The revised target asks for pairwise graph equivalence across all r; this is a useful derived challenge, but the cited theorem does not solve its full classification and novelty remains unreviewed."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -121,9 +121,9 @@
     {
       "id": "fixation-tradeoff-2019",
       "title": "Population structure determines the tradeoff between fixation probability and fixation time",
-      "kind": "field_background",
+      "kind": "primary_problem_source",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/",
-      "locator": "Exact Moran-process definitions and proved tradeoff bounds; a starting point for broader extremal questions, not their solution."
+      "locator": "Abstract, main results, and Discussion; explicitly asks whether a fixed-size amplifier can have a shorter fixation time than the well-mixed population and whether a suppressing family can be asymptotically faster."
     },
     {
       "id": "normal-networks-rooted-triples-2026",
@@ -307,6 +307,137 @@
       "kind": "related_primary_result",
       "url": "https://arxiv.org/abs/2407.09102",
       "locator": "Extends quantitative diffusion approximation error bounds to the neutral r-allele Wright–Fisher model with mutation; it does not provide bounds for selected multilocus moment closure."
+    },
+    {
+      "id": "moran-fixation-fpras-2012",
+      "title": "Approximating Fixation Probabilities in the Generalized Moran Process",
+      "authors": "Josep Díaz, Leslie Ann Goldberg, George B. Mertzios, David Richerby, Maria Serna, and Paul G. Spirakis",
+      "year": 2012,
+      "kind": "primary_algorithmic_result",
+      "url": "https://doi.org/10.1137/1.9781611973099.76",
+      "locator": "SODA 2012; gives an FPRAS for fixation probability on undirected graphs when r ≥ 1 and explains why exact Markov-chain solution is exponential in graph order."
+    },
+    {
+      "id": "moran-exact-finite-graphs-2016",
+      "title": "Exact numerical calculation of fixation probability and time on graphs",
+      "authors": "Laura Hindersin, Marius Möller, Arne Traulsen, and Benedikt Bauer",
+      "year": 2016,
+      "kind": "primary_algorithmic_result",
+      "url": "https://doi.org/10.1016/j.biosystems.2016.08.010",
+      "locator": "Builds the full finite transition matrix and solves linear systems for arbitrary small directed or undirected graphs under Birth-death or death-Birth updating."
+    },
+    {
+      "id": "positional-moran-complexity-2022",
+      "title": "Fixation Maximization in the Positional Moran Process",
+      "authors": "Joachim Brendborg, Panagiotis Karras, Andreas Pavlogiannis, Asger Ullersted Rasmussen, and Josef Tkadlec",
+      "year": 2022,
+      "kind": "primary_complexity_result",
+      "url": "https://arxiv.org/abs/2201.02248",
+      "locator": "Section 1 and Theorem 1: the positional fixation maximization problem is NP-hard; the paper states that the complexity of computing fixation probability itself is unknown even when all nodes are active."
+    },
+    {
+      "id": "fast-strong-amplifiers-2021",
+      "title": "Fast and strong amplifiers of natural selection",
+      "authors": "Josef Tkadlec, Andreas Pavlogiannis, Krishnendu Chatterjee, and Martin A. Nowak",
+      "year": 2021,
+      "kind": "primary_asymptotic_result",
+      "url": "https://doi.org/10.1038/s41467-021-24271-w",
+      "locator": "Proves a slowdown lower bound for strong amplifiers and constructs strong amplifiers with only marginal slowdown; it does not settle the two sharper questions in the 2019 trade-off paper."
+    },
+    {
+      "id": "evolutionary-graphs-universe-2019",
+      "title": "Exploring and mapping the universe of evolutionary graphs identifies structural properties affecting fixation probability and time",
+      "year": 2019,
+      "kind": "primary_computational_survey",
+      "url": "https://doi.org/10.1038/s42003-019-0374-x",
+      "locator": "Exhaustive/computational exploration of graph structures and fixation probability/time; search results are bounded and do not establish a general extremal theorem."
+    },
+    {
+      "id": "moran-amplifiers-2017",
+      "title": "Amplifiers for the Moran Process",
+      "authors": "Andreas Galanis, Andreas Göbel, Leslie Ann Goldberg, John Lapinskas, and David Richerby",
+      "year": 2017,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1145/3019609",
+      "locator": "Corrects the common overstatement of the isothermal theorem: isothermal graphs are characterized by fixation probabilities from every mutant set; equality for a uniformly placed single mutant alone does not imply isothermal structure."
+    },
+    {
+      "id": "update-mechanisms-metapopulations-2023",
+      "title": "Categorizing update mechanisms for graph-structured metapopulations",
+      "authors": "Sedigheh Yagoobi, Nikhil Sharma, and Arne Traulsen",
+      "year": 2023,
+      "kind": "primary_review_and_taxonomy",
+      "url": "https://doi.org/10.1098/rsif.2022.0769",
+      "locator": "Classifies update mechanisms in graph-structured metapopulations and notes that the order of birth/death and where selection acts can substantially change dynamics."
+    },
+    {
+      "id": "structural-symmetry-evolutionary-games-2015",
+      "title": "Structural symmetry in evolutionary games",
+      "authors": "Alex McAvoy and Christoph Hauert",
+      "year": 2015,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1098/rsif.2015.0420",
+      "locator": "Shows fixation probability and absorption time need not share graph symmetries; gives process-level conditions for evolutionary equivalence and shows graph regularity alone is insufficient for frequency-dependent games and times."
+    },
+    {
+      "id": "fixation-times-directed-graphs-2024",
+      "title": "Fixation times on directed graphs",
+      "authors": "David A. Brewster, Andreas Pavlogiannis, and Josef Tkadlec",
+      "year": 2024,
+      "kind": "primary_theory_and_algorithmic_result",
+      "url": "https://doi.org/10.1371/journal.pcbi.1012299",
+      "locator": "Theorems on fixation-time upper bounds for directed graphs and efficient approximation; distinguishes fixation time from other time-to-spread definitions."
+    },
+    {
+      "id": "moran-colonization-times-2025",
+      "title": "Colonization times in Moran process on graphs",
+      "year": 2025,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052132/",
+      "locator": "Theorem 1 gives a tight cubic upper bound for colonization time; colonization time is the r → ∞ process and is not the same quantity as finite-fitness conditional fixation time."
+    },
+    {
+      "id": "moran-fixation-times-symmetry-2026",
+      "title": "Absorption and fixation times for evolutionary processes on graphs",
+      "authors": "Fernando Alcalde Cuesta, Gustavo Guerberoff, and Álvaro Lozano Rojo",
+      "year": 2026,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1098/rsos.260131",
+      "locator": "Sections 5 and 7: fixation-time symmetry depends on the graph induced by each mutant state; the Maruyama–Kimura/r versus 1/r symmetry holds globally only for cliques and cycles in the analyzed setting. Published 2026-11-04."
+    },
+    {
+      "id": "finite-population-frequency-dependent-moran-2004",
+      "title": "Evolutionary game dynamics in finite populations",
+      "authors": "C. Taylor, D. Fudenberg, A. Sasaki, and M. A. Nowak",
+      "year": 2004,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1016/j.bulm.2004.03.004",
+      "locator": "Defines frequency-dependent Moran dynamics and classifies finite-population selection scenarios under the stated payoff-matrix model; it does not classify all spatial graph models."
+    },
+    {
+      "id": "graph-long-term-mutation-selection-2025",
+      "title": "Graph-structured populations elucidate the role of deleterious mutations in long-term evolution",
+      "year": 2025,
+      "kind": "primary_theory_and_computational_result",
+      "url": "https://doi.org/10.1038/s41467-025-57552-9",
+      "locator": "Sections on long-term mutation-selection: derives star-graph results under named update/initialization schemes, studies random graphs of size 8, and states that general conditions for higher steady-state fitness remain difficult."
+    },
+    {
+      "id": "neutral-stationary-frequency-spatial-structure-2018",
+      "title": "Stationary frequencies and mixing times for neutral drift processes with spatial structure",
+      "year": 2018,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6237506/",
+      "locator": "Shows under minimal assumptions that neutral stationary marginal trait frequencies are determined by the mutation process and are independent of population size, spatial structure, and update rule."
+    },
+    {
+      "id": "dB-amplifier-limits-2020",
+      "title": "Limits on amplifiers of natural selection under death-Birth updating",
+      "authors": "Josef Tkadlec, Andreas Pavlogiannis, Krishnendu Chatterjee, and Martin A. Nowak",
+      "year": 2020,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007494",
+      "locator": "Theorems 1–4: under death-Birth updating, amplification is transient and bounded; results are update-rule-specific and do not give an all-graph extremum for Birth-death fixation."
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-053",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "evolutionary-graphs-universe-2019",
+    "title": "Exploring and mapping the universe of evolutionary graphs identifies structural properties affecting fixation probability and time",
+    "url": "https://doi.org/10.1038/s42003-019-0374-x",
+    "locator": "Main text and computational survey of graph classes; compare explicit update-rule bounds in Tkadlec et al. (2020)",
+    "statementEvidence": "The survey searches finite graph classes computationally and identifies structural correlates of fixation probability and time. It does not state an all-graph extremal theorem for every connectivity constraint; the original target supplied no graph class, update rule, seed distribution, or fitness regime."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "extremal fixation probability strongly connected directed graphs Moran process",
+      "evolutionary graphs fixation probability graph enumeration extrema directed",
+      "amplifiers suppressors all directed graph fixation bounds Moran"
+    ],
+    "results": [
+      {
+        "title": "Limits on amplifiers of natural selection under death-Birth updating",
+        "url": "https://doi.org/10.1371/journal.pcbi.1007494",
+        "relation": "Proves update-specific bounds for death-Birth and mixed processes; not the requested Birth-death all-graph extremal characterization."
+      },
+      {
+        "title": "Amplifiers for the Moran Process",
+        "url": "https://doi.org/10.1145/3019609",
+        "relation": "Develops rigorous amplifier results for particular graph families, not complete extrema under the revised constraints."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original target referred to unspecified “connectivity constraints,” so it was not a falsifiable problem. It has now been narrowed to the maximum and minimum fixation probabilities on strongly connected simple directed graphs under a named Birth-death Moran process and uniform single-mutant placement. Existing amplifier and death-Birth bounds address important but different graph/update classes; computational maps over finite graph sizes do not prove this complete extremal classification. The revised challenge is mathematically explicit, but it is derived rather than a published open problem, and novelty has not been established."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

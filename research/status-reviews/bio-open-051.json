@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-051",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "fixation-tradeoff-2019",
+    "title": "Population structure determines the tradeoff between fixation probability and fixation time",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478818/",
+    "locator": "Discussion, final paragraph; also results for uniform initialization, Sections “Tradeoff under uniform initialization” and “Tradeoff under temperature initialization”",
+    "statementEvidence": "After proving asymptotic trade-off bounds and constructing balanced bipartite graphs, the authors explicitly ask whether a fixed-size amplifier can have a shorter fixation time than well-mixed and whether a suppressing graph family can be asymptotically faster."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed",
+      "PMC",
+      "arXiv",
+      "Crossref",
+      "publisher full text"
+    ],
+    "queries": [
+      "\"fixed-size amplifier\" \"fixation time\" Moran graph",
+      "\"asymptotically shorter\" suppressor fixation time graph",
+      "strong amplifiers slowdown fixation time Moran graph"
+    ],
+    "results": [
+      {
+        "title": "Fast and strong amplifiers of natural selection",
+        "url": "https://doi.org/10.1038/s41467-021-24271-w",
+        "relation": "Proves strong amplification incurs slowdown but shows only marginal slowdown is sufficient; related trade-off theorem, not a resolution of the two 2019 questions."
+      },
+      {
+        "title": "The eco-evolutionary properties of spatial structure affecting axes of adaptation",
+        "url": "https://doi.org/10.1371/journal.pcbi.1012542",
+        "relation": "Finds frequency-dependent ecological selection can yield shorter fixation times on some networks; model differs from the constant-fitness question."
+      },
+      {
+        "title": "Absorption and fixation times for evolutionary processes on graphs",
+        "url": "https://doi.org/10.1098/rsos.260131",
+        "relation": "Recent exact fixation-time symmetry analysis; does not state a resolution of the two 2019 trade-off questions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The 2019 paper proves substantial trade-off results but leaves two specific questions: a fixed-size amplifier that is faster than well-mixed, and an asymptotically faster suppressor. The 2021 strong-amplifier paper sharpens the slowdown trade-off for a different amplification regime, but the literature located here does not settle those two questions as stated. A 2024 frequency-dependent ecological model reports shorter times in a different model, so that does not resolve the constant-fitness Birth-death Moran question. Keep these as source-stated questions, with current status subject to continuing review."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}
