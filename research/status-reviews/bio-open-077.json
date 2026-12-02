@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-077",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Conjecture 3",
-    "statementEvidence": "The source conjectures that its multispecies global-stability Theorem 3 remains valid when σ² is below 1; the proved theorem uses 1<σ²<2."
+    "statementEvidence": "Conjecture 3 proposes that Theorem 3, the autonomous n-species single-evolving-trait-per-species global-stability result, remains valid for σ_i²<1. Theorem 3 assumes local stability, 0<α_i<1, 1<σ_i²<2, and c_i≠0 for each species."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "Google Scholar index"
     ],
     "queries": [
-      "\"Conjecture 3\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Conjecture 3\" \"evolutionary Ricker\" sigma squared",
+      "multi-species evolutionary Ricker global stability sigma_i below one",
+      "10.3390/axioms13040246 Conjecture 3 later result"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Conjecture 3; the exact target statement and its hypotheses are recorded above."
+        "relation": "Conjecture 3 states the slower-evolution extension; Theorem 3 records the existing σ_i²∈(1,2) baseline and other hypotheses."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "It supports stability in a restricted periodic regime with 1<σᵢ²<2; it does not establish the σ²<1 extension."
+        "relation": "The primary theorem paper supplies the autonomous single- and multi-species global-stability framework, but not the stated extension to σ_i²<1."
       },
       {
-        "title": "New global stability results for the planar Ricker model",
-        "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+        "url": "https://doi.org/10.3390/sym16091139",
+        "relation": "This resolves the corresponding autonomous single-species case for σ²<1, not the n-species theorem."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Conjecture 3 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The source states a precise gap: Theorem 3 gives autonomous global stability for n species under 1<σ_i²<2, 0<α_i<1, nonzero trait-coupling coefficients, and local stability; Conjecture 3 asks for σ_i²<1. The 2024 invariant-set paper resolves the analogous single-species case only. Targeted publisher, Crossref, and scholarly-index searches through 2026-12-02 found no direct multi-species extension. The target remains open within those explicit model assumptions."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

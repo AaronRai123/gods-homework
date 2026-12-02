@@ -1,26 +1,27 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-072",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
-    "locator": "Section 4, Conjecture 2",
-    "statementEvidence": "The source asks whether a locally asymptotically stable p-periodic cycle is globally asymptotically stable for the single-species periodic evolutionary model when 0<α(t)<1, 0<σ²<2, and c₁≠0."
+    "locator": "Section 2, System (1); Section 4, Conjecture 2",
+    "statementEvidence": "For the single-species map x(t+1)=x(t) exp(α(t)−u(t)^2/2−c0 x(t)), u(t+1)=(1−σ²)u(t)−c1σ²x(t), Conjecture 2 asks whether local asymptotic stability of a p-periodic cycle implies global asymptotic stability for every p when α(t+p)=α(t), 0<α(t)<1, 0<σ²<2, and c1≠0. Later work covers the autonomous p=1 cases for 0<σ²<1 and 1<σ²<2, and a small-perturbation periodic subset; the open scope is nonconstant p≥2 cycles outside those regimes, plus the σ²=1 boundary."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
       "Publisher full text",
-      "Zenodo DOI records",
       "Crossref",
-      "Scholarly web search index"
+      "Scholarly web search index",
+      "Taylor & Francis publisher site"
     ],
     "queries": [
       "\"Conjecture 2\" \"evolutionary Ricker\" global stability",
       "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+      "evolutionary periodic Ricker local stability implies global stability 2025 2026",
       "10.3390/axioms13040246 later result"
     ],
     "results": [
@@ -32,7 +33,12 @@
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "It proves global stability for a perturbative periodic case under 1<σ²<2 and sufficiently small parameter variation; it does not prove local stability implies global stability throughout Conjecture 2’s range."
+        "relation": "The 2-periodic theorem assumes 1<σ²<2 and sufficiently small periodic growth-rate perturbations around a common value. It does not cover every period or Conjecture 2's full 0<σ²<2 local-to-global implication."
+      },
+      {
+        "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+        "url": "https://doi.org/10.3390/sym16091139",
+        "relation": "This proves the autonomous p=1 local-to-global result for 0<σ²<1; it does not prove the nonconstant periodic-cycle claim."
       },
       {
         "title": "New global stability results for the planar Ricker model",
@@ -43,7 +49,7 @@
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Conjecture 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The 2024 primary source poses the all-period local-to-global statement as Conjecture 2. The autonomous p=1 cases are now covered for 0<σ²<1 by the 2024 invariant-set paper and for 1<σ²<2 by the earlier theorem. A 2-periodic small-perturbation theorem covers only a subset of 1<σ²<2. The 2026 planar Ricker result studies a different non-evolutionary map. A targeted publisher/Crossref/search-index review through 2026-12-02 found no result settling nonconstant p≥2 cycles outside those perturbative regimes or the σ²=1 boundary. The exact checker verifies only a p=1 local-stability premise; it provides no evidence for global attraction. This is a bounded literature search, not proof of absence."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

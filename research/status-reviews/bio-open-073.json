@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-073",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Problem 1",
-    "statementEvidence": "Problem 1 asks whether the source’s single-species Theorems 1 and 2 extend when periodic growth rates exceed 1 at some, but not necessarily all, times."
+    "statementEvidence": "Problem 1 asks whether the evolutionary single-species Theorems 1 and 2 extend when α(t)>1 at some, but not necessarily all, times. Theorem 1 is autonomous and Theorem 2 concerns a 2-periodic system; both theorem statements in the cited survey assume 0<α(t)<1."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "PubMed/PMC"
     ],
     "queries": [
-      "\"Problem 1\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "\"Problem 1\" \"evolutionary Ricker\" alpha(t)>1",
+      "\"evolutionary Ricker\" growth rates exceed one global stability",
+      "10.3390/axioms13040246 Problem 1 later work"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Problem 1; the exact target statement and its hypotheses are recorded above."
+        "relation": "Problem 1 asks about occasional growth rates above one; the cited global-stability theorems assume rates below one."
+      },
+      {
+        "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+        "url": "https://doi.org/10.3390/sym16091139",
+        "relation": "The autonomous result is proved for 0<α<1 and 0<σ²<1; it does not cover α>1 or periodic forcing."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "Its theorem assumes each periodic growth rate lies below 1, so it does not settle the stated above-one extension."
-      },
-      {
-        "title": "New global stability results for the planar Ricker model",
-        "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "relation": "The single-species autonomous and periodic theorems provide the baseline, with their assumptions restricted to growth rates below one."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Problem 1 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The primary source explicitly poses Problem 1 because its evolutionary global-stability theorems require 0<α(t)<1. The 2024 invariant-set paper extends the autonomous result to σ²<1 but still assumes α<1; it does not settle occasional α(t)>1. Classical non-evolutionary Ricker results at larger growth rates concern a different model. Targeted publisher and Crossref searches through 2026-12-02 found no direct resolution. This is a bounded search, not proof of absence."
   },
   "recommendedNextStep": "retain_as_open_target"
 }

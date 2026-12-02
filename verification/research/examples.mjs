@@ -422,6 +422,37 @@ export const examples = [
     certificate: {}
   },
   {
+    schemaVersion: 1, profileId: "discrete-ecology", claimType: "ricker-period-one-local-stability",
+    statement: "Verify the exact local stability premise at one p=1 fixed point of the single-species evolutionary Ricker map.",
+    input: { alpha: "1/2", sigmaSquared: "1/2", c0: "3/8", c1: "1/2", fixedPoint: { x: "1", u: "-1/2" } },
+    certificate: {
+      jacobian: [["5/8", "1/2"], ["-1/4", "1/2"]],
+      schurMargins: ["5/16", "41/16", "9/16"],
+      locallyAsymptoticallyStable: true
+    }
+  },
+  {
+    schemaVersion: 1, profileId: "discrete-ecology", claimType: "ricker-period-one-local-stability",
+    statement: "Verify one p=1 local-stability instance with autonomous growth rate alpha greater than one.",
+    input: { alpha: "3/2", sigmaSquared: "1/2", c0: "1", c1: "1", fixedPoint: { x: "1", u: "-1" } },
+    certificate: {
+      jacobian: [["0", "1"], ["-1/2", "1/2"]],
+      schurMargins: ["1", "2", "1/2"],
+      locallyAsymptoticallyStable: true
+    }
+  },
+  {
+    schemaVersion: 1, profileId: "discrete-ecology", claimType: "ricker-neimark-sacker-linear-candidate",
+    statement: "Check one exact autonomous fixed point whose linearization has complex unit-modulus multipliers in the evolutionary Ricker model.",
+    input: { alpha: "23/27", sigmaSquared: "1/2", c0: "19/90", c1: "1", fixedPoint: { x: "10/9", u: "-10/9" } },
+    certificate: {
+      jacobian: [["62/81", "100/81"], ["-1/2", "1/2"]],
+      trace: "205/162",
+      determinant: "1",
+      complexUnitMultipliers: true
+    }
+  },
+  {
     schemaVersion: 1, profileId: "spatial-dynamics", claimType: "polynomial-root-bracket",
     statement: "Certify a real root of the supplied discretized dispersion polynomial in [1,2].",
     input: { coefficients: ["-2", "0", "1"] },

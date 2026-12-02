@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-02",
   "notice": "Sources are classified by how directly they support each catalog record. A field-background source is not evidence that a derived item was proposed or remains open. Status checks are point-in-time and need continuing review.",
   "sources": [
     {
@@ -167,7 +167,23 @@
       "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
       "kind": "primary_problem_source",
       "url": "https://doi.org/10.3390/axioms13040246",
-      "locator": "Section 4 explicitly poses Conjectures 1–4 and Problems 1–5; map supplied items #71–79 to these exact statements."
+      "locator": "Section 4 explicitly poses Conjectures 1–4 and Problems 1–5; map supplied items #71–80 to these exact statements."
+    },
+    {
+      "id": "evolutionary-ricker-autonomous-global-stability-2024",
+      "title": "Invariant Sets, Global Dynamics, and the Neimark–Sacker Bifurcation in the Evolutionary Ricker Model",
+      "year": 2024,
+      "kind": "primary_theorem_source",
+      "url": "https://doi.org/10.3390/sym16091139",
+      "locator": "Sections 1 and 3–6: explicitly addresses the single-species autonomous part of Luís (2024) Conjecture 1 for 0<σ²<1; it does not establish the p-periodic perturbation result."
+    },
+    {
+      "id": "evolutionary-periodic-ricker-global-stability-2024",
+      "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+      "year": 2024,
+      "kind": "primary_theorem_source",
+      "url": "https://doi.org/10.1080/10236198.2023.2281552",
+      "locator": "Theorem 2 and its hypotheses: global stability for a 2-periodic single-species setting with 1<σ²<2 and sufficiently small periodic growth-rate perturbations; this does not cover Conjecture 2's all-p range or 0<σ²<2 implication."
     },
     {
       "id": "travelling-wave-wavelength-2026",

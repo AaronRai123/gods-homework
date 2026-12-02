@@ -236,18 +236,20 @@
         "fixed/periodic point definition",
         "local/global stability claim"
       ],
-      "boundedVerifier": "Exact symbolic fixed-point/Jacobian calculations and interval enclosures for specified parameter boxes and periodic orbits.",
+      "boundedVerifier": "Exact symbolic fixed-point/Jacobian calculations and interval enclosures for specified parameter boxes and periodic orbits. For target #72, an exact rational checker validates one p=1 local-stability premise for the single-species evolutionary Ricker map.",
       "proofVerifier": "Lean proof of invariant regions and Lyapunov/contraction arguments; validated numerical certificates only prove their pinned parameter box.",
-      "mustNotClaim": "A numerical orbit or finite parameter sweep cannot establish global stability.",
+      "mustNotClaim": "A numerical orbit or finite parameter sweep cannot establish global stability. The p=1 Ricker checkers prove neither global attraction nor a periodic-family theorem. The Neimark–Sacker claim checks only a necessary exact linear candidate condition, not a bifurcation theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.2.0",
         "claimTypes": [
-          "box-contraction"
+          "box-contraction",
+          "ricker-period-one-local-stability",
+          "ricker-neimark-sacker-linear-candidate"
         ],
         "entrypoint": "/verifiers.html#discrete-ecology",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Uses exact rational interval bounds to check an invariant box and a strict sup-norm contraction."
+        "boundedScope": "Uses exact rational interval bounds to check an invariant box and a strict sup-norm contraction. The p=1 Ricker claims check exact fixed-point/Jacobian equations for one rational instance and either Jury/Schur local-stability margins or the linear determinant/trace condition for a Neimark–Sacker candidate. The bifurcation-candidate claim does not check transversality, nonresonance, the first Lyapunov coefficient, or invariant-curve stability; neither claim establishes global attraction or a parameter-family theorem."
       }
     },
     {

@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-079",
-  "reviewedThrough": "2026-12-01",
+  "reviewedThrough": "2026-12-02",
   "verdict": "appears_open",
   "primarySource": {
     "sourceId": "ricker-open-problems-2024",
     "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
     "url": "https://doi.org/10.3390/axioms13040246",
     "locator": "Section 4, Conjecture 4",
-    "statementEvidence": "Conjecture 4 asks whether local stability gives global stability for a p-periodic multispecies cycle under 1<σᵢ²<2 and 0<αⱼ(t)<1."
+    "statementEvidence": "Conjecture 4 states that for 1<σ_i²<2, c_i≠0, p-periodic α_j(t) with 0<α_j(t)<1, a locally asymptotically stable p-cycle of the n-species evolutionary Ricker system should be globally asymptotically stable in the sign-consistent interior orthant."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-01",
+    "searchedThrough": "2026-12-02",
     "databases": [
-      "Publisher full text",
-      "Zenodo DOI records",
+      "MDPI publisher full text",
+      "Taylor & Francis publisher full text",
       "Crossref",
-      "Scholarly web search index"
+      "Google Scholar index"
     ],
     "queries": [
       "\"Conjecture 4\" \"evolutionary Ricker\" global stability",
-      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
-      "10.3390/axioms13040246 later result"
+      "n-species periodic evolutionary Ricker local stability implies global",
+      "evolutionary periodic Ricker multi-species global attraction 2025 2026"
     ],
     "results": [
       {
         "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
         "url": "https://doi.org/10.3390/axioms13040246",
-        "relation": "Primary source explicitly poses Conjecture 4; the exact target statement and its hypotheses are recorded above."
+        "relation": "Conjecture 4 gives the exact parameter and sign conditions for the n-species local-to-global question."
       },
       {
         "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
         "url": "https://doi.org/10.1080/10236198.2023.2281552",
-        "relation": "It proves global stability for a perturbative periodic multi-species setting subject to extra hypotheses; it does not establish the full local-to-global implication in Conjecture 4."
+        "relation": "Theorem 4 proves a small-periodic-perturbation result assuming stable component maps; this restricted theorem does not establish the full Conjecture 4 implication."
       },
       {
         "title": "New global stability results for the planar Ricker model",
         "url": "https://doi.org/10.1080/10236198.2026.2636481",
-        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+        "relation": "This studies a classical non-evolutionary planar Ricker model, not the evolutionary n-species periodic system."
       }
     ]
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2024 source explicitly labels Conjecture 4 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+    "reasoning": "The primary source gives the exact n-species periodic local-to-global conjecture. The related Theorem 4 proves global stability only for sufficiently small periodic perturbations under additional component-map stability hypotheses; it does not show that every locally stable periodic cycle in Conjecture 4 is globally stable. The 2026 planar Ricker result concerns a different non-evolutionary system. Targeted publisher and scholarly-index searches through 2026-12-02 found no direct resolution. The catalog contains a duplicate wording of this conjecture at #80, which is being marked as an alias rather than a second independent open problem."
   },
   "recommendedNextStep": "retain_as_open_target"
 }
