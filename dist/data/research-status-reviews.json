@@ -101,6 +101,104 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-003",
+      "reviewedThrough": "2026-12-02",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "crnt-feinberg-1987",
+        "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+        "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+        "locator": "Section 6.1, Theorem 6.1.1(iii), and the discussion of the Deficiency One Theorem in Sections 6.2–6.3",
+        "statementEvidence": "The Deficiency Zero Theorem states that a weakly reversible network of deficiency zero under mass-action kinetics has exactly one positive steady state in each positive stoichiometric compatibility class, and that state is asymptotically stable, for every choice of positive rate constants. The theorem gives a precise sufficient family; it does not claim to classify every network whose positive equilibria are stable."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-02",
+        "databases": [
+          "SIAM Journals",
+          "arXiv",
+          "PubMed Central",
+          "scholarly web search index"
+        ],
+        "queries": [
+          "reaction network all positive equilibria locally asymptotically stable any rates weakly reversible stability criterion",
+          "local asymptotic stability reaction networks deficiency weakly reversible",
+          "chemical reaction networks class each positive equilibrium locally asymptotically stable stoichiometry class"
+        ],
+        "results": [
+          {
+            "title": "Local and Global Stability of Equilibria for a Class of Chemical Reaction Networks",
+            "url": "https://doi.org/10.1137/120898486",
+            "relation": "Donnell and Banaji give a distinct structural criterion for a class in which each positive equilibrium is locally asymptotically stable relative to its stoichiometry class. This is a result for a defined class, not an exhaustive answer to the catalog wording."
+          },
+          {
+            "title": "Positive equilibria in mass action networks: geometry and bounds",
+            "url": "https://doi.org/10.1007/s00285-026-02429-8",
+            "relation": "This 2026 paper develops algebraic descriptions and bounds for positive equilibria, multistationarity regions, and bifurcations in specified network classes. It does not give a general stability classification for all reaction networks and rate assignments."
+          },
+          {
+            "title": "Concordant Chemical Reaction Networks",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4679294/",
+            "relation": "The paper studies another structural property with stability consequences under stated assumptions, illustrating that useful sufficient conditions extend beyond the one deficiency-zero case without establishing that the catalog's class is exhaustive."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The registered source proves stability for weakly reversible, deficiency-zero networks with mass-action kinetics, but the catalog target asks for a classification over a broader and underspecified class. The target should say whether it is restricted to mass-action kinetics, whether stability is relative to each stoichiometric compatibility class, and exactly which rate constants are universally quantified. Later work gives additional structural criteria for particular classes, so the deficiency-zero theorem is not a complete classification. The supplied source does not identify this broad sentence as a specific open conjecture; keep it as a research direction until its scope and source are narrowed."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-004",
+      "reviewedThrough": "2026-12-02",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "crnt-feinberg-1987",
+        "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+        "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+        "locator": "Section 6.1, Theorem 6.1.1(ii)–(iii), and the periodic-trajectory discussion in Section 5.3",
+        "statementEvidence": "The paper proves that a deficiency-zero network which is not weakly reversible cannot have a positive cyclic composition trajectory, even for kinetics beyond mass action. If it is weakly reversible, then under mass-action kinetics and any positive rate constants it has no nontrivial cyclic composition trajectory with all species concentrations positive. This rules out positive periodic trajectories for the full deficiency-zero class, but does not characterize every network with that property."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-02",
+        "databases": [
+          "AIMS Mathematical Journals",
+          "arXiv",
+          "University of Vienna publication archive",
+          "scholarly web search index"
+        ],
+        "queries": [
+          "weakly reversible deficiency zero no periodic orbits reaction network source",
+          "periodic trajectories reaction networks deficiency weakly reversible open problem characterization",
+          "oscillations in planar deficiency-one mass-action systems"
+        ],
+        "results": [
+          {
+            "title": "Deficiency of Chemical Reaction Networks: The Effect of Operations That Preserve Multistationarity and Periodic Orbits",
+            "url": "https://doi.org/10.3934/dcdsb.2024157",
+            "relation": "This paper studies how network operations preserve multistationarity and periodic-orbit behavior. It concerns specific constructions and does not provide a classification of all networks that exclude periodic trajectories for every positive rate assignment."
+          },
+          {
+            "title": "Oscillations in Planar Deficiency-One Mass-Action Systems",
+            "url": "https://homepage.univie.ac.at/josef.hofbauer/21jdde.pdf",
+            "relation": "The paper analyzes oscillatory behavior within a restricted planar deficiency-one setting. Its results show that periodic-orbit questions depend on structural and dynamical hypotheses beyond the deficiency-zero sufficient case, but do not settle the broad catalog classification."
+          },
+          {
+            "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+            "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+            "relation": "The source's Deficiency Zero Theorem supplies an exact sufficient condition excluding positive nontrivial cycles; it does not state that every network with no periodic trajectories must satisfy that condition."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "A precise theorem already excludes positive nontrivial periodic trajectories for deficiency-zero networks: non-weakly-reversible networks cannot have such a trajectory, and weakly reversible networks cannot have one under mass-action kinetics for any positive rates. That is a useful sufficient class, not a full classification. The catalog wording does not specify whether it means mass-action kinetics only, whether trajectories on the boundary count, or what class of rate assignments is allowed. The reviewed sources discuss additional subclasses and constructions but do not establish an if-and-only-if characterization matching the catalog statement. Treat it as a broad research direction until those definitions and a source-identified open statement are supplied."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-031",
       "reviewedThrough": "2026-12-01",
       "verdict": "uncertain",
