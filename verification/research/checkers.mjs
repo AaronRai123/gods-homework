@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.20.0";
+export const VERIFIER_VERSION = "1.21.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -1011,6 +1011,9 @@ function verifyMotifAvoidantAttractors(input, cert) {
 }
 
 function verifyEvolutionOperators(input, cert, envelope) {
+  if (envelope.claimType === "finite-polynomial-generator-moment-closure") {
+    return verifyFinitePolynomialGeneratorMomentClosure(input, cert);
+  }
   if (envelope.claimType === "finite-mixed-operator-derivative") {
     return verifyFiniteMixedOperatorDerivative(input, cert);
   }
@@ -1036,6 +1039,90 @@ function verifyEvolutionOperators(input, cert, envelope) {
   need(sameVector(verified, v.map((x) => mul(lambda, x))), "The supplied vector is not an exact eigenvector for the stated eigenvalue.");
   if (envelope.claimType === "positive-eigenpair") need(v.every((x) => cmp(x, q0()) > 0), "A positive-eigenpair claim requires every vector entry to be positive.");
   return { checkedClaim: `Exact eigenpair verified for the supplied ${n}×${n} rational matrix at eigenvalue ${qstr(lambda)}.`, scope: "This proves an eigenpair for the finite matrix only; it does not prove spectral optimality, a Perron theorem, or an infinite-operator limit." };
+}
+
+function verifyFinitePolynomialGeneratorMomentClosure(input, cert) {
+  uniqueStrings(input.variables, "variables");
+  const n = input.variables.length;
+  need(n <= 6, "The polynomial generator checker is limited to 6 variables.");
+  const parseExponent = (value, label, maxCoordinate = 8, maxTotal = 12) => {
+    need(Array.isArray(value) && value.length === n, `${label} must have ${n} exponents.`);
+    need(value.every((power) => Number.isSafeInteger(power) && power >= 0 && power <= maxCoordinate), `${label} exponents must be integers from 0 through ${maxCoordinate}.`);
+    need(value.reduce((sum, power) => sum + power, 0) <= maxTotal, `${label} total degree exceeds ${maxTotal}.`);
+    return value;
+  };
+  const keyOf = (exponents) => exponents.join(",");
+  const addTerm = (polynomial, exponents, coefficient) => {
+    const key = keyOf(exponents);
+    const value = add(polynomial.get(key) || q0(), coefficient);
+    if (isZero(value)) polynomial.delete(key);
+    else polynomial.set(key, value);
+  };
+  const parseTerms = (terms, label, maxCoordinate = 8, maxTotal = 12) => {
+    need(Array.isArray(terms) && terms.length <= 128, `${label} must have at most 128 terms.`);
+    const polynomial = new Map();
+    for (const [index, term] of terms.entries()) {
+      const exponents = parseExponent(term?.exponents, `${label}[${index}]`, maxCoordinate, maxTotal);
+      addTerm(polynomial, exponents, q(term?.coefficient));
+    }
+    return polynomial;
+  };
+  need(Array.isArray(input.drift) && input.drift.length === n, `drift must have one polynomial per variable (${n}).`);
+  const drift = input.drift.map((terms, i) => parseTerms(terms, `drift[${i}]`));
+  need(Array.isArray(input.diffusion) && input.diffusion.length <= n * (n + 1) / 2, "diffusion must list at most one polynomial for each upper-triangular entry.");
+  const diffusion = [];
+  const diffusionPairs = new Set();
+  for (const [index, entry] of input.diffusion.entries()) {
+    need(Number.isSafeInteger(entry?.i) && Number.isSafeInteger(entry?.j) && entry.i >= 0 && entry.i <= entry.j && entry.j < n, `diffusion[${index}] must use indices 0 ≤ i ≤ j < ${n}.`);
+    const pair = `${entry.i},${entry.j}`;
+    need(!diffusionPairs.has(pair), `diffusion entry ${pair} is duplicated.`);
+    diffusionPairs.add(pair);
+    diffusion.push({ i: entry.i, j: entry.j, terms: parseTerms(entry.terms, `diffusion[${index}].terms`) });
+  }
+  need(Array.isArray(input.basis) && input.basis.length > 0 && input.basis.length <= 32, "basis must contain 1–32 monomials.");
+  const basis = input.basis.map((exponents, i) => parseExponent(exponents, `basis[${i}]`));
+  const basisKeys = basis.map(keyOf);
+  need(new Set(basisKeys).size === basisKeys.length, "basis monomials must be unique.");
+  const basisSet = new Set(basisKeys);
+
+  const expectedImages = basis.map((alpha) => {
+    const image = new Map();
+    for (let i = 0; i < n; i += 1) {
+      if (alpha[i] === 0) continue;
+      for (const [key, coefficient] of drift[i]) {
+        const exponents = key.split(",").map((power, j) => Number(power) + alpha[j]);
+        exponents[i] -= 1;
+        addTerm(image, exponents, mul(coefficient, q(alpha[i])));
+      }
+    }
+    for (const entry of diffusion) {
+      const { i, j } = entry;
+      const multiplier = i === j
+        ? div(q(alpha[i] * (alpha[i] - 1)), q(2))
+        : q(alpha[i] * alpha[j]);
+      if (isZero(multiplier)) continue;
+      for (const [key, coefficient] of entry.terms) {
+        const exponents = key.split(",").map((power, k) => Number(power) + alpha[k]);
+        exponents[i] -= 1;
+        exponents[j] -= 1;
+        addTerm(image, exponents, mul(coefficient, multiplier));
+      }
+    }
+    return image;
+  });
+
+  need(Array.isArray(cert?.images) && cert.images.length === basis.length, `certificate.images must give one exact generator image per basis monomial (${basis.length}).`);
+  for (const [i, expected] of expectedImages.entries()) {
+    const submitted = parseTerms(cert.images[i]?.terms, `certificate.images[${i}].terms`, 16, 24);
+    need(submitted.size === expected.size && [...expected].every(([key, coefficient]) => submitted.has(key) && eq(submitted.get(key), coefficient)), `The submitted generator image for basis monomial ${basis[i].join(",")} is not exact.`);
+    for (const key of expected.keys()) {
+      need(basisSet.has(key), `The supplied moment span is not closed: L(x^${basis[i].join(",")}) contains x^${key} outside the basis.`);
+    }
+  }
+  return {
+    checkedClaim: `Verified exact closure under the supplied rational polynomial differential operator for ${basis.length} monomial observables in ${n} variables.`,
+    scope: "This is an exact algebra check for the supplied drift, diffusion coefficients, and finite monomial basis. It does not check that the operator is a valid Wright–Fisher or biological generator, that a diffusion matrix is positive semidefinite, that coordinates respect the allele-frequency simplex, or that any finite basis closes for a general selected multilocus model."
+  };
 }
 
 function verifyFiniteMixedOperatorDerivative(input, cert) {
@@ -2255,7 +2342,7 @@ const handlers = {
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "finite-generator-stationary-distribution", "finite-reversible-generator-spectral-gap", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert, envelope) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
-  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative"], run: verifyEvolutionOperators },
+  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },

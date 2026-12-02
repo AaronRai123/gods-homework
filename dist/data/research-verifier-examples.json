@@ -1031,6 +1031,103 @@
     {
       "schemaVersion": 1,
       "profileId": "evolution-operators",
+      "claimType": "finite-polynomial-generator-moment-closure",
+      "statement": "Verify closure of the first three monomial moments for one supplied one-locus Wright–Fisher generator with symmetric mutation.",
+      "input": {
+        "variables": [
+          "x"
+        ],
+        "drift": [
+          [
+            {
+              "exponents": [
+                0
+              ],
+              "coefficient": "1"
+            },
+            {
+              "exponents": [
+                1
+              ],
+              "coefficient": "-2"
+            }
+          ]
+        ],
+        "diffusion": [
+          {
+            "i": 0,
+            "j": 0,
+            "terms": [
+              {
+                "exponents": [
+                  1
+                ],
+                "coefficient": "1"
+              },
+              {
+                "exponents": [
+                  2
+                ],
+                "coefficient": "-1"
+              }
+            ]
+          }
+        ],
+        "basis": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "certificate": {
+        "images": [
+          {
+            "terms": []
+          },
+          {
+            "terms": [
+              {
+                "exponents": [
+                  0
+                ],
+                "coefficient": "1"
+              },
+              {
+                "exponents": [
+                  1
+                ],
+                "coefficient": "-2"
+              }
+            ]
+          },
+          {
+            "terms": [
+              {
+                "exponents": [
+                  1
+                ],
+                "coefficient": "3"
+              },
+              {
+                "exponents": [
+                  2
+                ],
+                "coefficient": "-5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "evolution-operators",
       "claimType": "finite-wright-fisher-hitting-time-comparison",
       "statement": "Compare exact expected times for three supplied transmission operators to produce a globally fittest genotype.",
       "input": {

@@ -143,12 +143,12 @@
         "operator order and intensity",
         "fitness objective and asymptotic quantity"
       ],
-      "boundedVerifier": "Exact rational transition matrices, characteristic polynomials, finite-population Wright–Fisher chains, adaptive-walk reachability and hitting probabilities, and finite binary landscape peak/epistasis counts.",
+      "boundedVerifier": "Exact rational transition matrices, characteristic polynomials, polynomial-generator moment-closure checks, finite-population Wright–Fisher chains, adaptive-walk reachability and hitting probabilities, and finite binary landscape peak/epistasis counts.",
       "proofVerifier": "Lean proofs for operator inequalities and spectral statements, with explicit assumptions for positivity, irreducibility, and limits.",
       "mustNotClaim": "Eigenvalue patterns in sampled finite matrices do not imply a universal infinite-dimensional operator theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.3.0",
+        "version": "1.4.0",
         "claimTypes": [
           "eigenpair",
           "positive-eigenpair",
@@ -156,11 +156,12 @@
           "finite-wright-fisher-spectrum-comparison",
           "finite-adaptive-walk-accessibility",
           "finite-binary-landscape-epistasis-peak-bound",
-          "finite-mixed-operator-derivative"
+          "finite-mixed-operator-derivative",
+          "finite-polynomial-generator-moment-closure"
         ],
         "entrypoint": "/verifiers.html#evolution-operators",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks exact eigenpairs for finite rational matrices; recomputes one pointwise Perron spectral-radius derivative sign at a rational intensity for two irreducible 2×2 row-stochastic operators and positive nonconstant fitness weights; reconstructs finite Wright–Fisher chains; computes exact path-accessibility fractions and uniform-improving-walk hit probabilities on complete finite genotype spaces of at most 256 states; and recomputes peak counts, reciprocal sign-epistatic pairs, and Möbius interaction order for binary landscapes up to 8 loci. The mixed-operator check does not prove monotonicity on an interval or analyze the two-intensity product. All outputs are finite-instance results and prove no general spectral, convergence, asymptotic, or landscape-classification theorem."
+        "boundedScope": "Checks exact eigenpairs for finite rational matrices; recomputes one pointwise Perron spectral-radius derivative sign at a rational intensity for two irreducible 2×2 row-stochastic operators and positive nonconstant fitness weights; checks closure of up to 32 monomial observables in at most 6 variables under a submitted rational polynomial differential operator; reconstructs finite Wright–Fisher chains; computes exact path-accessibility fractions and uniform-improving-walk hit probabilities on complete finite genotype spaces of at most 256 states; and recomputes peak counts, reciprocal sign-epistatic pairs, and Möbius interaction order for binary landscapes up to 8 loci. The moment-closure check trusts the submitted operator and does not validate biological or Wright–Fisher semantics. The mixed-operator check does not prove monotonicity on an interval or analyze the two-intensity product. All outputs are finite-instance results and prove no general spectral, convergence, asymptotic, or landscape-classification theorem."
       }
     },
     {

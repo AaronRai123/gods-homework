@@ -7,8 +7,8 @@
     "sourceId": "wright-fisher-moment-closure-2026",
     "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
-    "locator": "Abstract; Introduction paragraphs on nonclosure; Discussion, lines on three-locus extensions",
-    "statementEvidence": "The preprint constructs a closed canonical-moment system for neutral two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It states that general selection dynamics do not close in the known system and treats selected variants and more loci as future extensions."
+    "locator": "Abstract; Introduction paragraphs on nonclosure; Sections 3 and 5; Discussion paragraphs on multiple loci and a selected third locus",
+    "statementEvidence": "The preprint constructs a closed canonical-moment system for neutral two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It says no such solution has been presented for general dynamics including selection, notes that nonexistence has not been proved, and discusses multiple loci and selection as future work."
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
@@ -39,7 +39,7 @@
   },
   "currentAssessment": {
     "status": "appears_open",
-    "reasoning": "The 2026 paper is explicitly a bioRxiv preprint and establishes a substantial special case: neutral, two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It does not prove exact closure under general selection or for more loci; its discussion says a closed selected system may not exist and proposes numerical closure as a useful alternative. The catalog target includes both selection and multilocus scope, so the preprint does not cover it. The search found no result establishing a general selected multilocus closure theorem, but this is a bounded literature search rather than a novelty proof."
+    "reasoning": "The 2026 paper is explicitly a bioRxiv preprint and establishes a substantial special case: neutral, two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It does not prove exact closure under general selection or for more loci; its discussion says a closed selected system may not exist and proposes numerical closure as a useful alternative, while explicitly leaving a formal nonexistence proof open. The catalog target includes both selection and multilocus scope, so the preprint does not cover it. The new finite checker verifies exact closure for a supplied rational polynomial differential operator and monomial basis; because it accepts the operator as input, it does not validate Wright–Fisher semantics, selection/recombination derivation, approximation error, or a general theorem. The search found no result establishing a general selected multilocus closure theorem, but this is a bounded literature search rather than a novelty proof."
   },
   "recommendedNextStep": "retain_as_open_target"
 }
