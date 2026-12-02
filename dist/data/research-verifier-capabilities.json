@@ -26,7 +26,8 @@
       "verifierVersion": "1.21.0",
       "claimTypes": [
         "nonidentifiability-witness",
-        "mammillary-unidentifiability-finite-witness"
+        "mammillary-unidentifiability-finite-witness",
+        "linear-realization-similarity-witness"
       ]
     },
     "boolean-attractors": {

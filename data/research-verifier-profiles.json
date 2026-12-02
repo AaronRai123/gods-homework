@@ -81,19 +81,20 @@
         "coefficient map",
         "generic/local/global identifiability definition"
       ],
-      "boundedVerifier": "Recompute rational coefficient maps and verify Groebner-basis, rational-function, or positive-parameter witness certificates.",
+      "boundedVerifier": "Recompute rational coefficient maps and verify polynomial-map nonidentifiability, linear state-space similarity, and positive-parameter witness certificates.",
       "proofVerifier": "Formalize the map and quantified fiber property; check algebraic certificates or real-closed-field certificates. Distinguish a generic result from an all-parameter result.",
       "mustNotClaim": "A numerical Jacobian rank at sample parameters does not establish structural identifiability for all parameters.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.1.0",
+        "version": "1.2.0",
         "claimTypes": [
           "nonidentifiability-witness",
-          "mammillary-unidentifiability-finite-witness"
+          "mammillary-unidentifiability-finite-witness",
+          "linear-realization-similarity-witness"
         ],
         "entrypoint": "/verifiers.html#identifiability-algebra",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks exact sparse-polynomial witnesses and recomputes a finite leak-free mammillary input-output coefficient map at two positive parameter points. The mammillary claim is one finite fiber pair, not the generic all-n theorem."
+        "boundedScope": "Checks exact sparse-polynomial nonidentifiability witnesses; verifies an invertible rational state-coordinate transformation between two finite continuous-time linear input/output models of at most 8 states; and recomputes a finite leak-free mammillary input-output coefficient map at two positive parameter points. The linear similarity witness does not classify all realizations or establish minimality. The mammillary claim is one finite fiber pair, not the generic all-n theorem."
       }
     },
     {

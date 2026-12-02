@@ -34,6 +34,7 @@ for (const example of examples) {
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "finite-reversible-generator-spectral-gap") broken.certificate.gapInterval = ["4", "5"];
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "compartment-model-7-generator-row") broken.certificate.transitions[0].rate = "2";
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "critical-one-catalyst-projection-row") broken.certificate.fragmentationMarkRates[0].rate = "2";
+  else if (broken.profileId === "identifiability-algebra" && broken.claimType === "linear-realization-similarity-witness") broken.certificate.stateTransform = [["0", "0"], ["0", "1"]];
   else if (broken.profileId === "identifiability-algebra" && broken.claimType === "mammillary-unidentifiability-finite-witness") broken.certificate.pointB.a[0] = "0";
   else if (broken.profileId === "identifiability-algebra") broken.certificate.parameterPointB = ["3", "1"];
   else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-realization-witness") broken.input.targetEdges.pop();

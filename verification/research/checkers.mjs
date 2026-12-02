@@ -424,6 +424,40 @@ function verifyIdentifiability(input, cert) {
   return { checkedClaim: `The supplied rational coefficient map is noninjective: two distinct parameter points have the same ${imageA.length}-coordinate output.`, scope: "This is a concrete global nonidentifiability witness for the supplied map and domain; it does not establish generic, local, or model-wide identifiability." };
 }
 
+function verifyLinearRealizationSimilarity(input, cert) {
+  need(Array.isArray(input.systems) && input.systems.length === 2, "systems must contain exactly two continuous-time linear state-space models.");
+  const readSystem = (system, index) => {
+    need(system && typeof system === "object" && !Array.isArray(system), `systems[${index}] must be an object.`);
+    const A = qmatrix(system.A), B = qmatrix(system.B), C = qmatrix(system.C), D = qmatrix(system.D);
+    const n = A.length;
+    need(n > 0 && n <= 8 && A.every((row) => row.length === n), `systems[${index}].A must be square with 1–8 states.`);
+    need(B.length === n && B[0].length > 0, `systems[${index}].B must have one row per state and at least one input.`);
+    const m = B[0].length;
+    need(B.every((row) => row.length === m), `systems[${index}].B must be rectangular.`);
+    need(C.length > 0 && C.every((row) => row.length === n), `systems[${index}].C must have at least one output and one column per state.`);
+    const p = C.length;
+    need(D.length === p && D.every((row) => row.length === m), `systems[${index}].D must have ${p} rows and ${m} columns.`);
+    return { A, B, C, D, n, m, p };
+  };
+  const first = readSystem(input.systems[0], 0);
+  const second = readSystem(input.systems[1], 1);
+  need(first.n === second.n && first.m === second.m && first.p === second.p, "The models must have equal state, input, and output dimensions.");
+  const transform = qmatrix(cert?.stateTransform);
+  const n = first.n;
+  need(transform.length === n && transform.every((row) => row.length === n), `stateTransform must be an ${n}×${n} matrix.`);
+  need(!isZero(determinant(transform)), "stateTransform must be invertible.");
+  const multiplyMatrices = (left, right) => left.map((row) => right[0].map((_, column) => qsum(row.map((value, k) => mul(value, right[k][column])))));
+  const matricesEqual = (left, right) => left.length === right.length && left.every((row, i) => row.length === right[i].length && row.every((value, j) => eq(value, right[i][j])));
+  need(matricesEqual(multiplyMatrices(second.A, transform), multiplyMatrices(transform, first.A)), "The state matrices do not satisfy A₂T = TA₁.");
+  need(matricesEqual(second.B, multiplyMatrices(transform, first.B)), "The input matrices do not satisfy B₂ = TB₁.");
+  need(matricesEqual(multiplyMatrices(second.C, transform), first.C), "The output matrices do not satisfy C₂T = C₁.");
+  need(matricesEqual(second.D, first.D), "The direct-feedthrough matrices D₁ and D₂ differ.");
+  return {
+    checkedClaim: `Verified an invertible rational state-coordinate transformation between the two ${n}-state, ${first.m}-input, ${first.p}-output continuous-time linear systems.`,
+    scope: "The exact equations establish input-output equivalence under the supplied invertible linear state transformation for these finite degree-one models. This does not establish minimality, classify all equivalent realizations, prove completeness of an invariant, or cover nonlinear polynomial models."
+  };
+}
+
 function mammillaryPolynomialMultiplyByLinear(poly, root) {
   const out = Array.from({ length: poly.length + 1 }, q0);
   for (let i = 0; i < poly.length; i += 1) {
@@ -2340,7 +2374,7 @@ function verifyCtlmCounterexample(input, cert) {
 const handlers = {
   "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "finite-generator-stationary-distribution", "finite-reversible-generator-spectral-gap", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert, envelope) },
-  "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
+  "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness", "linear-realization-similarity-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : envelope.claimType === "linear-realization-similarity-witness" ? verifyLinearRealizationSimilarity(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },

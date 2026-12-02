@@ -38,7 +38,7 @@
   },
   "currentAssessment": {
     "status": "scope_differs",
-    "reasoning": "The term “complete invariant” was underspecified: it might mean equality of transfer/input-output maps, equality of parameter fibers, or equivalence under a chosen state transformation. Existing algebraic output relations are invariants in restricted settings, but a general complete invariant and realization-classification theorem is not established by these sources. The revised target defines the requested equivalence and bounded-degree scope. No checker exists."
+    "reasoning": "The term “complete invariant” was underspecified: it might mean equality of transfer/input-output maps, equality of parameter fibers, or equivalence under a chosen state transformation. Existing algebraic output relations are invariants in restricted settings, but a general complete invariant and realization-classification theorem is not established by these sources. The revised target defines the requested equivalence and bounded-degree scope. A new exact checker verifies one invertible rational similarity witness between two finite linear state-space models, but does not construct a complete invariant or cover nonlinear polynomial systems."
   },
-  "recommendedNextStep": "revise_target_scope"
+  "recommendedNextStep": "retain_as_open_target"
 }

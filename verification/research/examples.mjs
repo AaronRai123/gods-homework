@@ -120,6 +120,17 @@ export const examples = [
     }
   },
   {
+    schemaVersion: 1, profileId: "identifiability-algebra", claimType: "linear-realization-similarity-witness",
+    statement: "Verify exact input-output equivalence of two finite linear systems under a supplied invertible state transformation.",
+    input: {
+      systems: [
+        { A: [["-1", "0"], ["0", "-2"]], B: [["1"], ["0"]], C: [["1", "1"]], D: [["0"]] },
+        { A: [["-1", "0"], ["0", "-2"]], B: [["2"], ["0"]], C: [["1/2", "1"]], D: [["0"]] }
+      ]
+    },
+    certificate: { stateTransform: [["2", "0"], ["0", "1"]] }
+  },
+  {
     schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-attractors",
     statement: "Enumerate all asynchronous attractors of two Boolean nodes where node 0 toggles and node 1 holds.",
     input: { nodes: ["x", "y"], truthTables: ["1010", "0011"], updateSemantics: "asynchronous" },
