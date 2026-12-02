@@ -2721,7 +2721,7 @@
           "relation": "primary_statement"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_classical_autonomous_ricker_local_stability_checker_available_for_1_or_2_species; no_global_or_periodic_general_n_verifier",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2730,11 +2730,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Exact finite instances can check equilibria and local multipliers, but cannot establish global convergence for arbitrary initial conditions. Keep numerical trajectories separate from global-attraction claims.",
+        "finiteTrack": "The classical Ricker checker verifies one autonomous interior equilibrium and its exact local stability for 1–2 species: it checks Cx=alpha, positivity, the analytic Jacobian, and strict Jury/Schur margins. It does not establish global convergence, periodic-environment behavior, or a general-n result. Keep numerical trajectories separate from global-attraction claims.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       },
-      "statusNote": "The source reports autonomous global-stability results for selected low-dimensional or monotone cases and a sparse periodic literature, including monotone two-species cases. It leaves global dynamics for general n and suitable parameter regions open. This target is the classical competition map without evolving traits."
+      "statusNote": "The source reports autonomous global-stability results for selected low-dimensional or monotone cases and a sparse periodic literature, including monotone two-species cases. The new checker handles only one autonomous p=1 interior equilibrium and local stability for at most two species; it leaves global dynamics for general n and periodic environments open. This target is the classical competition map without evolving traits."
     },
     {
       "number": 77,

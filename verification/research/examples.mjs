@@ -465,6 +465,20 @@ export const examples = [
     }
   },
   {
+    schemaVersion: 1, profileId: "discrete-ecology", claimType: "classical-ricker-period-one-local-stability",
+    statement: "For bio-open-076, verify one autonomous two-species classical Ricker interior equilibrium and its exact local-stability conditions.",
+    input: {
+      alpha: ["1", "1"],
+      competition: [["3/2", "1/2"], ["1/2", "3/2"]],
+      equilibrium: ["1/2", "1/2"]
+    },
+    certificate: {
+      jacobian: [["1/4", "-1/4"], ["-1/4", "1/4"]],
+      stabilityMargins: ["1/2", "3/2", "1"],
+      locallyAsymptoticallyStable: true
+    }
+  },
+  {
     schemaVersion: 1, profileId: "spatial-dynamics", claimType: "polynomial-root-bracket",
     statement: "Certify a real root of the supplied discretized dispersion polynomial in [1,2].",
     input: { coefficients: ["-2", "0", "1"] },

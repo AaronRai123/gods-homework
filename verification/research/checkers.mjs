@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.27.0";
+export const VERIFIER_VERSION = "1.28.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -2645,6 +2645,43 @@ function verifyRickerNeimarkSackerCandidate(input, cert) {
   };
 }
 
+function verifyClassicalRickerEquilibriumStability(input, cert) {
+  const alpha = Array.isArray(input?.alpha) ? input.alpha.map(q) : [];
+  const n = alpha.length;
+  need(n >= 1 && n <= 2, "The exact classical Ricker local-stability checker is limited to 1–2 species.");
+  const competition = qmatrix(input?.competition);
+  const equilibrium = vector(input?.equilibrium, n, "equilibrium");
+  need(competition.length === n && competition.every((row) => row.length === n), "competition must be an n×n matrix matching alpha and equilibrium.");
+  need(alpha.every((value) => cmp(value, q0()) > 0), "Each autonomous growth rate alpha_i must be positive.");
+  need(equilibrium.every((value) => cmp(value, q0()) > 0), "Each equilibrium population must be strictly positive.");
+  need(competition.every((row) => row.every((value) => cmp(value, q0()) >= 0)), "Competition coefficients c_ij must be nonnegative.");
+  for (let i = 0; i < n; i += 1) {
+    const exponent = qsum(competition[i].map((coefficient, j) => mul(coefficient, equilibrium[j])));
+    need(eq(alpha[i], exponent), `The candidate is not an interior fixed point: alpha_${i + 1} must equal sum_j c_${i + 1}j*x_j.`);
+  }
+
+  const jacobian = equilibrium.map((population, i) => competition[i].map((coefficient, j) => sub(q(i === j ? 1 : 0), mul(population, coefficient))));
+  let stabilityMargins;
+  if (n === 1) {
+    stabilityMargins = [sub(q1(), jacobian[0][0]), add(q1(), jacobian[0][0])];
+  } else {
+    const trace = add(jacobian[0][0], jacobian[1][1]);
+    const determinantValue = sub(mul(jacobian[0][0], jacobian[1][1]), mul(jacobian[0][1], jacobian[1][0]));
+    stabilityMargins = [sub(add(q1(), determinantValue), trace), add(add(q1(), determinantValue), trace), sub(q1(), determinantValue)];
+  }
+  need(stabilityMargins.every((margin) => cmp(margin, q0()) > 0), "The exact 1D or 2D Jury/Schur conditions fail; this equilibrium is not certified locally asymptotically stable.");
+
+  const suppliedJacobian = qmatrix(cert?.jacobian);
+  need(suppliedJacobian.length === n && suppliedJacobian.every((row, i) => row.length === n && row.every((value, j) => eq(value, jacobian[i][j]))), "certificate.jacobian does not match the derivative of the classical Ricker map at the candidate equilibrium.");
+  const suppliedMargins = vector(cert?.stabilityMargins, stabilityMargins.length, "certificate.stabilityMargins");
+  need(suppliedMargins.every((value, i) => eq(value, stabilityMargins[i])), "certificate.stabilityMargins do not match the recomputed exact Jury/Schur conditions.");
+  need(cert?.locallyAsymptoticallyStable === true, "certificate.locallyAsymptoticallyStable must be true.");
+  return {
+    checkedClaim: `Verified an autonomous p=1 interior equilibrium of the classical ${n}-species Ricker competition map; exact local-stability margins are ${stabilityMargins.map(qstr).join(", ")}.`,
+    scope: "Exact only for one supplied autonomous instance with 1–2 species, positive growth rates, nonnegative competition coefficients, and a rational positive equilibrium. It checks local asymptotic stability using the 1D or 2D Jury/Schur conditions; it does not establish global convergence, periodic-environment behavior, results for general n, or that the supplied model represents a biological system."
+  };
+}
+
 function verifySpatialDynamics(input, cert) {
   need(Array.isArray(input.coefficients) && input.coefficients.length >= 2 && input.coefficients.length <= 17, "Polynomial coefficients must describe degree 1–16 in ascending order.");
   const coefficients = input.coefficients.map(q);
@@ -2778,7 +2815,7 @@ const handlers = {
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound", "finite-mixed-operator-derivative", "finite-polynomial-generator-moment-closure"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition", "nanuq-plus-sunlet-distance-matrix", "level-k-based-finite-recognition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : envelope.claimType === "nanuq-plus-sunlet-distance-matrix" ? verifyNanuqPlusSunletDistanceMatrix(input, cert) : envelope.claimType === "level-k-based-finite-recognition" ? verifyLevelKBasedRecognition(input, cert) : verifyPhylogeneticTree(input, cert) },
-  "discrete-ecology": { claims: ["box-contraction", "ricker-period-one-local-stability", "ricker-neimark-sacker-linear-candidate"], run: (input, cert, envelope) => envelope.claimType === "ricker-period-one-local-stability" ? verifyRickerPeriodOneLocalStability(input, cert) : envelope.claimType === "ricker-neimark-sacker-linear-candidate" ? verifyRickerNeimarkSackerCandidate(input, cert) : verifyDiscreteEcology(input, cert) },
+  "discrete-ecology": { claims: ["box-contraction", "ricker-period-one-local-stability", "ricker-neimark-sacker-linear-candidate", "classical-ricker-period-one-local-stability"], run: (input, cert, envelope) => envelope.claimType === "ricker-period-one-local-stability" ? verifyRickerPeriodOneLocalStability(input, cert) : envelope.claimType === "ricker-neimark-sacker-linear-candidate" ? verifyRickerNeimarkSackerCandidate(input, cert) : envelope.claimType === "classical-ricker-period-one-local-stability" ? verifyClassicalRickerEquilibriumStability(input, cert) : verifyDiscreteEcology(input, cert) },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
   "threshold-linear-networks": { claims: ["stable-support", "target-free-clique-counterexample"], run: (input, cert, envelope) => envelope.claimType === "target-free-clique-counterexample" ? verifyCtlmCounterexample(input, cert) : verifyThresholdLinear(input, cert) }
 };

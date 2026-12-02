@@ -67,6 +67,7 @@ for (const example of examples) {
     else broken.certificate.jacobian[0][0] = "0";
   }
   else if (broken.profileId === "discrete-ecology" && broken.claimType === "ricker-neimark-sacker-linear-candidate") broken.certificate.trace = "0";
+  else if (broken.profileId === "discrete-ecology" && broken.claimType === "classical-ricker-period-one-local-stability") broken.certificate.stabilityMargins[0] = "0";
   else if (broken.profileId === "discrete-ecology") broken.input.box = [["2", "3"]];
   else if (broken.profileId === "spatial-dynamics") broken.certificate.rootInterval = ["3", "4"];
   else if (broken.profileId === "threshold-linear-networks" && broken.claimType === "target-free-clique-counterexample") broken.input.epsilon = "1";
