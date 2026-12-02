@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-045",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "wright-fisher-moment-closure-2026",
+    "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
+    "locator": "Abstract; Introduction paragraphs on nonclosure; Discussion, lines on three-locus extensions",
+    "statementEvidence": "The preprint constructs a closed canonical-moment system for neutral two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It states that general selection dynamics do not close in the known system and treats selected variants and more loci as future extensions."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": ["PMC full text", "bioRxiv", "Crossref", "scholarly search index"],
+    "queries": [
+      "multilocus Wright-Fisher moment closure selection recombination exact",
+      "selected Wright-Fisher diffusion moment closure canonical moments",
+      "Wright-Fisher moment closure recombination selection 2025"
+    ],
+    "results": [
+      {
+        "title": "A model for background selection in non-equilibrium populations",
+        "url": "https://doi.org/10.1101/2025.02.19.639084",
+        "relation": "The source preprint cites this 2025 bioRxiv work for model-specific approximations involving negative selection; it does not establish exact general closure for selected multilocus dynamics."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The 2026 paper is explicitly a bioRxiv preprint and establishes a substantial special case: neutral, two-locus Wright–Fisher diffusion with drift, mutation, and recombination. It does not prove exact closure under general selection or for more loci; its discussion says a closed selected system may not exist and proposes numerical closure as a useful alternative. The catalog target includes both selection and multilocus scope, so the preprint does not cover it. The search found no result establishing a general selected multilocus closure theorem, but this is a bounded literature search rather than a novelty proof."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

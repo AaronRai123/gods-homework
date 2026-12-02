@@ -134,21 +134,23 @@
         "operator order and intensity",
         "fitness objective and asymptotic quantity"
       ],
-      "boundedVerifier": "Exact rational transition matrices, characteristic polynomials, eigenvalue enclosures, and finite-population Markov-chain certificates.",
+      "boundedVerifier": "Exact rational transition matrices, characteristic polynomials, finite-population Wright–Fisher chains, adaptive-walk reachability and hitting probabilities, and finite binary landscape peak/epistasis counts.",
       "proofVerifier": "Lean proofs for operator inequalities and spectral statements, with explicit assumptions for positivity, irreducibility, and limits.",
       "mustNotClaim": "Eigenvalue patterns in sampled finite matrices do not imply a universal infinite-dimensional operator theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.1.0",
+        "version": "1.2.0",
         "claimTypes": [
           "eigenpair",
           "positive-eigenpair",
           "finite-wright-fisher-hitting-time-comparison",
-          "finite-wright-fisher-spectrum-comparison"
+          "finite-wright-fisher-spectrum-comparison",
+          "finite-adaptive-walk-accessibility",
+          "finite-binary-landscape-epistasis-peak-bound"
         ],
         "entrypoint": "/verifiers.html#evolution-operators",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks exact eigenpairs for finite rational matrices. The target-specific Wright–Fisher claims reconstruct a finite population transition chain from a positive fitness vector and rational uniparental transmission matrix. The spectrum claim compares exact characteristic polynomials for one deterministic operator and one population chain; the hitting-time claim compares up to 8 submitted operators from one initial population. Both are limited to population state spaces of at most 24 states and prove no general spectral relationship or optimality over all operators."
+        "boundedScope": "Checks exact eigenpairs for finite rational matrices; reconstructs finite Wright–Fisher chains; computes exact path-accessibility fractions and uniform-improving-walk hit probabilities on complete finite genotype spaces of at most 256 states; and recomputes peak counts, reciprocal sign-epistatic pairs, and Möbius interaction order for binary landscapes up to 8 loci. All outputs are finite-instance results and prove no general spectral, convergence, asymptotic, or landscape-classification theorem."
       }
     },
     {

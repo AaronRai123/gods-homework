@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-050",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "peaks-reciprocal-sign-epistasis-2022",
+    "title": "Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions",
+    "url": "https://doi.org/10.1007/s11538-022-01029-z",
+    "locator": "Theorem 1; Definitions 1–3; read together with the 2023 correction",
+    "statementEvidence": "For a binary fitness landscape with no neutral single-mutation edges, the corrected theorem gives a lower bound: the number of reciprocal sign-epistatic interactions is at least the number of local peaks minus one. It does not classify peak arrangements by general Möbius interaction order."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": ["Publisher full text", "PMC", "arXiv", "Crossref", "PubMed"],
+    "queries": [
+      "epistasis order binary fitness landscape local peaks sharp bound",
+      "higher order epistasis fitness peaks four locus classification",
+      "number of peaks reciprocal sign epistatic interactions correction"
+    ],
+    "results": [
+      {
+        "title": "Higher order epistasis and fitness peaks",
+        "url": "https://arxiv.org/abs/1708.02063",
+        "relation": "Classifies four-locus fitness graphs and identifies those with six or more peaks; it is a finite-locus classification, not a general sharp bound by interaction order."
+      },
+      {
+        "title": "Correction to: Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions",
+        "url": "https://doi.org/10.1007/s11538-022-01118-z",
+        "relation": "The 2023 correction adds missing assumptions to the discrete Morse theorem used in the proof and completes the argument; it must accompany the 2022 result."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The catalog target asks for sharp bounds relating interaction order to peak counts and arrangements. Crona and Luo give a detailed four-locus fitness-graph classification. Saona, Kondrashov, and Khudiakova prove a general lower bound on reciprocal sign-epistatic pairs versus peaks for binary landscapes with no neutral single-step edges, and their 2023 correction supplies required assumptions and completes the proof. These are meaningful solved subcases, but they do not provide a general sharp classification in terms of Möbius interaction degree. The finite checker recomputes one landscape's quantities and checks the corrected inequality; it does not verify the paper's general proof."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

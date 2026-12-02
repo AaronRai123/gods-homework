@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "verifierVersion": "1.8.0",
+  "verifierVersion": "1.9.0",
   "capabilities": {
     "crnt-dynamics": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "deficiency",
         "weakly-reversible-existence-guarantee",
@@ -13,7 +13,7 @@
       ]
     },
     "stochastic-nonexplosion": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "finite-generator-drift",
         "compartment-model-7-generator-row",
@@ -21,36 +21,38 @@
       ]
     },
     "identifiability-algebra": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "nonidentifiability-witness",
         "mammillary-unidentifiability-finite-witness"
       ]
     },
     "boolean-attractors": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "finite-attractors",
         "motif-avoidant-attractors"
       ]
     },
     "evolution-operators": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "eigenpair",
         "positive-eigenpair",
         "finite-wright-fisher-hitting-time-comparison",
-        "finite-wright-fisher-spectrum-comparison"
+        "finite-wright-fisher-spectrum-comparison",
+        "finite-adaptive-walk-accessibility",
+        "finite-binary-landscape-epistasis-peak-bound"
       ]
     },
     "evolutionary-graphs": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "finite-fixation-chain"
       ]
     },
     "phylogenetic-networks": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "rooted-tree-triples",
         "binary-normal-network-triples",
@@ -59,19 +61,19 @@
       ]
     },
     "discrete-ecology": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "box-contraction"
       ]
     },
     "spatial-dynamics": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "polynomial-root-bracket"
       ]
     },
     "threshold-linear-networks": {
-      "verifierVersion": "1.8.0",
+      "verifierVersion": "1.9.0",
       "claimTypes": [
         "stable-support"
       ]

@@ -33,7 +33,7 @@ The complete valid examples for each implemented claim type are in `data/researc
 | `stochastic-nonexplosion` | Exact generator drift for every listed state outside a target set | Finite-state data only; no infinite-state nonexplosion conclusion |
 | `identifiability-algebra` | Two distinct rational points with equal sparse-polynomial outputs | Concrete noninjectivity only; no generic/local classification |
 | `boolean-attractors` | All closed SCCs of the asynchronous or synchronous state graph | At most 12 nodes and the supplied truth tables only |
-| `evolution-operators` | Exact rational eigenpair, optionally a positive eigenvector | Finite matrix only |
+| `evolution-operators` | Exact rational eigenpairs; finite Wright–Fisher spectra and hitting times; adaptive-walk accessibility and hit probabilities; binary peak counts, reciprocal sign epistasis, and Möbius interaction order | Landscape checkers are limited to complete spaces of 256 genotypes (accessibility) or 8 binary loci (peak/epistasis); they establish no asymptotic or general classification |
 | `evolutionary-graphs` | Exact fixation probability and absorption time for a finite absorbing chain | At most 32 states; no graph-family limit |
 | `phylogenetic-networks` | All rooted triples in a labeled rooted tree or a finite binary normal network with no near-sibling reticulations | Network input is bounded to 64 vertices, 128 arcs, 12 leaves, and path-enumeration caps; it checks one network only, not pairwise reconstruction or Conjecture 1.4 |
 | `discrete-ecology` | Invariant rational box and strict sup-norm contraction for a polynomial map | Supplied recurrence and box only |

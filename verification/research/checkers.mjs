@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.8.0";
+export const VERIFIER_VERSION = "1.9.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -491,6 +491,12 @@ function verifyEvolutionOperators(input, cert, envelope) {
   if (envelope.claimType === "finite-wright-fisher-spectrum-comparison") {
     return verifyFiniteWrightFisherSpectrumComparison(input, cert);
   }
+  if (envelope.claimType === "finite-adaptive-walk-accessibility") {
+    return verifyFiniteAdaptiveWalkAccessibility(input, cert);
+  }
+  if (envelope.claimType === "finite-binary-landscape-epistasis-peak-bound") {
+    return verifyFiniteBinaryLandscapeEpistasisPeakBound(input, cert);
+  }
   const matrix = qmatrix(input.matrix);
   const n = matrix.length;
   need(n <= MAX_DIM && matrix.every((row) => row.length === n), `Operator matrix must be square and at most ${MAX_DIM} by ${MAX_DIM}.`);
@@ -515,6 +521,121 @@ function characteristicPolynomial(matrix) {
     b = product.map((row, i) => row.map((value, j) => i === j ? add(value, coefficient) : value));
   }
   return coefficients;
+}
+
+function verifyFiniteAdaptiveWalkAccessibility(input, cert) {
+  uniqueStrings(input.genotypes, "genotypes");
+  const genotypes = input.genotypes;
+  const count = genotypes.length;
+  need(count <= 256, "Exact adaptive-walk analysis is limited to 256 genotypes.");
+  const symbols = genotypes.map((genotype) => [...genotype]);
+  const loci = symbols[0].length;
+  need(loci >= 1 && loci <= 16 && symbols.every((genotype) => genotype.length === loci), "Every genotype must use the same 1–16 loci.");
+  const alleles = Array.from({ length: loci }, (_, locus) => [...new Set(symbols.map((genotype) => genotype[locus]))]);
+  let completeSize = 1;
+  for (const locusAlleles of alleles) {
+    completeSize *= locusAlleles.length;
+    need(completeSize <= 256, "The complete Cartesian genotype space exceeds the 256-genotype checker limit.");
+  }
+  need(completeSize === count, "genotypes must list the complete Cartesian product of the observed allele sets.");
+  const fitnesses = vector(input.fitnesses, count, "fitnesses");
+  const neighbors = symbols.map((genotype, i) => symbols.flatMap((other, j) => {
+    if (i === j) return [];
+    let differences = 0;
+    for (let locus = 0; locus < loci; locus += 1) if (genotype[locus] !== other[locus]) differences += 1;
+    return differences === 1 ? [j] : [];
+  }));
+  let globalFitness = fitnesses[0];
+  for (const fitness of fitnesses.slice(1)) if (cmp(fitness, globalFitness) > 0) globalFitness = fitness;
+  const globalOptima = fitnesses.map((fitness, i) => eq(fitness, globalFitness) ? i : -1).filter((i) => i >= 0);
+  const probability = Array.from({ length: count }, () => q0());
+  const accessible = Array.from({ length: count }, () => false);
+  const order = Array.from({ length: count }, (_, i) => i).sort((a, b) => cmp(fitnesses[b], fitnesses[a]));
+  const globalSet = new Set(globalOptima);
+  for (const genotype of order) {
+    if (globalSet.has(genotype)) {
+      probability[genotype] = q1();
+      accessible[genotype] = true;
+      continue;
+    }
+    const improving = neighbors[genotype].filter((next) => cmp(fitnesses[next], fitnesses[genotype]) > 0);
+    if (improving.length === 0) continue;
+    probability[genotype] = div(qsum(improving.map((next) => probability[next])), q(improving.length));
+    accessible[genotype] = improving.some((next) => accessible[next]);
+  }
+  const accessibleGenotypes = genotypes.filter((_, i) => accessible[i]);
+  const accessibilityFraction = div(q(accessibleGenotypes.length), q(count));
+  const meanHitProbability = div(qsum(probability), q(count));
+  need(Array.isArray(cert?.accessibleGenotypes) && cert.accessibleGenotypes.length === accessibleGenotypes.length && cert.accessibleGenotypes.every((genotype, i) => genotype === accessibleGenotypes[i]),
+    `accessibleGenotypes must list exactly the states with at least one strictly improving path to a global optimum: ${accessibleGenotypes.join(", ")}.`);
+  need(eq(q(cert?.accessibilityFraction), accessibilityFraction), `accessibilityFraction is incorrect; recomputed exact value is ${qstr(accessibilityFraction)}.`);
+  need(eq(q(cert?.meanUniformImprovingWalkHitProbability), meanHitProbability), `meanUniformImprovingWalkHitProbability is incorrect; recomputed exact value is ${qstr(meanHitProbability)}.`);
+  const claimedProbabilities = vector(cert?.perGenotypeUniformHitProbabilities, count, "perGenotypeUniformHitProbabilities");
+  need(sameVector(claimedProbabilities, probability), `perGenotypeUniformHitProbabilities is incorrect; recomputed exact values are [${probability.map(qstr).join(", ")}].`);
+  return {
+    checkedClaim: `For this complete ${count}-genotype landscape, ${accessibleGenotypes.length}/${count} genotypes have at least one strictly uphill path to a global optimum; under uniform choice among improving neighbors and a uniform random start, the exact hit probability is ${qstr(meanHitProbability)}.`,
+    scope: "Exact finite landscape only. The path-existence fraction follows the GraphFLA accessibility definition; the separate hitting probability uses the explicitly chosen uniform-improving-neighbor rule. It establishes no asymptotic law, general landscape classification, or biological dynamics beyond these definitions."
+  };
+}
+
+function verifyFiniteBinaryLandscapeEpistasisPeakBound(input, cert) {
+  uniqueStrings(input.genotypes, "genotypes");
+  const genotypes = input.genotypes;
+  const loci = [...genotypes[0]].length;
+  need(loci >= 1 && loci <= 8, "Exact binary landscape analysis is limited to 1–8 loci.");
+  need(genotypes.length === 2 ** loci && genotypes.every((genotype) => /^[01]+$/.test(genotype) && [...genotype].length === loci), "genotypes must list every binary sequence of one common length.");
+  const genotypeIndex = new Map(genotypes.map((genotype, index) => [genotype, index]));
+  need(genotypeIndex.size === genotypes.length, "genotypes must not contain duplicates.");
+  const genotypeForMask = (mask) => Array.from({ length: loci }, (_, position) => mask & (1 << (loci - position - 1)) ? "1" : "0").join("");
+  for (let mask = 0; mask < 2 ** loci; mask += 1) need(genotypeIndex.has(genotypeForMask(mask)), "genotypes must be the complete binary hypercube.");
+  const fitnesses = vector(input.fitnesses, genotypes.length, "fitnesses");
+  const fitnessByGenotype = new Map(genotypes.map((genotype, i) => [genotype, fitnesses[i]]));
+  const neighbors = genotypes.map((genotype) => Array.from({ length: loci }, (_, position) => `${genotype.slice(0, position)}${genotype[position] === "0" ? "1" : "0"}${genotype.slice(position + 1)}`));
+  for (const [i, genotype] of genotypes.entries()) {
+    for (const neighbor of neighbors[i]) need(!eq(fitnessByGenotype.get(genotype), fitnessByGenotype.get(neighbor)), `The cited bound requires no neutral single mutations; ${genotype} and ${neighbor} have equal fitness.`);
+  }
+  const peaks = genotypes.filter((genotype, i) => neighbors[i].every((neighbor) => cmp(fitnessByGenotype.get(genotype), fitnessByGenotype.get(neighbor)) > 0));
+  const hammingDistance = (left, right) => [...left].reduce((distance, bit, i) => distance + Number(bit !== right[i]), 0);
+  let reciprocalSignInteractions = 0;
+  for (let i = 0; i < genotypes.length; i += 1) {
+    for (let j = i + 1; j < genotypes.length; j += 1) {
+      if (hammingDistance(genotypes[i], genotypes[j]) !== 2) continue;
+      const commonNeighbors = neighbors[i].filter((neighbor) => hammingDistance(neighbor, genotypes[j]) === 1);
+      need(commonNeighbors.length === 2, "Internal hypercube adjacency calculation failed.");
+      const lower = commonNeighbors.every((neighbor) =>
+        cmp(fitnessByGenotype.get(genotypes[i]), fitnessByGenotype.get(neighbor)) > 0 &&
+        cmp(fitnessByGenotype.get(genotypes[j]), fitnessByGenotype.get(neighbor)) > 0);
+      if (lower) reciprocalSignInteractions += 1;
+    }
+  }
+  const bitCount = (mask) => {
+    let count = 0;
+    for (let value = mask; value > 0; value &= value - 1) count += 1;
+    return count;
+  };
+  const mobiusCoefficients = [];
+  for (let mask = 0; mask < 2 ** loci; mask += 1) {
+    let coefficient = q0();
+    for (let subset = mask; ; subset = (subset - 1) & mask) {
+      const term = fitnessByGenotype.get(genotypeForMask(subset));
+      coefficient = (bitCount(mask) - bitCount(subset)) % 2 === 0 ? add(coefficient, term) : sub(coefficient, term);
+      if (subset === 0) break;
+    }
+    mobiusCoefficients.push(coefficient);
+  }
+  const maxEpistasisOrder = mobiusCoefficients.reduce((maximum, coefficient, mask) =>
+    bitCount(mask) >= 2 && !isZero(coefficient) ? Math.max(maximum, bitCount(mask)) : maximum, 0);
+  need(reciprocalSignInteractions >= peaks.length - 1,
+    `The cited corrected binary-landscape theorem requires at least ${Math.max(0, peaks.length - 1)} reciprocal sign interactions for ${peaks.length} peaks; recomputed ${reciprocalSignInteractions}.`);
+  need(cert?.localPeakCount === peaks.length, `localPeakCount is incorrect; recomputed ${peaks.length}.`);
+  need(cert?.reciprocalSignInteractionCount === reciprocalSignInteractions, `reciprocalSignInteractionCount is incorrect; recomputed ${reciprocalSignInteractions}.`);
+  need(cert?.maxEpistasisOrder === maxEpistasisOrder, `maxEpistasisOrder is incorrect; recomputed ${maxEpistasisOrder}.`);
+  const claimedCoefficients = vector(cert?.mobiusCoefficients, 2 ** loci, "mobiusCoefficients");
+  need(sameVector(claimedCoefficients, mobiusCoefficients), `mobiusCoefficients are incorrect; recomputed [${mobiusCoefficients.map(qstr).join(", ")}].`);
+  return {
+    checkedClaim: `Recomputed ${peaks.length} strict local peaks, ${reciprocalSignInteractions} reciprocal sign-epistatic pairs, and maximum nonzero Möbius interaction order ${maxEpistasisOrder} for this ${loci}-locus binary landscape; the corrected bound ${reciprocalSignInteractions} ≥ ${peaks.length}−1 holds.`,
+    scope: "Exact finite binary landscape only, with no equal-fitness single-mutant neighbors. The Möbius order is computed from the supplied binary fitness table. This checks one instance of the corrected peak/RSE bound; it does not prove the general theorem or give a classification for other interaction structures."
+  };
 }
 
 function verifyFiniteWrightFisherSpectrumComparison(input, cert) {
@@ -1253,7 +1374,7 @@ const handlers = {
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
-  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison"], run: verifyEvolutionOperators },
+  "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },

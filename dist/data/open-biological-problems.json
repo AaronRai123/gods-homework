@@ -369,16 +369,16 @@
       "number": 45,
       "id": "bio-open-045",
       "area": "Mathematical evolutionary biology",
-      "question": "Develop a rigorous theory of moment closure for multilocus evolutionary dynamics involving recombination and selection.",
+      "question": "Develop a rigorous theory of exact or approximate moment closure for selected multilocus Wright–Fisher dynamics with recombination.",
       "type": "B",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": 12,
-      "sourceStatus": "scope_needs_reconciliation_with_source",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
           "sourceId": "wright-fisher-moment-closure-2026",
-          "relation": "scoped_background"
+          "relation": "neutral_two_locus_closure_with_selection_extension_left_open"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
@@ -394,7 +394,7 @@
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       },
-      "statusNote": "The linked paper is scoped to neutral two-locus Wright–Fisher dynamics and says selection/recombination generally prevent closure. The supplied broader target needs its exact model class and novelty checked."
+      "statusNote": "The 2026 bioRxiv preprint gives exact moment closure for neutral two-locus drift, mutation, and recombination. It identifies selected variants and more loci as future extensions, and says exact selection closure is unlikely. This result is not a general selected multilocus closure theorem."
     },
     {
       "number": 91,
@@ -439,7 +439,7 @@
       "type": "C",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
       "priorityRank": 14,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "stochastic-nonexplosion",
       "sourceRefs": [
         {
@@ -1579,19 +1579,28 @@
       "number": 44,
       "id": "bio-open-044",
       "area": "Mathematical evolutionary biology",
-      "question": "Establish general conditions under which simultaneous genetic transmission processes reverse the evolutionary reduction principle.",
+      "question": "Characterize when the spectral radius of a mixed transmission-selection operator [(1−μ)A+μB]W decreases with operator intensity, and when a two-operator product preserves that monotonicity.",
       "type": "B",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
           "sourceId": "altenberg-spectral-open-problems-2004",
           "relation": "field_background"
+        },
+        {
+          "sourceId": "unified-reduction-principle-2017",
+          "relation": "related_result_under_restricted_modifier_models"
+        },
+        {
+          "sourceId": "recombination-stochastic-transmission-2026",
+          "relation": "preprint_reversal_in_a_stochastic_transmission_setting"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
+      "statusNote": "This is narrowed to Altenberg's Open Questions 3.1 and 3.2: monotonicity for a convex mixture of two irreducible Markov matrices with positive nonconstant fitness weights, and the corresponding two-intensity product. The 2026 stochastic-transmission preprint shows a reversal in one temporally random recombination model; it does not settle the deterministic mixed-operator classification.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1609,19 +1618,24 @@
       "number": 46,
       "id": "bio-open-046",
       "area": "Mathematical evolutionary biology",
-      "question": "Establish uniform error bounds for finite-dimensional moment approximations to Wright–Fisher dynamics.",
+      "question": "Establish finite-time error bounds for finite-order moment approximations of selected Wright–Fisher dynamics with recombination.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
-          "sourceId": "altenberg-spectral-open-problems-2004",
-          "relation": "field_background"
+          "sourceId": "ethier-norman-wf-diffusion-error-1977",
+          "relation": "related_neutral_diffusion_bound_not_moment_closure"
+        },
+        {
+          "sourceId": "neutral-r-allele-wf-diffusion-error-2024",
+          "relation": "related_neutral_r_allele_diffusion_bound_not_selected_moment_closure"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
+      "statusNote": "Ethier–Norman bound the difference between a single-locus neutral finite Wright–Fisher model and its diffusion approximation; a 2024 preprint extends neutral diffusion bounds to r alleles. These are not error bounds for finite-order moment closures with selection and recombination, which this target still needs to specify.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1639,19 +1653,24 @@
       "number": 47,
       "id": "bio-open-047",
       "area": "Mathematical evolutionary biology",
-      "question": "Characterize the maximum possible number of stable evolutionary equilibria as a function of genetic interaction structure.",
+      "question": "Determine sharp bounds on asymptotically stable equilibria for multilocus multiallele populations under monomial selection.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
-          "sourceId": "altenberg-spectral-open-problems-2004",
-          "relation": "field_background"
+          "sourceId": "multilocus-multiplicative-selection-equilibria-2003",
+          "relation": "upper_bound_for_restricted_monomial_selection_model"
+        },
+        {
+          "sourceId": "gimelfarb-stable-equilibria-1998",
+          "relation": "numerical_stable_equilibria_study_up_to_five_loci_not_sharp_bound"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
+      "statusNote": "Kirzhner–Lyubich prove generic finiteness and an upper bound for all equilibria under monomial selection, not a sharp count of stable equilibria by interaction structure. Gimelfarb reports numerical experiments up to five diallelic loci; those experiments are not a general extremal theorem.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1669,19 +1688,20 @@
       "number": 48,
       "id": "bio-open-048",
       "area": "Mathematical evolutionary biology",
-      "question": "Establish necessary and sufficient conditions for global convergence in multilocus mutation-selection-recombination systems.",
+      "question": "Determine model-specific conditions beyond the no-epistasis and weak-epistasis regimes that ensure global convergence in multilocus Levene dynamics.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
-          "sourceId": "altenberg-spectral-open-problems-2004",
-          "relation": "field_background"
+          "sourceId": "multilocus-levene-convergence-2010",
+          "relation": "global_convergence_under_no_or_weak_epistasis_in_a_specific_model"
         }
       ],
       "verificationStatus": "no_target_specific_automated_verifier",
+      "statusNote": "Bürger proves global convergence to linkage equilibrium without epistasis and to quasi-linkage equilibrium under weak epistasis in a specified multilocus Levene model with soft selection. This does not give necessary and sufficient conditions for arbitrary mutation-selection-recombination systems.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1699,19 +1719,24 @@
       "number": 49,
       "id": "bio-open-049",
       "area": "Mathematical evolutionary biology",
-      "question": "Classify fitness landscapes according to the asymptotic probability of reaching their global optima.",
+      "question": "For a specified adaptive-walk rule, classify fitness landscapes by the probability that a uniformly random starting genotype reaches a global optimum.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
-          "sourceId": "altenberg-spectral-open-problems-2004",
-          "relation": "field_background"
+          "sourceId": "graphfla-landscape-accessibility-2025",
+          "relation": "defines_finite_adaptive_walk_accessibility_metric"
+        },
+        {
+          "sourceId": "adaptive-walk-high-peaks-2025",
+          "relation": "estimates_high_peak_hitting_probabilities_under_specified_walk_models"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_adaptive_walk_accessibility_checker_available",
+      "statusNote": "GraphFLA defines global-optimum accessibility as the fraction of genotypes with at least one strictly uphill path to the global optimum; that path-existence fraction is not the hitting probability under a random choice among improving mutations. Exact finite checkers now report both quantities under explicit definitions. General landscape classification remains open.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1720,7 +1745,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a complete finite genotype space of at most 256 states with rational fitness values; the checker recomputes path accessibility and the hitting probability under uniform choice among strictly improving one-locus mutations.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1729,19 +1754,28 @@
       "number": 50,
       "id": "bio-open-050",
       "area": "Mathematical evolutionary biology",
-      "question": "Establish sharp mathematical bounds connecting epistatic interaction order to the number and arrangement of evolutionary fitness peaks.",
+      "question": "Determine sharp bounds relating Möbius interaction order in binary fitness landscapes to local-peak and reciprocal sign-epistasis counts.",
       "type": "C",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "field_background_only",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
-          "sourceId": "altenberg-spectral-open-problems-2004",
-          "relation": "field_background"
+          "sourceId": "higher-order-epistasis-fitness-peaks-2017",
+          "relation": "exact_four_locus_fitness_graph_classification"
+        },
+        {
+          "sourceId": "peaks-reciprocal-sign-epistasis-2022",
+          "relation": "quantitative_relation_in_defined_landscape_setting"
+        },
+        {
+          "sourceId": "peaks-reciprocal-sign-epistasis-correction-2023",
+          "relation": "corrected_proof_assumptions_and_argument"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_binary_landscape_peak_epistasis_checker_available",
+      "statusNote": "Crona–Luo classify four-locus fitness graphs; Saona–Kondrashov–Khudiakova prove that, for binary landscapes without neutral single mutations, the number of reciprocal sign-epistatic interactions is at least the number of peaks minus one. Their 2023 correction supplies missing assumptions and completes the proof. A checker now recomputes these counts and interaction order for finite landscapes; it does not give the general sharp classification.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1750,7 +1784,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a complete binary fitness table on at most 8 loci with no neutral single-mutation edges; the checker recomputes local peaks, reciprocal sign-epistatic pairs, and Möbius interaction order, then checks the published lower bound for that instance.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

@@ -646,6 +646,88 @@
     },
     {
       "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "finite-adaptive-walk-accessibility",
+      "statement": "Compute path accessibility and the exact random-start optimum hit probability under uniform choice among improving mutations.",
+      "input": {
+        "genotypes": [
+          "000",
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "fitnesses": [
+          "8",
+          "3",
+          "4",
+          "7",
+          "7",
+          "9",
+          "8",
+          "10"
+        ]
+      },
+      "certificate": {
+        "accessibleGenotypes": [
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "accessibilityFraction": "7/8",
+        "meanUniformImprovingWalkHitProbability": "3/4",
+        "perGenotypeUniformHitProbabilities": [
+          "0",
+          "2/3",
+          "2/3",
+          "1",
+          "2/3",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "finite-binary-landscape-epistasis-peak-bound",
+      "statement": "Count peaks and reciprocal sign-epistatic pairs and check the corrected bound on a two-locus landscape.",
+      "input": {
+        "genotypes": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ],
+        "fitnesses": [
+          "3",
+          "1",
+          "1",
+          "2"
+        ]
+      },
+      "certificate": {
+        "localPeakCount": 2,
+        "reciprocalSignInteractionCount": 1,
+        "maxEpistasisOrder": 2,
+        "mobiusCoefficients": [
+          "3",
+          "-2",
+          "-2",
+          "3"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "profileId": "evolutionary-graphs",
       "claimType": "finite-fixation-chain",
       "statement": "Compute fixation probability and expected absorption time for each state in the supplied three-state chain.",
