@@ -21,6 +21,22 @@
       "statementReviewedOn": "2026-12-01"
     },
     {
+      "id": "bio-open-002-reversible-two-species-equilibrium",
+      "problemId": "bio-open-002",
+      "status": "active",
+      "sourceRefs": [
+        "crnt-deficiency-zero-1974"
+      ],
+      "statementFile": "lean/GodsHomework/Targets/ReversibleTwoSpeciesEquilibrium.lean",
+      "statementModule": "GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium",
+      "statementDeclaration": "GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.reversibleTwoSpeciesHasUniquePositiveEquilibrium",
+      "statementSha256": "cfbaa5ba68915e9e8312957cf37a9dd64b3cc337162ee4910c6429722eaecad9",
+      "proofFile": "proofs/bio-open-002-reversible-two-species-equilibrium.proof",
+      "proofModule": "GodsHomework.ProofSubmissions.BioOpen002ReversibleTwoSpeciesEquilibrium",
+      "statementReviewedBy": "OpenAI Codex source-fidelity review",
+      "statementReviewedOn": "2026-12-01"
+    },
+    {
       "id": "bio-open-061",
       "problemId": "bio-open-061",
       "status": "formalization_open",

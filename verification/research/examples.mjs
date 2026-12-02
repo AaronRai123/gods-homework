@@ -24,6 +24,30 @@ export const examples = [
     certificate: { complexCount: 2, linkageClasses: 1, stoichiometricRank: 1, deficiency: 0 }
   },
   {
+    schemaVersion: 1, profileId: "crnt-dynamics", claimType: "deficiency-zero-uniqueness-guarantee",
+    statement: "Apply the deficiency-zero theorem to the reversible network A ⇌ B.",
+    input: { species: ["A", "B"], reactions: [{ reactants: [1, 0], products: [0, 1] }, { reactants: [0, 1], products: [1, 0] }] },
+    certificate: {}
+  },
+  {
+    schemaVersion: 1, profileId: "crnt-dynamics", claimType: "weakly-reversible-existence-guarantee",
+    statement: "Apply the weakly reversible existence theorem to the reversible network A ⇌ B.",
+    input: { species: ["A", "B"], reactions: [{ reactants: [1, 0], products: [0, 1] }, { reactants: [0, 1], products: [1, 0] }] },
+    certificate: {}
+  },
+  {
+    schemaVersion: 1, profileId: "crnt-dynamics", claimType: "deficiency-zero-stability-guarantee",
+    statement: "Apply the deficiency-zero theorem's stability conclusion to the reversible network A ⇌ B.",
+    input: { species: ["A", "B"], reactions: [{ reactants: [1, 0], products: [0, 1] }, { reactants: [0, 1], products: [1, 0] }] },
+    certificate: {}
+  },
+  {
+    schemaVersion: 1, profileId: "crnt-dynamics", claimType: "deficiency-zero-no-periodic-orbits",
+    statement: "Apply the deficiency-zero theorem's no-periodic-orbits conclusion to the reversible network A ⇌ B.",
+    input: { species: ["A", "B"], reactions: [{ reactants: [1, 0], products: [0, 1] }, { reactants: [0, 1], products: [1, 0] }] },
+    certificate: {}
+  },
+  {
     schemaVersion: 1, profileId: "stochastic-nonexplosion", claimType: "finite-generator-drift",
     statement: "Check the supplied Lyapunov drift inequality outside the target state in a two-state CTMC.",
     input: { states: ["a", "b"], transitions: [{ from: "a", to: "b", rate: "1" }, { from: "b", to: "a", rate: "1" }] },

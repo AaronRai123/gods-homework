@@ -28,13 +28,17 @@
       "mustNotClaim": "Numerical trajectories or simulations do not prove absence/existence of periodic orbits or a classification for all networks.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "claimTypes": [
-          "deficiency"
+          "deficiency",
+          "weakly-reversible-existence-guarantee",
+          "deficiency-zero-uniqueness-guarantee",
+          "deficiency-zero-stability-guarantee",
+          "deficiency-zero-no-periodic-orbits"
         ],
         "entrypoint": "/verifiers.html#crnt-dynamics",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Recomputes complexes, linkage classes, exact stoichiometric rank, and deficiency for a finite reaction network."
+        "boundedScope": "Recomputes complexes, linkage classes, exact stoichiometric rank, deficiency, and weak reversibility for a finite reaction network; can apply established weak-reversibility and deficiency-zero existence, uniqueness, stability, and periodic-orbit theorems to that supplied network."
       }
     },
     {

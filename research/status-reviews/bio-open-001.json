@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-001",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "crnt-weakly-reversible-existence-2019",
+    "title": "Existence of Positive Steady States for Weakly Reversible Mass-Action Systems",
+    "url": "https://doi.org/10.1137/17M115534X",
+    "locator": "Theorem 5.8",
+    "statementEvidence": "The theorem proves that every weakly reversible mass-action system has at least one positive steady state in each nonempty positive stoichiometric class. This is a concrete sufficient structural condition for existence under each positive rate assignment; it does not state a classification of every network meeting the catalog's broader guarantee."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "SIAM journals",
+      "arXiv",
+      "PubMed Central",
+      "scholarly web search index"
+    ],
+    "queries": [
+      "weakly reversible mass action system positive equilibrium every positive stoichiometric compatibility class theorem",
+      "characterize all networks positive steady state every class all positive rate assignments",
+      "reaction network existence positive equilibria weak reversibility necessary sufficient rates"
+    ],
+    "results": [
+      {
+        "title": "On the steady states of weakly reversible chemical reaction networks",
+        "url": "https://arxiv.org/abs/1111.2386",
+        "relation": "Earlier theorem proving at least one steady state in every nonempty positive compatibility class for weakly reversible mass-action networks. It supports the sufficient condition but not an exhaustive characterization."
+      },
+      {
+        "title": "Dynamics of open chemical systems and the algebraic structure of the underlying reaction network",
+        "url": "https://web.mit.edu/~jadbabai/www/ESE680/FeiH74.pdf",
+        "relation": "The deficiency-zero theorem gives another sufficient structural condition: weak reversibility plus zero deficiency yields a unique positive equilibrium for every positive rate assignment."
+      },
+      {
+        "title": "Positive equilibria in mass action networks: geometry and bounds",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+        "relation": "Develops algebraic descriptions and equilibrium-count bounds for selected network classes; it does not claim a complete characterization matching the catalog's wording."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The catalog wording asks for a full characterization, but the registered literature lead and the reviewed primary results support sufficient criteria rather than an exhaustive answer. The 2019 theorem proves existence for every positive rate assignment when the network is weakly reversible. The older deficiency-zero theorem gives another strong sufficient condition, while recent work develops algebraic tools and bounds for selected classes. These results do not establish that weak reversibility is necessary for the stated universal property, nor do they make the broad target a source-identified open conjecture. The problem should specify whether it seeks an if-and-only-if condition for fixed networks over all positive rates, or a list of sufficient classes, and should cite a source that actually poses that classification."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -27,7 +27,8 @@ for (const example of examples) {
 for (const example of examples) {
   const broken = structuredClone(example);
   broken.statement = "A broken certificate claim with a sufficiently descriptive statement.";
-  if (broken.profileId === "crnt-dynamics") broken.certificate.deficiency += 1;
+  if (broken.profileId === "crnt-dynamics" && broken.claimType === "deficiency") broken.certificate.deficiency += 1;
+  else if (broken.profileId === "crnt-dynamics" && broken.claimType !== "deficiency") broken.input.reactions.pop();
   else if (broken.profileId === "stochastic-nonexplosion") broken.certificate.driftMargin = "2";
   else if (broken.profileId === "identifiability-algebra") broken.certificate.parameterPointB = ["3", "1"];
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];

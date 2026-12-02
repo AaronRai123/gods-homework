@@ -24,7 +24,8 @@
           "relation": "foundational_background"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_deficiency_zero_no_periodic_orbits_theorem_instance_checker_available",
+      "statusNote": "A target-specific exact checker recomputes deficiency and weak reversibility for a finite network, then applies the deficiency-zero theorem's no-sustained-periodic-solution result. This certifies a sufficient family only; it does not characterize every network without periodic trajectories.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -33,7 +34,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a finite reaction network; the checker recomputes its graph and exact deficiency, then verifies whether the deficiency-zero theorem excludes nontrivial sustained periodic solutions for every positive rate assignment. The theorem's hypotheses are sufficient, not a classification.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -176,11 +177,16 @@
           "relation": "foundational_background"
         },
         {
+          "sourceId": "crnt-deficiency-zero-1974",
+          "relation": "classical_uniqueness_sufficient_condition"
+        },
+        {
           "sourceId": "crnt-positive-equilibria-2026",
           "relation": "recent_method_background"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_deficiency_zero_theorem_instance_checker_available",
+      "statusNote": "A target-specific exact checker recomputes the finite network's deficiency and weak reversibility, then applies the classical deficiency-zero theorem to certify uniqueness in every positive compatibility class for all positive mass-action rates. This is a sufficient criterion only; it does not classify all networks with the uniqueness property or mechanically prove the theorem.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -189,7 +195,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a finite reaction network; the checker recomputes its complexes, linkage classes, exact stoichiometric rank, deficiency, and weak reversibility, then checks whether the deficiency-zero theorem applies. This supplies a sufficient-case certificate only, not the requested full classification.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -491,11 +497,16 @@
           "relation": "foundational_background"
         },
         {
+          "sourceId": "crnt-weakly-reversible-existence-2019",
+          "relation": "weakly_reversible_existence_theorem"
+        },
+        {
           "sourceId": "crnt-positive-equilibria-2026",
           "relation": "recent_method_background"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_weak_reversibility_existence_theorem_instance_checker_available",
+      "statusNote": "A target-specific exact checker verifies weak reversibility of a finite reaction graph and applies Boros's theorem: for any positive mass-action rate constants, each nonempty positive compatibility class has at least one positive steady state. This provides a sufficient structural certificate and does not classify all possible network criteria.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -504,7 +515,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a finite reaction network; the checker recomputes its directed complex graph and verifies weak reversibility, then applies the published existence theorem for each nonempty positive stoichiometric compatibility class and arbitrary positive rates.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -525,7 +536,8 @@
           "relation": "foundational_background"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_deficiency_zero_stability_theorem_instance_checker_available",
+      "statusNote": "A target-specific exact checker recomputes deficiency and weak reversibility for a finite network, then applies the deficiency-zero theorem's uniqueness and asymptotic-stability conclusion within each positive compatibility class. This is a sufficient family only, not the requested characterization.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -534,7 +546,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit a finite reaction network; the checker recomputes exact deficiency and weak reversibility, then verifies whether the deficiency-zero theorem applies to guarantee a unique positive equilibrium that is asymptotically stable relative to its compatibility class for all positive rates.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
