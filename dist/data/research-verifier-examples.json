@@ -923,6 +923,114 @@
     {
       "schemaVersion": 1,
       "profileId": "evolution-operators",
+      "claimType": "finite-mixed-operator-derivative",
+      "statement": "Check the pointwise Perron spectral-radius derivative for one two-state mixed-operator instance.",
+      "input": {
+        "operatorA": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "operatorB": [
+          [
+            "3/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ],
+        "fitnessWeights": [
+          "2",
+          "1"
+        ],
+        "intensity": "0"
+      },
+      "certificate": {
+        "derivativeSign": "positive"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "finite-mixed-operator-derivative",
+      "statement": "Check a negative pointwise Perron spectral-radius derivative for one two-state mixed-operator instance.",
+      "input": {
+        "operatorA": [
+          [
+            "3/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ],
+        "operatorB": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "fitnessWeights": [
+          "2",
+          "1"
+        ],
+        "intensity": "0"
+      },
+      "certificate": {
+        "derivativeSign": "negative"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "evolution-operators",
+      "claimType": "finite-mixed-operator-derivative",
+      "statement": "Check a zero pointwise Perron spectral-radius derivative when the two supplied operators are equal.",
+      "input": {
+        "operatorA": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "operatorB": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "fitnessWeights": [
+          "2",
+          "1"
+        ],
+        "intensity": "1/2"
+      },
+      "certificate": {
+        "derivativeSign": "zero"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "evolution-operators",
       "claimType": "finite-wright-fisher-hitting-time-comparison",
       "statement": "Compare exact expected times for three supplied transmission operators to produce a globally fittest genotype.",
       "input": {

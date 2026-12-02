@@ -112,6 +112,15 @@
       "locator": "Explicit questions on operator optimization, finite/infinite population spectra, and extending Karlin's operator-intensity theorem to mixed genetic operators."
     },
     {
+      "id": "altenberg-partial-control-2012",
+      "title": "The evolution of dispersal in random environments and the principle of partial control",
+      "authors": "Lee Altenberg",
+      "year": 2012,
+      "kind": "related_primary_result",
+      "url": "https://doi.org/10.1890/11-1136.1",
+      "locator": "Section 4, especially pp. 8–9: restates Open Question 3.1, reports partial two-environment analyses, and describes the broader mixed-operator family as unresolved."
+    },
+    {
       "id": "wright-fisher-moment-closure-2026",
       "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
       "kind": "field_background",

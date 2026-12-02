@@ -12,7 +12,13 @@
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
-    "databases": ["Primary source full text", "PNAS", "arXiv", "Crossref", "PubMed"],
+    "databases": [
+      "Primary source full text",
+      "PNAS",
+      "arXiv",
+      "Crossref",
+      "PubMed"
+    ],
     "queries": [
       "Altenberg Open Question 3.1 mixed genetic operators spectral radius monotonicity",
       "reduction principle mixed transmission selection operators conditions",
@@ -28,12 +34,17 @@
         "title": "Recombination Rate Modifiers under Stochastic Transmission",
         "url": "https://arxiv.org/abs/2603.02496",
         "relation": "A 2026 preprint proves reversal of the deterministic reduction prediction in one model with temporally random recombination; this differs from the deterministic mixed-operator conditions in Altenberg's questions."
+      },
+      {
+        "title": "The evolution of dispersal in random environments and the principle of partial control",
+        "url": "https://doi.org/10.1890/11-1136.1",
+        "relation": "This 2012 primary follow-up works out particular two-environment cases and explicitly says the broader mixed-operator family remains unresolved. It narrows what is known and prevents treating all departures from the reduction principle as unsolved; it does not supply the requested necessary-and-sufficient matrix classification."
       }
     ]
   },
   "currentAssessment": {
     "status": "scope_differs",
-    "reasoning": "The catalog's prior wording asked for general conditions under which simultaneous transmission processes reverse the reduction principle. Altenberg's exact questions instead ask for conditions ensuring spectral-radius monotonicity for a convex mixture of two irreducible Markov matrices and a two-intensity product. Later results located here address restricted modifier models or a specific temporally stochastic model, not that deterministic classification. The target should keep the source's matrices, positivity, irreducibility, and operator order explicit. The search was bounded and does not establish novelty or prove the question remains open today."
+    "reasoning": "The source target contains two distinct questions: pointwise monotonicity for a convex mixture of irreducible Markov operators, and a related two-intensity product. The 2012 primary follow-up derives partial two-environment results and explicitly leaves the broader mixed-operator family unresolved; the 2017 unified reduction theorem solves a broad but assumption-bound modifier-model family. A pointwise exact checker now covers a single rational intensity for a supplied 2×2 convex-mixture instance only. Neither the literature nor that checker gives the necessary-and-sufficient classification requested, and the two-intensity product remains outside the checker."
   },
   "recommendedNextStep": "revise_target_scope"
 }

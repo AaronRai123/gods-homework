@@ -254,9 +254,13 @@
         {
           "sourceId": "altenberg-spectral-open-problems-2004",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "altenberg-partial-control-2012",
+          "relation": "partial_primary_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_finite_2x2_mixed_operator_derivative_checker_available; one rational point only",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -265,10 +269,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Use the exact 2×2 mixed-operator checker to validate the Perron spectral-radius derivative sign at one rational intensity. It can certify a pointwise counterexample or a test case only; it does not characterize monotonicity over [0,1] or higher-dimensional operators.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "The exact rational checker certifies the Perron derivative sign for one supplied 2×2 irreducible row-stochastic matrix pair at one rational intensity. It verifies neither monotonicity over the full interval nor the separate two-intensity product question."
     },
     {
       "number": 63,
@@ -1723,7 +1728,7 @@
       "sourceRefs": [
         {
           "sourceId": "altenberg-spectral-open-problems-2004",
-          "relation": "field_background"
+          "relation": "primary_statement"
         },
         {
           "sourceId": "unified-reduction-principle-2017",
@@ -1732,10 +1737,14 @@
         {
           "sourceId": "recombination-stochastic-transmission-2026",
           "relation": "preprint_reversal_in_a_stochastic_transmission_setting"
+        },
+        {
+          "sourceId": "altenberg-partial-control-2012",
+          "relation": "partial_primary_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
-      "statusNote": "This is narrowed to Altenberg's Open Questions 3.1 and 3.2: monotonicity for a convex mixture of two irreducible Markov matrices with positive nonconstant fitness weights, and the corresponding two-intensity product. The 2026 stochastic-transmission preprint shows a reversal in one temporally random recombination model; it does not settle the deterministic mixed-operator classification.",
+      "verificationStatus": "bounded_finite_2x2_mixed_operator_derivative_checker_available; one rational point only",
+      "statusNote": "The exact rational checker certifies the Perron derivative sign for one supplied 2×2 irreducible row-stochastic matrix pair at one rational intensity. It verifies neither monotonicity over the full interval nor the separate two-intensity product question.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1744,7 +1753,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Use the exact 2×2 mixed-operator checker for one pointwise derivative sign under the single-intensity convex-mixture case. It does not check the two-intensity product or settle the broader classification.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

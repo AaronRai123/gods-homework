@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "verifierVersion": "1.19.0",
+  "verifierVersion": "1.20.0",
   "capabilities": {
     "crnt-dynamics": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "deficiency",
         "weakly-reversible-existence-guarantee",
@@ -13,7 +13,7 @@
       ]
     },
     "stochastic-nonexplosion": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "finite-generator-drift",
         "finite-generator-stationary-distribution",
@@ -23,14 +23,14 @@
       ]
     },
     "identifiability-algebra": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "nonidentifiability-witness",
         "mammillary-unidentifiability-finite-witness"
       ]
     },
     "boolean-attractors": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "finite-attractors",
         "motif-avoidant-attractors",
@@ -43,18 +43,19 @@
       ]
     },
     "evolution-operators": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "eigenpair",
         "positive-eigenpair",
         "finite-wright-fisher-hitting-time-comparison",
         "finite-wright-fisher-spectrum-comparison",
         "finite-adaptive-walk-accessibility",
-        "finite-binary-landscape-epistasis-peak-bound"
+        "finite-binary-landscape-epistasis-peak-bound",
+        "finite-mixed-operator-derivative"
       ]
     },
     "evolutionary-graphs": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "finite-fixation-chain",
         "finite-fixation-conditional-time",
@@ -63,7 +64,7 @@
       ]
     },
     "phylogenetic-networks": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "rooted-tree-triples",
         "binary-normal-network-triples",
@@ -72,19 +73,19 @@
       ]
     },
     "discrete-ecology": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "box-contraction"
       ]
     },
     "spatial-dynamics": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "polynomial-root-bracket"
       ]
     },
     "threshold-linear-networks": {
-      "verifierVersion": "1.19.0",
+      "verifierVersion": "1.20.0",
       "claimTypes": [
         "stable-support",
         "target-free-clique-counterexample"
