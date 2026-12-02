@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-095",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "core-motifs-dynamic-ctlms-2022",
+    "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+    "locator": "Graph embeddings and attractor comparisons",
+    "statementEvidence": "The study finds that similar core-motif embeddings in small CTLNs tend to produce similar attractors, but it does not establish equivalence of non-isomorphic graphs for all attractors or parameter perturbations."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "nonisomorphic CTLN directed graphs same attractor structure graph equivalence",
+      "combinatorial threshold linear network attractor graph isomorphism classification",
+      "core motif embeddings similar attractors CTLN"
+    ],
+    "results": [
+      {
+        "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://doi.org/10.1137/21M1445120",
+        "relation": "Characterizes sequential attractors for specified architectures and gives some graph-to-dynamics correspondences."
+      },
+      {
+        "title": "Stable Fixed Points of Combinatorial Threshold-Linear Networks",
+        "url": "https://arxiv.org/abs/1909.05980",
+        "relation": "Classifies stable fixed supports through graph structure in the CTLN class; equal fixed-point supports do not ensure equal dynamic attractors."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Equivalent attractor structures” can mean equal support sets, identical state-space cycles, equal basin organization, or equivalent dynamics under graph relabeling. The revised target fixes stable supports plus sequential supports in CTLNs. Existing work links some motifs to those objects but does not characterize all graph equivalence classes. No general target checker exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

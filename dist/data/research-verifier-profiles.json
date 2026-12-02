@@ -52,20 +52,22 @@
         "parameter domain and critical boundary",
         "nonexplosion definition and probability quantifier"
       ],
-      "boundedVerifier": "Exact rational finite CTMC drift checks, a complete Equation 7 generator-row checker under a pinned split law, and a critical one-catalyst projection-row checker for exact rational retention probabilities; all have bounded scope.",
+      "boundedVerifier": "Exact rational finite CTMC stationary-distribution and drift checks; exact spectral-gap interval isolation for finite reversible CTMCs using characteristic polynomials and Sturm root counts; a complete Equation 7 generator-row checker under a pinned split law; and a critical one-catalyst projection-row checker for exact rational retention probabilities. All have bounded scope.",
       "proofVerifier": "Check a supplied Foster–Lyapunov/drift certificate against the generator with exact inequalities, then reference a formally checked nonexplosion theorem. Infinite-state proof obligations must be explicit.",
       "mustNotClaim": "Long simulation without an observed explosion is not a nonexplosion proof; finite truncation cannot settle an infinite-state claim.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.2.0",
+        "version": "1.4.0",
         "claimTypes": [
           "finite-generator-drift",
+          "finite-generator-stationary-distribution",
+          "finite-reversible-generator-spectral-gap",
           "compartment-model-7-generator-row",
           "critical-one-catalyst-projection-row"
         ],
         "entrypoint": "/verifiers.html#stochastic-nonexplosion",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks an exact rational Lyapunov drift inequality on every state in a supplied finite CTMC; recomputes one complete finite generator row for the published Equation 7 model under a supplied split law; or checks one exact one-catalyst critical projection row for a rational retention probability. None proves an infinite-state nonexplosion result."
+        "boundedScope": "Checks an exact rational Lyapunov drift inequality or stationary distribution on every state of a supplied finite CTMC; isolates the smallest positive eigenvalue of one finite reversible generator using an exact characteristic polynomial and Sturm root counts; recomputes one complete finite generator row for the published Equation 7 model under a supplied split law; or checks one exact one-catalyst critical projection row for a rational retention probability. Finite CTMC checks do not derive rates from a reaction network or prove an infinite-state result."
       }
     },
     {
@@ -272,18 +274,19 @@
         "support and stability definitions",
         "nondegeneracy assumptions"
       ],
-      "boundedVerifier": "For every support, solve the active linear system exactly, check inactive inequalities, and certify Hurwitz stability; enumerate finite digraph classes.",
+      "boundedVerifier": "For each supplied support, solve the active linear system exactly, check inactive-coordinate inequalities, and certify Hurwitz stability. The target-free-clique-counterexample claim also checks CTLN parameter legality, verifies nondegeneracy over every vertex subset, and certifies a finite nonclique stable support.",
       "proofVerifier": "Lean proof for graph-class characterization or a checked exact algebraic counterexample. Parameter-specific counterexamples must include the full parameter inequalities.",
       "mustNotClaim": "A counterexample to the target-free-clique conjecture does not by itself solve the broader stable-support classification problem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
         "version": "1.0.0",
         "claimTypes": [
-          "stable-support"
+          "stable-support",
+          "target-free-clique-counterexample"
         ],
         "entrypoint": "/verifiers.html#threshold-linear-networks",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks an exact active-set equilibrium, inactive inequalities, and rational Lyapunov stability witness."
+        "boundedScope": "Checks exact active-set equilibria and rational Lyapunov witnesses. The counterexample claim additionally reconstructs the CTLN from a finite nonedge matrix and rational parameters, checks all nondegeneracy determinants up to 8 vertices, and verifies one nonclique stable support."
       }
     }
   ],

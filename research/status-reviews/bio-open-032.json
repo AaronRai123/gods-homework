@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-032",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "motif-avoidant-attractors-2025",
+    "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+    "url": "https://doi.org/10.1007/s00285-025-02235-8",
+    "locator": "Abstract and Sections 2–4",
+    "statementEvidence": "The authors formulate the rarity question, report no motif-avoidant attractors in their analyzed biological models, and derive observations about network reductions and edge additions; this is evidence about those models, not a probability theorem for every biological-network distribution."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "motif avoidant attractors asynchronous Boolean networks rarity biological models",
+      "Boolean network motif avoidant attractors random ensemble probability",
+      "asynchronous Boolean networks signed cycles trap spaces motif avoidant"
+    ],
+    "results": [
+      {
+        "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+        "url": "https://arxiv.org/abs/2302.03108",
+        "relation": "Shows deletion operations can alter complex asynchronous attractors and gives restricted structural bounds, useful for a theorem but not a general rarity explanation."
+      },
+      {
+        "title": "Attractor separation and signed cycles in asynchronous Boolean networks",
+        "url": "https://arxiv.org/abs/2206.11651",
+        "relation": "Relates asynchronous attractor structure to signed cycles for specified properties, but does not derive the frequency of motif-avoidant attractors in biological ensembles."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The supplied question described a biological rarity without defining the network ensemble or probability measure. The cited source is an explicit open-problem paper and reports a finite/model-set observation, plus structural lemmas; it does not prove universal rarity. The target now asks for a probability bound under a specified model distribution. Existing Boolean checker only exhausts finite networks and does not establish ensemble probabilities."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

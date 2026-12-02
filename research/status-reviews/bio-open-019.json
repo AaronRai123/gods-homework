@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-019",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stationary-lna-2024",
+    "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+    "url": "https://arxiv.org/abs/2309.07386",
+    "locator": "Abstract and stationary-distribution results; revised preprint dated 2024-01-31",
+    "statementEvidence": "The authors distinguish established finite-time law-of-large-numbers and central-limit results from the mostly unanswered stationary-distribution analogue. They prove sufficient conditions and quantitative error bounds for stationary convergence to the linear-noise approximation."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "stationary distribution large volume limit linear noise approximation stochastic reaction network",
+      "commutation long time and system size limits stochastic chemical reaction networks stationary distribution",
+      "stationary distributions scaled reaction networks linear noise convergence"
+    ],
+    "results": [
+      {
+        "title": "Stationary distributions via decomposition of stochastic reaction networks",
+        "url": "https://link.springer.com/article/10.1007/s00285-021-01620-3",
+        "relation": "Develops conditions and decomposition methods for stationary distributions on irreducible components, but not the general large-volume stationary LNA characterization."
+      },
+      {
+        "title": "Asymptotic analysis for stationary distributions of scaled reaction networks",
+        "url": "https://arxiv.org/abs/2402.02276",
+        "relation": "Studies limits of stationary distributions for a reduced class with noninteracting species; it does not settle the broader necessary-and-sufficient characterization."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The catalog question used “stochastic and deterministic long-time limits” without saying which distribution, scaling, initial condition, or mode of convergence was meant. It is now narrowed to stationary distributions centered and scaled near a stable deterministic equilibrium. Grunberg and Del Vecchio give sufficient conditions and error bounds for this stationary approximation, so it would be inaccurate to say no theory exists. The cited result does not provide necessary and sufficient conditions for arbitrary mass-action networks. The finite generator checker cannot certify a countable-state limit theorem; this target still needs a formal theorem statement and a new proof route."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

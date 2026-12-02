@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-028",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "identifiable-reparametrizations-compartment-models-2013",
+    "title": "Identifiable Reparametrizations of Linear Compartment Models",
+    "url": "https://doi.org/10.1016/j.jsc.2013.11.002",
+    "locator": "Main theorem and Algorithm 6.1",
+    "statementEvidence": "Meshkat and Sullivant prove for a specified class of linear models that an identifiable scaling reparameterization exists exactly when a monomial scaling reparameterization exists, and provide an algorithm; this does not cover arbitrary nonlinear biological models or all positivity/biological-meaning constraints."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "positive identifiable reparameterization biological ODE parameters",
+      "identifiable scaling reparameterizations linear compartment models monomial",
+      "biologically meaningful positive reparameterization identifiability"
+    ],
+    "results": [
+      {
+        "title": "An Algebraic Approach to Identifiability",
+        "url": "https://www.mdpi.com/1999-4893/14/9/255",
+        "relation": "Provides broader algebraic methods for polynomial systems, but does not certify that reparameterizations preserve positivity or biological interpretation in every model."
+      },
+      {
+        "title": "Algorithm to Find New Identifiable Reparametrizations of Parametric Rational ODE Models",
+        "url": "https://math.berkeley.edu/~scanlon/papers/algorithms-parameter.pdf",
+        "relation": "Develops computational reparameterization methods for rational ODE classes, with model-specific assumptions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "Identifiable combinations can be rational or algebraic without being positive coordinates or biologically meaningful parameters. The original target did not define what counts as meaningful or how the reparameterization must preserve the positive parameter domain. The revised target makes positivity and output preservation explicit. Existing algorithms solve restricted model classes; no general checker currently decides this property."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

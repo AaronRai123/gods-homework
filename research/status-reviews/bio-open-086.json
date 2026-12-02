@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-086",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "mussel-pattern-bifurcation-2016",
+    "title": "Using Numerical Bifurcation Analysis to Study Pattern Formation in Mussel Beds",
+    "url": "https://www.macs.hw.ac.uk/~jas/paperpdfs/sherratt2016mmnp.pdf",
+    "locator": "Abstract and continuation results",
+    "statementEvidence": "The study computes the existence and stability region of patterns in one mussel-bed sediment model and relates numerical continuation to history-dependent wavelength selection; it does not derive a predictive transition formula."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "mussel bed periodic traveling waves wavelength selection stability parameter change",
+      "mussel algae reaction diffusion advection pattern history dependent wavelength",
+      "mussel bed wavelength transition mathematical model"
+    ],
+    "results": [
+      {
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/",
+        "relation": "Includes numerical results and open analytical questions for wavelength changes in both mussel and vegetation models."
+      },
+      {
+        "title": "Nonlinear Dynamic and Pattern Bifurcations in a Model for Spatial Patterns in Young Mussel Beds",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2839941/",
+        "relation": "Shows patterns of different wavelength, amplitude, and speed can coexist in a mussel-bed model; it does not determine the selected branch after a parameter change."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original question claimed a broad missing theory without acknowledging existing mussel-bed models and numerical bifurcation results. Those studies show multistability and history dependence, while the 2025 open-problem article identifies selection as unresolved. The target now asks for a prediction in one model under a specified parameter change. No dedicated verifier can establish that PDE selection theorem."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

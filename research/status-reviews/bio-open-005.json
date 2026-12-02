@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-005",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "banaji-pantea-injectivity-multistationarity-2016",
+    "title": "Some Results on Injectivity and Multistationarity in Chemical Reaction Networks",
+    "url": "https://doi.org/10.1137/15M1034441",
+    "locator": "Abstract and main results",
+    "statementEvidence": "The paper gathers necessary and sufficient criteria for injectivity and multistationarity, but states them under a variety of assumptions on network structure and kinetics rather than one unrestricted structural criterion."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher full text"
+    ],
+    "queries": [
+      "necessary and sufficient structural conditions multistationarity mass-action network arbitrary graph",
+      "multistationarity structural criteria kinetics and reaction network topology",
+      "positive equilibria mass-action networks geometry bounds 2026"
+    ],
+    "results": [
+      {
+        "title": "Positive equilibria in mass action networks: geometry and bounds",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+        "relation": "Provides general positive-equilibrium parameterization and bounds, then stronger results for specified network classes; does not state the requested universal graph-only multistationarity criterion."
+      },
+      {
+        "title": "Characterizing Multistationarity Regimes in Biochemical Reaction Networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3389020/",
+        "relation": "Derives necessary/sufficient tests for particular biochemical models and parameter regimes, not all reaction networks."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The prior target treated “general necessary and sufficient structural conditions” as a known single open problem. The literature instead has many criteria whose scope depends on kinetics, network class, and whether the question is capacity for some rates or multistationarity at fixed rates. The new wording pins down positive mass-action rates and a stoichiometric class. Existing criteria and recent geometric bounds do not settle this unrestricted classification. Keep it as a derived research challenge; a status review cannot establish novelty."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

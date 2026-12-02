@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-084",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "seasonal-succession-bistable-waves-2013",
+    "title": "Bistable Travelling Waves for a Reaction and Diffusion Model with Seasonal Succession",
+    "url": "https://doi.org/10.1088/0951-7715/26/3/691",
+    "locator": "Main theorem",
+    "statementEvidence": "The paper proves existence and global stability of time-periodic bistable traveling waves for one periodically forced competition model under specified conditions. Other results treat periodic shifting environments and different cooperative systems."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "seasonally forced ecological competition diffusion periodic traveling waves stability",
+      "periodic coefficients bistable traveling waves seasonal succession ecological model",
+      "pulsating travelling waves seasonal reaction diffusion competition"
+    ],
+    "results": [
+      {
+        "title": "Reaction-Diffusion Equations for Population Dynamics with Forced Speed II: Cylindrical-Type Domains",
+        "url": "https://www.aimsciences.org/article/doi/10.3934/dcds.2009.25.19",
+        "relation": "Proves existence, uniqueness, and stability conditions for time-periodic pulsating waves in a particular forced-speed ecological model."
+      },
+      {
+        "title": "Propagation Dynamics of Cooperative Reaction-Diffusion Systems in a Periodic Shifting Environment",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0022039623006794",
+        "relation": "Provides existence and stability results for cooperative systems in a periodic shifting habitat, not arbitrary seasonal competition models."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original target did not specify whether the seasonality is in coefficients, habitat movement, or succession, nor whether waves are pulsating or periodic profiles. Published results already solve several such special cases. The revised target distinguishes periodic coefficients and asks what conditions extend beyond the known bistable two-species model. No general theorem/checker covers that class."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

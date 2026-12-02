@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-033",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "boolean-reduction-neg-autoregulation-2023",
+    "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+    "url": "https://arxiv.org/abs/2302.03108",
+    "locator": "Abstract and main results",
+    "statementEvidence": "The article shows that eliminating non-autoregulated components generally guarantees preservation only of fixed points, gives sufficient conditions for preserving complex attractors, and notes mediator removal may change asymptotic behavior."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "node deletion reduction Boolean network introduces attractors asynchronous",
+      "elimination Boolean components preservation complex attractors sufficient conditions",
+      "Boolean network mediator deletion changes attractor landscape"
+    ],
+    "results": [
+      {
+        "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162798/",
+        "relation": "Gives examples in which node deletion can introduce motif-avoidant attractors, a specific instance of attractor changes under reduction."
+      },
+      {
+        "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+        "url": "https://doi.org/10.1137/13090537X",
+        "relation": "Proves attractor preservation for a particular two-step reduction under general asynchronous updating; it does not classify all deletion operations."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original phrasing did not specify what “deletion” does to the update rule or whether equivalence means fixed points, cycles, or full strongly connected attractors. Existing theorems prove preservation only for specific reduction operations and show other deletions can change the attractor set. The revised target asks for an operation-by-operation classification. Finite attractor enumeration can verify one case but does not prove general conditions."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

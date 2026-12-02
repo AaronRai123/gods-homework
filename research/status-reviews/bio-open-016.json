@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-016",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stochastic-exponential-ergodicity-path-2023",
+    "title": "A New Path Method for Exponential Ergodicity of Markov Processes on Z^d, with Applications to Stochastic Reaction Networks",
+    "url": "https://arxiv.org/abs/2309.06970",
+    "locator": "Abstract and spectral-gap results",
+    "statementEvidence": "The article gives criteria implying a positive L2 spectral gap for specified Markov chains and stochastic reaction-network classes; a separate paper constructs complex-balanced examples without exponential ergodicity, showing that “sharp bounds” need explicit class and parameter quantifiers."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "spectral gap stochastic chemical reaction networks sharp bounds rates volume",
+      "positive spectral gap complex balanced stochastic reaction networks counterexample",
+      "spectral gap product form network process reaction network"
+    ],
+    "results": [
+      {
+        "title": "A Path Method for Non-Exponential Ergodicity of Markov Chains and Its Application for Chemical Reaction Systems",
+        "url": "https://arxiv.org/abs/2402.05343",
+        "relation": "Shows detailed-balanced and complex-balanced models may fail exponential ergodicity, precluding an unqualified positive lower bound over all such networks."
+      },
+      {
+        "title": "Spectral gap for network processes",
+        "url": "https://www.math.uni.wroc.pl/~lorek/papers/LorekSzekli_SpectralGap_JAP.pdf",
+        "relation": "Studies spectral gaps for specific network processes and product-form measures; it does not establish universal sharp bounds for biochemical CRNs."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "A spectral gap is defined only after specifying the generator, state space, invariant measure, and function space. The source literature includes positive-gap criteria and balanced counterexamples with non-exponential convergence. The revised target therefore asks for matching bounds within specified graph and kinetic classes and allows zero gap. No checker currently certifies spectral gaps or bounds for stochastic reaction networks."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

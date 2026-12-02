@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-082",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "travelling-wave-wavelength-2026",
+    "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+    "url": "https://doi.org/10.1007/s11538-025-01576-1",
+    "locator": "Abstract and Sections 4–6",
+    "statementEvidence": "The authors state that there is no unifying analytical theory for periodic-traveling-wave wavelength selection, review special cases, and present numerical evidence that the path between destabilization and restabilization affects the selected wavelength."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "periodic travelling wave wavelength selection parameter transition open problem",
+      "PTW-to-PTW transition selected wavelength path dependence",
+      "wavelength selection periodic travelling waves ecology"
+    ],
+    "results": [
+      {
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/",
+        "relation": "The full open-problem article explicitly identifies PTW-to-PTW wavelength selection as unresolved and distinguishes known special cases."
+      },
+      {
+        "title": "Pattern Selection in Reaction-Diffusion Systems",
+        "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+        "relation": "Derives selection mechanisms for selected far-from-onset Turing systems; it does not settle wavelength changes of periodic traveling waves generally."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "This is directly grounded in a recent unsolved-problems article. The new wording identifies the transition event and asks whether the selection law depends on parameter path. The current polynomial-root verifier does not verify PDE wave continuation, stability, or wavelength selection."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

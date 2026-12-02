@@ -438,6 +438,480 @@
       "kind": "primary_theory_result",
       "url": "https://doi.org/10.1371/journal.pcbi.1007494",
       "locator": "Theorems 1–4: under death-Birth updating, amplification is transient and bounded; results are update-rule-specific and do not give an all-graph extremum for Birth-death fixation."
+    },
+    {
+      "id": "identifiable-paths-cycles-2022",
+      "title": "Identifiable Paths and Cycles in Linear Compartmental Models",
+      "authors": "Cashous Bortner, Nicolette Meshkat",
+      "year": 2022,
+      "kind": "primary_problem_source",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934029/",
+      "locator": "Abstract and Sections 3–6: identifies path/cycle model classes, proves necessary and sufficient graph conditions under specified structural assumptions, and distinguishes global from generic global identifiability."
+    },
+    {
+      "id": "identifiable-compartment-trees-2023",
+      "title": "Identifiability of linear compartmental tree models and a general formula for input-output equations",
+      "authors": "Cashous Bortner, Elizabeth Gross, Nicolette Meshkat, Anne Shiu, Seth Sullivant",
+      "year": 2023,
+      "kind": "primary_problem_source",
+      "url": "https://arxiv.org/abs/2106.08487",
+      "locator": "Abstract and main theorem: completely characterizes one-input, one-output bidirectional tree models, including catenary and mammillary families."
+    },
+    {
+      "id": "compartment-identifiability-database-2024",
+      "title": "Database for identifiability properties of linear compartmental models",
+      "authors": "Natali Gogishvili",
+      "year": 2024,
+      "kind": "research_database_preprint",
+      "url": "https://arxiv.org/abs/2406.16132",
+      "locator": "Sections 3–5: enumerates 73,416 isomorphism classes up to four compartments and computes parameter identifiability properties; finite coverage, not an arbitrary-graph characterization."
+    },
+    {
+      "id": "stationary-lna-2024",
+      "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+      "authors": "Theodore W. Grunberg, Domitilla Del Vecchio",
+      "year": 2024,
+      "kind": "primary_problem_source",
+      "url": "https://arxiv.org/abs/2309.07386",
+      "locator": "Abstract and stationary-distribution results: contrasts established finite-time limits with the mostly unanswered stationary analogue, then proves sufficient convergence conditions and error bounds."
+    },
+    {
+      "id": "stationary-distribution-srn-decomposition-2021",
+      "title": "Stationary distributions via decomposition of stochastic reaction networks",
+      "authors": "David F. Anderson, Germán A. Enciso, Matthew D. Johnston",
+      "year": 2021,
+      "kind": "primary_theory_result",
+      "url": "https://link.springer.com/article/10.1007/s00285-021-01620-3",
+      "locator": "Abstract and stationary-distribution definitions: treats positive recurrence and stationary distributions on irreducible components; it does not give a general large-volume linear-noise limit characterization."
+    },
+    {
+      "id": "banaji-pantea-injectivity-multistationarity-2016",
+      "title": "Some Results on Injectivity and Multistationarity in Chemical Reaction Networks",
+      "authors": "Murad Banaji, Casian Pantea",
+      "year": 2016,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1137/15M1034441",
+      "locator": "Abstract and main results: collects necessary and sufficient criteria under distinct assumptions on networks and kinetics; does not state one unrestricted graph-only classification."
+    },
+    {
+      "id": "banaji-feliu-positive-equilibria-bounds-2026",
+      "title": "Positive equilibria in mass action networks: geometry and bounds",
+      "authors": "Murad Banaji, Elisenda Feliu",
+      "year": 2026,
+      "kind": "primary_problem_source",
+      "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+      "locator": "Theorem 4.20 and Remark 4.23: proves equilibrium-count bounds for specified (n,n,n−1) networks and explicitly leaves open sharpness for general n and the minimum source molecularity needed to attain the bound."
+    },
+    {
+      "id": "vassena-mass-action-hopf-criteria-2025",
+      "title": "Mass Action Systems: Two Criteria for Hopf Bifurcation Without Hurwitz",
+      "authors": "Nicola Vassena",
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1137/24M1666859",
+      "locator": "Abstract and main criteria: supplies sufficient criteria for periodic oscillations and a separate equivalence for Hopf capacity in fully open networks."
+    },
+    {
+      "id": "fiedler-global-hopf-feedback-cycles-2021",
+      "title": "Global Hopf bifurcation in networks with fast feedback cycles",
+      "authors": "Bernold Fiedler",
+      "year": 2021,
+      "kind": "primary_theory_result",
+      "url": "https://www.aimsciences.org/article/doi/10.3934/dcdss.2020344",
+      "locator": "Abstract: monotone feedback cycles with sufficiently dominant coefficients yield global Hopf bifurcation; kinetics need not be mass action and the result covers a restricted cycle structure."
+    },
+    {
+      "id": "gutierrez-deficiency-operations-2025",
+      "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+      "authors": "Awildo Gutierrez, Elijah Leake, Caelyn Rivas-Sobie, Jordy Lopez Garcia, Anne Shiu",
+      "year": 2025,
+      "kind": "primary_theory_result",
+      "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+      "locator": "Abstract and Table 1: treats six specified network operations, proves deficiency never decreases, and computes its change; the preserved properties are capacities for nondegenerate multistationarity and periodic orbits."
+    },
+    {
+      "id": "desvillettes-fellner-tang-complex-balanced-rates-2017",
+      "title": "Trend to Equilibrium for Reaction-Diffusion Systems Arising from Complex Balanced Chemical Reaction Networks",
+      "authors": "Laurent Desvillettes, Klemens Fellner, Bao Quoc Tang",
+      "year": 2017,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1137/16M1073935",
+      "locator": "Abstract: proves exponential convergence for complex-balanced systems without boundary equilibria; gives a constructive explicit rate for cyclic reactions and treats one specific boundary-equilibrium case."
+    },
+    {
+      "id": "stochastic-product-form-deficiency-zero-2010",
+      "title": "Product-Form Stationary Distributions for Deficiency Zero Chemical Reaction Networks",
+      "authors": "David F. Anderson, Gheorghe Craciun, Thomas G. Kurtz",
+      "year": 2010,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1007/s11538-010-9517-4",
+      "locator": "Abstract and main theorem: a product-form stationary distribution exists on every closed irreducible class when the deterministic mass-action system has a complex-balanced equilibrium; the deficiency-zero theorem gives a structural sufficient condition."
+    },
+    {
+      "id": "stochastic-exponential-ergodicity-path-2023",
+      "title": "A New Path Method for Exponential Ergodicity of Markov Processes on Z^d, with Applications to Stochastic Reaction Networks",
+      "authors": "David F. Anderson, Daniele Cappelletti, Wai-Tong Louis Fan, Jinsu Kim",
+      "year": 2023,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2309.06970",
+      "locator": "Abstract and reaction-network applications: gives sufficient conditions for a positive L2 spectral gap, including open complex-balanced models; also exhibits a detailed-balanced model without exponential ergodicity."
+    },
+    {
+      "id": "stochastic-nonexponential-ergodicity-2024",
+      "title": "A Path Method for Non-Exponential Ergodicity of Markov Chains and Its Application for Chemical Reaction Systems",
+      "authors": "David F. Anderson, Daniele Cappelletti, Wai-Tong Louis Fan, Jinsu Kim",
+      "year": 2024,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2402.05343",
+      "locator": "Abstract: constructs detailed-balanced and complex-balanced reaction systems with non-exponential ergodicity under specified cycle-dominance behavior."
+    },
+    {
+      "id": "stochastic-bimodality-monostable-2009",
+      "title": "Stochastic bimodalities in deterministically monostable reversible chemical networks due to network topology reduction",
+      "year": 2009,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792330/",
+      "locator": "Abstract and model results: gives reversible chemical-network examples with stochastic bimodality despite deterministic monostability."
+    },
+    {
+      "id": "stochastic-deterministic-modes-2016",
+      "title": "A Comparison of Deterministic and Stochastic Modeling Approaches for Biochemical Reaction Systems: On Fixed Points, Means, and Modes",
+      "year": 2016,
+      "kind": "primary_comparison_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5005346/",
+      "locator": "Abstract and discussion: compares deterministic fixed points with stochastic means and stationary modes, reporting both mismatches and the role of system size."
+    },
+    {
+      "id": "stochastic-multiscale-error-2021",
+      "title": "Accuracy of Multiscale Reduction for Stochastic Reaction Systems",
+      "authors": "German Enciso and Jinsu Kim",
+      "year": 2021,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1137/19M1301928",
+      "locator": "Abstract and main theorem: establishes a short-time probability-distribution approximation error bound for low-copy species in a multiscale class."
+    },
+    {
+      "id": "stochastic-finite-volume-enzyme-corrections-2010",
+      "title": "Stochastic Theory of Large-Scale Enzyme-Reaction Networks: Finite Copy Number Corrections to Rate Equation Models",
+      "authors": "Philipp Thomas, Arthur V. Straube, Ramon Grima",
+      "year": 2010,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1063/1.3505552",
+      "locator": "Abstract: computes finite-volume steady-state corrections for enzyme-catalyzed networks and proves a substrate-concentration bias result in that class."
+    },
+    {
+      "id": "stochastic-noise-oscillations-stable-node-2013",
+      "title": "Molecular Noise Induces Concentration Oscillations in Chemical Systems with Stable Node Steady States",
+      "authors": "D. L. K. Toner and Ramon Grima",
+      "year": 2013,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1063/1.4788979",
+      "locator": "Abstract and two-species results: derives properties of linear-noise oscillations around deterministic stable nodes, including frequency and quality-factor bounds."
+    },
+    {
+      "id": "stochastic-noise-frequency-spectrum-2011",
+      "title": "Intrinsic Noise Alters the Frequency Spectrum of Mesoscopic Oscillatory Chemical Reaction Systems",
+      "year": 2011,
+      "kind": "primary_theory_result",
+      "url": "https://www.nature.com/articles/srep00154",
+      "locator": "Abstract and model results: compares stochastic power spectra with a deterministic stable fixed point and studies intrinsic-noise effects across system sizes."
+    },
+    {
+      "id": "stochastically-induced-bistability-2014",
+      "title": "Stochastically-Induced Bistability in Chemical Reaction Systems",
+      "authors": "John K. McSweeney and Lea Popovic",
+      "year": 2014,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1214/13-AAP946",
+      "locator": "Main results: in a bounded-capacity two-species model, combinations of reaction drift and resampling generate stochastic bistability, including regimes without deterministic bistability."
+    },
+    {
+      "id": "identifiable-catenary-cycles-2024",
+      "title": "Identifiability of Catenary and Directed-Cycle Linear Compartmental Models",
+      "year": 2024,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2412.05283",
+      "locator": "Abstract and main theorems: analyzes structural and individual-parameter identifiability for directed cycles and catenary models under specified input/output/leak assumptions."
+    },
+    {
+      "id": "algebraic-approach-identifiability-2021",
+      "title": "An Algebraic Approach to Identifiability",
+      "year": 2021,
+      "kind": "primary_methodology_result",
+      "url": "https://www.mdpi.com/1999-4893/14/9/255",
+      "locator": "Sections on polynomial state-space systems: uses differential input-output relations, polynomial ideals, and Gröbner bases for local and global identifiability questions."
+    },
+    {
+      "id": "input-dependent-identifiability-2019",
+      "title": "Input-Dependent Structural Identifiability of Nonlinear Systems",
+      "authors": "Alejandro F. Villaverde, Neil D. Evans, Michael J. Chappell, Julio R. Banga",
+      "year": 2019,
+      "kind": "primary_methodology_result",
+      "url": "https://doi.org/10.1109/LCSYS.2018.2868608",
+      "locator": "Abstract and method: characterizes input excitation conditions required for structural local identifiability and relates time-varying inputs to multiple constant-input experiments."
+    },
+    {
+      "id": "minimal-output-sets-identifiability-2018",
+      "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+      "year": 2018,
+      "kind": "primary_methodology_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+      "locator": "Abstract and algorithm: computes minimal sets of measured outputs for structural identifiability in specified differential-equation models."
+    },
+    {
+      "id": "minimal-experimental-design-identifiability-2023",
+      "title": "Minimally Sufficient Experimental Design Using Identifiability Analysis",
+      "year": 2023,
+      "kind": "primary_methodology_result",
+      "url": "https://doi.org/10.1038/s41540-023-00325-1",
+      "locator": "Abstract and workflow: selects experiment counts, measurements, and time points to preserve parameter identifiability for a specified model and practical-data criterion."
+    },
+    {
+      "id": "polynomial-input-output-identifiability-2020",
+      "title": "Parameter Identifiability and Input-Output Equations",
+      "year": 2020,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2007.14787",
+      "locator": "Main results: relates parameter identifiability to input-output identifiable functions and gives a differential-algebraic description under stated model assumptions."
+    },
+    {
+      "id": "identifiable-reparametrizations-compartment-models-2013",
+      "title": "Identifiable Reparametrizations of Linear Compartment Models",
+      "authors": "Nicolette Meshkat and Seth Sullivant",
+      "year": 2014,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1016/j.jsc.2013.11.002",
+      "locator": "Main theorem and Algorithm 6.1: characterizes and computes identifiable monomial scaling reparameterizations for the paper’s specified linear model class."
+    },
+    {
+      "id": "boolean-reduction-neg-autoregulation-2023",
+      "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+      "authors": "Robert Schwieger and Elisa Tonello",
+      "year": 2023,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2302.03108",
+      "locator": "Main theorem and discussion: gives sufficient attractor-preservation conditions for elimination operations, shows mediator deletion can change asymptotic dynamics, and derives a positive-feedback-vertex-set attractor bound."
+    },
+    {
+      "id": "positive-circuit-attractor-bounds-2009",
+      "title": "Positive Circuits and Maximal Number of Fixed Points in Discrete Dynamical Systems",
+      "year": 2009,
+      "kind": "primary_theory_result",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0166218X09002674",
+      "locator": "Main theorem: bounds fixed points and, more generally, attractors of asynchronous discrete networks using positive-circuit structure."
+    },
+    {
+      "id": "robustness-update-schedules-2009",
+      "title": "On the Robustness of Update Schedules in Boolean Networks",
+      "year": 2009,
+      "kind": "primary_theory_result",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0303264709000471",
+      "locator": "Sections 3–4: defines equivalence classes of update schedules and studies when cycles persist or change under different schedules."
+    },
+    {
+      "id": "boolean-attractor-detection-complexity-2012",
+      "title": "Integer Programming-Based Approach to Attractor Detection and Control of Boolean Networks",
+      "authors": "Tatsuya Akutsu, Yang Zhao, Morihiro Hayashida, Takeyuki Tamura",
+      "year": 2012,
+      "kind": "primary_complexity_result",
+      "url": "https://doi.org/10.1587/transinf.E95.D.2960",
+      "locator": "Abstract and complexity results: reports NP-hardness of singleton-attractor detection and Sigma-2-p hardness of attractor control; these are related decision tasks, not minimum network synthesis."
+    },
+    {
+      "id": "boolean-perturbation-experiment-design-2020",
+      "title": "Identifiability and Experimental Design in Perturbation Studies",
+      "year": 2020,
+      "kind": "primary_methodology_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355299/",
+      "locator": "Methods and results: chooses perturbation experiments to identify interaction strengths in specified network models and compares experiment counts for alternative designs."
+    },
+    {
+      "id": "level-k-based-network-recognition-2026",
+      "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+      "year": 2026,
+      "kind": "primary_complexity_result",
+      "url": "https://link.springer.com/article/10.1007/s11538-026-01789-y",
+      "locator": "Introduction and complexity reduction: formalizes recognition of level-k-based networks, proves NP-completeness, and identifies structural characterization as a research direction."
+    },
+    {
+      "id": "tree-of-blobs-msc-identifiability-2023",
+      "title": "The Tree of Blobs of a Species Network: Identifiability under the Coalescent",
+      "year": 2023,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062380/",
+      "locator": "Abstract and identifiability results: studies what tree-of-blobs information is identifiable under the network multispecies coalescent; it does not identify every feature of arbitrary higher-level networks."
+    },
+    {
+      "id": "level1-species-networks-quartet-cf-2024",
+      "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+      "year": 2024,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272829/",
+      "locator": "Main results: characterizes identifiable topological features of level-1 networks from quartet concordance factors under the network multispecies coalescent."
+    },
+    {
+      "id": "leaf-reconstructibility-networks-2018",
+      "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+      "year": 2018,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1137/17M1111930",
+      "locator": "Main results: defines reconstruction from the set of single-leaf-deleted subnetworks and proves that almost all binary level-k networks are reconstructible for fixed k."
+    },
+    {
+      "id": "phylogenetic-mixtures-equivariant-2013",
+      "title": "The Space of Phylogenetic Mixtures for Equivariant Models",
+      "year": 2013,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3608327/",
+      "locator": "Main theorem and mixture results: gives linear model invariants and identifiability/nonidentifiability conditions for tree mixtures under equivariant substitution models."
+    },
+    {
+      "id": "three-class-jc-mixture-identifiability-2014",
+      "title": "Identifiability of 3-Class Jukes–Cantor Mixtures",
+      "year": 2014,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/1406.7256",
+      "locator": "Main theorem: proves identifiability of tree parameters in the three-class Jukes–Cantor mixture model using phylogenetic invariants."
+    },
+    {
+      "id": "large-phylogenetic-mixture-identifiability-2025",
+      "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+      "year": 2025,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2508.05832",
+      "locator": "Main theorem: establishes identifiability results for large mixtures in several equivariant models, including JC, K2P, K3P, and strand-symmetric models, under explicit conditions."
+    },
+    {
+      "id": "cyclic-populations-periodic-waves-2008",
+      "title": "Periodic Travelling Waves in Cyclic Populations: Field Studies and Reaction-Diffusion Models",
+      "year": 2008,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408372/",
+      "locator": "Sections 3–4: derives wave families near Hopf and summarizes special reaction-diffusion cases; general wave stability and far-from-Hopf analysis remain model-dependent."
+    },
+    {
+      "id": "seasonal-succession-bistable-waves-2013",
+      "title": "Bistable Travelling Waves for a Reaction and Diffusion Model with Seasonal Succession",
+      "year": 2013,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1088/0951-7715/26/3/691",
+      "locator": "Main theorem: establishes existence and global stability of time-periodic bistable traveling waves for one periodic two-species competition model under stated assumptions."
+    },
+    {
+      "id": "klausmeier-travelling-stripes-2018",
+      "title": "Traveling Stripes in the Klausmeier Model of Vegetation Pattern Formation",
+      "year": 2018,
+      "kind": "primary_theory_result",
+      "url": "https://www.math.uci.edu/~pacarter/publications/CD_Klausmeier.pdf",
+      "locator": "Main theorems: rigorously constructs single stripes and long-wavelength periodic wave trains using geometric singular perturbation theory; does not give a general wavelength-selection rule."
+    },
+    {
+      "id": "mussel-pattern-bifurcation-2016",
+      "title": "Using Numerical Bifurcation Analysis to Study Pattern Formation in Mussel Beds",
+      "authors": "Jonathan A. Sherratt",
+      "year": 2016,
+      "kind": "primary_computational_study",
+      "url": "https://www.macs.hw.ac.uk/~jas/paperpdfs/sherratt2016mmnp.pdf",
+      "locator": "Abstract and numerical continuation results: computes existence/stability regions and explains simulated history-dependent wavelength selection in one sediment-accumulation model."
+    },
+    {
+      "id": "reaction-diffusion-pattern-selection-2021",
+      "title": "Pattern Selection in Reaction-Diffusion Systems",
+      "authors": "Srikanth Subramanian and Seán M. Murray",
+      "year": 2021,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+      "locator": "Abstract and far-from-onset results: analyzes pattern positioning and wavelength dynamics in selected reaction-diffusion systems and states that a general theory of pattern dynamics and selection remains unavailable."
+    },
+    {
+      "id": "growing-domain-pattern-robustness-2012",
+      "title": "Reaction and Diffusion on Growing Domains: Scenarios for Robust Pattern Formation",
+      "year": 2012,
+      "kind": "primary_theory_result",
+      "url": "https://people.maths.ox.ac.uk/maini/PKM%20publications/109.pdf",
+      "locator": "Analysis of one-dimensional slowly growing domains: studies how growth changes pattern robustness and stripe insertion, with conclusions depending on model and growth law."
+    },
+    {
+      "id": "noise-induced-spatial-patterns-2013",
+      "title": "Noise-Induced Spatial Pattern Formation in Stochastic Reaction-Diffusion Systems",
+      "year": 2013,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/1301.0170",
+      "locator": "Abstract and stochastic model analysis: develops a mechanism for intrinsic-noise-induced Turing-like patterns; it does not classify persistence of arbitrary deterministic patterns under noise."
+    },
+    {
+      "id": "pattern-selection-criterion-rd-2014",
+      "title": "A Selection Criterion for Patterns in Reaction-Diffusion Systems",
+      "authors": "Tatiana T. Marquez-Lago and Pablo Padilla",
+      "year": 2014,
+      "kind": "primary_theory_result",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3925790/",
+      "locator": "Abstract and results: gives a rigorous spot-versus-stripe criterion in selected cases and numerical investigations for more general reaction-diffusion settings."
+    },
+    {
+      "id": "core-motifs-dynamic-ctlms-2022",
+      "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+      "year": 2022,
+      "kind": "primary_computational_study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+      "locator": "Abstract and results: tests small CTLNs and finds core-motif fixed points predict attractors with few exceptions; the evidence motivates but does not prove an all-graph criterion."
+    },
+    {
+      "id": "sequential-attractors-ctlms-2022",
+      "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+      "authors": "Caitlyn Parmelee, Juliana Londono Alvarez, Carina Curto, Katherine Morrison",
+      "year": 2022,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1137/21M1445120",
+      "locator": "Main graph rules and directional-cycle results: constrains fixed points and relates certain CTLN architectures to sequential attractor dynamics; not a classification for all recurrent networks."
+    },
+    {
+      "id": "associative-memory-connection-constraints-2003",
+      "title": "High Capacity Associative Memories and Connection Constraints",
+      "year": 2003,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1080/09540090310001659981",
+      "locator": "Capacity analyses: compares memory capacity under selected synaptic constraints and learning rules; capacity depends on coding, retrieval criterion, and connectivity model."
+    },
+    {
+      "id": "neural-memory-capacity-review-2021",
+      "title": "From Synapse to Network: Models of Information Storage and Retrieval in Neural Circuits",
+      "year": 2021,
+      "kind": "primary_review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688181/",
+      "locator": "Memory-capacity discussion: distinguishes capacity definitions and summarizes how sparsity and connectivity alter storage; not a universal extremal theorem."
+    },
+    {
+      "id": "continuous-attractor-general-recipe-2025",
+      "title": "A Theory and Recipe to Construct General and Biologically Plausible Integrating Continuous Attractor Neural Networks",
+      "year": 2025,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.7554/eLife.107224",
+      "locator": "Theory and stability conditions: gives sufficient constructions for continuous attractors with specified manifold topology/dimension under explicit kernel/connectivity assumptions."
+    },
+    {
+      "id": "back-to-continuous-attractor-2024",
+      "title": "Back to the Continuous Attractor",
+      "year": 2024,
+      "kind": "primary_theory_result",
+      "url": "https://arxiv.org/abs/2408.00109",
+      "locator": "Abstract and perturbation analysis: studies structural instability of exact continuous attractors and derives persistent slow manifolds and finite-time memory-error bounds after perturbation."
+    },
+    {
+      "id": "continuous-attractor-multiple-bumps-robustness-2022",
+      "title": "Multiple Bumps Can Enhance Robustness to Noise in Continuous Attractor Networks",
+      "authors": "Raymond Wang and Louis Kang",
+      "year": 2022,
+      "kind": "primary_theory_result",
+      "url": "https://doi.org/10.1371/journal.pcbi.1010547",
+      "locator": "Analysis and simulations: compares one- and multi-bump ring attractors under input, spiking, and connectivity noise and derives cases where multiple bumps reduce drift."
+    },
+    {
+      "id": "vector-symbolic-finite-state-attractors-2023",
+      "title": "Vector Symbolic Finite State Machines in Attractor Neural Networks",
+      "year": 2023,
+      "kind": "primary_construction_result",
+      "url": "https://doi.org/10.1162/neco_a_01638",
+      "locator": "Construction rules: shows an attractor network can implement arbitrary finite-state machines with vector-symbolic state and stimulus representations; does not establish minimal neuron or synapse counts."
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-029",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "minimal-experimental-design-identifiability-2023",
+    "title": "Minimally Sufficient Experimental Design Using Identifiability Analysis",
+    "url": "https://doi.org/10.1038/s41540-023-00325-1",
+    "locator": "Abstract and experimental-design workflow",
+    "statementEvidence": "The paper develops model-specific methods to choose measurements and time points for parameter identifiability and practical design goals; it does not establish a universal sharp number of observations for arbitrary mechanism-identification problems."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "minimum observations experiments structural identifiability biological models",
+      "minimal output sets identifiability differential equation models",
+      "experimental design sample times input excitation parameter identifiability"
+    ],
+    "results": [
+      {
+        "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+        "relation": "Computes minimal output-variable sets for specified models, showing one precise interpretation of “number of observations.”"
+      },
+      {
+        "title": "Input-Dependent Structural Identifiability of Nonlinear Systems",
+        "url": "https://doi.org/10.1109/LCSYS.2018.2868608",
+        "relation": "Shows required input excitation is model-dependent and can affect how many separate experiments suffice."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The earlier question conflated measured variables, time samples, repeated experiments, and mechanism discrimination; these are different resource counts. Published methods optimize such choices for specified models and data criteria. The revised target names all three quantities and restricts claims to a specified class/protocol. No checker or universal sharp bound is available."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

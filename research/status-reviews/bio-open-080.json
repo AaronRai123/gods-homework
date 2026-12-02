@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-080",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "ricker-open-problems-2024",
+    "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+    "url": "https://doi.org/10.3390/axioms13040246",
+    "locator": "Section 4, Conjecture 4 and Problems 4–5",
+    "statementEvidence": "The article explicitly proposes open global-stability questions for multi-species autonomous and periodic evolutionary Ricker models. Conjecture 4 asks whether local asymptotic stability of the periodic interior cycle implies global asymptotic stability under stated parameter assumptions."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "evolutionary periodic Ricker competition Conjecture 4 global stability local implies global",
+      "n species periodic evolutionary Ricker global asymptotic stability conjecture",
+      "global stability periodic Ricker competition model parameter assumptions"
+    ],
+    "results": [
+      {
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://www.mdpi.com/2075-1680/13/4/246",
+        "relation": "Primary source explicitly formulates the n-species periodic-cycle conjecture and identifies incomplete parameter regimes."
+      },
+      {
+        "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1155/ddns/7255117",
+        "relation": "A recent two-species local/bifurcation analysis concerns a different Ricker variant and does not settle the cited global periodic-cycle conjecture."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The former target asked to generalize Ricker stability results to broad ecological competition maps, which could mean many unrelated model classes. The 2024 source states a precise open conjecture for the n-species periodic evolutionary Ricker model. The target now follows that quantifier and parameter regime. No automated verifier can prove a global stability theorem for the full state space."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

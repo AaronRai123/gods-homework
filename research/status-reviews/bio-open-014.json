@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-014",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stochastic-product-form-deficiency-zero-2010",
+    "title": "Product-Form Stationary Distributions for Deficiency Zero Chemical Reaction Networks",
+    "url": "https://doi.org/10.1007/s11538-010-9517-4",
+    "locator": "Abstract and main theorem",
+    "statementEvidence": "Anderson, Craciun, and Kurtz prove that a complex-balanced deterministic mass-action system yields a product-form stationary distribution on every closed irreducible stochastic class; weakly reversible deficiency-zero networks provide a structural sufficient condition."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "product-form stationary distributions stochastic mass-action networks necessary sufficient graph conditions",
+      "Poisson product-form stationary distribution complex balanced reaction networks stochastic",
+      "stochastic reaction network product form stationary distribution characterization"
+    ],
+    "results": [
+      {
+        "title": "Stationary distributions via decomposition of stochastic reaction networks",
+        "url": "https://link.springer.com/article/10.1007/s00285-021-01620-3",
+        "relation": "Develops further stationary-distribution and decomposition results on irreducible classes; it does not give an unrestricted graph-only classification of all product-form laws."
+      },
+      {
+        "title": "Product-Form Poisson-Like Distributions and Complex Balanced Reaction Systems",
+        "url": "https://epubs.siam.org/doi/10.1137/15M1029916",
+        "relation": "Extends product-form results and stochastic deficiency-zero statements, reinforcing that the catalog must distinguish Poisson product form from arbitrary factorization."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original wording asks for a characterization but does not specify which meaning of product form (independent coordinates, Poisson product form, or a conditional law on a conservation class). Established sufficient results cover complex-balanced systems and deficiency-zero subclasses. The question is now explicit about factorization and the stronger Poisson form. The finite-generator checker verifies one finite CTMC stationary law; it does not infer a product form or prove the network-wide criterion."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

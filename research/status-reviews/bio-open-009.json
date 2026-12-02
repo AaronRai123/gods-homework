@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-009",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "desvillettes-fellner-tang-complex-balanced-rates-2017",
+    "title": "Trend to Equilibrium for Reaction-Diffusion Systems Arising from Complex Balanced Chemical Reaction Networks",
+    "url": "https://doi.org/10.1137/16M1073935",
+    "locator": "Abstract; quantitative convergence results",
+    "statementEvidence": "The paper proves exponential convergence for complex-balanced systems without boundary equilibria and gives a constructive explicit rate for cyclic reactions. Its boundary-equilibrium result treats a specific three-substance case."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher full text"
+    ],
+    "queries": [
+      "explicit quantitative convergence rates complex balanced mass action networks entropy dissipation",
+      "general complex balanced reaction network convergence rate boundary equilibria explicit",
+      "sharp rate convergence to equilibrium complex balanced reaction networks"
+    ],
+    "results": [
+      {
+        "title": "The entropy method for reaction-diffusion systems without detailed balance: First order chemical reaction networks",
+        "url": "https://doi.org/10.3934/krm.2017042",
+        "relation": "Gives computable exponential rates for first-order weakly reversible systems, a restricted class."
+      },
+      {
+        "title": "Convergence to equilibrium of renormalised solutions to nonlinear chemical reaction-diffusion systems",
+        "url": "https://doi.org/10.1007/s00033-018-0948-3",
+        "relation": "Studies convergence and boundary-equilibrium conditions for complex-balanced reaction-diffusion systems; does not provide the sharp general-network rate sought."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "There is established exponential-convergence theory, so the old formulation overstated the gap. The primary source proves broad convergence without boundary equilibria, a constructive explicit rate for cyclic reactions, and one special boundary case. The revised target is for explicit sharp rate formulas on general networks and broader boundary behavior. It is a narrowed extension; the finite CRNT checker does not certify asymptotic convergence rates."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

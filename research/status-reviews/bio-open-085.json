@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-085",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "klausmeier-travelling-stripes-2018",
+    "title": "Traveling Stripes in the Klausmeier Model of Vegetation Pattern Formation",
+    "url": "https://www.math.uci.edu/~pacarter/publications/CD_Klausmeier.pdf",
+    "locator": "Main existence results and scope",
+    "statementEvidence": "The paper rigorously constructs stripes and long-wavelength traveling wave trains for the Klausmeier model. Separate work reports parameter-dependent wavelength shifts, and the recent PTW unsolved-problem review includes Klausmeier transitions; a predictive selection law is still missing."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "Klausmeier model periodic traveling wave wavelength selection parameter ramp",
+      "Klausmeier vegetation stripes pattern wavelength changes rainfall",
+      "wavelength selection periodic travelling wave Klausmeier model"
+    ],
+    "results": [
+      {
+        "title": "Nonlinear Dynamics and Pattern Bifurcations in a Model for Vegetation Stripes in Semi-Arid Environments",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0040580906001134",
+        "relation": "Studies stability and wavelength variation with parameters in the Klausmeier model, including limits of linear stability predictions."
+      },
+      {
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://doi.org/10.1007/s11538-025-01576-1",
+        "relation": "Uses the Klausmeier model in numerical transition studies and identifies PTW wavelength selection as lacking a general analytical theory."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The Klausmeier model already has rigorous wave-existence results and numerical wavelength/stability studies. The unresolved question is narrower: predict the new wave length after a specified parameter ramp destabilizes the old pattern, with boundary and ramp assumptions fixed. The target is thus reframed as a model-specific selection problem rather than “a theory” with no prior work."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

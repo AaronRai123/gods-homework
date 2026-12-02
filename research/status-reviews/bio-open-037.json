@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-037",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "robustness-update-schedules-2009",
+    "title": "On the Robustness of Update Schedules in Boolean Networks",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0303264709000471",
+    "locator": "Sections 3–4",
+    "statementEvidence": "The paper studies equivalence classes of update schedules and when cycles can persist under schedule changes, demonstrating that schedule choice can change cyclic attractors even though fixed points of the same Boolean map are shared."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "Boolean network synchronous asynchronous identical attractors conditions",
+      "update schedule robustness Boolean networks cyclic attractors equivalence",
+      "synchronous asynchronous Boolean updating cycle persistence"
+    ],
+    "results": [
+      {
+        "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162798/",
+        "relation": "Contains examples where a synchronous cycle is destroyed under asynchronous updating."
+      },
+      {
+        "title": "Linear Cuts in Boolean Networks",
+        "url": "https://link.springer.com/article/10.1007/s11047-023-09945-2",
+        "relation": "Shows that a trap set can contain a synchronous cycle but not an asynchronous attractor, illustrating semantic differences."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "Synchronous and asynchronous systems have the same fixed points when based on the same update functions, but cyclic attractors depend on the update semantics. The catalog did not distinguish these claims. The revised target asks when the complete attractor-state sets coincide. Existing schedule-equivalence criteria cover restricted schedule classes, and finite exhaustive comparison is possible, but no classifier for all Boolean networks is available."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

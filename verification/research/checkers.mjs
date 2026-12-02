@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.10.0";
+export const VERIFIER_VERSION = "1.13.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -86,7 +86,141 @@ function verifyCrnt(input, cert, envelope) {
   return { checkedClaim: `Exact deficiency calculation for the supplied finite reaction network: δ=${deficiency} (n=${complexes.size}, l=${linkageClasses}, s=${rank}).`, scope: "This verifies the structural deficiency of the supplied finite network only; it proves no equilibrium, stability, or universal CRNT theorem." };
 }
 
-function verifyStochastic(input, cert) {
+function verifyFiniteGeneratorStationaryDistribution(input, cert) {
+  uniqueStrings(input.states, "states");
+  const n = input.states.length;
+  need(n <= 64, "Finite generator is limited to 64 states.");
+  const ids = new Map(input.states.map((state, i) => [state, i]));
+  need(Array.isArray(input.transitions) && input.transitions.length <= 2048, "transitions must contain at most 2,048 entries.");
+  const generator = input.states.map(() => input.states.map(() => q0()));
+  for (const [i, edge] of input.transitions.entries()) {
+    need(ids.has(edge.from) && ids.has(edge.to), `Transition ${i} references an unknown state.`);
+    need(edge.from !== edge.to, `Transition ${i} is a jump transition and cannot be a self-transition.`);
+    const rate = q(edge.rate);
+    need(cmp(rate, q0()) >= 0, `Transition ${i} has a negative rate.`);
+    const from = ids.get(edge.from);
+    const to = ids.get(edge.to);
+    generator[from][to] = add(generator[from][to], rate);
+    generator[from][from] = sub(generator[from][from], rate);
+  }
+  const adjacency = generator.map((row, from) => row.flatMap((rate, to) => from !== to && cmp(rate, q0()) > 0 ? [to] : []));
+  for (let start = 0; start < n; start += 1) {
+    const reachable = new Set([start]);
+    const pending = [start];
+    while (pending.length) {
+      const state = pending.pop();
+      for (const next of adjacency[state]) if (!reachable.has(next)) { reachable.add(next); pending.push(next); }
+    }
+    need(reachable.size === n, "The supplied finite generator must be irreducible for a unique strictly positive stationary distribution.");
+  }
+  const stationary = vector(cert?.stationaryDistribution, n, "stationaryDistribution");
+  need(stationary.every((value) => cmp(value, q0()) > 0), "stationaryDistribution must be strictly positive for an irreducible finite chain.");
+  need(eq(qsum(stationary), q1()), "stationaryDistribution must sum exactly to 1.");
+  const residual = generator[0].map((_, target) => qsum(generator.map((row, source) => mul(stationary[source], row[target]))));
+  need(residual.every((value) => eq(value, q0())), "stationaryDistribution does not satisfy πQ = 0 exactly for the recomputed generator.");
+  return {
+    checkedClaim: `The strictly positive rational distribution is the unique stationary distribution of the supplied irreducible ${n}-state continuous-time Markov chain.`,
+    scope: "This checks one finite generator and one stationary distribution only. It does not derive rates from a reaction network, establish product form, prove a result for countably infinite state spaces, or characterize which networks admit stationary distributions."
+  };
+}
+
+function trimPolynomial(polynomial) {
+  const result = polynomial.slice();
+  while (result.length > 1 && isZero(result.at(-1))) result.pop();
+  return result.length ? result : [q0()];
+}
+
+function polynomialRemainder(dividend, divisor) {
+  let remainder = trimPolynomial(dividend);
+  const denominator = trimPolynomial(divisor);
+  need(denominator.some((coefficient) => !isZero(coefficient)), "Cannot divide by the zero polynomial.");
+  while (remainder.length >= denominator.length && remainder.some((coefficient) => !isZero(coefficient))) {
+    const shift = remainder.length - denominator.length;
+    const factor = div(remainder.at(-1), denominator.at(-1));
+    for (let i = 0; i < denominator.length; i += 1) remainder[i + shift] = sub(remainder[i + shift], mul(factor, denominator[i]));
+    remainder = trimPolynomial(remainder);
+  }
+  return remainder;
+}
+
+function sturmSequence(polynomial) {
+  const initial = trimPolynomial(polynomial);
+  need(initial.length >= 2, "The spectral-gap polynomial must have positive degree.");
+  const derivative = trimPolynomial(initial.slice(1).map((coefficient, index) => mul(coefficient, q(index + 1))));
+  const sequence = [initial, derivative];
+  while (sequence.at(-1).length > 1) {
+    const remainder = polynomialRemainder(sequence.at(-2), sequence.at(-1));
+    if (remainder.every(isZero)) break;
+    sequence.push(trimPolynomial(remainder.map(neg)));
+  }
+  return sequence;
+}
+
+function evaluateRationalPolynomial(polynomial, value) {
+  return polynomial.reduceRight((result, coefficient) => add(mul(result, value), coefficient), q0());
+}
+
+function sturmVariations(sequence, value) {
+  const signs = sequence.map((polynomial) => cmp(evaluateRationalPolynomial(polynomial, value), q0())).filter((sign) => sign !== 0);
+  let variations = 0;
+  for (let i = 1; i < signs.length; i += 1) if (signs[i] !== signs[i - 1]) variations += 1;
+  return variations;
+}
+
+function countPolynomialRoots(sequence, lower, upper) {
+  return sturmVariations(sequence, lower) - sturmVariations(sequence, upper);
+}
+
+function verifyFiniteReversibleGeneratorSpectralGap(input, cert) {
+  uniqueStrings(input.states, "states");
+  const n = input.states.length;
+  need(n >= 2 && n <= 12, "Exact spectral-gap isolation is limited to 2–12 states.");
+  const ids = new Map(input.states.map((state, index) => [state, index]));
+  need(Array.isArray(input.transitions) && input.transitions.length <= 512, "transitions must contain at most 512 entries.");
+  const generator = input.states.map(() => input.states.map(() => q0()));
+  for (const [index, edge] of input.transitions.entries()) {
+    need(ids.has(edge.from) && ids.has(edge.to) && edge.from !== edge.to, `Transition ${index} must connect two distinct known states.`);
+    const rate = q(edge.rate);
+    need(cmp(rate, q0()) >= 0, `Transition ${index} has a negative rate.`);
+    const from = ids.get(edge.from), to = ids.get(edge.to);
+    generator[from][to] = add(generator[from][to], rate);
+    generator[from][from] = sub(generator[from][from], rate);
+  }
+  const adjacency = generator.map((row, from) => row.flatMap((rate, to) => from !== to && cmp(rate, q0()) > 0 ? [to] : []));
+  for (let start = 0; start < n; start += 1) {
+    const reachable = new Set([start]), pending = [start];
+    while (pending.length) for (const next of adjacency[pending.pop()]) if (!reachable.has(next)) { reachable.add(next); pending.push(next); }
+    need(reachable.size === n, "The supplied finite generator must be irreducible.");
+  }
+  const stationary = vector(cert?.stationaryDistribution, n, "stationaryDistribution");
+  need(stationary.every((value) => cmp(value, q0()) > 0) && eq(qsum(stationary), q1()), "stationaryDistribution must be strictly positive and sum exactly to 1.");
+  const residual = generator[0].map((_, target) => qsum(generator.map((row, source) => mul(stationary[source], row[target]))));
+  need(residual.every((value) => isZero(value)), "stationaryDistribution does not satisfy πQ = 0 exactly.");
+  for (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) {
+    need(eq(mul(stationary[i], generator[i][j]), mul(stationary[j], generator[j][i])), "The supplied chain is not reversible under the submitted stationary distribution.");
+  }
+  const gapInterval = cert?.gapInterval;
+  need(Array.isArray(gapInterval) && gapInterval.length === 2, "gapInterval must contain rational lower and upper endpoints.");
+  const lower = q(gapInterval[0]), upper = q(gapInterval[1]);
+  need(cmp(lower, q0()) > 0 && cmp(lower, upper) < 0, "gapInterval must have positive width and a strictly positive lower endpoint.");
+  const negativeGenerator = generator.map((row) => row.map(neg));
+  const coefficients = characteristicPolynomial(negativeGenerator);
+  need(isZero(coefficients.at(-1)), "An irreducible generator must have a zero eigenvalue.");
+  const nonzeroEigenvaluePolynomial = trimPolynomial(coefficients.slice(0, -1).reverse());
+  need(!isZero(evaluateRationalPolynomial(nonzeroEigenvaluePolynomial, q0())), "The zero eigenvalue of an irreducible generator must be simple.");
+  need(!isZero(evaluateRationalPolynomial(nonzeroEigenvaluePolynomial, lower)) && !isZero(evaluateRationalPolynomial(nonzeroEigenvaluePolynomial, upper)), "gapInterval endpoints must not be eigenvalues.");
+  const sequence = sturmSequence(nonzeroEigenvaluePolynomial);
+  need(countPolynomialRoots(sequence, q0(), lower) === 0, "The interval excludes no smaller positive eigenvalue; its lower endpoint is not a certified spectral-gap bound.");
+  need(countPolynomialRoots(sequence, lower, upper) === 1, "gapInterval must contain exactly the smallest positive eigenvalue, certified by exact Sturm root counts.");
+  return {
+    checkedClaim: `For the supplied ${n}-state irreducible reversible CTMC, exact arithmetic certifies that its L2 spectral gap lies strictly in (${qstr(lower)}, ${qstr(upper)}).`,
+    scope: "This isolates the gap of one supplied finite rational generator using its exact characteristic polynomial and Sturm root counts. It does not derive the generator from a reaction network, prove bounds across a network class or system-size scaling, or cover nonreversible or infinite-state chains."
+  };
+}
+
+function verifyStochastic(input, cert, envelope) {
+  if (envelope?.claimType === "finite-reversible-generator-spectral-gap") return verifyFiniteReversibleGeneratorSpectralGap(input, cert);
+  if (envelope?.claimType === "finite-generator-stationary-distribution") return verifyFiniteGeneratorStationaryDistribution(input, cert);
   uniqueStrings(input.states, "states");
   need(input.states.length <= 64, "Finite generator is limited to 64 states.");
   const ids = new Map(input.states.map((state, i) => [state, i]));
@@ -1410,9 +1544,91 @@ function verifyThresholdLinear(input, cert) {
   return { checkedClaim: `An exact fixed point with support {${support.join(",")}} is verified, and the supplied rational Lyapunov matrix proves the active Jacobian Hurwitz.`, scope: "This proves local asymptotic stability for the supplied threshold-linear system and support only; it does not establish a graph-class characterization or a target-free-clique theorem." };
 }
 
+function exactLyapunovMatrix(a) {
+  const n = a.length;
+  const basis = [];
+  for (let i = 0; i < n; i += 1) {
+    for (let j = i; j < n; j += 1) {
+      const e = Array.from({ length: n }, () => Array.from({ length: n }, () => q0()));
+      e[i][j] = q1();
+      if (i !== j) e[j][i] = q1();
+      basis.push({ i, j, e });
+    }
+  }
+  const rows = [];
+  const rhs = [];
+  for (let i = 0; i < n; i += 1) {
+    for (let j = i; j < n; j += 1) {
+      rows.push(basis.map(({ e }) => {
+        let value = q0();
+        for (let k = 0; k < n; k += 1) {
+          value = add(value, mul(a[k][i], e[k][j]));
+          value = add(value, mul(e[i][k], a[k][j]));
+        }
+        return value;
+      }));
+      rhs.push(q(i === j ? -1 : 0));
+    }
+  }
+  const coefficients = solveLinear(rows, rhs);
+  const p = Array.from({ length: n }, () => Array.from({ length: n }, () => q0()));
+  basis.forEach(({ i, j }, index) => {
+    p[i][j] = coefficients[index];
+    p[j][i] = coefficients[index];
+  });
+  return p;
+}
+
+function verifyCtlmCounterexample(input, cert) {
+  const n = input?.nonedgeMatrix?.length;
+  need(Number.isInteger(n) && n >= 2 && n <= 8 && input.nonedgeMatrix.every((row) => Array.isArray(row) && row.length === n), "nonedgeMatrix must be square with 2–8 vertices.");
+  need(input.nonedgeMatrix.every((row, i) => row.every((value, j) => (value === 0 || value === 1) && (i !== j || value === 0))), "nonedgeMatrix must contain only zero/one entries and have a zero diagonal.");
+  const epsilon = q(input.epsilon);
+  const delta = q(input.delta);
+  const threshold = q(input.threshold);
+  need(cmp(epsilon, q0()) > 0 && cmp(delta, q0()) > 0 && cmp(epsilon, div(delta, add(q1(), delta))) < 0, "CTLN parameters must satisfy delta > 0 and 0 < epsilon < delta/(1+delta).");
+  need(cmp(threshold, q0()) > 0, "threshold must be positive.");
+  const weights = input.nonedgeMatrix.map((row, i) => row.map((nonedge, j) => i === j ? q0() : nonedge ? neg(add(q1(), delta)) : sub(epsilon, q1())));
+  const support = cert?.support;
+  need(Array.isArray(support) && support.length > 1 && support.every((i) => Number.isInteger(i) && i >= 0 && i < n), "support must contain at least two valid zero-based vertex indices.");
+  const selected = [...new Set(support)].sort((a, b) => a - b);
+  need(selected.length === support.length, "support must not contain duplicates.");
+  let clique = true;
+  for (let a = 0; a < selected.length; a += 1) {
+    for (let b = a + 1; b < selected.length; b += 1) {
+      if (input.nonedgeMatrix[selected[a]][selected[b]] !== 0 || input.nonedgeMatrix[selected[b]][selected[a]] !== 0) clique = false;
+    }
+  }
+  need(!clique, "The certified support is a clique, so it is not a counterexample to the target-free-clique classification.");
+
+  const fullMatrix = weights.map((row, i) => row.map((value, j) => sub(q(i === j ? 1 : 0), value)));
+  for (let mask = 1; mask < (1 << n); mask += 1) {
+    const indices = Array.from({ length: n }, (_, i) => i).filter((i) => mask & (1 << i));
+    const active = indices.map((i) => indices.map((j) => fullMatrix[i][j]));
+    need(!isZero(determinant(active)), `CTLN is degenerate: principal matrix for vertex subset {${indices.join(",")}} is singular.`);
+    for (let column = 0; column < indices.length; column += 1) {
+      const replaced = active.map((row, i) => row.map((value, j) => j === column ? q1() : value));
+      need(!isZero(determinant(replaced)), `CTLN is degenerate: uniform-input column replacement for vertex subset {${indices.join(",")}} is singular.`);
+    }
+  }
+
+  const activeJacobian = selected.map((i) => selected.map((j) => sub(weights[i][j], q(i === j ? 1 : 0))));
+  let lyapunovMatrix;
+  try {
+    lyapunovMatrix = exactLyapunovMatrix(activeJacobian).map((row) => row.map(qstr));
+  } catch (error) {
+    fail(`No exact Lyapunov witness could be computed for this active Jacobian: ${error.message}`);
+  }
+  const result = verifyThresholdLinear({ weights: weights.map((row) => row.map(qstr)), thresholds: Array.from({ length: n }, () => qstr(threshold)) }, { support: selected, lyapunovMatrix });
+  return {
+    checkedClaim: `The exact rational CTLN is legal and nondegenerate. Its nonclique support {${selected.join(",")}} is an exact equilibrium support with a rational Lyapunov stability certificate, so this finite network refutes the target-free-clique classification.`,
+    scope: `This checks one supplied CTLN with ${n} vertices using exact rational arithmetic. It does not classify stable supports for other graphs or parameter values, and it does not prove the broader stable-support classification requested by the research target. ${result.scope}`
+  };
+}
+
 const handlers = {
   "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
-  "stochastic-nonexplosion": { claims: ["finite-generator-drift", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert) },
+  "stochastic-nonexplosion": { claims: ["finite-generator-drift", "finite-generator-stationary-distribution", "finite-reversible-generator-spectral-gap", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert, envelope) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound"], run: verifyEvolutionOperators },
@@ -1420,7 +1636,7 @@ const handlers = {
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },
-  "threshold-linear-networks": { claims: ["stable-support"], run: verifyThresholdLinear }
+  "threshold-linear-networks": { claims: ["stable-support", "target-free-clique-counterexample"], run: (input, cert, envelope) => envelope.claimType === "target-free-clique-counterexample" ? verifyCtlmCounterexample(input, cert) : verifyThresholdLinear(input, cert) }
 };
 
 export function verifierCapabilities() {

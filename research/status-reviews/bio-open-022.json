@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-022",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "mammillary-identifiability-2025",
+    "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+    "locator": "Theorem 3.2 and discussion of model scope",
+    "statementEvidence": "The paper proves identifiability classifications for specified mammillary models, with detailed results for one input, one output, and no leaks; it does not cover arbitrary input/output/leak placements in all lengths."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "mammillary linear compartment model individual parameter identifiability inputs outputs leaks",
+      "parameter identifiability mammillary compartment models arbitrary n",
+      "generic global identifiability mammillary linear compartment models"
+    ],
+    "results": [
+      {
+        "title": "A Database for Identifiability Properties of Linear Compartmental Models",
+        "url": "https://arxiv.org/abs/2406.16132",
+        "relation": "Computes properties for a finite collection of models up to four compartments; it is not an arbitrary-size closed-form classification."
+      },
+      {
+        "title": "Identifiability of linear compartmental tree models and a general formula for input-output equations",
+        "url": "https://arxiv.org/abs/2106.08487",
+        "relation": "Characterizes a related one-input/one-output bidirected-tree class under precise leak and distance assumptions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The supplied wording asked for arbitrary mammillary inputs, outputs, and leaks without distinguishing global, generic global, or generic local identifiability. Recent work resolves several important placements and shows unidentifiable parameters in others. The target is narrowed to classification by placement and identifiability notion. No checker currently proves the classification for arbitrary model size."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-065",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "level-k-based-network-recognition-2026",
+    "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+    "url": "https://link.springer.com/article/10.1007/s11538-026-01789-y",
+    "locator": "Introduction and complexity results",
+    "statementEvidence": "The paper proves a formal recognition problem for level-k-based networks is NP-complete and explicitly identifies combinatorial characterizations as a direction for further work. NP-completeness does not rule out useful characterizations or parameterized algorithms."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "level-k-based phylogenetic networks structural characterization",
+      "recognizing level-k-based networks NP complete",
+      "combinatorial characterization level-k-based phylogenetic network"
+    ],
+    "results": [
+      {
+        "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770991/",
+        "relation": "The full article states the structural-characterization direction and establishes hardness for the formal recognition problem."
+      },
+      {
+        "title": "A Structure Theorem for Rooted Binary Phylogenetic Networks and Its Implications for Tree-Based Networks",
+        "url": "https://doi.org/10.1007/s11538-020-00794-z",
+        "relation": "Provides a structure theorem for tree-based networks, a related class; it does not give the requested level-k-based characterization."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "This item is explicitly supported as an open structural question by a 2026 primary source. The new wording fixes rooted binary networks and level k and acknowledges that the source has established an NP-complete recognition problem. The target remains open as a structural-characterization problem; source review alone does not establish novelty or a proof."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

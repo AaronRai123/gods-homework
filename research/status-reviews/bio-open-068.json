@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-068",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "leaf-reconstructibility-networks-2018",
+    "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+    "url": "https://doi.org/10.1137/17M1111930",
+    "locator": "Main theorem",
+    "statementEvidence": "This paper defines reconstructibility from the multiset of single-leaf-deleted subnetworks and proves that for every fixed k almost all binary level-k networks are leaf-reconstructible, while leaving exceptional networks and broader rooted cases."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "leaf reconstructibility phylogenetic networks single leaf deletion fixed level",
+      "exceptional phylogenetic networks not leaf reconstructible",
+      "rooted phylogenetic network reconstruct from leaf deleted subnetworks"
+    ],
+    "results": [
+      {
+        "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+        "url": "https://arxiv.org/abs/1701.08982",
+        "relation": "The preprint states the fixed-level almost-all result and treats the unrooted network reconstruction problem."
+      },
+      {
+        "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
+        "relation": "Provides an alternative bounded-subnetwork observation model for a restricted level-2 class."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original target omitted rootedness, the deletion operation, whether the leaf-deleted collection is a multiset, and the network equivalence convention. A major result already proves almost-all reconstructibility for fixed-level binary unrooted networks, so the remaining task is to characterize exceptional and rooted cases. The revised wording pins those distinctions. No automated checker classifies all such networks."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

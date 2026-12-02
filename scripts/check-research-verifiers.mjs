@@ -30,6 +30,8 @@ for (const example of examples) {
   if (broken.profileId === "crnt-dynamics" && broken.claimType === "deficiency") broken.certificate.deficiency += 1;
   else if (broken.profileId === "crnt-dynamics" && broken.claimType !== "deficiency") broken.input.reactions.pop();
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "finite-generator-drift") broken.certificate.driftMargin = "2";
+  else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "finite-generator-stationary-distribution") broken.certificate.stationaryDistribution[0] = "1/2";
+  else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "finite-reversible-generator-spectral-gap") broken.certificate.gapInterval = ["4", "5"];
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "compartment-model-7-generator-row") broken.certificate.transitions[0].rate = "2";
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "critical-one-catalyst-projection-row") broken.certificate.fragmentationMarkRates[0].rate = "2";
   else if (broken.profileId === "identifiability-algebra" && broken.claimType === "mammillary-unidentifiability-finite-witness") broken.certificate.pointB.a[0] = "0";
@@ -49,6 +51,7 @@ for (const example of examples) {
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "circular-split-decomposition") broken.input.distances[0][1] = "9";
   else if (broken.profileId === "discrete-ecology") broken.input.box = [["2", "3"]];
   else if (broken.profileId === "spatial-dynamics") broken.certificate.rootInterval = ["3", "4"];
+  else if (broken.profileId === "threshold-linear-networks" && broken.claimType === "target-free-clique-counterexample") broken.input.epsilon = "1";
   else if (broken.profileId === "threshold-linear-networks") broken.certificate.lyapunovMatrix = [["-1"]];
   const result = verifyResearchCertificate(broken);
   if (result.state !== "rejected_or_inconclusive") throw new Error(`${example.profileId} accepted a deliberately invalid certificate.`);

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-023",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "identifiable-catenary-cycles-2024",
+    "title": "Identifiability of Catenary and Directed-Cycle Linear Compartmental Models",
+    "url": "https://arxiv.org/abs/2412.05283",
+    "locator": "Abstract and main results",
+    "statementEvidence": "The work studies catenary and directed-cycle model classes and obtains identifiability results under specified input/output and leak placements, rather than a full arbitrary-placement classification of every individual parameter."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "catenary compartment model individual parameter identifiability arbitrary length",
+      "directed cycle linear compartment identifiability leaks input output",
+      "catenary identifiability transfer parameters linear compartment model"
+    ],
+    "results": [
+      {
+        "title": "Identifiable Paths and Cycles in Linear Compartmental Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934029/",
+        "relation": "Gives conditions for path/cycle identifiability under specified connectivity and leak assumptions."
+      },
+      {
+        "title": "Identifiability of Linear Compartmental Models: The Effect of Moving Inputs, Outputs, and Leaks",
+        "url": "https://arxiv.org/abs/1910.13549",
+        "relation": "Proves identifiability-preserving operations for selected catenary, cycle, and mammillary families."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The target was too broad about arbitrary length and all input/output placements. Existing research characterizes special catenary and cycle cases and separately studies how moving ports or leaks affects identifiability. The wording now fixes the identifiability notion and requests a complete placement-by-placement classification. No target-specific checker exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

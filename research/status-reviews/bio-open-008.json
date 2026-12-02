@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-008",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "gutierrez-deficiency-operations-2025",
+    "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+    "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+    "locator": "Abstract and Table 1",
+    "statementEvidence": "The authors analyze six specific transformations, prove deficiency never decreases, and compute its change. The preserved dynamical properties are capacities for nondegenerate multistationarity and periodic orbits, not full trajectory-by-trajectory or attractor equivalence."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher full text"
+    ],
+    "queries": [
+      "reaction network transformations preserve global dynamics equilibria periodic orbit capacity",
+      "operations chemical reaction networks preserve multistationarity periodic orbits deficiency",
+      "reaction network equivalence transformations preserve attractors stability types"
+    ],
+    "results": [
+      {
+        "title": "Splitting Reactions Preserves Nondegenerate Behaviors in Chemical Reaction Networks",
+        "url": "https://doi.org/10.1137/22M1478392",
+        "relation": "Proves one class of inheritance result preserving capacity for multiple equilibria or periodic orbits under stated assumptions, not the full global dynamics."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The broad phrase “preserve global dynamical behavior” was not a precise claim. A 2025 paper characterizes six operations that preserve the capacity for two types of behavior and determines deficiency changes; it does not preserve the exact number of attractors, their stability types, or their basins. The revised target asks for stronger guarantees or additional transformations. This is a scope reconciliation, not a claim that an open result has been solved."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

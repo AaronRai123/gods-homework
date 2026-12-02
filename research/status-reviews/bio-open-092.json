@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-092",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "core-motifs-dynamic-ctlms-2022",
+    "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+    "locator": "Abstract and graph-family analysis",
+    "statementEvidence": "The authors test five-node CTLNs and find core motifs predict static and dynamic attractors with a small number of exceptions. This is a computational observation supporting a conjecture, not a general graph characterization."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "combinatorial threshold linear network directed graph dynamic attractor criterion",
+      "core motifs predict dynamic attractors CTLN conjecture",
+      "CTLN graph conditions cyclic attractor versus fixed point"
+    ],
+    "results": [
+      {
+        "title": "Stable Fixed Points of Combinatorial Threshold-Linear Networks",
+        "url": "https://arxiv.org/abs/1909.05980",
+        "relation": "Gives graph rules for fixed-point supports in CTLNs, but does not fully classify dynamic attractors."
+      },
+      {
+        "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://doi.org/10.1137/21M1445120",
+        "relation": "Proves architecture-specific sequential-attractor results, not a criterion covering all directed graphs."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The target previously mixed “dynamic” with “not a fixed point” without specifying the neural model. In CTLNs, fixed-point support rules are substantially developed, while core-motif predictions for dynamic attractors remain based on tested finite graphs and conjectures. The target is narrowed to graph conditions in CTLNs. The finite support checker does not certify a global attractor classification."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

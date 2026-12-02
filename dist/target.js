@@ -118,6 +118,10 @@ async function load() {
             ? "The target-specific checker recomputes the complete exact-rational transition-rate row for one finite Equation 7 state and a supplied valid fragmentation law, including enzyme birth, substrate production, fragmentation, and rate-2 unordered coagulation. It does not decide explosion or nonexplosion or verify either preprint's infinite-state theorem."
           : record.verificationStatus === "bounded_critical_one_catalyst_projection_checker_available"
             ? "The target-specific checker verifies one exact row of the one-catalyst substrate projection at α=log(1/p), including every binomial-retention mark for a rational p in the supported finite range. It does not verify the full compartment population or prove nonexplosion at the critical boundary."
+        : record.verificationStatus.startsWith("bounded_finite_reversible_ctmc_spectral_gap_interval_checker_available")
+            ? "The target-specific checker verifies the smallest positive eigenvalue interval of one supplied finite reversible CTMC using exact rational characteristic-polynomial and Sturm-root counts. It does not prove network-family bounds, derive the generator from reaction-network structure, or cover nonreversible or infinite-state chains."
+        : record.verificationStatus.startsWith("finite_generator_stationary_distribution_checker_available")
+            ? "The target-specific checker verifies a strictly positive rational stationary distribution for a supplied finite irreducible CTMC generator by recomputing πQ=0 exactly. It does not derive rates from a reaction network, prove product form, or cover countably infinite state spaces."
         : "No target-specific automated verifier is active.";
       node(verifierPanel, "p", "research-limits", `Current target status: ${record.verificationStatus.replaceAll("_", " ")}. ${verifierScope}`);
     }

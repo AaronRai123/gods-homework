@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-091",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "ctlm-counterexample-2026",
+    "title": "A six-neuron counterexample to the target-free clique conjecture",
+    "url": "https://arxiv.org/abs/2607.21396",
+    "locator": "Abstract, Theorem 3.2, and the sufficient parameter-range theorem",
+    "statementEvidence": "The preprint gives a six-neuron nonclique stable full-support example, disproving the target-free-clique conjecture, and proves a complementary parameter range where that conjecture does hold."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "PubMed/PMC",
+      "Crossref",
+      "publisher search"
+    ],
+    "queries": [
+      "combinatorial threshold-linear networks classification stable fixed-point supports all graphs",
+      "target-free clique conjecture CTLN six neuron counterexample",
+      "CTLN stable supports parameter range target-free cliques"
+    ],
+    "results": [
+      {
+        "title": "Stable fixed points of combinatorial threshold-linear networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10795766/",
+        "relation": "Proves the target-free-clique characterization for symmetric and oriented graphs and for supports of size at most four, while stating the broader conjecture."
+      },
+      {
+        "title": "A six-neuron counterexample to the target-free clique conjecture",
+        "url": "https://arxiv.org/abs/2607.21396",
+        "relation": "A preprint refutes the narrow conjecture and proves a sufficient parameter region; it does not classify all directed graphs at all legal parameters."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original catalog item asks for a broader all-graph classification. The 2023 paper covers several graph classes and supports of size at most four. The 2026 preprint disproves the narrower target-free-clique conjecture with an explicit six-neuron example and proves a sufficient parameter region where the conjecture remains true. The new exact checker independently verifies one rational instance of the reported counterexample, including legality, nondegeneracy, equilibrium support, and stability. Neither the preprint result nor that finite certificate classifies all graphs and legal parameter values; the broad target therefore remains active."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

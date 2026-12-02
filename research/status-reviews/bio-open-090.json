@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-090",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "noise-induced-spatial-patterns-2013",
+    "title": "Noise-Induced Spatial Pattern Formation in Stochastic Reaction-Diffusion Systems",
+    "url": "https://arxiv.org/abs/1301.0170",
+    "locator": "Abstract and stochastic pattern analysis",
+    "statementEvidence": "The paper develops mechanisms for intrinsic-noise-induced spatial patterns; other work shows noise may generate temporal dynamics or amplify fluctuation-driven patterns, so whether it preserves a deterministic pattern depends on noise model and observable."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "stochastic reaction diffusion noise preserves destroys deterministic Turing pattern wavelength",
+      "intrinsic noise changes dominant wavelength reaction diffusion patterns",
+      "noise induced Turing spatial pattern stability long time"
+    ],
+    "results": [
+      {
+        "title": "Noise-Induced Temporal Dynamics in Turing Systems",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23679461/",
+        "relation": "Shows intrinsic noise can create temporal switching in a Turing system even when deterministic dynamics is stable, for particular kinetics."
+      },
+      {
+        "title": "Giant Amplification of Noise in Fluctuation-Induced Pattern Formation",
+        "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.118.018101",
+        "relation": "Shows intrinsic fluctuations can produce observable Turing-like patterns in a broad but stated class; it does not classify persistence of deterministic patterns generally."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The old wording mixed intrinsic noise, external forcing, perturbation amplitude, and pattern persistence. Published work demonstrates noise can generate patterns or temporal switching rather than simply preserve/destroy deterministic wavelengths. The revised target fixes the noise process and asks for the long-time wave-number distribution around a chosen deterministic pattern. No checker or general theorem is available."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

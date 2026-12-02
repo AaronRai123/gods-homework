@@ -199,6 +199,260 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-005",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "banaji-pantea-injectivity-multistationarity-2016",
+        "title": "Some Results on Injectivity and Multistationarity in Chemical Reaction Networks",
+        "url": "https://doi.org/10.1137/15M1034441",
+        "locator": "Abstract and main results",
+        "statementEvidence": "The paper gathers necessary and sufficient criteria for injectivity and multistationarity, but states them under a variety of assumptions on network structure and kinetics rather than one unrestricted structural criterion."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher full text"
+        ],
+        "queries": [
+          "necessary and sufficient structural conditions multistationarity mass-action network arbitrary graph",
+          "multistationarity structural criteria kinetics and reaction network topology",
+          "positive equilibria mass-action networks geometry bounds 2026"
+        ],
+        "results": [
+          {
+            "title": "Positive equilibria in mass action networks: geometry and bounds",
+            "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+            "relation": "Provides general positive-equilibrium parameterization and bounds, then stronger results for specified network classes; does not state the requested universal graph-only multistationarity criterion."
+          },
+          {
+            "title": "Characterizing Multistationarity Regimes in Biochemical Reaction Networks",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3389020/",
+            "relation": "Derives necessary/sufficient tests for particular biochemical models and parameter regimes, not all reaction networks."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The prior target treated “general necessary and sufficient structural conditions” as a known single open problem. The literature instead has many criteria whose scope depends on kinetics, network class, and whether the question is capacity for some rates or multistationarity at fixed rates. The new wording pins down positive mass-action rates and a stoichiometric class. Existing criteria and recent geometric bounds do not settle this unrestricted classification. Keep it as a derived research challenge; a status review cannot establish novelty."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-006",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "vassena-mass-action-hopf-criteria-2025",
+        "title": "Mass Action Systems: Two Criteria for Hopf Bifurcation Without Hurwitz",
+        "url": "https://doi.org/10.1137/24M1666859",
+        "locator": "Abstract and the two main criteria",
+        "statementEvidence": "The paper gives two sufficient criteria for periodic oscillations and proves a separate Hopf-capacity equivalence for fully open networks. These are not a necessary-and-sufficient classification of stable periodic orbits in all mass-action networks."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher full text"
+        ],
+        "queries": [
+          "mass action reaction network structural criteria stable periodic orbit all graphs",
+          "mass action Hopf bifurcation sufficient criteria network structure",
+          "feedback cycle global Hopf reaction networks stable periodic orbits"
+        ],
+        "results": [
+          {
+            "title": "Global Hopf bifurcation in networks with fast feedback cycles",
+            "url": "https://www.aimsciences.org/article/doi/10.3934/dcdss.2020344",
+            "relation": "Proves global Hopf results under a dominant monotone feedback-cycle condition; it does not classify all networks or stability of every resulting orbit."
+          },
+          {
+            "title": "The smallest bimolecular mass action reaction networks admitting Andronov-Hopf bifurcation",
+            "url": "https://doi.org/10.1088/1361-6544/acb0a8",
+            "relation": "Classifies a restricted small-network setting and demonstrates that the general target must pin network size and reaction-degree assumptions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The reviewed results supply sufficient criteria and characterize selected feedback or fully open cases. A periodic orbit or Hopf-capable equilibrium is not automatically a stable periodic orbit, so the original target conflated existence and stability. The revised target explicitly asks for necessary and sufficient conditions for some positive rates and a stable orbit. No source reviewed here settles that broad class; a complete novelty review remains necessary."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-007",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "banaji-feliu-positive-equilibria-bounds-2026",
+        "title": "Positive equilibria in mass action networks: geometry and bounds",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+        "locator": "Theorem 4.20 and Remark 4.23",
+        "statementEvidence": "For the stated (n,n,n−1) networks, Theorem 4.20 gives an upper bound of n positive nondegenerate equilibria per stoichiometric class. Remark 4.23 explicitly leaves open whether the bound is attained for general n and the minimum source molecularity required."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher full text"
+        ],
+        "queries": [
+          "\"Remark 4.23\" sharpness equilibrium bound mass action networks",
+          "attain n positive equilibria (n,n,n-1) reaction network source molecularity",
+          "Banaji Feliu positive equilibria bound sharpness follow-up"
+        ],
+        "results": [
+          {
+            "title": "Some bounds on positive equilibria in mass action networks",
+            "url": "https://arxiv.org/abs/2409.06877",
+            "relation": "Earlier preprint establishing related equilibrium bounds; the 2026 journal article refines them and explicitly states the remaining sharpness question."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "This is a source-stated open question in a 2026 primary paper, with a precise network class and bound. The article asks whether the n bound is attained for general n and what minimum source molecularity is necessary. A targeted search through 2026-12-01 found no follow-up resolving those questions. I changed the catalog claim from “stable equilibria” to the actual result, which counts positive nondegenerate equilibria; sharpness and minimum molecularity remain the open task."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-008",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "gutierrez-deficiency-operations-2025",
+        "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+        "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+        "locator": "Abstract and Table 1",
+        "statementEvidence": "The authors analyze six specific transformations, prove deficiency never decreases, and compute its change. The preserved dynamical properties are capacities for nondegenerate multistationarity and periodic orbits, not full trajectory-by-trajectory or attractor equivalence."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher full text"
+        ],
+        "queries": [
+          "reaction network transformations preserve global dynamics equilibria periodic orbit capacity",
+          "operations chemical reaction networks preserve multistationarity periodic orbits deficiency",
+          "reaction network equivalence transformations preserve attractors stability types"
+        ],
+        "results": [
+          {
+            "title": "Splitting Reactions Preserves Nondegenerate Behaviors in Chemical Reaction Networks",
+            "url": "https://doi.org/10.1137/22M1478392",
+            "relation": "Proves one class of inheritance result preserving capacity for multiple equilibria or periodic orbits under stated assumptions, not the full global dynamics."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The broad phrase “preserve global dynamical behavior” was not a precise claim. A 2025 paper characterizes six operations that preserve the capacity for two types of behavior and determines deficiency changes; it does not preserve the exact number of attractors, their stability types, or their basins. The revised target asks for stronger guarantees or additional transformations. This is a scope reconciliation, not a claim that an open result has been solved."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-009",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "desvillettes-fellner-tang-complex-balanced-rates-2017",
+        "title": "Trend to Equilibrium for Reaction-Diffusion Systems Arising from Complex Balanced Chemical Reaction Networks",
+        "url": "https://doi.org/10.1137/16M1073935",
+        "locator": "Abstract; quantitative convergence results",
+        "statementEvidence": "The paper proves exponential convergence for complex-balanced systems without boundary equilibria and gives a constructive explicit rate for cyclic reactions. Its boundary-equilibrium result treats a specific three-substance case."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher full text"
+        ],
+        "queries": [
+          "explicit quantitative convergence rates complex balanced mass action networks entropy dissipation",
+          "general complex balanced reaction network convergence rate boundary equilibria explicit",
+          "sharp rate convergence to equilibrium complex balanced reaction networks"
+        ],
+        "results": [
+          {
+            "title": "The entropy method for reaction-diffusion systems without detailed balance: First order chemical reaction networks",
+            "url": "https://doi.org/10.3934/krm.2017042",
+            "relation": "Gives computable exponential rates for first-order weakly reversible systems, a restricted class."
+          },
+          {
+            "title": "Convergence to equilibrium of renormalised solutions to nonlinear chemical reaction-diffusion systems",
+            "url": "https://doi.org/10.1007/s00033-018-0948-3",
+            "relation": "Studies convergence and boundary-equilibrium conditions for complex-balanced reaction-diffusion systems; does not provide the sharp general-network rate sought."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "There is established exponential-convergence theory, so the old formulation overstated the gap. The primary source proves broad convergence without boundary equilibria, a constructive explicit rate for cyclic reactions, and one special boundary case. The revised target is for explicit sharp rate formulas on general networks and broader boundary behavior. It is a narrowed extension; the finite CRNT checker does not certify asymptotic convergence rates."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-010",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "uncertain",
+      "primarySource": {
+        "sourceId": "crnt-feinberg-1987",
+        "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+        "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+        "locator": "Deficiency-zero and deficiency-one theorems",
+        "statementEvidence": "The classical paper relates deficiency and network structure to existence, uniqueness, and stability properties under stated mass-action hypotheses. It gives specific theorems, not a general numerical measure of all attractor complexity."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher full text"
+        ],
+        "queries": [
+          "reaction network deficiency quantitative bounds attractor count mass action",
+          "deficiency and periodic orbits multistationarity reaction networks operations",
+          "deficiency attractor complexity theorem beyond deficiency zero one"
+        ],
+        "results": [
+          {
+            "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+            "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+            "relation": "Relates deficiency change under six operations to preservation of multistationarity and periodic-orbit capacities, but not a general attractor-complexity measure."
+          },
+          {
+            "title": "Positive equilibria in mass action networks: geometry and bounds",
+            "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+            "relation": "Derives equilibrium-count bounds from rank, sources, partitions, and stoichiometric class data; it does not identify deficiency as a sufficient sole complexity measure."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "uncertain",
+        "reasoning": "The original wording did not define “complexity” or specify which attractor property should be bounded. Deficiency-zero and deficiency-one theorems constrain selected equilibrium behavior, while newer bounds use more than deficiency alone (including rank, sources, and stoichiometric structure). This review cannot turn the vague question into a theorem target or establish novelty. The catalog now makes the missing definition explicit; it needs further mathematical curation before proof work."
+      },
+      "recommendedNextStep": "needs_more_research"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-011",
       "reviewedThrough": "2026-12-01",
       "verdict": "appears_covered",
@@ -346,6 +600,314 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-014",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stochastic-product-form-deficiency-zero-2010",
+        "title": "Product-Form Stationary Distributions for Deficiency Zero Chemical Reaction Networks",
+        "url": "https://doi.org/10.1007/s11538-010-9517-4",
+        "locator": "Abstract and main theorem",
+        "statementEvidence": "Anderson, Craciun, and Kurtz prove that a complex-balanced deterministic mass-action system yields a product-form stationary distribution on every closed irreducible stochastic class; weakly reversible deficiency-zero networks provide a structural sufficient condition."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "product-form stationary distributions stochastic mass-action networks necessary sufficient graph conditions",
+          "Poisson product-form stationary distribution complex balanced reaction networks stochastic",
+          "stochastic reaction network product form stationary distribution characterization"
+        ],
+        "results": [
+          {
+            "title": "Stationary distributions via decomposition of stochastic reaction networks",
+            "url": "https://link.springer.com/article/10.1007/s00285-021-01620-3",
+            "relation": "Develops further stationary-distribution and decomposition results on irreducible classes; it does not give an unrestricted graph-only classification of all product-form laws."
+          },
+          {
+            "title": "Product-Form Poisson-Like Distributions and Complex Balanced Reaction Systems",
+            "url": "https://epubs.siam.org/doi/10.1137/15M1029916",
+            "relation": "Extends product-form results and stochastic deficiency-zero statements, reinforcing that the catalog must distinguish Poisson product form from arbitrary factorization."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original wording asks for a characterization but does not specify which meaning of product form (independent coordinates, Poisson product form, or a conditional law on a conservation class). Established sufficient results cover complex-balanced systems and deficiency-zero subclasses. The question is now explicit about factorization and the stronger Poisson form. The finite-generator checker verifies one finite CTMC stationary law; it does not infer a product form or prove the network-wide criterion."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-015",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stochastic-exponential-ergodicity-path-2023",
+        "title": "A New Path Method for Exponential Ergodicity of Markov Processes on Z^d, with Applications to Stochastic Reaction Networks",
+        "url": "https://arxiv.org/abs/2309.06970",
+        "locator": "Abstract and reaction-network applications",
+        "statementEvidence": "The paper supplies sufficient conditions for a positive L2 spectral gap and exponential ergodicity, including open complex-balanced models, while also showing detailed balance alone does not guarantee exponential ergodicity."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "exponential ergodicity spectral gap stochastic reaction networks structural sufficient conditions",
+          "non exponential ergodicity complex balanced chemical reaction networks",
+          "stochastic mass action networks L2 convergence rate stationary distribution"
+        ],
+        "results": [
+          {
+            "title": "A Path Method for Non-Exponential Ergodicity of Markov Chains and Its Application for Chemical Reaction Systems",
+            "url": "https://arxiv.org/abs/2402.05343",
+            "relation": "Constructs additional detailed-balanced and complex-balanced examples with non-exponential ergodicity, so the desired structural criteria must distinguish subclasses and parameter regimes."
+          },
+          {
+            "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+            "url": "https://arxiv.org/abs/2309.07386",
+            "relation": "Provides quantitative stationary approximation bounds under sufficient assumptions; it does not characterize exponential convergence of the exact chain."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The earlier target said only “structural conditions” and did not identify a convergence norm, the chain class, or whether the desired conditions should be sufficient or necessary. The revised target pins convergence to L2 and calls for rates. Published criteria establish meaningful subclasses and counterexamples, so this remains a derived classification problem rather than a wholly untouched area. The existing finite stationary-distribution checker proves no convergence rate."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-016",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stochastic-exponential-ergodicity-path-2023",
+        "title": "A New Path Method for Exponential Ergodicity of Markov Processes on Z^d, with Applications to Stochastic Reaction Networks",
+        "url": "https://arxiv.org/abs/2309.06970",
+        "locator": "Abstract and spectral-gap results",
+        "statementEvidence": "The article gives criteria implying a positive L2 spectral gap for specified Markov chains and stochastic reaction-network classes; a separate paper constructs complex-balanced examples without exponential ergodicity, showing that “sharp bounds” need explicit class and parameter quantifiers."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "spectral gap stochastic chemical reaction networks sharp bounds rates volume",
+          "positive spectral gap complex balanced stochastic reaction networks counterexample",
+          "spectral gap product form network process reaction network"
+        ],
+        "results": [
+          {
+            "title": "A Path Method for Non-Exponential Ergodicity of Markov Chains and Its Application for Chemical Reaction Systems",
+            "url": "https://arxiv.org/abs/2402.05343",
+            "relation": "Shows detailed-balanced and complex-balanced models may fail exponential ergodicity, precluding an unqualified positive lower bound over all such networks."
+          },
+          {
+            "title": "Spectral gap for network processes",
+            "url": "https://www.math.uni.wroc.pl/~lorek/papers/LorekSzekli_SpectralGap_JAP.pdf",
+            "relation": "Studies spectral gaps for specific network processes and product-form measures; it does not establish universal sharp bounds for biochemical CRNs."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "A spectral gap is defined only after specifying the generator, state space, invariant measure, and function space. The source literature includes positive-gap criteria and balanced counterexamples with non-exponential convergence. The revised target therefore asks for matching bounds within specified graph and kinetic classes and allows zero gap. No checker currently certifies spectral gaps or bounds for stochastic reaction networks."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-017",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stochastic-deterministic-modes-2016",
+        "title": "A Comparison of Deterministic and Stochastic Modeling Approaches for Biochemical Reaction Systems: On Fixed Points, Means, and Modes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5005346/",
+        "locator": "Abstract and comparison of fixed points, means, and modes",
+        "statementEvidence": "The comparison documents that deterministic fixed points, stochastic means, and stationary probability modes need not match; reversible reaction-network examples also exhibit stochastic bimodality with deterministic monostability."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "deterministic stable equilibria stochastic stationary distribution modes system size chemical reaction networks",
+          "stochastic bimodality deterministically monostable reaction network",
+          "stochastically induced bistability chemical reaction systems stationary distribution"
+        ],
+        "results": [
+          {
+            "title": "Stochastic bimodalities in deterministically monostable reversible chemical networks due to network topology reduction",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792330/",
+            "relation": "Provides concrete counterexamples to a direct equivalence between deterministic multistability and stochastic stationary multimodality."
+          },
+          {
+            "title": "Stochastically-induced bistability in chemical reaction systems",
+            "url": "https://projecteuclid.org/journals/annals-of-applied-probability/volume-24/issue-3/Stochastically-induced-bistability-in-chemical-reaction-systems/10.1214/13-AAP946.pdf",
+            "relation": "Analyzes stochastic bistability mechanisms in a particular two-species model; it does not provide a general correspondence theorem."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The phrase “multistability produces multimodality” hides choices of volume scaling, stationary law, mode definition, and boundary treatment. Existing work gives examples where deterministic and stochastic mode counts differ in both directions. The revised statement asks for a model-class and scaling-specific criterion. The current exact finite CTMC checker can validate stationary probabilities for a supplied finite chain but has no automatic mapping from deterministic equilibria to modes."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-018",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stochastic-multiscale-error-2021",
+        "title": "Accuracy of Multiscale Reduction for Stochastic Reaction Systems",
+        "url": "https://doi.org/10.1137/19M1301928",
+        "locator": "Abstract and main theorem",
+        "statementEvidence": "Enciso and Kim establish an error bound for a short-time approximation of low-copy species in multiscale stochastic reaction systems. Separate work gives finite-volume corrections for enzyme-network classes and stationary LNA bounds under sufficient assumptions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "quantitative finite volume error bounds stochastic reaction networks deterministic approximation",
+          "stochastic chemical reaction networks short time approximation error bound multiscale",
+          "stationary distribution linear noise approximation non asymptotic error bounds reaction networks"
+        ],
+        "results": [
+          {
+            "title": "Stochastic Theory of Large-Scale Enzyme-Reaction Networks: Finite Copy Number Corrections to Rate Equation Models",
+            "url": "https://doi.org/10.1063/1.3505552",
+            "relation": "Derives steady-state finite-volume corrections for enzyme-catalyzed networks in a particular class, not a general approximation theorem for arbitrary CRNs."
+          },
+          {
+            "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+            "url": "https://arxiv.org/abs/2309.07386",
+            "relation": "Proves non-asymptotic stationary-distribution error bounds under explicit sufficient assumptions, narrowing the unsolved portion to more general classes and necessary/sharp bounds."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The catalog asked for general “finite-volume error bounds” without naming the approximation, distance, time horizon, volume scaling, or moment assumptions. Existing research already provides bounds for multiscale short-time laws, enzyme steady-state corrections, and stationary LNA under sufficient conditions. The target now asks for explicit bounds on a pinned model class and specified regime. No target-specific automated checker currently verifies a probabilistic approximation theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-019",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stationary-lna-2024",
+        "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+        "url": "https://arxiv.org/abs/2309.07386",
+        "locator": "Abstract and stationary-distribution results; revised preprint dated 2024-01-31",
+        "statementEvidence": "The authors distinguish established finite-time law-of-large-numbers and central-limit results from the mostly unanswered stationary-distribution analogue. They prove sufficient conditions and quantitative error bounds for stationary convergence to the linear-noise approximation."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "stationary distribution large volume limit linear noise approximation stochastic reaction network",
+          "commutation long time and system size limits stochastic chemical reaction networks stationary distribution",
+          "stationary distributions scaled reaction networks linear noise convergence"
+        ],
+        "results": [
+          {
+            "title": "Stationary distributions via decomposition of stochastic reaction networks",
+            "url": "https://link.springer.com/article/10.1007/s00285-021-01620-3",
+            "relation": "Develops conditions and decomposition methods for stationary distributions on irreducible components, but not the general large-volume stationary LNA characterization."
+          },
+          {
+            "title": "Asymptotic analysis for stationary distributions of scaled reaction networks",
+            "url": "https://arxiv.org/abs/2402.02276",
+            "relation": "Studies limits of stationary distributions for a reduced class with noninteracting species; it does not settle the broader necessary-and-sufficient characterization."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The catalog question used “stochastic and deterministic long-time limits” without saying which distribution, scaling, initial condition, or mode of convergence was meant. It is now narrowed to stationary distributions centered and scaled near a stable deterministic equilibrium. Grunberg and Del Vecchio give sufficient conditions and error bounds for this stationary approximation, so it would be inaccurate to say no theory exists. The cited result does not provide necessary and sufficient conditions for arbitrary mass-action networks. The finite generator checker cannot certify a countable-state limit theorem; this target still needs a formal theorem statement and a new proof route."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-020",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "stochastic-noise-oscillations-stable-node-2013",
+        "title": "Molecular Noise Induces Concentration Oscillations in Chemical Systems with Stable Node Steady States",
+        "url": "https://doi.org/10.1063/1.4788979",
+        "locator": "Abstract and two-species results",
+        "statementEvidence": "Toner and Grima show that intrinsic noise can generate oscillatory concentration spectra even around deterministic stable nodes, derive frequency and quality-factor bounds for two-species systems, and distinguish internal from external noise."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "noise induced coherent oscillations stochastic chemical reaction network stable deterministic fixed point",
+          "molecular noise stable node frequency quality factor chemical reaction network",
+          "intrinsic noise frequency spectrum stochastic chemical oscillations deterministic stable fixed point"
+        ],
+        "results": [
+          {
+            "title": "Intrinsic Noise Alters the Frequency Spectrum of Mesoscopic Oscillatory Chemical Reaction Systems",
+            "url": "https://www.nature.com/articles/srep00154",
+            "relation": "Studies how intrinsic noise changes stochastic frequency spectra and illustrates sustained stochastic oscillations when deterministic dynamics approaches a stable fixed point."
+          },
+          {
+            "title": "Chemical Oscillations out of Chemical Noise",
+            "url": "https://arxiv.org/abs/1004.2722",
+            "relation": "Analyzes noise-sustained oscillation and chaos in a restricted one-species chemical-kinetics setting; it does not classify arbitrary reaction networks."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The source literature already distinguishes noise-excited fluctuations near deterministic fixed points from deterministic limit cycles in specific settings, including stable-node examples. The original broad wording omitted the observable (trajectory, spectrum, or stationary law) and model class. The revised statement makes the intended spectral distinction explicit. No exact verifier presently classifies stochastic oscillations or proves spectral properties from reaction-network structure."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-021",
       "reviewedThrough": "2026-12-02",
       "verdict": "appears_covered",
@@ -395,6 +957,407 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-022",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "mammillary-identifiability-2025",
+        "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+        "locator": "Theorem 3.2 and discussion of model scope",
+        "statementEvidence": "The paper proves identifiability classifications for specified mammillary models, with detailed results for one input, one output, and no leaks; it does not cover arbitrary input/output/leak placements in all lengths."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "mammillary linear compartment model individual parameter identifiability inputs outputs leaks",
+          "parameter identifiability mammillary compartment models arbitrary n",
+          "generic global identifiability mammillary linear compartment models"
+        ],
+        "results": [
+          {
+            "title": "A Database for Identifiability Properties of Linear Compartmental Models",
+            "url": "https://arxiv.org/abs/2406.16132",
+            "relation": "Computes properties for a finite collection of models up to four compartments; it is not an arbitrary-size closed-form classification."
+          },
+          {
+            "title": "Identifiability of linear compartmental tree models and a general formula for input-output equations",
+            "url": "https://arxiv.org/abs/2106.08487",
+            "relation": "Characterizes a related one-input/one-output bidirected-tree class under precise leak and distance assumptions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The supplied wording asked for arbitrary mammillary inputs, outputs, and leaks without distinguishing global, generic global, or generic local identifiability. Recent work resolves several important placements and shows unidentifiable parameters in others. The target is narrowed to classification by placement and identifiability notion. No checker currently proves the classification for arbitrary model size."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-023",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "identifiable-catenary-cycles-2024",
+        "title": "Identifiability of Catenary and Directed-Cycle Linear Compartmental Models",
+        "url": "https://arxiv.org/abs/2412.05283",
+        "locator": "Abstract and main results",
+        "statementEvidence": "The work studies catenary and directed-cycle model classes and obtains identifiability results under specified input/output and leak placements, rather than a full arbitrary-placement classification of every individual parameter."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "catenary compartment model individual parameter identifiability arbitrary length",
+          "directed cycle linear compartment identifiability leaks input output",
+          "catenary identifiability transfer parameters linear compartment model"
+        ],
+        "results": [
+          {
+            "title": "Identifiable Paths and Cycles in Linear Compartmental Models",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934029/",
+            "relation": "Gives conditions for path/cycle identifiability under specified connectivity and leak assumptions."
+          },
+          {
+            "title": "Identifiability of Linear Compartmental Models: The Effect of Moving Inputs, Outputs, and Leaks",
+            "url": "https://arxiv.org/abs/1910.13549",
+            "relation": "Proves identifiability-preserving operations for selected catenary, cycle, and mammillary families."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The target was too broad about arbitrary length and all input/output placements. Existing research characterizes special catenary and cycle cases and separately studies how moving ports or leaks affects identifiability. The wording now fixes the identifiability notion and requests a complete placement-by-placement classification. No target-specific checker exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-024",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "identifiable-paths-cycles-2022",
+        "title": "Identifiable Paths and Cycles in Linear Compartmental Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934029/",
+        "locator": "Abstract, Sections 3–6, and definitions of global and generic global identifiability",
+        "statementEvidence": "The paper gives graph-based necessary and sufficient results for specified path/cycle model classes and necessary conditions for other stated graph regimes. It distinguishes globally identifiable coefficient maps from generic global identifiability."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "PubMed/PMC",
+          "arXiv",
+          "Crossref",
+          "publisher search"
+        ],
+        "queries": [
+          "graph conditions global identifiability arbitrary linear compartment models inputs outputs leaks",
+          "linear compartmental models graph-theoretic global identifiability necessary sufficient conditions",
+          "database identifiability properties linear compartmental models up to four compartments"
+        ],
+        "results": [
+          {
+            "title": "Identifiability of linear compartmental tree models and a general formula for input-output equations",
+            "url": "https://arxiv.org/abs/2106.08487",
+            "relation": "Completely characterizes one-input, one-output bidirectional trees, including catenary and mammillary families; this is a restricted graph class."
+          },
+          {
+            "title": "Database for identifiability properties of linear compartmental models",
+            "url": "https://arxiv.org/abs/2406.16132",
+            "relation": "Computes parameter identifiability for 73,416 isomorphism classes through four compartments and finds a counterexample to a prior conjecture; finite database coverage is not a general graph theorem."
+          },
+          {
+            "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+            "relation": "Gives recent identifiability results for mammillary models, another restricted family."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The supplied item was a broad research challenge rather than a verbatim open question from one paper. The sources establish graph criteria for certain path/cycle classes and a full criterion for one-input, one-output bidirectional trees. A database covers all eligible models only up to four compartments, and recent mammillary work is also class-specific. These results do not give the requested arbitrary-graph characterization. The wording must preserve the distinction between global identifiability (unique recovery) and generic global identifiability (uniqueness away from exceptional parameter sets); the current finite witness checker proves particular nonidentifiability examples, not a classification."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-025",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "algebraic-approach-identifiability-2021",
+        "title": "An Algebraic Approach to Identifiability",
+        "url": "https://www.mdpi.com/1999-4893/14/9/255",
+        "locator": "Polynomial-system and differential-algebra sections",
+        "statementEvidence": "The article applies algebraic methods to input-output relations of nonlinear polynomial state-space systems and obtains identifiability results; a universal minimal-realization classification for every bounded-degree biological model is not one theorem in this source."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "minimal realization polynomial dynamical systems input output equivalence",
+          "algebraic identifiability polynomial biological state space models",
+          "canonical polynomial realizations same response map"
+        ],
+        "results": [
+          {
+            "title": "Parameter Identifiability and Input-Output Equations",
+            "url": "https://arxiv.org/abs/2007.14787",
+            "relation": "Characterizes input-output identifiable functions under explicit differential-algebraic hypotheses, a relevant invariant but not a complete classification of all polynomial realizations."
+          },
+          {
+            "title": "Discrete-time polynomial systems with inputs and outputs: structure, reachability, observability, and minimal realizations",
+            "url": "https://arxiv.org/abs/2609.36423",
+            "relation": "Recent work develops realization theory for a discrete-time polynomial-system class; its assumptions and setting do not settle continuous-time biological models generally."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Minimal realization” and “observational equivalence” require choices of continuous versus discrete time, admissible input signals, initial states, degree bound, and allowed state-coordinate transformations. Algebraic identifiability theory supplies methods and partial characterizations, but the original statement implied one universal classification. The revised target pins the model and equivalence relation. No bounded-degree certificate checker is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-026",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "minimal-output-sets-identifiability-2018",
+        "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+        "locator": "Abstract and model-specific output-set algorithm",
+        "statementEvidence": "The authors compute minimal measured-output sets for structural identifiability in specified differential-equation models. This concerns parameter identifiability from selected outputs and does not imply that every hidden state is recoverable when the full system is unobservable."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "hidden state recoverable input output history nonlinear observability polynomial systems",
+          "minimal outputs structural identifiability biological models",
+          "state function identifiable despite unobservable system"
+        ],
+        "results": [
+          {
+            "title": "An Algebraic Approach to Identifiability",
+            "url": "https://www.mdpi.com/1999-4893/14/9/255",
+            "relation": "Uses input-output elimination to study identifiable parameter/state functions in polynomial models."
+          },
+          {
+            "title": "Structural Identifiability of Dynamic Systems Biology Models",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5085250/",
+            "relation": "Presents methods to identify observable states and identifiable parameter combinations under model-specific assumptions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Unobservable” is a property of a state relative to a model and outputs, while “inferable” could mean exact state observability, recovery of a state function, or parameter identifiability. The target is narrowed to a designated hidden state/function and complete noiseless input-output histories. Existing tools cover many specified models, but there is no universal theorem for arbitrary biological models. No dedicated verifier exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-027",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "polynomial-input-output-identifiability-2020",
+        "title": "Parameter Identifiability and Input-Output Equations",
+        "url": "https://arxiv.org/abs/2007.14787",
+        "locator": "Main results on input-output identifiable functions",
+        "statementEvidence": "The paper relates parameter identifiability to the field generated by input-output equation coefficients under stated differential-algebraic assumptions; it does not give complete invariants for all bounded-degree polynomial biological models."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "complete invariants input output equivalence polynomial dynamical systems",
+          "input output identifiable functions polynomial systems differential algebra",
+          "minimal realization polynomial systems algebraic geometry"
+        ],
+        "results": [
+          {
+            "title": "An Algebraic Approach to Identifiability",
+            "url": "https://www.mdpi.com/1999-4893/14/9/255",
+            "relation": "Applies polynomial ideals and Gröbner bases to local and global identifiability for particular nonlinear polynomial system formulations."
+          },
+          {
+            "title": "Discrete-time polynomial systems with inputs and outputs: structure, reachability, observability, and minimal realizations",
+            "url": "https://arxiv.org/abs/2609.36423",
+            "relation": "Develops algebraic realization criteria for discrete-time polynomial systems only; it does not provide the requested continuous-time bounded-degree biological invariant classification."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The term “complete invariant” was underspecified: it might mean equality of transfer/input-output maps, equality of parameter fibers, or equivalence under a chosen state transformation. Existing algebraic output relations are invariants in restricted settings, but a general complete invariant and realization-classification theorem is not established by these sources. The revised target defines the requested equivalence and bounded-degree scope. No checker exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-028",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "identifiable-reparametrizations-compartment-models-2013",
+        "title": "Identifiable Reparametrizations of Linear Compartment Models",
+        "url": "https://doi.org/10.1016/j.jsc.2013.11.002",
+        "locator": "Main theorem and Algorithm 6.1",
+        "statementEvidence": "Meshkat and Sullivant prove for a specified class of linear models that an identifiable scaling reparameterization exists exactly when a monomial scaling reparameterization exists, and provide an algorithm; this does not cover arbitrary nonlinear biological models or all positivity/biological-meaning constraints."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "positive identifiable reparameterization biological ODE parameters",
+          "identifiable scaling reparameterizations linear compartment models monomial",
+          "biologically meaningful positive reparameterization identifiability"
+        ],
+        "results": [
+          {
+            "title": "An Algebraic Approach to Identifiability",
+            "url": "https://www.mdpi.com/1999-4893/14/9/255",
+            "relation": "Provides broader algebraic methods for polynomial systems, but does not certify that reparameterizations preserve positivity or biological interpretation in every model."
+          },
+          {
+            "title": "Algorithm to Find New Identifiable Reparametrizations of Parametric Rational ODE Models",
+            "url": "https://math.berkeley.edu/~scanlon/papers/algorithms-parameter.pdf",
+            "relation": "Develops computational reparameterization methods for rational ODE classes, with model-specific assumptions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "Identifiable combinations can be rational or algebraic without being positive coordinates or biologically meaningful parameters. The original target did not define what counts as meaningful or how the reparameterization must preserve the positive parameter domain. The revised target makes positivity and output preservation explicit. Existing algorithms solve restricted model classes; no general checker currently decides this property."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-029",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "minimal-experimental-design-identifiability-2023",
+        "title": "Minimally Sufficient Experimental Design Using Identifiability Analysis",
+        "url": "https://doi.org/10.1038/s41540-023-00325-1",
+        "locator": "Abstract and experimental-design workflow",
+        "statementEvidence": "The paper develops model-specific methods to choose measurements and time points for parameter identifiability and practical design goals; it does not establish a universal sharp number of observations for arbitrary mechanism-identification problems."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "minimum observations experiments structural identifiability biological models",
+          "minimal output sets identifiability differential equation models",
+          "experimental design sample times input excitation parameter identifiability"
+        ],
+        "results": [
+          {
+            "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+            "relation": "Computes minimal output-variable sets for specified models, showing one precise interpretation of “number of observations.”"
+          },
+          {
+            "title": "Input-Dependent Structural Identifiability of Nonlinear Systems",
+            "url": "https://doi.org/10.1109/LCSYS.2018.2868608",
+            "relation": "Shows required input excitation is model-dependent and can affect how many separate experiments suffice."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The earlier question conflated measured variables, time samples, repeated experiments, and mechanism discrimination; these are different resource counts. Published methods optimize such choices for specified models and data criteria. The revised target names all three quantities and restricts claims to a specified class/protocol. No checker or universal sharp bound is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-030",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "input-dependent-identifiability-2019",
+        "title": "Input-Dependent Structural Identifiability of Nonlinear Systems",
+        "url": "https://doi.org/10.1109/LCSYS.2018.2868608",
+        "locator": "Abstract and method",
+        "statementEvidence": "The authors characterize input-excitation conditions required for structural local identifiability in nonlinear systems and discuss replacing time-varying inputs with multiple constant-input experiments. The paper does not compare these interventions against adding measured outputs across arbitrary biological model classes."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Crossref",
+          "arXiv",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "add output versus input experiment structural identifiability nonlinear models",
+          "input-dependent identifiability observability experimental design",
+          "minimal measured outputs identifiability biological network"
+        ],
+        "results": [
+          {
+            "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+            "relation": "Studies model-specific gains from adding observed outputs."
+          },
+          {
+            "title": "Minimally Sufficient Experimental Design Using Identifiability Analysis",
+            "url": "https://doi.org/10.1038/s41540-023-00325-1",
+            "relation": "Selects measurements, times, and experiments under practical identifiability criteria, but does not establish a universal ranking of outputs versus inputs."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "Adding an observed variable changes the output map; adding an experimental input changes excitation and may require a new model protocol. Their relative value depends on model structure, input constraints, and whether the criterion is structural or practical identifiability. The revised question makes those assumptions explicit. Existing work analyzes each intervention in restricted settings; no cross-class theorem or automated checker exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-031",
       "reviewedThrough": "2026-12-01",
       "verdict": "uncertain",
@@ -437,6 +1400,402 @@
         "reasoning": "The primary paper explicitly presents the absence of motif-avoidant attractors in many biological Boolean models as an unresolved explanatory question and suggests identifying broad network subclasses with no such attractors. It also provides known necessary conditions and extensive computational observations. Exact-title, topic, and follow-up searches surfaced the primary paper and its same-author preprint but no independent later resolution. The target's wording is much broader than a single theorem, and this search is not a comprehensive review of the Boolean-network literature; retain the target as a research direction while a specialist review refines its scope and novelty."
       },
       "recommendedNextStep": "needs_more_research"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-032",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "motif-avoidant-attractors-2025",
+        "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+        "url": "https://doi.org/10.1007/s00285-025-02235-8",
+        "locator": "Abstract and Sections 2–4",
+        "statementEvidence": "The authors formulate the rarity question, report no motif-avoidant attractors in their analyzed biological models, and derive observations about network reductions and edge additions; this is evidence about those models, not a probability theorem for every biological-network distribution."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "motif avoidant attractors asynchronous Boolean networks rarity biological models",
+          "Boolean network motif avoidant attractors random ensemble probability",
+          "asynchronous Boolean networks signed cycles trap spaces motif avoidant"
+        ],
+        "results": [
+          {
+            "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+            "url": "https://arxiv.org/abs/2302.03108",
+            "relation": "Shows deletion operations can alter complex asynchronous attractors and gives restricted structural bounds, useful for a theorem but not a general rarity explanation."
+          },
+          {
+            "title": "Attractor separation and signed cycles in asynchronous Boolean networks",
+            "url": "https://arxiv.org/abs/2206.11651",
+            "relation": "Relates asynchronous attractor structure to signed cycles for specified properties, but does not derive the frequency of motif-avoidant attractors in biological ensembles."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The supplied question described a biological rarity without defining the network ensemble or probability measure. The cited source is an explicit open-problem paper and reports a finite/model-set observation, plus structural lemmas; it does not prove universal rarity. The target now asks for a probability bound under a specified model distribution. Existing Boolean checker only exhausts finite networks and does not establish ensemble probabilities."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-033",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "boolean-reduction-neg-autoregulation-2023",
+        "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+        "url": "https://arxiv.org/abs/2302.03108",
+        "locator": "Abstract and main results",
+        "statementEvidence": "The article shows that eliminating non-autoregulated components generally guarantees preservation only of fixed points, gives sufficient conditions for preserving complex attractors, and notes mediator removal may change asymptotic behavior."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "node deletion reduction Boolean network introduces attractors asynchronous",
+          "elimination Boolean components preservation complex attractors sufficient conditions",
+          "Boolean network mediator deletion changes attractor landscape"
+        ],
+        "results": [
+          {
+            "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162798/",
+            "relation": "Gives examples in which node deletion can introduce motif-avoidant attractors, a specific instance of attractor changes under reduction."
+          },
+          {
+            "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+            "url": "https://doi.org/10.1137/13090537X",
+            "relation": "Proves attractor preservation for a particular two-step reduction under general asynchronous updating; it does not classify all deletion operations."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original phrasing did not specify what “deletion” does to the update rule or whether equivalence means fixed points, cycles, or full strongly connected attractors. Existing theorems prove preservation only for specific reduction operations and show other deletions can change the attractor set. The revised target asks for an operation-by-operation classification. Finite attractor enumeration can verify one case but does not prove general conditions."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-034",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "boolean-reduction-2011",
+        "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+        "url": "https://doi.org/10.1137/13090537X",
+        "locator": "Main theorem",
+        "statementEvidence": "Saadatpour, Albert, and Reluga prove that a two-step reduction preserves fixed points and complex attractors in general asynchronous Boolean models, with a one-to-one relation between original and reduced attractors."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "Boolean network reduction preserves attractors asynchronous necessary sufficient conditions",
+          "attractor preserving Boolean network reduction node elimination theorem",
+          "Boolean network reduction spurious attractors mediator nodes"
+        ],
+        "results": [
+          {
+            "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+            "url": "https://arxiv.org/abs/2302.03108",
+            "relation": "Extends one elimination method and derives sufficient conditions for complex-attractor preservation while also giving cases where common mediator deletion fails."
+          },
+          {
+            "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162798/",
+            "relation": "Uses known reduction effects and shows attractor-specific consequences; it does not provide a necessary-and-sufficient classification of all reductions."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "A proven general asynchronous reduction already exists for particular eliminations. Therefore the unqualified “establish conditions” wording misses known results and does not say whether the intended contribution is a new reduction rule or a completeness classification. The target now asks to classify operations and their precise attractor projection/lifting. Existing checker verifies finite attractors but not a symbolic preservation theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-035",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "positive-circuit-attractor-bounds-2009",
+        "title": "Positive Circuits and Maximal Number of Fixed Points in Discrete Dynamical Systems",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0166218X09002674",
+        "locator": "Main theorem",
+        "statementEvidence": "The paper gives upper bounds on fixed points and more generally attractors of asynchronous discrete networks using the structure of positive circuits, so several broad graph-only bounds are already known."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "asynchronous Boolean network cyclic attractor count signed interaction graph bounds",
+          "positive circuit attractor bounds discrete dynamical systems",
+          "Boolean network maximum period signed graph feedback structure"
+        ],
+        "results": [
+          {
+            "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+            "url": "https://arxiv.org/abs/2302.03108",
+            "relation": "Provides a separate bound using positive feedback vertex sets and discusses asynchronous reduction conditions."
+          },
+          {
+            "title": "Attractor separation and signed cycles in asynchronous Boolean networks",
+            "url": "https://arxiv.org/abs/2206.11651",
+            "relation": "Derives additional necessary signed-cycle conditions for separation properties of attractors, not sharp period bounds for every signed graph."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original target could be read as asking for all cyclic-attractor bounds, but positive-circuit theorems already constrain fixed points and asynchronous attractors. The unresolved part needs a specified graph family and a metric such as attractor count or maximum period. The revised target makes both explicit. No symbolic verifier currently proves such arbitrary-family bounds."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-036",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "positive-circuit-attractor-bounds-2009",
+        "title": "Positive Circuits and Maximal Number of Fixed Points in Discrete Dynamical Systems",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0166218X09002674",
+        "locator": "Fixed-point and attractor upper bounds",
+        "statementEvidence": "The result bounds numbers of fixed points using positive-circuit structure and generalizes bounds to asynchronous attractors; further work gives sharp fixed-point bounds for specified signed graph classes."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "maximum fixed points Boolean networks signed interaction graph positive feedback circuits",
+          "sharp fixed point bounds Boolean networks feedback architecture",
+          "stable states Boolean regulatory networks prescribed signed graph"
+        ],
+        "results": [
+          {
+            "title": "Fixed Points in Conjunctive Networks and Maximal Independent Sets in Graph Contractions",
+            "url": "https://doi.org/10.1016/j.jcss.2017.03.016",
+            "relation": "Studies maximum fixed-point counts for conjunctive Boolean networks and connects them with graph invariants in that function class."
+          },
+          {
+            "title": "Finding the Fixed Points of a Boolean Network from a Positive Feedback Vertex Set",
+            "url": "https://doi.org/10.1093/bioinformatics/btaa1097",
+            "relation": "Gives an algorithm parameterized by positive feedback vertex set size; it is a computation method, not a universal sharpness characterization."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Stable cell states” should be fixed points or attractors, and the answer depends on the allowed Boolean functions as well as signed feedback architecture. Existing results already give feedback-based upper bounds and sharp counts in selected logic classes. The revised target asks for the extremal value and equality cases for a stated graph/rule class. No target-specific verifier exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-037",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "robustness-update-schedules-2009",
+        "title": "On the Robustness of Update Schedules in Boolean Networks",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0303264709000471",
+        "locator": "Sections 3–4",
+        "statementEvidence": "The paper studies equivalence classes of update schedules and when cycles can persist under schedule changes, demonstrating that schedule choice can change cyclic attractors even though fixed points of the same Boolean map are shared."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "Boolean network synchronous asynchronous identical attractors conditions",
+          "update schedule robustness Boolean networks cyclic attractors equivalence",
+          "synchronous asynchronous Boolean updating cycle persistence"
+        ],
+        "results": [
+          {
+            "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162798/",
+            "relation": "Contains examples where a synchronous cycle is destroyed under asynchronous updating."
+          },
+          {
+            "title": "Linear Cuts in Boolean Networks",
+            "url": "https://link.springer.com/article/10.1007/s11047-023-09945-2",
+            "relation": "Shows that a trap set can contain a synchronous cycle but not an asynchronous attractor, illustrating semantic differences."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "Synchronous and asynchronous systems have the same fixed points when based on the same update functions, but cyclic attractors depend on the update semantics. The catalog did not distinguish these claims. The revised target asks when the complete attractor-state sets coincide. Existing schedule-equivalence criteria cover restricted schedule classes, and finite exhaustive comparison is possible, but no classifier for all Boolean networks is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-038",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "boolean-attractor-detection-complexity-2012",
+        "title": "Integer Programming-Based Approach to Attractor Detection and Control of Boolean Networks",
+        "url": "https://doi.org/10.1587/transinf.E95.D.2960",
+        "locator": "Abstract and complexity results",
+        "statementEvidence": "The authors report NP-hardness for singleton-attractor detection and Sigma-2-p hardness for attractor control. These results concern decision/control problems and do not settle the optimization complexity of finding a smallest network realizing a supplied full transition graph."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "minimum Boolean network synthesis target attractor transition graph complexity",
+          "Boolean network attractor detection NP-hard network synthesis minimal edges",
+          "minimal trap spaces Boolean networks computational complexity"
+        ],
+        "results": [
+          {
+            "title": "Computational Complexity of Minimal Trap Spaces in Boolean Networks",
+            "url": "https://arxiv.org/abs/2212.12756",
+            "relation": "Studies a different Boolean-network complexity problem, minimal trap-space detection, and shows that exact problem choice matters."
+          },
+          {
+            "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+            "url": "https://doi.org/10.1137/13090537X",
+            "relation": "Provides constructive reductions that preserve attractors, but does not solve minimum network synthesis."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Minimal network” could minimize nodes, edges, rule-table size, or logical gates; “specified attractor and transition structure” also needs a representation and update semantics. Existing complexity results for attractor detection and control do not directly imply the synthesis problem’s complexity. The revised target defines a bounded-indegree realization decision/optimization problem. No synthesis checker exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-039",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "boolean-perturbation-experiment-design-2020",
+        "title": "Identifiability and Experimental Design in Perturbation Studies",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355299/",
+        "locator": "Methods and experiment-design results",
+        "statementEvidence": "The authors design perturbation experiments to distinguish or identify interaction strengths in specified network models; observational equivalence depends on the experiment family and measured outputs."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "Boolean regulatory network perturbation response distinguish architectures equivalence",
+          "perturbation experiments identify Boolean network structure model distinguishability",
+          "knockout perturbation data observationally equivalent Boolean networks"
+        ],
+        "results": [
+          {
+            "title": "Fitting Boolean Networks from Steady State Perturbation Data",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3215431/",
+            "relation": "Infers Boolean models from perturbation data and uses additional perturbations to resolve ambiguity, but does not characterize all equivalent architectures."
+          },
+          {
+            "title": "Identifiability of Linear Compartment Models: The Effect of Moving Inputs, Outputs, and Leaks",
+            "url": "https://arxiv.org/abs/1910.13549",
+            "relation": "Shows identifiability depends on observation and intervention placement in a different, linear model class."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The source wording did not say what perturbations are allowed, whether responses are steady-state or temporal, or which nodes are observed. Those choices determine whether two graphs are distinguishable. The revised target fixes a family of knock-out/down experiments and asks when response tables coincide. Finite Boolean models can be exhaustively compared, but no target-specific checker currently handles arbitrary experiment families or proves a universal graph criterion."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-040",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "positive-circuit-attractor-bounds-2009",
+        "title": "Positive Circuits and Maximal Number of Fixed Points in Discrete Dynamical Systems",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0166218X09002674",
+        "locator": "Attractor-count bounds",
+        "statementEvidence": "The source bounds attractor counts from positive-circuit structure; separate studies define robustness under state or rule perturbations. It does not provide a joint sharp frontier between attractor diversity and robustness."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "Boolean network attractor count robustness basin recovery single node perturbation connectivity",
+          "robustness state diversity tradeoff regulatory network Boolean",
+          "positive feedback bounds attractor number robustness Boolean networks"
+        ],
+        "results": [
+          {
+            "title": "The Impact of Function Perturbations in Boolean Networks",
+            "url": "https://academic.oup.com/bioinformatics/article/23/10/1265/197400",
+            "relation": "Studies how changing a Boolean rule affects fixed points and basins for specific networks and perturbations."
+          },
+          {
+            "title": "Identifiability and Experimental Design in Perturbation Studies",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355299/",
+            "relation": "Studies selected perturbation experiments and their identification power, not the requested robustness/diversity extremal trade-off."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Robustness” could mean basin size, recovery probability after a state flip, or persistence under a rule mutation; “state diversity” could mean fixed-point count or attractor count. The revised question specifies basin-weighted recovery under one-node perturbations and bounds indegree, producing a concrete extremal trade-off. Existing results treat pieces separately. No checker computes a general Pareto frontier."
+      },
+      "recommendedNextStep": "revise_target_scope"
     },
     {
       "schemaVersion": 1,
@@ -1520,6 +2879,270 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-065",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "level-k-based-network-recognition-2026",
+        "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+        "url": "https://link.springer.com/article/10.1007/s11538-026-01789-y",
+        "locator": "Introduction and complexity results",
+        "statementEvidence": "The paper proves a formal recognition problem for level-k-based networks is NP-complete and explicitly identifies combinatorial characterizations as a direction for further work. NP-completeness does not rule out useful characterizations or parameterized algorithms."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "level-k-based phylogenetic networks structural characterization",
+          "recognizing level-k-based networks NP complete",
+          "combinatorial characterization level-k-based phylogenetic network"
+        ],
+        "results": [
+          {
+            "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770991/",
+            "relation": "The full article states the structural-characterization direction and establishes hardness for the formal recognition problem."
+          },
+          {
+            "title": "A Structure Theorem for Rooted Binary Phylogenetic Networks and Its Implications for Tree-Based Networks",
+            "url": "https://doi.org/10.1007/s11538-020-00794-z",
+            "relation": "Provides a structure theorem for tree-based networks, a related class; it does not give the requested level-k-based characterization."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "This item is explicitly supported as an open structural question by a 2026 primary source. The new wording fixes rooted binary networks and level k and acknowledges that the source has established an NP-complete recognition problem. The target remains open as a structural-characterization problem; source review alone does not establish novelty or a proof."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-066",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "tree-of-blobs-msc-identifiability-2023",
+        "title": "The Tree of Blobs of a Species Network: Identifiability under the Coalescent",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062380/",
+        "locator": "Abstract and main identifiability results",
+        "statementEvidence": "The paper studies identifiability of tree-of-blobs information under the network multispecies coalescent, a restricted feature of a species network. It does not classify all topology and parameter identifiability for arbitrary level-k networks."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "network multispecies coalescent identifiability higher level phylogenetic networks",
+          "species network identifiability level two concordance factors",
+          "tree of blobs identifiability multispecies coalescent"
+        ],
+        "results": [
+          {
+            "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272829/",
+            "relation": "Establishes identifiability results for level-1 networks from quartet concordance factors, not general level-k≥2 networks."
+          },
+          {
+            "title": "Identifiability of Phylogenetic Networks and Quintet Concordance Factors",
+            "url": "https://arxiv.org/abs/2608.03544",
+            "relation": "Explores quintet concordance factors for level-1 networks, still within a restricted level/model class."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Identifiability” depends on whether the observation is full sequence data, gene trees, quartet/quintet concordance factors, or coalescent times, and on whether numerical parameters are included. Existing results treat tree-of-blobs and level-1 networks. The target is narrowed to a chosen data summary and level k≥2; the general classification is not answered by the cited work."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-067",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "normal-networks-rooted-triples-2026",
+        "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+        "url": "https://doi.org/10.1007/s00285-026-02483-2",
+        "locator": "Main reconstruction theorem",
+        "statementEvidence": "The source gives rooted-triple reconstruction for a restricted binary normal-network class with a no-near-reticulation condition. Other work studies quartet reconstruction for level-2 networks, so the required observation order depends on topology class and data type."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "minimum number of leaves rooted subtrees identify phylogenetic networks reticulations",
+          "rooted triples reconstruct normal phylogenetic networks reticulations",
+          "quartets distinguish level-2 phylogenetic networks"
+        ],
+        "results": [
+          {
+            "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
+            "relation": "Characterizes distinctions for level-2 networks using quartets and distances, not a minimal general order for arbitrary reticulation complexity."
+          },
+          {
+            "title": "How Much Information is Needed to Infer Reticulate Evolutionary Histories?",
+            "url": "https://academic.oup.com/sysbio/article/64/1/102/2848089",
+            "relation": "Studies recoverability from restricted taxon subsets and shows reconstruction depends on network class and information type."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Subtree observations” could mean induced rooted subnetworks, rooted triples, quartets, or displayed trees. Existing results show order-3 data suffices for a special normal-network class while level-2 distinctions may require quartets. The revised target pins the reticulation bound and asks for the minimal induced-subnetwork order under a stated equivalence. No general result or checker is supplied."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-068",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "leaf-reconstructibility-networks-2018",
+        "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+        "url": "https://doi.org/10.1137/17M1111930",
+        "locator": "Main theorem",
+        "statementEvidence": "This paper defines reconstructibility from the multiset of single-leaf-deleted subnetworks and proves that for every fixed k almost all binary level-k networks are leaf-reconstructible, while leaving exceptional networks and broader rooted cases."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "leaf reconstructibility phylogenetic networks single leaf deletion fixed level",
+          "exceptional phylogenetic networks not leaf reconstructible",
+          "rooted phylogenetic network reconstruct from leaf deleted subnetworks"
+        ],
+        "results": [
+          {
+            "title": "Leaf-Reconstructibility of Phylogenetic Networks",
+            "url": "https://arxiv.org/abs/1701.08982",
+            "relation": "The preprint states the fixed-level almost-all result and treats the unrooted network reconstruction problem."
+          },
+          {
+            "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
+            "relation": "Provides an alternative bounded-subnetwork observation model for a restricted level-2 class."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original target omitted rootedness, the deletion operation, whether the leaf-deleted collection is a multiset, and the network equivalence convention. A major result already proves almost-all reconstructibility for fixed-level binary unrooted networks, so the remaining task is to characterize exceptional and rooted cases. The revised wording pins those distinctions. No automated checker classifies all such networks."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-069",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "phylogenetic-mixtures-equivariant-2013",
+        "title": "The Space of Phylogenetic Mixtures for Equivariant Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3608327/",
+        "locator": "Theorem 17 and mixture identifiability results",
+        "statementEvidence": "The paper gives algebraic descriptions and linear invariants for mixture spaces under equivariant substitution models and proves conditions for identifiability or nonidentifiability; the result depends on the model and number of mixture components."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "algebraic invariants distinguish phylogenetic mixture models identifiability",
+          "phylogenetic mixture model invariants complete topology identification",
+          "algebraic matroids phylogenetic network identifiability mixtures"
+        ],
+        "results": [
+          {
+            "title": "Identifiability of 3-Class Jukes–Cantor Mixtures",
+            "url": "https://arxiv.org/abs/1406.7256",
+            "relation": "Constructs separating phylogenetic invariants for a three-class JC mixture, a concrete special case."
+          },
+          {
+            "title": "Identifiability in Phylogenetics Using Algebraic Matroids",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0747717120300274",
+            "relation": "Introduces an algebraic-matroid method and applies it to discrete network parameters for selected models."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Complete algebraic invariants” is not defined and may mean separating topologies, all continuous parameters, or the full model variety. Existing algebraic-statistics results provide invariants and prove identifiability/nonidentifiability for specified substitution models and mixture counts. The revised target names those quantifiers. A general model-independent invariant family is not established; no target-specific verifier is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-070",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "three-class-jc-mixture-identifiability-2014",
+        "title": "Identifiability of 3-Class Jukes–Cantor Mixtures",
+        "url": "https://arxiv.org/abs/1406.7256",
+        "locator": "Main theorem",
+        "statementEvidence": "The paper proves tree-parameter identifiability for three-class Jukes–Cantor mixtures. Later results establish large-mixture identifiability for several equivariant models, so “beyond Jukes–Cantor” is too broad unless the class count and parameters are fixed."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "three class phylogenetic mixture model identifiability K2P K3P",
+          "phylogenetic mixture identifiability beyond Jukes Cantor three classes",
+          "large phylogenetic mixture models identifiability equivariant"
+        ],
+        "results": [
+          {
+            "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+            "url": "https://arxiv.org/abs/2508.05832",
+            "relation": "Extends results to JC, K2P, K3P, and strand-symmetric models under stated conditions, but does not classify all three-class models."
+          },
+          {
+            "title": "Identifiability of Two-Tree Mixtures for Group-Based Models",
+            "url": "https://doi.org/10.1109/TCBB.2010.79",
+            "relation": "Proves tree-parameter identifiability for selected JC and K2P mixture classes and generic parameter results in some cases."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The catalog implied the JC three-class result was a boundary with no neighboring results, but identifiability results already cover several class counts and substitution models. The actual open task should specify exactly three classes, a non-JC model family, taxon count, and whether topology, weights, or branch parameters must be identified. The target has been narrowed accordingly. No general theorem or checker covers every model in the revised scope."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-071",
       "reviewedThrough": "2026-12-01",
       "verdict": "appears_open",
@@ -1961,6 +3584,50 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-080",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Conjecture 4 and Problems 4–5",
+        "statementEvidence": "The article explicitly proposes open global-stability questions for multi-species autonomous and periodic evolutionary Ricker models. Conjecture 4 asks whether local asymptotic stability of the periodic interior cycle implies global asymptotic stability under stated parameter assumptions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "evolutionary periodic Ricker competition Conjecture 4 global stability local implies global",
+          "n species periodic evolutionary Ricker global asymptotic stability conjecture",
+          "global stability periodic Ricker competition model parameter assumptions"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://www.mdpi.com/2075-1680/13/4/246",
+            "relation": "Primary source explicitly formulates the n-species periodic-cycle conjecture and identifies incomplete parameter regimes."
+          },
+          {
+            "title": "Dynamics and Bifurcations in a Two-Species Ricker Competition Model With Nonmonotonic Growth",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1155/ddns/7255117",
+            "relation": "A recent two-species local/bifurcation analysis concerns a different Ricker variant and does not settle the cited global periodic-cycle conjecture."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The former target asked to generalize Ricker stability results to broad ecological competition maps, which could mean many unrelated model classes. The 2024 source states a precise open conjecture for the n-species periodic evolutionary Ricker model. The target now follows that quantifier and parameter regime. No automated verifier can prove a global stability theorem for the full state space."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-081",
       "reviewedThrough": "2026-12-01",
       "verdict": "appears_open",
@@ -2007,6 +3674,842 @@
         "reasoning": "The cited primary source is a 2026 journal article specifically framed as an unsolved-problems review. It says existing work can often predict when destabilization occurs, but not which wavelength is selected after a PTW-to-PTW transition except in special cases. Its numerical observations are not a general theorem. I searched the publisher, PubMed, Crossref, and scholarly web results through 2026-12-01 and found no later general resolution; related work on stability boundaries or special boundary conditions does not settle the target. Keep it open, while narrowing future proof work to a concrete PDE class and transition protocol."
       },
       "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-082",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "travelling-wave-wavelength-2026",
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://doi.org/10.1007/s11538-025-01576-1",
+        "locator": "Abstract and Sections 4–6",
+        "statementEvidence": "The authors state that there is no unifying analytical theory for periodic-traveling-wave wavelength selection, review special cases, and present numerical evidence that the path between destabilization and restabilization affects the selected wavelength."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "periodic travelling wave wavelength selection parameter transition open problem",
+          "PTW-to-PTW transition selected wavelength path dependence",
+          "wavelength selection periodic travelling waves ecology"
+        ],
+        "results": [
+          {
+            "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/",
+            "relation": "The full open-problem article explicitly identifies PTW-to-PTW wavelength selection as unresolved and distinguishes known special cases."
+          },
+          {
+            "title": "Pattern Selection in Reaction-Diffusion Systems",
+            "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+            "relation": "Derives selection mechanisms for selected far-from-onset Turing systems; it does not settle wavelength changes of periodic traveling waves generally."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "This is directly grounded in a recent unsolved-problems article. The new wording identifies the transition event and asks whether the selection law depends on parameter path. The current polynomial-root verifier does not verify PDE wave continuation, stability, or wavelength selection."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-083",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "cyclic-populations-periodic-waves-2008",
+        "title": "Periodic Travelling Waves in Cyclic Populations: Field Studies and Reaction-Diffusion Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408372/",
+        "locator": "Section 3 and discussion of Hopf assumptions",
+        "statementEvidence": "The review explains that some wave families can be constructed in oscillatory systems or near Hopf under additional conditions, while most reaction-diffusion models require numerical wave computation and stability remains difficult."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "periodic travelling waves reaction diffusion far from Hopf existence stability ecology",
+          "large amplitude periodic traveling waves reaction diffusion ecological models",
+          "travelling wave stability far from Hopf reaction diffusion systems"
+        ],
+        "results": [
+          {
+            "title": "Locating the Transition from Periodic Oscillations to Spatiotemporal Chaos in the Wake of Invasion",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2701342/",
+            "relation": "Provides a stability framework for a one-equation normal form near Hopf, not a finite-amplitude theorem for general ecological systems."
+          },
+          {
+            "title": "Pattern Selection in Reaction-Diffusion Systems",
+            "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+            "relation": "Studies far-from-onset stationary pattern selection in selected systems; periodic traveling waves and their stability remain distinct."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Far from Hopf” needs a model class, wave notion, and stability type. Existing theorems cover oscillatory systems, equal diffusion, normal forms, and specific ecological models; general finite-amplitude periodic waves are often numerical. The revised target asks for rigorous criteria in a pinned ecological class. No PDE certificate checker currently handles this theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-084",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "seasonal-succession-bistable-waves-2013",
+        "title": "Bistable Travelling Waves for a Reaction and Diffusion Model with Seasonal Succession",
+        "url": "https://doi.org/10.1088/0951-7715/26/3/691",
+        "locator": "Main theorem",
+        "statementEvidence": "The paper proves existence and global stability of time-periodic bistable traveling waves for one periodically forced competition model under specified conditions. Other results treat periodic shifting environments and different cooperative systems."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "seasonally forced ecological competition diffusion periodic traveling waves stability",
+          "periodic coefficients bistable traveling waves seasonal succession ecological model",
+          "pulsating travelling waves seasonal reaction diffusion competition"
+        ],
+        "results": [
+          {
+            "title": "Reaction-Diffusion Equations for Population Dynamics with Forced Speed II: Cylindrical-Type Domains",
+            "url": "https://www.aimsciences.org/article/doi/10.3934/dcds.2009.25.19",
+            "relation": "Proves existence, uniqueness, and stability conditions for time-periodic pulsating waves in a particular forced-speed ecological model."
+          },
+          {
+            "title": "Propagation Dynamics of Cooperative Reaction-Diffusion Systems in a Periodic Shifting Environment",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0022039623006794",
+            "relation": "Provides existence and stability results for cooperative systems in a periodic shifting habitat, not arbitrary seasonal competition models."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original target did not specify whether the seasonality is in coefficients, habitat movement, or succession, nor whether waves are pulsating or periodic profiles. Published results already solve several such special cases. The revised target distinguishes periodic coefficients and asks what conditions extend beyond the known bistable two-species model. No general theorem/checker covers that class."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-085",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "klausmeier-travelling-stripes-2018",
+        "title": "Traveling Stripes in the Klausmeier Model of Vegetation Pattern Formation",
+        "url": "https://www.math.uci.edu/~pacarter/publications/CD_Klausmeier.pdf",
+        "locator": "Main existence results and scope",
+        "statementEvidence": "The paper rigorously constructs stripes and long-wavelength traveling wave trains for the Klausmeier model. Separate work reports parameter-dependent wavelength shifts, and the recent PTW unsolved-problem review includes Klausmeier transitions; a predictive selection law is still missing."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "Klausmeier model periodic traveling wave wavelength selection parameter ramp",
+          "Klausmeier vegetation stripes pattern wavelength changes rainfall",
+          "wavelength selection periodic travelling wave Klausmeier model"
+        ],
+        "results": [
+          {
+            "title": "Nonlinear Dynamics and Pattern Bifurcations in a Model for Vegetation Stripes in Semi-Arid Environments",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/S0040580906001134",
+            "relation": "Studies stability and wavelength variation with parameters in the Klausmeier model, including limits of linear stability predictions."
+          },
+          {
+            "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+            "url": "https://doi.org/10.1007/s11538-025-01576-1",
+            "relation": "Uses the Klausmeier model in numerical transition studies and identifies PTW wavelength selection as lacking a general analytical theory."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The Klausmeier model already has rigorous wave-existence results and numerical wavelength/stability studies. The unresolved question is narrower: predict the new wave length after a specified parameter ramp destabilizes the old pattern, with boundary and ramp assumptions fixed. The target is thus reframed as a model-specific selection problem rather than “a theory” with no prior work."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-086",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "mussel-pattern-bifurcation-2016",
+        "title": "Using Numerical Bifurcation Analysis to Study Pattern Formation in Mussel Beds",
+        "url": "https://www.macs.hw.ac.uk/~jas/paperpdfs/sherratt2016mmnp.pdf",
+        "locator": "Abstract and continuation results",
+        "statementEvidence": "The study computes the existence and stability region of patterns in one mussel-bed sediment model and relates numerical continuation to history-dependent wavelength selection; it does not derive a predictive transition formula."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "mussel bed periodic traveling waves wavelength selection stability parameter change",
+          "mussel algae reaction diffusion advection pattern history dependent wavelength",
+          "mussel bed wavelength transition mathematical model"
+        ],
+        "results": [
+          {
+            "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/",
+            "relation": "Includes numerical results and open analytical questions for wavelength changes in both mussel and vegetation models."
+          },
+          {
+            "title": "Nonlinear Dynamic and Pattern Bifurcations in a Model for Spatial Patterns in Young Mussel Beds",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2839941/",
+            "relation": "Shows patterns of different wavelength, amplitude, and speed can coexist in a mussel-bed model; it does not determine the selected branch after a parameter change."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original question claimed a broad missing theory without acknowledging existing mussel-bed models and numerical bifurcation results. Those studies show multistability and history dependence, while the 2025 open-problem article identifies selection as unresolved. The target now asks for a prediction in one model under a specified parameter change. No dedicated verifier can establish that PDE selection theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-087",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "reaction-diffusion-pattern-selection-2021",
+        "title": "Pattern Selection in Reaction-Diffusion Systems",
+        "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+        "locator": "Far-from-onset results and discussion",
+        "statementEvidence": "The article analyzes how initial pattern position and mode competition affect selected stationary patterns in particular reaction-diffusion systems; other results show initial prepatterns can change selected stripe counts near a Turing bifurcation."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "reaction diffusion same final wavelength different initial conditions pattern selection",
+          "initial condition dependence wavelength selection reaction diffusion patterns",
+          "initial prepattern changes selected wavelength reaction diffusion"
+        ],
+        "results": [
+          {
+            "title": "Eckhaus Selection: The Mechanism of Pattern Persistence in a Reaction-Diffusion System",
+            "url": "https://doi.org/10.1103/PhysRevE.102.032214",
+            "relation": "Shows initial prepattern modes and noise can affect stripe selection near onset in a particular model."
+          },
+          {
+            "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/",
+            "relation": "Reports cases where transition histories lead to different selected PTW wavelengths."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Different initial conditions” may refer to initial phase, number of peaks, or a prior wavelength history, and these can have different outcomes. Existing papers show both memory effects and regularization toward a common wavelength in specific regimes. The revised target pins the PDE and parameter protocol and asks when the limiting wavelength is common. No general classifier exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-088",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "growing-domain-pattern-robustness-2012",
+        "title": "Reaction and Diffusion on Growing Domains: Scenarios for Robust Pattern Formation",
+        "url": "https://people.maths.ox.ac.uk/maini/PKM%20publications/109.pdf",
+        "locator": "One-dimensional growing-domain analysis",
+        "statementEvidence": "The paper shows that domain growth can alter robustness and generate stripe insertion under model-specific assumptions; later work studies concentration-dependent domain motion and growth-driven pattern transitions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "reaction diffusion growing domain preserve relative pattern positions stripe insertion criteria",
+          "growing domain Turing patterns relative wavelength positions developmental biology",
+          "domain growth pattern peak splitting insertion reaction diffusion"
+        ],
+        "results": [
+          {
+            "title": "Concentration-Dependent Domain Evolution in Reaction-Diffusion Systems",
+            "url": "https://link.springer.com/article/10.1007/s11538-022-01115-2",
+            "relation": "Analyzes patterning on evolving domains under a specified concentration-dependent growth law; it does not give universal position-preservation criteria."
+          },
+          {
+            "title": "Reaction-Diffusion in a Growing 3D Domain of Skin Scales Generates a Discrete Cellular Automaton",
+            "url": "https://www.nature.com/articles/s41467-021-22525-1",
+            "relation": "Uses a three-dimensional growing-domain model to explain insertion and relative-scale changes in a specific skin-pattern system."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original phrase “preserve relative positioning” did not say whether positions are measured in physical or normalized coordinates and did not specify how new peaks are treated. Existing models demonstrate growth can preserve order while inserting peaks or changing relative wavelength. The revised target asks for criteria in specified PDEs and distinguishes these outcomes. No universal verifier is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-089",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "pattern-selection-criterion-rd-2014",
+        "title": "A Selection Criterion for Patterns in Reaction-Diffusion Systems",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3925790/",
+        "locator": "Abstract and analytical criteria",
+        "statementEvidence": "The authors give rigorous spot-versus-stripe selection criteria in restricted settings and numerically study broader systems; separate work describes far-from-onset wavelength mechanisms only for selected classes."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "sharp wavelength bounds reaction diffusion activator inhibitor parameters domain size",
+          "stable periodic pattern wavelength upper lower bounds reaction diffusion",
+          "Turing pattern wavelength selection rigorous bounds"
+        ],
+        "results": [
+          {
+            "title": "Pattern Selection in Reaction-Diffusion Systems",
+            "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+            "relation": "Provides a mass-minimization mechanism in selected far-from-onset systems and explicitly notes that a general pattern-selection theory is lacking."
+          },
+          {
+            "title": "Coarsening and Wavelength Selection Far from Equilibrium: A Unifying Framework Based on Singular Perturbation Theory",
+            "url": "https://arxiv.org/abs/2203.03892",
+            "relation": "Develops a unifying result for nearly mass-conserving two-component systems, narrower than arbitrary reaction-diffusion models."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "No model-independent finite wavelength limit exists from the phrase “reaction-diffusion systems” alone: boundary conditions, domain, reaction rates, and diffusion coefficients all matter. Existing results bound or predict wavelengths in selected classes. The revised target specifies activator-inhibitor structure and coefficient bounds and seeks sharp parameter-dependent inequalities. No automated verifier currently certifies such PDE bounds."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-090",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "noise-induced-spatial-patterns-2013",
+        "title": "Noise-Induced Spatial Pattern Formation in Stochastic Reaction-Diffusion Systems",
+        "url": "https://arxiv.org/abs/1301.0170",
+        "locator": "Abstract and stochastic pattern analysis",
+        "statementEvidence": "The paper develops mechanisms for intrinsic-noise-induced spatial patterns; other work shows noise may generate temporal dynamics or amplify fluctuation-driven patterns, so whether it preserves a deterministic pattern depends on noise model and observable."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "stochastic reaction diffusion noise preserves destroys deterministic Turing pattern wavelength",
+          "intrinsic noise changes dominant wavelength reaction diffusion patterns",
+          "noise induced Turing spatial pattern stability long time"
+        ],
+        "results": [
+          {
+            "title": "Noise-Induced Temporal Dynamics in Turing Systems",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23679461/",
+            "relation": "Shows intrinsic noise can create temporal switching in a Turing system even when deterministic dynamics is stable, for particular kinetics."
+          },
+          {
+            "title": "Giant Amplification of Noise in Fluctuation-Induced Pattern Formation",
+            "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.118.018101",
+            "relation": "Shows intrinsic fluctuations can produce observable Turing-like patterns in a broad but stated class; it does not classify persistence of deterministic patterns generally."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The old wording mixed intrinsic noise, external forcing, perturbation amplitude, and pattern persistence. Published work demonstrates noise can generate patterns or temporal switching rather than simply preserve/destroy deterministic wavelengths. The revised target fixes the noise process and asks for the long-time wave-number distribution around a chosen deterministic pattern. No checker or general theorem is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-091",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "ctlm-counterexample-2026",
+        "title": "A six-neuron counterexample to the target-free clique conjecture",
+        "url": "https://arxiv.org/abs/2607.21396",
+        "locator": "Abstract, Theorem 3.2, and the sufficient parameter-range theorem",
+        "statementEvidence": "The preprint gives a six-neuron nonclique stable full-support example, disproving the target-free-clique conjecture, and proves a complementary parameter range where that conjecture does hold."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "PubMed/PMC",
+          "Crossref",
+          "publisher search"
+        ],
+        "queries": [
+          "combinatorial threshold-linear networks classification stable fixed-point supports all graphs",
+          "target-free clique conjecture CTLN six neuron counterexample",
+          "CTLN stable supports parameter range target-free cliques"
+        ],
+        "results": [
+          {
+            "title": "Stable fixed points of combinatorial threshold-linear networks",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10795766/",
+            "relation": "Proves the target-free-clique characterization for symmetric and oriented graphs and for supports of size at most four, while stating the broader conjecture."
+          },
+          {
+            "title": "A six-neuron counterexample to the target-free clique conjecture",
+            "url": "https://arxiv.org/abs/2607.21396",
+            "relation": "A preprint refutes the narrow conjecture and proves a sufficient parameter region; it does not classify all directed graphs at all legal parameters."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original catalog item asks for a broader all-graph classification. The 2023 paper covers several graph classes and supports of size at most four. The 2026 preprint disproves the narrower target-free-clique conjecture with an explicit six-neuron example and proves a sufficient parameter region where the conjecture remains true. The new exact checker independently verifies one rational instance of the reported counterexample, including legality, nondegeneracy, equilibrium support, and stability. Neither the preprint result nor that finite certificate classifies all graphs and legal parameter values; the broad target therefore remains active."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-092",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "core-motifs-dynamic-ctlms-2022",
+        "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+        "locator": "Abstract and graph-family analysis",
+        "statementEvidence": "The authors test five-node CTLNs and find core motifs predict static and dynamic attractors with a small number of exceptions. This is a computational observation supporting a conjecture, not a general graph characterization."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "combinatorial threshold linear network directed graph dynamic attractor criterion",
+          "core motifs predict dynamic attractors CTLN conjecture",
+          "CTLN graph conditions cyclic attractor versus fixed point"
+        ],
+        "results": [
+          {
+            "title": "Stable Fixed Points of Combinatorial Threshold-Linear Networks",
+            "url": "https://arxiv.org/abs/1909.05980",
+            "relation": "Gives graph rules for fixed-point supports in CTLNs, but does not fully classify dynamic attractors."
+          },
+          {
+            "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+            "url": "https://doi.org/10.1137/21M1445120",
+            "relation": "Proves architecture-specific sequential-attractor results, not a criterion covering all directed graphs."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The target previously mixed “dynamic” with “not a fixed point” without specifying the neural model. In CTLNs, fixed-point support rules are substantially developed, while core-motif predictions for dynamic attractors remain based on tested finite graphs and conjectures. The target is narrowed to graph conditions in CTLNs. The finite support checker does not certify a global attractor classification."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-093",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "sequential-attractors-ctlms-2022",
+        "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://doi.org/10.1137/21M1445120",
+        "locator": "Main theorems for directional-cycle architectures",
+        "statementEvidence": "The paper proves graph rules that constrain fixed points and show how certain directional-cycle architectures predict sequential attractors. It treats a restricted inhibitory CTLN family, not all recurrent networks or robustness to general perturbations."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "stable sequential attractors inhibitory recurrent neural network graph conditions",
+          "directional cycle combinatorial threshold linear network sequence attractor",
+          "stable heteroclinic sequences neural circuits connectivity conditions"
+        ],
+        "results": [
+          {
+            "title": "On the Origin of Reproducible Sequential Activity in Neural Circuits",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15568995/",
+            "relation": "Introduces stable heteroclinic sequences for a particular inhibitory neural model; robustness depends on the coupling and perturbation model."
+          },
+          {
+            "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+            "relation": "Uses motif structure to predict dynamic attractors in small CTLNs, but does not prove a general necessary-and-sufficient sequence criterion."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Stable sequential activity” may mean a periodic orbit, an attracting heteroclinic sequence, or a transient sequence with finite dwell times. Published work already proves sequence mechanisms for specified networks. The revised target selects directional-cycle CTLNs and asks for exact conditions and perturbation tolerance. No automated checker verifies a general sequence theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-094",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "associative-memory-connection-constraints-2003",
+        "title": "High Capacity Associative Memories and Connection Constraints",
+        "url": "https://doi.org/10.1080/09540090310001659981",
+        "locator": "Capacity definitions and constrained-network results",
+        "statementEvidence": "The article analyzes memory capacity under selected learning rules and synaptic constraints and shows results differ depending on whether one counts stored patterns or reliably retrievable information. It does not give a universal sharp bound for every constrained recurrent architecture."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "associative memory capacity bounded degree connectivity sparse coding sharp bound",
+          "Hopfield network capacity constrained synaptic connectivity retrieval error",
+          "sparse recurrent associative memory information capacity"
+        ],
+        "results": [
+          {
+            "title": "From Synapse to Network: Models of Information Storage and Retrieval in Neural Circuits",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688181/",
+            "relation": "Reviews distinct capacity definitions and results for dense, sparse, and biologically constrained networks."
+          },
+          {
+            "title": "Information Capacity in Recurrent McCulloch-Pitts Networks with Sparsely Coded Memory States",
+            "url": "https://rctn.org/fsommer/papers/palmsommer92.pdf",
+            "relation": "Derives capacity calculations for sparse binary memories under a specified recurrent learning rule."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original “capacity” omitted the retrieval error rate, coding density, learning rule, number of nonzero weights, and sign constraints. These choices change the capacity and the scaling law. The revised target specifies a bounded-degree binary memory and exact criteria. Existing literature gives sharp results for special architectures, but no single checker or universal extremal theorem."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-095",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "core-motifs-dynamic-ctlms-2022",
+        "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+        "locator": "Graph embeddings and attractor comparisons",
+        "statementEvidence": "The study finds that similar core-motif embeddings in small CTLNs tend to produce similar attractors, but it does not establish equivalence of non-isomorphic graphs for all attractors or parameter perturbations."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "nonisomorphic CTLN directed graphs same attractor structure graph equivalence",
+          "combinatorial threshold linear network attractor graph isomorphism classification",
+          "core motif embeddings similar attractors CTLN"
+        ],
+        "results": [
+          {
+            "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+            "url": "https://doi.org/10.1137/21M1445120",
+            "relation": "Characterizes sequential attractors for specified architectures and gives some graph-to-dynamics correspondences."
+          },
+          {
+            "title": "Stable Fixed Points of Combinatorial Threshold-Linear Networks",
+            "url": "https://arxiv.org/abs/1909.05980",
+            "relation": "Classifies stable fixed supports through graph structure in the CTLN class; equal fixed-point supports do not ensure equal dynamic attractors."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "“Equivalent attractor structures” can mean equal support sets, identical state-space cycles, equal basin organization, or equivalent dynamics under graph relabeling. The revised target fixes stable supports plus sequential supports in CTLNs. Existing work links some motifs to those objects but does not characterize all graph equivalence classes. No general target checker exists."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-096",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "continuous-attractor-general-recipe-2025",
+        "title": "A Theory and Recipe to Construct General and Biologically Plausible Integrating Continuous Attractor Neural Networks",
+        "url": "https://doi.org/10.7554/eLife.107224",
+        "locator": "Construction theorem and stability conditions",
+        "statementEvidence": "The paper supplies sufficient construction conditions for continuous attractors with prescribed manifold topology and dimension under specific rate-network and kernel assumptions. This partially addresses existence, but not necessary-and-sufficient conditions for broader recurrent architectures with biological constraints."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "necessary sufficient conditions continuous attractor recurrent neural networks connectivity",
+          "continuous attractor network manifold topology stability construction theorem",
+          "biologically constrained recurrent networks exact continuous attractor existence"
+        ],
+        "results": [
+          {
+            "title": "Back to the Continuous Attractor",
+            "url": "https://arxiv.org/abs/2408.00109",
+            "relation": "Shows exact continuous attractors are structurally fragile and analyzes slow manifolds after perturbation."
+          },
+          {
+            "title": "Continuous Attractor Networks for Laplace Neural Manifolds",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298651/",
+            "relation": "Constructs a particular continuous-attractor computation for a specified transform; it does not characterize all architectures."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The prior target did not specify continuous-time versus discrete-time dynamics, neuron activation, or what “exact continuous attractor” requires. A general construction recipe now exists for an explicit model family, so the remaining gap is a necessary-and-sufficient characterization under stated activation and connectivity constraints. No automated checker proves manifold existence or normal attraction for general recurrent networks."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-097",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "back-to-continuous-attractor-2024",
+        "title": "Back to the Continuous Attractor",
+        "url": "https://arxiv.org/abs/2408.00109",
+        "locator": "Perturbation and persistent-manifold results",
+        "statementEvidence": "The authors explain that exact continuous attractors are generically structurally unstable and derive persistent slow-manifold behavior and finite-time memory-error bounds for perturbed models. This reframes robustness as an error-versus-time problem, not universal persistence of the exact manifold."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "continuous attractor perturbation size slow manifold lifetime memory drift bound",
+          "structural instability continuous attractor neural network perturbation connectivity",
+          "continuous attractor robustness connectivity noise perturbation bounds"
+        ],
+        "results": [
+          {
+            "title": "Multiple Bumps Can Enhance Robustness to Noise in Continuous Attractor Networks",
+            "url": "https://doi.org/10.1371/journal.pcbi.1010547",
+            "relation": "Quantifies connectivity and activity-noise effects in a one-dimensional ring model; multiple bumps can reduce drift under particular assumptions."
+          },
+          {
+            "title": "A Theory and Recipe to Construct General and Biologically Plausible Integrating Continuous Attractor Neural Networks",
+            "url": "https://doi.org/10.7554/eLife.107224",
+            "relation": "Provides existence conditions for exact manifolds in a stated class, but does not give universal perturbation tolerance bounds."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "Exact continuous attractors usually disappear under arbitrarily small generic perturbations, while approximate slow manifolds may preserve memory for finite time. The catalog wording implied the exact attractor should remain robust. The revised task instead asks for perturbation-size, lifetime, and drift bounds in a specified model class. There is no verifier for general nonlinear invariant manifolds."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-098",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "vector-symbolic-finite-state-attractors-2023",
+        "title": "Vector Symbolic Finite State Machines in Attractor Neural Networks",
+        "url": "https://doi.org/10.1162/neco_a_01638",
+        "locator": "Construction rules",
+        "statementEvidence": "The paper constructs attractor-network implementations of arbitrary finite-state machines using high-dimensional vector-symbolic encodings. It demonstrates realizability, but does not minimize neurons or synapses under a fixed precision and activation model."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "minimum neurons recurrent neural network implement finite state machine exact",
+          "attractor neural network finite state machine minimal architecture lower bound",
+          "continuous time recurrent neural network finite state computation embedding"
+        ],
+        "results": [
+          {
+            "title": "The Dynamics of Discrete-Time Computation, with Application to Recurrent Neural Networks and Finite State Machine Extraction",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8768390/",
+            "relation": "Relates recurrent-network state-space organization to finite-state computation; it does not provide modern architecture-minimality bounds."
+          },
+          {
+            "title": "Excitable Networks for Finite State Computation with Continuous Time Recurrent Neural Networks",
+            "url": "https://link.springer.com/article/10.1007/s00422-021-00895-5",
+            "relation": "Embeds a graph as an excitable attractor network under particular continuous-time activations, without a minimum-size characterization."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original problem did not say whether the implementation must be discrete or continuous time, exact or approximate, and whether weights are real-valued or finite precision. Existing results show arbitrary finite-state machines can be implemented in several recurrent network families. The revised target fixes a deterministic machine and a precision/activation model and asks for minimum size. No checker establishes architecture optimality."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-099",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "continuous-attractor-multiple-bumps-robustness-2022",
+        "title": "Multiple Bumps Can Enhance Robustness to Noise in Continuous Attractor Networks",
+        "url": "https://doi.org/10.1371/journal.pcbi.1010547",
+        "locator": "Connectivity-noise analysis",
+        "statementEvidence": "The study quantifies connectivity-noise effects for ring attractors and shows multi-bump states can drift less than single-bump states in that model. Exact continuous attractors still require symmetry, and perturbations can produce discrete stable positions."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "small connectivity changes preserve bump attractor memory states recurrent neural network",
+          "continuous attractor weight perturbation drift stability margin",
+          "connectivity noise robustness bump states neural fields"
+        ],
+        "results": [
+          {
+            "title": "Back to the Continuous Attractor",
+            "url": "https://arxiv.org/abs/2408.00109",
+            "relation": "Analyzes manifold breakdown and finite-time memory errors under structural perturbations."
+          },
+          {
+            "title": "Mechanisms of Persistent Activity in Cortical Circuits: Possible Neural Substrates for Working Memory",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995341/",
+            "relation": "Explains that broken symmetry causes bump drift toward preferred locations, illustrating why exact continuous attractors are fragile."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The earlier target implied stable memory states necessarily survive local changes in connectivity. For continuous attractors, generic weight changes break neutral symmetry; for discrete memories, persistence depends on stability margins. The revised target asks for perturbation bounds in a specified architecture. Existing studies provide model-specific bounds and mechanisms, not a general graph-local theorem. No target checker is available."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-100",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "sequential-attractors-ctlms-2022",
+        "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://doi.org/10.1137/21M1445120",
+        "locator": "Architecture and coexisting attractor examples",
+        "statementEvidence": "The paper analyzes sequential attractors in a restricted CTLN family; related core-motif work observes both static and dynamic attractors. These results do not classify all architectures supporting both memory fixed points and dynamic sequences."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "arXiv",
+          "Crossref",
+          "PubMed/PMC",
+          "publisher search"
+        ],
+        "queries": [
+          "CTLN graph supports stable fixed points and sequential dynamic attractors coexistence",
+          "combinatorial threshold linear network static and dynamic attractors graph architecture",
+          "neural network architectures multiple attractor types coexistence"
+        ],
+        "results": [
+          {
+            "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+            "relation": "Studies the relation between core motifs and both static and dynamic attractors in small graphs."
+          },
+          {
+            "title": "Stable Fixed Points of Combinatorial Threshold-Linear Networks",
+            "url": "https://arxiv.org/abs/1909.05980",
+            "relation": "Provides fixed-point graph rules, which must be combined with dynamic-attractor results for the proposed coexistence classification."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "The original “multiple forms” could include fixed points, limit cycles, chaotic states, or continuous manifolds and did not specify how many must coexist. Published CTLN work gives pieces for stable fixed points and sequential attractors. The revised target asks for coexistence of at least one memory fixed point and one dynamic attractor in the CTLN graph class. No necessary-and-sufficient graph criterion exists in these sources."
+      },
+      "recommendedNextStep": "revise_target_scope"
     }
   ]
 }

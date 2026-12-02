@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-083",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "cyclic-populations-periodic-waves-2008",
+    "title": "Periodic Travelling Waves in Cyclic Populations: Field Studies and Reaction-Diffusion Models",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408372/",
+    "locator": "Section 3 and discussion of Hopf assumptions",
+    "statementEvidence": "The review explains that some wave families can be constructed in oscillatory systems or near Hopf under additional conditions, while most reaction-diffusion models require numerical wave computation and stability remains difficult."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "periodic travelling waves reaction diffusion far from Hopf existence stability ecology",
+      "large amplitude periodic traveling waves reaction diffusion ecological models",
+      "travelling wave stability far from Hopf reaction diffusion systems"
+    ],
+    "results": [
+      {
+        "title": "Locating the Transition from Periodic Oscillations to Spatiotemporal Chaos in the Wake of Invasion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2701342/",
+        "relation": "Provides a stability framework for a one-equation normal form near Hopf, not a finite-amplitude theorem for general ecological systems."
+      },
+      {
+        "title": "Pattern Selection in Reaction-Diffusion Systems",
+        "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+        "relation": "Studies far-from-onset stationary pattern selection in selected systems; periodic traveling waves and their stability remain distinct."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Far from Hopf” needs a model class, wave notion, and stability type. Existing theorems cover oscillatory systems, equal diffusion, normal forms, and specific ecological models; general finite-amplitude periodic waves are often numerical. The revised target asks for rigorous criteria in a pinned ecological class. No PDE certificate checker currently handles this theorem."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-088",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "growing-domain-pattern-robustness-2012",
+    "title": "Reaction and Diffusion on Growing Domains: Scenarios for Robust Pattern Formation",
+    "url": "https://people.maths.ox.ac.uk/maini/PKM%20publications/109.pdf",
+    "locator": "One-dimensional growing-domain analysis",
+    "statementEvidence": "The paper shows that domain growth can alter robustness and generate stripe insertion under model-specific assumptions; later work studies concentration-dependent domain motion and growth-driven pattern transitions."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "reaction diffusion growing domain preserve relative pattern positions stripe insertion criteria",
+      "growing domain Turing patterns relative wavelength positions developmental biology",
+      "domain growth pattern peak splitting insertion reaction diffusion"
+    ],
+    "results": [
+      {
+        "title": "Concentration-Dependent Domain Evolution in Reaction-Diffusion Systems",
+        "url": "https://link.springer.com/article/10.1007/s11538-022-01115-2",
+        "relation": "Analyzes patterning on evolving domains under a specified concentration-dependent growth law; it does not give universal position-preservation criteria."
+      },
+      {
+        "title": "Reaction-Diffusion in a Growing 3D Domain of Skin Scales Generates a Discrete Cellular Automaton",
+        "url": "https://www.nature.com/articles/s41467-021-22525-1",
+        "relation": "Uses a three-dimensional growing-domain model to explain insertion and relative-scale changes in a specific skin-pattern system."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original phrase “preserve relative positioning” did not say whether positions are measured in physical or normalized coordinates and did not specify how new peaks are treated. Existing models demonstrate growth can preserve order while inserting peaks or changing relative wavelength. The revised target asks for criteria in specified PDEs and distinguishes these outcomes. No universal verifier is available."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

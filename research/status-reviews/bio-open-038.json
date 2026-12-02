@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-038",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "boolean-attractor-detection-complexity-2012",
+    "title": "Integer Programming-Based Approach to Attractor Detection and Control of Boolean Networks",
+    "url": "https://doi.org/10.1587/transinf.E95.D.2960",
+    "locator": "Abstract and complexity results",
+    "statementEvidence": "The authors report NP-hardness for singleton-attractor detection and Sigma-2-p hardness for attractor control. These results concern decision/control problems and do not settle the optimization complexity of finding a smallest network realizing a supplied full transition graph."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "minimum Boolean network synthesis target attractor transition graph complexity",
+      "Boolean network attractor detection NP-hard network synthesis minimal edges",
+      "minimal trap spaces Boolean networks computational complexity"
+    ],
+    "results": [
+      {
+        "title": "Computational Complexity of Minimal Trap Spaces in Boolean Networks",
+        "url": "https://arxiv.org/abs/2212.12756",
+        "relation": "Studies a different Boolean-network complexity problem, minimal trap-space detection, and shows that exact problem choice matters."
+      },
+      {
+        "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+        "url": "https://doi.org/10.1137/13090537X",
+        "relation": "Provides constructive reductions that preserve attractors, but does not solve minimum network synthesis."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Minimal network” could minimize nodes, edges, rule-table size, or logical gates; “specified attractor and transition structure” also needs a representation and update semantics. Existing complexity results for attractor detection and control do not directly imply the synthesis problem’s complexity. The revised target defines a bounded-indegree realization decision/optimization problem. No synthesis checker exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}
