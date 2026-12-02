@@ -26,10 +26,8 @@ theorem reversibleTwoSpeciesHasUniquePositiveEquilibrium
     exact div_pos (mul_pos hkr htotal) hdenPos
   · unfold canonicalAEquilibrium canonicalBEquilibrium
     field_simp [hden]
-    ring
   · unfold canonicalAEquilibrium canonicalBEquilibrium
     field_simp [hden]
-    ring
   · intro x' y' hx' hy' hsum heq
     have hxmul : x' * (kf + kr) = kf * total := by nlinarith [heq, hsum]
     have hymul : y' * (kf + kr) = kr * total := by nlinarith [heq, hsum]
