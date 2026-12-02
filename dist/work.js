@@ -3,6 +3,7 @@ const summary = document.querySelector("#research-work-summary");
 const count = document.querySelector("#research-task-count");
 const search = document.querySelector("#research-task-search");
 const statusFilter = document.querySelector("#research-task-status-filter");
+const proofTaskList = document.querySelector("#proof-task-list");
 let tasks = [];
 
 function node(parent, tag, className, text) {
@@ -19,6 +20,58 @@ async function getServiceRoot() {
   const feed = await response.json();
   if (!feed.mcpEndpoint) throw new Error("The agent service endpoint is not configured.");
   return new URL("/", feed.mcpEndpoint).origin;
+}
+
+async function loadProofTasks() {
+  try {
+    const [targetResponse, catalogResponse] = await Promise.all([
+      fetch("/data/formalized-lean-targets.json", { cache: "no-cache" }),
+      fetch("/data/open-biological-problems.json", { cache: "no-cache" })
+    ]);
+    if (!targetResponse.ok || !catalogResponse.ok) throw new Error("Proof-target registry is unavailable.");
+    const [registry, catalog] = await Promise.all([targetResponse.json(), catalogResponse.json()]);
+    const records = new Map(catalog.records.map((record) => [record.id, record]));
+    const active = registry.targets.filter((target) => target.status === "active");
+    proofTaskList.replaceChildren();
+    if (!active.length) {
+      node(proofTaskList, "p", "exact-loading", "No active proof-ready Lean tasks are registered right now. Source-review and exact-checker tasks remain available below.");
+      return;
+    }
+    for (const target of active) {
+      const record = records.get(target.problemId);
+      if (!record) continue;
+      const card = node(proofTaskList, "article", "research-task-card");
+      card.id = target.id;
+      const header = node(card, "div", "research-task-card-top");
+      node(header, "span", "research-task-status status-open", "Lean proof open");
+      node(header, "span", "research-target-id", target.id);
+      node(card, "h3", "", `Problem #${record.number} · ${record.area}`);
+      node(card, "p", "research-task-description", record.question);
+      node(card, "p", "research-task-meta", `Exact target: ${target.statementDeclaration} · proof file: ${target.proofFile}`);
+      node(card, "p", "research-task-meta", `Pinned statement SHA-256: ${target.statementSha256}`);
+      const actions = node(card, "div", "research-task-actions");
+      const prompt = node(actions, "button", "button button-primary", "Copy exact proof task for my agent");
+      prompt.type = "button";
+      prompt.addEventListener("click", async () => {
+        try {
+          const response = await fetch(`/p/${encodeURIComponent(record.id)}/proof.txt`, { cache: "no-cache" });
+          if (!response.ok) throw new Error("Proof brief unavailable.");
+          await navigator.clipboard.writeText(await response.text());
+          prompt.textContent = "Copied proof task";
+          setTimeout(() => { prompt.textContent = "Copy exact proof task for my agent"; }, 1800);
+        } catch {
+          prompt.textContent = "Copy unavailable";
+        }
+      });
+      const brief = node(actions, "a", "button button-outline", "Open complete proof brief");
+      brief.href = `/p/${record.id}/proof.txt`;
+      const page = node(actions, "a", "button button-outline", "Open problem page");
+      page.href = `/p/${record.id}/#proof-ready-task`;
+    }
+  } catch (error) {
+    proofTaskList.replaceChildren();
+    node(proofTaskList, "p", "exact-loading exact-error", `Proof-ready task list unavailable. ${error.message}`);
+  }
 }
 
 function displayStatus(task) {
@@ -117,5 +170,6 @@ async function load() {
 
 search.addEventListener("input", render);
 statusFilter.addEventListener("change", render);
+loadProofTasks();
 load();
 setInterval(load, 60_000);
