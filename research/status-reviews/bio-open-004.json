@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-004",
+  "reviewedThrough": "2026-12-02",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "crnt-feinberg-1987",
+    "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+    "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+    "locator": "Section 6.1, Theorem 6.1.1(ii)–(iii), and the periodic-trajectory discussion in Section 5.3",
+    "statementEvidence": "The paper proves that a deficiency-zero network which is not weakly reversible cannot have a positive cyclic composition trajectory, even for kinetics beyond mass action. If it is weakly reversible, then under mass-action kinetics and any positive rate constants it has no nontrivial cyclic composition trajectory with all species concentrations positive. This rules out positive periodic trajectories for the full deficiency-zero class, but does not characterize every network with that property."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-02",
+    "databases": [
+      "AIMS Mathematical Journals",
+      "arXiv",
+      "University of Vienna publication archive",
+      "scholarly web search index"
+    ],
+    "queries": [
+      "weakly reversible deficiency zero no periodic orbits reaction network source",
+      "periodic trajectories reaction networks deficiency weakly reversible open problem characterization",
+      "oscillations in planar deficiency-one mass-action systems"
+    ],
+    "results": [
+      {
+        "title": "Deficiency of Chemical Reaction Networks: The Effect of Operations That Preserve Multistationarity and Periodic Orbits",
+        "url": "https://doi.org/10.3934/dcdsb.2024157",
+        "relation": "This paper studies how network operations preserve multistationarity and periodic-orbit behavior. It concerns specific constructions and does not provide a classification of all networks that exclude periodic trajectories for every positive rate assignment."
+      },
+      {
+        "title": "Oscillations in Planar Deficiency-One Mass-Action Systems",
+        "url": "https://homepage.univie.ac.at/josef.hofbauer/21jdde.pdf",
+        "relation": "The paper analyzes oscillatory behavior within a restricted planar deficiency-one setting. Its results show that periodic-orbit questions depend on structural and dynamical hypotheses beyond the deficiency-zero sufficient case, but do not settle the broad catalog classification."
+      },
+      {
+        "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+        "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+        "relation": "The source's Deficiency Zero Theorem supplies an exact sufficient condition excluding positive nontrivial cycles; it does not state that every network with no periodic trajectories must satisfy that condition."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "A precise theorem already excludes positive nontrivial periodic trajectories for deficiency-zero networks: non-weakly-reversible networks cannot have such a trajectory, and weakly reversible networks cannot have one under mass-action kinetics for any positive rates. That is a useful sufficient class, not a full classification. The catalog wording does not specify whether it means mass-action kinetics only, whether trajectories on the boundary count, or what class of rate assignments is allowed. The reviewed sources discuss additional subclasses and constructions but do not establish an if-and-only-if characterization matching the catalog statement. Treat it as a broad research direction until those definitions and a source-identified open statement are supplied."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}
