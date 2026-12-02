@@ -30,6 +30,7 @@ for (const example of examples) {
   if (broken.profileId === "crnt-dynamics" && broken.claimType === "deficiency") broken.certificate.deficiency += 1;
   else if (broken.profileId === "crnt-dynamics" && broken.claimType !== "deficiency") broken.input.reactions.pop();
   else if (broken.profileId === "stochastic-nonexplosion") broken.certificate.driftMargin = "2";
+  else if (broken.profileId === "identifiability-algebra" && broken.claimType === "mammillary-unidentifiability-finite-witness") broken.certificate.pointB.a[0] = "0";
   else if (broken.profileId === "identifiability-algebra") broken.certificate.parameterPointB = ["3", "1"];
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];
   else if (broken.profileId === "evolution-operators") broken.certificate.eigenvector = ["0", "1"];

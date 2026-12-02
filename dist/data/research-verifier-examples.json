@@ -258,6 +258,50 @@
     },
     {
       "schemaVersion": 1,
+      "profileId": "identifiability-algebra",
+      "claimType": "mammillary-unidentifiability-finite-witness",
+      "statement": "Verify one positive n=5 leak-free mammillary coefficient-map fiber pair where every parameter named in Conjecture 3.18 changes.",
+      "input": {
+        "model": "leak-free-bidirected-mammillary",
+        "compartmentCount": 5,
+        "centerCompartment": 1,
+        "inputCompartment": 2,
+        "outputCompartment": 3,
+        "leaks": []
+      },
+      "certificate": {
+        "pointA": {
+          "a": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "b": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        "pointB": {
+          "a": [
+            "395990100/392960599",
+            "201/100",
+            "3",
+            "4"
+          ],
+          "b": [
+            "8800898220654314042362639075/9088862561627494571437837311",
+            "392960599/395990100",
+            "78592119800/77506278003",
+            "29472044925/29249325863"
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
       "profileId": "boolean-attractors",
       "claimType": "finite-attractors",
       "statement": "Enumerate all asynchronous attractors of two Boolean nodes where node 0 toggles and node 1 holds.",

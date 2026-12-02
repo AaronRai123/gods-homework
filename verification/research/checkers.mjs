@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.5.0";
+export const VERIFIER_VERSION = "1.6.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -137,6 +137,64 @@ function verifyIdentifiability(input, cert) {
   const imageB = input.outputs.map((terms) => evaluatePolynomial(terms, b));
   need(sameVector(imageA, imageB), "The two points do not have exactly equal output maps.");
   return { checkedClaim: `The supplied rational coefficient map is noninjective: two distinct parameter points have the same ${imageA.length}-coordinate output.`, scope: "This is a concrete global nonidentifiability witness for the supplied map and domain; it does not establish generic, local, or model-wide identifiability." };
+}
+
+function mammillaryPolynomialMultiplyByLinear(poly, root) {
+  const out = Array.from({ length: poly.length + 1 }, q0);
+  for (let i = 0; i < poly.length; i += 1) {
+    out[i] = add(out[i], poly[i]);
+    out[i + 1] = add(out[i + 1], mul(poly[i], root));
+  }
+  return out;
+}
+
+function mammillaryProduct(values) {
+  return values.reduce(mammillaryPolynomialMultiplyByLinear, [q1()]);
+}
+
+function mammillaryAddPolynomials(left, right) {
+  need(left.length === right.length, "Internal mammillary polynomial degree mismatch.");
+  return left.map((coefficient, index) => add(coefficient, right[index]));
+}
+
+function mammillaryCoefficientMap(a, b) {
+  const p = mammillaryProduct(a);
+  let w = p;
+  for (let i = 0; i < a.length; i += 1) {
+    const otherRates = a.filter((_, index) => index !== i);
+    const branch = [q0(), ...mammillaryProduct(otherRates).map((coefficient) => mul(coefficient, b[i]))];
+    w = mammillaryAddPolynomials(w, branch);
+  }
+  const qValue = mul(a[0], b[1]);
+  const qTimesQ = mammillaryProduct(a.slice(2)).map((coefficient) => mul(coefficient, qValue));
+  return [...w.slice(1), ...qTimesQ];
+}
+
+function verifyMammillaryFiniteWitness(input, cert) {
+  need(input.model === "leak-free-bidirected-mammillary", "model must be leak-free-bidirected-mammillary.");
+  const n = input.compartmentCount;
+  need(Number.isSafeInteger(n) && n >= 5 && n <= 12, "compartmentCount must be an integer from 5 through 12.");
+  need(input.centerCompartment === 1 && input.inputCompartment === 2 && input.outputCompartment === 3, "This checker is scoped to center 1, input 2, and output 3.");
+  need(Array.isArray(input.leaks) && input.leaks.length === 0, "The finite witness is for a no-leak model.");
+  const readPoint = (point, label) => {
+    need(point && typeof point === "object" && !Array.isArray(point), `${label} must be an object containing a and b rate arrays.`);
+    const a = vector(point.a, n - 1, `${label}.a`);
+    const b = vector(point.b, n - 1, `${label}.b`);
+    need([...a, ...b].every((rate) => cmp(rate, q0()) > 0), `${label} rates must all be strictly positive.`);
+    need(new Set(a.map(qstr)).size === a.length, `${label}.a rates must be pairwise distinct.`);
+    return { a, b };
+  };
+  const pointA = readPoint(cert?.pointA, "pointA");
+  const pointB = readPoint(cert?.pointB, "pointB");
+  const outputA = mammillaryCoefficientMap(pointA.a, pointA.b);
+  const outputB = mammillaryCoefficientMap(pointB.a, pointB.b);
+  need(sameVector(outputA, outputB), "The two rate points do not produce the same exact input-output coefficient map.");
+  need(cmp(pointA.a[0], pointB.a[0]) !== 0 && cmp(pointA.a[1], pointB.a[1]) !== 0, "Both a₂=k₁₂ and a₃=k₁₃ must change between the points.");
+  need(pointA.b.every((rate, index) => cmp(rate, pointB.b[index]) !== 0), "Every bᵢ=kᵢ₁ for i=2,…,n must change between the points.");
+  return {
+    checkedClaim: `For this n=${n} leak-free bidirected mammillary model, two strictly positive rate points have exactly the same raw input-output coefficient map while every parameter named in Conjecture 3.18 differs.`,
+    scope: "This verifies one finite pair of points for the submitted n only. It does not prove generic unidentifiability, local fiber dimension, or the all-n conjecture; those require the separate mathematical argument and independent review."
+  };
 }
 
 function stronglyConnectedComponents(adjacency) {
@@ -844,7 +902,7 @@ function verifyThresholdLinear(input, cert) {
 const handlers = {
   "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
   "stochastic-nonexplosion": { claims: ["finite-generator-drift"], run: verifyStochastic },
-  "identifiability-algebra": { claims: ["nonidentifiability-witness"], run: verifyIdentifiability },
+  "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain"], run: verifyEvolutionaryGraph },
