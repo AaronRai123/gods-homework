@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.4.0";
+export const VERIFIER_VERSION = "1.5.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -22,7 +22,7 @@ const maxSize = (value, max, label) => need(Array.isArray(value) && value.length
 const sameVector = (a, b) => a.length === b.length && a.every((x, i) => eq(x, b[i]));
 const isZero = (x) => x.n === 0n;
 
-function verifyCrnt(input, cert) {
+function verifyCrnt(input, cert, envelope) {
   uniqueStrings(input.species, "species");
   need(input.species.length <= MAX_DIM, `species is limited to ${MAX_DIM}.`);
   maxSize(input.reactions, 128, "reactions");
@@ -48,6 +48,39 @@ function verifyCrnt(input, cert) {
   const linkageClasses = new Set([...complexes.keys()].map(find)).size;
   const deficiency = complexes.size - linkageClasses - rank;
   need(deficiency >= 0, "Computed deficiency is negative; reaction input is malformed.");
+  const deficiencyZeroClaims = new Set([
+    "deficiency-zero-uniqueness-guarantee",
+    "deficiency-zero-stability-guarantee",
+    "deficiency-zero-no-periodic-orbits"
+  ]);
+  if (envelope?.claimType === "weakly-reversible-existence-guarantee" || deficiencyZeroClaims.has(envelope?.claimType)) {
+    const complexIds = new Map([...complexes.keys()].map((key, index) => [key, index]));
+    const adjacency = [...complexIds.keys()].map(() => []);
+    const reactions = input.reactions.map((reaction) => [
+      reaction.reactants.join(","),
+      reaction.products.join(",")
+    ]);
+    for (const [from, to] of reactions) adjacency[complexIds.get(from)].push(complexIds.get(to));
+    const components = stronglyConnectedComponents(adjacency);
+    const componentOf = new Map(components.flatMap((component, index) => component.map((vertex) => [vertex, index])));
+    const weaklyReversible = reactions.every(([from, to]) => componentOf.get(complexIds.get(from)) === componentOf.get(complexIds.get(to)));
+    need(weaklyReversible, "The cited weak-reversibility theorem does not apply: the supplied network is not weakly reversible.");
+    if (deficiencyZeroClaims.has(envelope.claimType)) need(deficiency === 0, `The deficiency-zero theorem does not apply: computed deficiency is ${deficiency}.`);
+    let checkedClaim;
+    if (envelope.claimType === "weakly-reversible-existence-guarantee") {
+      checkedClaim = `The supplied finite reaction network is weakly reversible; Boros's existence theorem guarantees at least one positive steady state in every nonempty positive stoichiometric compatibility class for every positive mass-action rate assignment.`;
+    } else if (envelope.claimType === "deficiency-zero-stability-guarantee") {
+      checkedClaim = `The supplied finite reaction network is weakly reversible and has deficiency zero (n=${complexes.size}, l=${linkageClasses}, s=${rank}); the deficiency-zero theorem guarantees a unique positive equilibrium in every positive stoichiometric compatibility class, asymptotically stable relative to its class, for every choice of positive mass-action rate constants.`;
+    } else if (envelope.claimType === "deficiency-zero-no-periodic-orbits") {
+      checkedClaim = `The supplied finite reaction network is weakly reversible and has deficiency zero (n=${complexes.size}, l=${linkageClasses}, s=${rank}); the deficiency-zero theorem excludes nontrivial sustained periodic solutions in the positive orthant for every choice of positive mass-action rate constants.`;
+    } else {
+      checkedClaim = `The supplied finite reaction network is weakly reversible and has deficiency zero (n=${complexes.size}, l=${linkageClasses}, s=${rank}); the classical deficiency-zero theorem therefore guarantees one positive equilibrium in every positive stoichiometric compatibility class for every choice of positive mass-action rate constants.`;
+    }
+    return {
+      checkedClaim,
+      scope: "This recomputes the supplied network's structural hypotheses and applies an established mathematical result. It does not prove that result, establish that its structural criterion is necessary for the target property, or certify a model's biological relevance."
+    };
+  }
   need(cert?.complexCount === complexes.size && cert?.linkageClasses === linkageClasses && cert?.stoichiometricRank === rank && cert?.deficiency === deficiency,
     "Certificate does not match the recomputed complex count, linkage classes, rank, and deficiency.");
   return { checkedClaim: `Exact deficiency calculation for the supplied finite reaction network: δ=${deficiency} (n=${complexes.size}, l=${linkageClasses}, s=${rank}).`, scope: "This verifies the structural deficiency of the supplied finite network only; it proves no equilibrium, stability, or universal CRNT theorem." };
@@ -809,7 +842,7 @@ function verifyThresholdLinear(input, cert) {
 }
 
 const handlers = {
-  "crnt-dynamics": { claims: ["deficiency"], run: verifyCrnt },
+  "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
   "stochastic-nonexplosion": { claims: ["finite-generator-drift"], run: verifyStochastic },
   "identifiability-algebra": { claims: ["nonidentifiability-witness"], run: verifyIdentifiability },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },

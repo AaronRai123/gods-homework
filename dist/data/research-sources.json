@@ -13,6 +13,24 @@
       "locator": "Deficiency zero and deficiency one theorems; general relation between network structure and dynamics."
     },
     {
+      "id": "crnt-deficiency-zero-1974",
+      "title": "Dynamics of open chemical systems and the algebraic structure of the underlying reaction network",
+      "authors": "Martin Feinberg and Friedrich J. M. Horn",
+      "year": 1974,
+      "kind": "foundational_background",
+      "url": "https://web.mit.edu/~jadbabai/www/ESE680/FeiH74.pdf",
+      "locator": "Section 5, Zero Deficiency Theorem; particularly the weakly reversible mass-action case."
+    },
+    {
+      "id": "crnt-weakly-reversible-existence-2019",
+      "title": "Existence of Positive Steady States for Weakly Reversible Mass-Action Systems",
+      "authors": "Boris Boros",
+      "year": 2019,
+      "kind": "primary_result",
+      "url": "https://doi.org/10.1137/17M115534X",
+      "locator": "Theorem 5.8: a positive steady state exists in every positive stoichiometric class of a weakly reversible mass-action system."
+    },
+    {
       "id": "crnt-positive-equilibria-2026",
       "title": "Positive equilibria in mass action networks: geometry and bounds",
       "kind": "recent_background",
