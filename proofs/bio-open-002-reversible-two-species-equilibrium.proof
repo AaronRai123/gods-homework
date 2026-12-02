@@ -13,12 +13,12 @@ by
   · unfold GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalAEquilibrium GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalBEquilibrium
     field_simp [hden]
   · intro x' y' hx' hy' hsum heq
-    have hxmul : x' * (kf + kr) = kf * total := by nlinarith [heq, hsum]
-    have hymul : y' * (kf + kr) = kr * total := by nlinarith [heq, hsum]
+    have hxmul : x' * (kf + kr) = kf * total := by linear_combination kf * hsum - heq
+    have hymul : y' * (kf + kr) = kr * total := by linear_combination kr * hsum + heq
     constructor
     · unfold GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalAEquilibrium
-      field_simp [hden]
-      nlinarith
+      rw [eq_div_iff hden]
+      exact hxmul
     · unfold GodsHomework.Targets.ReversibleTwoSpeciesEquilibrium.canonicalBEquilibrium
-      field_simp [hden]
-      nlinarith
+      rw [eq_div_iff hden]
+      exact hymul
