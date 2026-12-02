@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-004",
-  "reviewedThrough": "2026-12-02",
+  "reviewedThrough": "2026-12-01",
   "verdict": "scope_differs",
   "primarySource": {
     "sourceId": "crnt-feinberg-1987",
@@ -11,7 +11,7 @@
     "statementEvidence": "The paper proves that a deficiency-zero network which is not weakly reversible cannot have a positive cyclic composition trajectory, even for kinetics beyond mass action. If it is weakly reversible, then under mass-action kinetics and any positive rate constants it has no nontrivial cyclic composition trajectory with all species concentrations positive. This rules out positive periodic trajectories for the full deficiency-zero class, but does not characterize every network with that property."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-02",
+    "searchedThrough": "2026-12-01",
     "databases": [
       "AIMS Mathematical Journals",
       "arXiv",

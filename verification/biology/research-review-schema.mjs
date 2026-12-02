@@ -9,6 +9,10 @@ function isDate(value) {
   return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+function isCurrentOrPastDate(value) {
+  return isDate(value) && value <= new Date().toISOString().slice(0, 10);
+}
+
 function isHttpsUrl(value) {
   try { return new URL(value).protocol === "https:"; } catch { return false; }
 }
@@ -30,7 +34,7 @@ export function validateResearchStatusReview(task, artifact) {
   checkKeys(artifact, ["schemaVersion", "problemId", "reviewedThrough", "verdict", "primarySource", "literatureSearch", "currentAssessment", "recommendedNextStep"], "artifact", errors);
   if (artifact.schemaVersion !== 1) errors.push("schemaVersion must be 1.");
   if (artifact.problemId !== task.problemId) errors.push(`problemId must be ${task.problemId}.`);
-  if (!isDate(artifact.reviewedThrough)) errors.push("reviewedThrough must be a real YYYY-MM-DD date.");
+  if (!isCurrentOrPastDate(artifact.reviewedThrough)) errors.push("reviewedThrough must be a real YYYY-MM-DD date no later than today.");
   if (!verdicts.has(artifact.verdict)) errors.push(`verdict must be one of: ${[...verdicts].join(", ")}.`);
   if (!artifact.primarySource || typeof artifact.primarySource !== "object") {
     errors.push("primarySource is required.");
@@ -53,7 +57,7 @@ export function validateResearchStatusReview(task, artifact) {
     errors.push("literatureSearch is required.");
   } else {
     checkKeys(search, ["searchedThrough", "databases", "queries", "results"], "literatureSearch", errors);
-    if (!isDate(search.searchedThrough)) errors.push("literatureSearch.searchedThrough must be a real YYYY-MM-DD date.");
+    if (!isCurrentOrPastDate(search.searchedThrough)) errors.push("literatureSearch.searchedThrough must be a real YYYY-MM-DD date no later than today.");
     if (!Array.isArray(search.databases) || search.databases.length < 2 || search.databases.some((item) => !text(item, 2, 100))) errors.push("literatureSearch.databases must name at least two databases or indexes.");
     if (!Array.isArray(search.queries) || search.queries.length < 3 || search.queries.some((item) => !text(item, 3, 300))) errors.push("literatureSearch.queries must contain at least three recorded queries.");
     if (!Array.isArray(search.results) || search.results.length < 2 || search.results.length > 50) {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "problemId": "bio-open-021",
-  "reviewedThrough": "2026-12-02",
+  "reviewedThrough": "2026-12-01",
   "verdict": "appears_covered",
   "primarySource": {
     "sourceId": "mammillary-identifiability-2025",
@@ -11,7 +11,7 @@
     "statementEvidence": "Conjecture 3.18 asks whether, for every n ≥ 5 in the no-leak mammillary model with input at compartment 2 and output at compartment 3, the parameters k12, k21, k13, k31, and k41 through kn1 are unidentifiable under the paper's coefficient-map definition. The definition is over real parameter space and does not restrict to positive rates."
   },
   "literatureSearch": {
-    "searchedThrough": "2026-12-02",
+    "searchedThrough": "2026-12-01",
     "databases": [
       "PubMed Central",
       "Zenodo",
