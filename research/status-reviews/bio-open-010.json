@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-010",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "uncertain",
+  "primarySource": {
+    "sourceId": "crnt-feinberg-1987",
+    "title": "Chemical reaction network structure and the stability of complex isothermal reactors—I",
+    "url": "https://doi.org/10.1016/0009-2509(87)80099-4",
+    "locator": "Deficiency-zero and deficiency-one theorems",
+    "statementEvidence": "The classical paper relates deficiency and network structure to existence, uniqueness, and stability properties under stated mass-action hypotheses. It gives specific theorems, not a general numerical measure of all attractor complexity."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher full text"
+    ],
+    "queries": [
+      "reaction network deficiency quantitative bounds attractor count mass action",
+      "deficiency and periodic orbits multistationarity reaction networks operations",
+      "deficiency attractor complexity theorem beyond deficiency zero one"
+    ],
+    "results": [
+      {
+        "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+        "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+        "relation": "Relates deficiency change under six operations to preservation of multistationarity and periodic-orbit capacities, but not a general attractor-complexity measure."
+      },
+      {
+        "title": "Positive equilibria in mass action networks: geometry and bounds",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+        "relation": "Derives equilibrium-count bounds from rank, sources, partitions, and stoichiometric class data; it does not identify deficiency as a sufficient sole complexity measure."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "uncertain",
+    "reasoning": "The original wording did not define “complexity” or specify which attractor property should be bounded. Deficiency-zero and deficiency-one theorems constrain selected equilibrium behavior, while newer bounds use more than deficiency alone (including rank, sources, and stoichiometric structure). This review cannot turn the vague question into a theorem target or establish novelty. The catalog now makes the missing definition explicit; it needs further mathematical curation before proof work."
+  },
+  "recommendedNextStep": "needs_more_research"
+}

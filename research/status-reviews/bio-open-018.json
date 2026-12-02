@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-018",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stochastic-multiscale-error-2021",
+    "title": "Accuracy of Multiscale Reduction for Stochastic Reaction Systems",
+    "url": "https://doi.org/10.1137/19M1301928",
+    "locator": "Abstract and main theorem",
+    "statementEvidence": "Enciso and Kim establish an error bound for a short-time approximation of low-copy species in multiscale stochastic reaction systems. Separate work gives finite-volume corrections for enzyme-network classes and stationary LNA bounds under sufficient assumptions."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "quantitative finite volume error bounds stochastic reaction networks deterministic approximation",
+      "stochastic chemical reaction networks short time approximation error bound multiscale",
+      "stationary distribution linear noise approximation non asymptotic error bounds reaction networks"
+    ],
+    "results": [
+      {
+        "title": "Stochastic Theory of Large-Scale Enzyme-Reaction Networks: Finite Copy Number Corrections to Rate Equation Models",
+        "url": "https://doi.org/10.1063/1.3505552",
+        "relation": "Derives steady-state finite-volume corrections for enzyme-catalyzed networks in a particular class, not a general approximation theorem for arbitrary CRNs."
+      },
+      {
+        "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+        "url": "https://arxiv.org/abs/2309.07386",
+        "relation": "Proves non-asymptotic stationary-distribution error bounds under explicit sufficient assumptions, narrowing the unsolved portion to more general classes and necessary/sharp bounds."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The catalog asked for general “finite-volume error bounds” without naming the approximation, distance, time horizon, volume scaling, or moment assumptions. Existing research already provides bounds for multiscale short-time laws, enzyme steady-state corrections, and stationary LNA under sufficient conditions. The target now asks for explicit bounds on a pinned model class and specified regime. No target-specific automated checker currently verifies a probabilistic approximation theorem."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

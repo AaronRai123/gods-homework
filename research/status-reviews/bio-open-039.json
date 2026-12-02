@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-039",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "boolean-perturbation-experiment-design-2020",
+    "title": "Identifiability and Experimental Design in Perturbation Studies",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355299/",
+    "locator": "Methods and experiment-design results",
+    "statementEvidence": "The authors design perturbation experiments to distinguish or identify interaction strengths in specified network models; observational equivalence depends on the experiment family and measured outputs."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "Boolean regulatory network perturbation response distinguish architectures equivalence",
+      "perturbation experiments identify Boolean network structure model distinguishability",
+      "knockout perturbation data observationally equivalent Boolean networks"
+    ],
+    "results": [
+      {
+        "title": "Fitting Boolean Networks from Steady State Perturbation Data",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3215431/",
+        "relation": "Infers Boolean models from perturbation data and uses additional perturbations to resolve ambiguity, but does not characterize all equivalent architectures."
+      },
+      {
+        "title": "Identifiability of Linear Compartment Models: The Effect of Moving Inputs, Outputs, and Leaks",
+        "url": "https://arxiv.org/abs/1910.13549",
+        "relation": "Shows identifiability depends on observation and intervention placement in a different, linear model class."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The source wording did not say what perturbations are allowed, whether responses are steady-state or temporal, or which nodes are observed. Those choices determine whether two graphs are distinguishable. The revised target fixes a family of knock-out/down experiments and asks when response tables coincide. Finite Boolean models can be exhaustively compared, but no target-specific checker currently handles arbitrary experiment families or proves a universal graph criterion."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

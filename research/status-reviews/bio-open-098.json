@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-098",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "vector-symbolic-finite-state-attractors-2023",
+    "title": "Vector Symbolic Finite State Machines in Attractor Neural Networks",
+    "url": "https://doi.org/10.1162/neco_a_01638",
+    "locator": "Construction rules",
+    "statementEvidence": "The paper constructs attractor-network implementations of arbitrary finite-state machines using high-dimensional vector-symbolic encodings. It demonstrates realizability, but does not minimize neurons or synapses under a fixed precision and activation model."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "minimum neurons recurrent neural network implement finite state machine exact",
+      "attractor neural network finite state machine minimal architecture lower bound",
+      "continuous time recurrent neural network finite state computation embedding"
+    ],
+    "results": [
+      {
+        "title": "The Dynamics of Discrete-Time Computation, with Application to Recurrent Neural Networks and Finite State Machine Extraction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8768390/",
+        "relation": "Relates recurrent-network state-space organization to finite-state computation; it does not provide modern architecture-minimality bounds."
+      },
+      {
+        "title": "Excitable Networks for Finite State Computation with Continuous Time Recurrent Neural Networks",
+        "url": "https://link.springer.com/article/10.1007/s00422-021-00895-5",
+        "relation": "Embeds a graph as an excitable attractor network under particular continuous-time activations, without a minimum-size characterization."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original problem did not say whether the implementation must be discrete or continuous time, exact or approximate, and whether weights are real-valued or finite precision. Existing results show arbitrary finite-state machines can be implemented in several recurrent network families. The revised target fixes a deterministic machine and a precision/activation model and asks for minimum size. No checker establishes architecture optimality."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

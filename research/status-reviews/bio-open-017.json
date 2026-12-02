@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-017",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stochastic-deterministic-modes-2016",
+    "title": "A Comparison of Deterministic and Stochastic Modeling Approaches for Biochemical Reaction Systems: On Fixed Points, Means, and Modes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5005346/",
+    "locator": "Abstract and comparison of fixed points, means, and modes",
+    "statementEvidence": "The comparison documents that deterministic fixed points, stochastic means, and stationary probability modes need not match; reversible reaction-network examples also exhibit stochastic bimodality with deterministic monostability."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "deterministic stable equilibria stochastic stationary distribution modes system size chemical reaction networks",
+      "stochastic bimodality deterministically monostable reaction network",
+      "stochastically induced bistability chemical reaction systems stationary distribution"
+    ],
+    "results": [
+      {
+        "title": "Stochastic bimodalities in deterministically monostable reversible chemical networks due to network topology reduction",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792330/",
+        "relation": "Provides concrete counterexamples to a direct equivalence between deterministic multistability and stochastic stationary multimodality."
+      },
+      {
+        "title": "Stochastically-induced bistability in chemical reaction systems",
+        "url": "https://projecteuclid.org/journals/annals-of-applied-probability/volume-24/issue-3/Stochastically-induced-bistability-in-chemical-reaction-systems/10.1214/13-AAP946.pdf",
+        "relation": "Analyzes stochastic bistability mechanisms in a particular two-species model; it does not provide a general correspondence theorem."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The phrase “multistability produces multimodality” hides choices of volume scaling, stationary law, mode definition, and boundary treatment. Existing work gives examples where deterministic and stochastic mode counts differ in both directions. The revised statement asks for a model-class and scaling-specific criterion. The current exact finite CTMC checker can validate stationary probabilities for a supplied finite chain but has no automatic mapping from deterministic equilibria to modes."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

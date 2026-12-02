@@ -30,7 +30,7 @@ The complete valid examples for each implemented claim type are in `data/researc
 | Profile | Checked claim | Hard limit |
 | --- | --- | --- |
 | `crnt-dynamics` | Exact complex count, linkage classes, stoichiometric rank, and deficiency | No equilibrium or stability theorem |
-| `stochastic-nonexplosion` | Exact generator drift for every listed state outside a target set | Finite-state data only; no infinite-state nonexplosion conclusion |
+| `stochastic-nonexplosion` | Exact generator drift, stationary-distribution, and reversible finite-chain spectral-gap checks; pinned finite generator-row checks | Finite-state data only; no infinite-state nonexplosion result, reaction-network product-form classification, network-family spectral bound, or asymptotic convergence claim |
 | `identifiability-algebra` | Two distinct rational points with equal sparse-polynomial outputs | Concrete noninjectivity only; no generic/local classification |
 | `boolean-attractors` | All closed SCCs of the asynchronous or synchronous state graph | At most 12 nodes and the supplied truth tables only |
 | `evolution-operators` | Exact rational eigenpairs; finite Wright–Fisher spectra and hitting times; adaptive-walk accessibility and hit probabilities; binary peak counts, reciprocal sign epistasis, and Möbius interaction order | Landscape checkers are limited to complete spaces of 256 genotypes (accessibility) or 8 binary loci (peak/epistasis); they establish no asymptotic or general classification |
@@ -38,7 +38,7 @@ The complete valid examples for each implemented claim type are in `data/researc
 | `phylogenetic-networks` | All rooted triples in a labeled rooted tree or a finite binary normal network with no near-sibling reticulations | Network input is bounded to 64 vertices, 128 arcs, 12 leaves, and path-enumeration caps; it checks one network only, not pairwise reconstruction or Conjecture 1.4 |
 | `discrete-ecology` | Invariant rational box and strict sup-norm contraction for a polynomial map | Supplied recurrence and box only |
 | `spatial-dynamics` | A root bracket proved by exact endpoint signs for a rational polynomial | No PDE or continuation claim |
-| `threshold-linear-networks` | Exact equilibrium support and Hurwitz certificate from a rational Lyapunov matrix | Supplied finite threshold-linear system only |
+| `threshold-linear-networks` | Exact equilibrium support and Lyapunov stability certificate; for CTLN counterexamples, reconstructs the network from its graph and parameters and checks legality plus nondegeneracy for every vertex subset | One supplied finite system; the target-free-clique counterexample checker is limited to 8 vertices and proves no general support classification |
 
 All rational inputs must be JSON integers or quoted fractions such as `"-7/12"`. JSON floating-point values are rejected. Per-input structural limits are enforced before expensive loops or matrix operations.
 

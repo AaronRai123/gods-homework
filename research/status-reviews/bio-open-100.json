@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-100",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "sequential-attractors-ctlms-2022",
+    "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+    "url": "https://doi.org/10.1137/21M1445120",
+    "locator": "Architecture and coexisting attractor examples",
+    "statementEvidence": "The paper analyzes sequential attractors in a restricted CTLN family; related core-motif work observes both static and dynamic attractors. These results do not classify all architectures supporting both memory fixed points and dynamic sequences."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "CTLN graph supports stable fixed points and sequential dynamic attractors coexistence",
+      "combinatorial threshold linear network static and dynamic attractors graph architecture",
+      "neural network architectures multiple attractor types coexistence"
+    ],
+    "results": [
+      {
+        "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+        "relation": "Studies the relation between core motifs and both static and dynamic attractors in small graphs."
+      },
+      {
+        "title": "Stable Fixed Points of Combinatorial Threshold-Linear Networks",
+        "url": "https://arxiv.org/abs/1909.05980",
+        "relation": "Provides fixed-point graph rules, which must be combined with dynamic-attractor results for the proposed coexistence classification."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The original “multiple forms” could include fixed points, limit cycles, chaotic states, or continuous manifolds and did not specify how many must coexist. Published CTLN work gives pieces for stable fixed points and sequential attractors. The revised target asks for coexistence of at least one memory fixed point and one dynamic attractor in the CTLN graph class. No necessary-and-sufficient graph criterion exists in these sources."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

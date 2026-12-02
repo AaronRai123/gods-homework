@@ -45,6 +45,9 @@ jobs:
             echo "No proof submission changed; target-binding check is not needed."
           fi
 
+      - name: Generate imports for all registered statements and proof submissions
+        run: node scripts/lean-verifier.mjs prepare
+
       - name: Build, check, and audit pinned formal claims
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:

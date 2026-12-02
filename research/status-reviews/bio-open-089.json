@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-089",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "pattern-selection-criterion-rd-2014",
+    "title": "A Selection Criterion for Patterns in Reaction-Diffusion Systems",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3925790/",
+    "locator": "Abstract and analytical criteria",
+    "statementEvidence": "The authors give rigorous spot-versus-stripe selection criteria in restricted settings and numerically study broader systems; separate work describes far-from-onset wavelength mechanisms only for selected classes."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "sharp wavelength bounds reaction diffusion activator inhibitor parameters domain size",
+      "stable periodic pattern wavelength upper lower bounds reaction diffusion",
+      "Turing pattern wavelength selection rigorous bounds"
+    ],
+    "results": [
+      {
+        "title": "Pattern Selection in Reaction-Diffusion Systems",
+        "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+        "relation": "Provides a mass-minimization mechanism in selected far-from-onset systems and explicitly notes that a general pattern-selection theory is lacking."
+      },
+      {
+        "title": "Coarsening and Wavelength Selection Far from Equilibrium: A Unifying Framework Based on Singular Perturbation Theory",
+        "url": "https://arxiv.org/abs/2203.03892",
+        "relation": "Develops a unifying result for nearly mass-conserving two-component systems, narrower than arbitrary reaction-diffusion models."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "No model-independent finite wavelength limit exists from the phrase “reaction-diffusion systems” alone: boundary conditions, domain, reaction rates, and diffusion coefficients all matter. Existing results bound or predict wavelengths in selected classes. The revised target specifies activator-inhibitor structure and coefficient bounds and seeks sharp parameter-dependent inequalities. No automated verifier currently certifies such PDE bounds."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

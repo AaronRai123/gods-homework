@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-026",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "minimal-output-sets-identifiability-2018",
+    "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+    "locator": "Abstract and model-specific output-set algorithm",
+    "statementEvidence": "The authors compute minimal measured-output sets for structural identifiability in specified differential-equation models. This concerns parameter identifiability from selected outputs and does not imply that every hidden state is recoverable when the full system is unobservable."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "hidden state recoverable input output history nonlinear observability polynomial systems",
+      "minimal outputs structural identifiability biological models",
+      "state function identifiable despite unobservable system"
+    ],
+    "results": [
+      {
+        "title": "An Algebraic Approach to Identifiability",
+        "url": "https://www.mdpi.com/1999-4893/14/9/255",
+        "relation": "Uses input-output elimination to study identifiable parameter/state functions in polynomial models."
+      },
+      {
+        "title": "Structural Identifiability of Dynamic Systems Biology Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5085250/",
+        "relation": "Presents methods to identify observable states and identifiable parameter combinations under model-specific assumptions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Unobservable” is a property of a state relative to a model and outputs, while “inferable” could mean exact state observability, recovery of a state function, or parameter identifiability. The target is narrowed to a designated hidden state/function and complete noiseless input-output histories. Existing tools cover many specified models, but there is no universal theorem for arbitrary biological models. No dedicated verifier exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

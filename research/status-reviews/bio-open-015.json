@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-015",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stochastic-exponential-ergodicity-path-2023",
+    "title": "A New Path Method for Exponential Ergodicity of Markov Processes on Z^d, with Applications to Stochastic Reaction Networks",
+    "url": "https://arxiv.org/abs/2309.06970",
+    "locator": "Abstract and reaction-network applications",
+    "statementEvidence": "The paper supplies sufficient conditions for a positive L2 spectral gap and exponential ergodicity, including open complex-balanced models, while also showing detailed balance alone does not guarantee exponential ergodicity."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "exponential ergodicity spectral gap stochastic reaction networks structural sufficient conditions",
+      "non exponential ergodicity complex balanced chemical reaction networks",
+      "stochastic mass action networks L2 convergence rate stationary distribution"
+    ],
+    "results": [
+      {
+        "title": "A Path Method for Non-Exponential Ergodicity of Markov Chains and Its Application for Chemical Reaction Systems",
+        "url": "https://arxiv.org/abs/2402.05343",
+        "relation": "Constructs additional detailed-balanced and complex-balanced examples with non-exponential ergodicity, so the desired structural criteria must distinguish subclasses and parameter regimes."
+      },
+      {
+        "title": "A Stein’s Method Approach to the Linear Noise Approximation for Stationary Distributions of Chemical Reaction Networks",
+        "url": "https://arxiv.org/abs/2309.07386",
+        "relation": "Provides quantitative stationary approximation bounds under sufficient assumptions; it does not characterize exponential convergence of the exact chain."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The earlier target said only “structural conditions” and did not identify a convergence norm, the chain class, or whether the desired conditions should be sufficient or necessary. The revised target pins convergence to L2 and calls for rates. Published criteria establish meaningful subclasses and counterexamples, so this remains a derived classification problem rather than a wholly untouched area. The existing finite stationary-distribution checker proves no convergence rate."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

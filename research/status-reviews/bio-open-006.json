@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-006",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "vassena-mass-action-hopf-criteria-2025",
+    "title": "Mass Action Systems: Two Criteria for Hopf Bifurcation Without Hurwitz",
+    "url": "https://doi.org/10.1137/24M1666859",
+    "locator": "Abstract and the two main criteria",
+    "statementEvidence": "The paper gives two sufficient criteria for periodic oscillations and proves a separate Hopf-capacity equivalence for fully open networks. These are not a necessary-and-sufficient classification of stable periodic orbits in all mass-action networks."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher full text"
+    ],
+    "queries": [
+      "mass action reaction network structural criteria stable periodic orbit all graphs",
+      "mass action Hopf bifurcation sufficient criteria network structure",
+      "feedback cycle global Hopf reaction networks stable periodic orbits"
+    ],
+    "results": [
+      {
+        "title": "Global Hopf bifurcation in networks with fast feedback cycles",
+        "url": "https://www.aimsciences.org/article/doi/10.3934/dcdss.2020344",
+        "relation": "Proves global Hopf results under a dominant monotone feedback-cycle condition; it does not classify all networks or stability of every resulting orbit."
+      },
+      {
+        "title": "The smallest bimolecular mass action reaction networks admitting Andronov-Hopf bifurcation",
+        "url": "https://doi.org/10.1088/1361-6544/acb0a8",
+        "relation": "Classifies a restricted small-network setting and demonstrates that the general target must pin network size and reaction-degree assumptions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The reviewed results supply sufficient criteria and characterize selected feedback or fully open cases. A periodic orbit or Hopf-capable equilibrium is not automatically a stable periodic orbit, so the original target conflated existence and stability. The revised target explicitly asks for necessary and sufficient conditions for some positive rates and a stable orbit. No source reviewed here settles that broad class; a complete novelty review remains necessary."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

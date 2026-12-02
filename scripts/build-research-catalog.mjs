@@ -42,6 +42,8 @@ const statuses = new Set([
   "primary_source_explicit_open_problem_status_check_required",
   "source_reviewed_appears_open",
   "source_reviewed_scope_reconciliation",
+  "source_reviewed_appears_covered_pending_human_review",
+  "source_reviewed_uncertain_pending_broader_review",
   "published_result_covers_stated_target",
   "public_preprint_claimed_resolution_pending_human_review",
   "public_preprint_claimed_counterexample_pending_human_review",

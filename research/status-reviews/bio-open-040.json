@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-040",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "positive-circuit-attractor-bounds-2009",
+    "title": "Positive Circuits and Maximal Number of Fixed Points in Discrete Dynamical Systems",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0166218X09002674",
+    "locator": "Attractor-count bounds",
+    "statementEvidence": "The source bounds attractor counts from positive-circuit structure; separate studies define robustness under state or rule perturbations. It does not provide a joint sharp frontier between attractor diversity and robustness."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "Boolean network attractor count robustness basin recovery single node perturbation connectivity",
+      "robustness state diversity tradeoff regulatory network Boolean",
+      "positive feedback bounds attractor number robustness Boolean networks"
+    ],
+    "results": [
+      {
+        "title": "The Impact of Function Perturbations in Boolean Networks",
+        "url": "https://academic.oup.com/bioinformatics/article/23/10/1265/197400",
+        "relation": "Studies how changing a Boolean rule affects fixed points and basins for specific networks and perturbations."
+      },
+      {
+        "title": "Identifiability and Experimental Design in Perturbation Studies",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355299/",
+        "relation": "Studies selected perturbation experiments and their identification power, not the requested robustness/diversity extremal trade-off."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Robustness” could mean basin size, recovery probability after a state flip, or persistence under a rule mutation; “state diversity” could mean fixed-point count or attractor count. The revised question specifies basin-weighted recovery under one-node perturbations and bounds indegree, producing a concrete extremal trade-off. Existing results treat pieces separately. No checker computes a general Pareto frontier."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

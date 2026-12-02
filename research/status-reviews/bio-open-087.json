@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-087",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "reaction-diffusion-pattern-selection-2021",
+    "title": "Pattern Selection in Reaction-Diffusion Systems",
+    "url": "https://doi.org/10.1103/PhysRevE.103.012215",
+    "locator": "Far-from-onset results and discussion",
+    "statementEvidence": "The article analyzes how initial pattern position and mode competition affect selected stationary patterns in particular reaction-diffusion systems; other results show initial prepatterns can change selected stripe counts near a Turing bifurcation."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "reaction diffusion same final wavelength different initial conditions pattern selection",
+      "initial condition dependence wavelength selection reaction diffusion patterns",
+      "initial prepattern changes selected wavelength reaction diffusion"
+    ],
+    "results": [
+      {
+        "title": "Eckhaus Selection: The Mechanism of Pattern Persistence in a Reaction-Diffusion System",
+        "url": "https://doi.org/10.1103/PhysRevE.102.032214",
+        "relation": "Shows initial prepattern modes and noise can affect stripe selection near onset in a particular model."
+      },
+      {
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804330/",
+        "relation": "Reports cases where transition histories lead to different selected PTW wavelengths."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Different initial conditions” may refer to initial phase, number of peaks, or a prior wavelength history, and these can have different outcomes. Existing papers show both memory effects and regularization toward a common wavelength in specific regimes. The revised target pins the PDE and parameter protocol and asks when the limiting wavelength is common. No general classifier exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

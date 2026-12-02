@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-025",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "algebraic-approach-identifiability-2021",
+    "title": "An Algebraic Approach to Identifiability",
+    "url": "https://www.mdpi.com/1999-4893/14/9/255",
+    "locator": "Polynomial-system and differential-algebra sections",
+    "statementEvidence": "The article applies algebraic methods to input-output relations of nonlinear polynomial state-space systems and obtains identifiability results; a universal minimal-realization classification for every bounded-degree biological model is not one theorem in this source."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "minimal realization polynomial dynamical systems input output equivalence",
+      "algebraic identifiability polynomial biological state space models",
+      "canonical polynomial realizations same response map"
+    ],
+    "results": [
+      {
+        "title": "Parameter Identifiability and Input-Output Equations",
+        "url": "https://arxiv.org/abs/2007.14787",
+        "relation": "Characterizes input-output identifiable functions under explicit differential-algebraic hypotheses, a relevant invariant but not a complete classification of all polynomial realizations."
+      },
+      {
+        "title": "Discrete-time polynomial systems with inputs and outputs: structure, reachability, observability, and minimal realizations",
+        "url": "https://arxiv.org/abs/2609.36423",
+        "relation": "Recent work develops realization theory for a discrete-time polynomial-system class; its assumptions and setting do not settle continuous-time biological models generally."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Minimal realization” and “observational equivalence” require choices of continuous versus discrete time, admissible input signals, initial states, degree bound, and allowed state-coordinate transformations. Algebraic identifiability theory supplies methods and partial characterizations, but the original statement implied one universal classification. The revised target pins the model and equivalence relation. No bounded-degree certificate checker is available."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

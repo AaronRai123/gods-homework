@@ -14,6 +14,8 @@ let profilesById;
 function statusLabel(status) {
   if (status === "source_reviewed_appears_open") return "Primary-source review: appears open";
   if (status === "source_reviewed_scope_reconciliation") return "Source problem appears open; target wording needs narrowing";
+  if (status === "source_reviewed_appears_covered_pending_human_review") return "Source review: result appears to cover this target · human review pending";
+  if (status === "source_reviewed_uncertain_pending_broader_review") return "Source review: status uncertain · broader literature review pending";
   if (status === "published_result_covers_stated_target") return "Cited source proves this target as written";
   if (status === "public_preprint_claimed_resolution_pending_human_review") return "Public preprint claims a solution · independent human review pending";
   if (status === "broader_classification_unverified_related_conjecture_refuted") return "Related conjecture refuted; broader scope needs review";

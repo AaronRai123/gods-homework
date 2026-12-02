@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-066",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "tree-of-blobs-msc-identifiability-2023",
+    "title": "The Tree of Blobs of a Species Network: Identifiability under the Coalescent",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10062380/",
+    "locator": "Abstract and main identifiability results",
+    "statementEvidence": "The paper studies identifiability of tree-of-blobs information under the network multispecies coalescent, a restricted feature of a species network. It does not classify all topology and parameter identifiability for arbitrary level-k networks."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "network multispecies coalescent identifiability higher level phylogenetic networks",
+      "species network identifiability level two concordance factors",
+      "tree of blobs identifiability multispecies coalescent"
+    ],
+    "results": [
+      {
+        "title": "Identifiability of Level-1 Species Networks from Gene Tree Quartets",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272829/",
+        "relation": "Establishes identifiability results for level-1 networks from quartet concordance factors, not general level-k≥2 networks."
+      },
+      {
+        "title": "Identifiability of Phylogenetic Networks and Quintet Concordance Factors",
+        "url": "https://arxiv.org/abs/2608.03544",
+        "relation": "Explores quintet concordance factors for level-1 networks, still within a restricted level/model class."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Identifiability” depends on whether the observation is full sequence data, gene trees, quartet/quintet concordance factors, or coalescent times, and on whether numerical parameters are included. Existing results treat tree-of-blobs and level-1 networks. The target is narrowed to a chosen data summary and level k≥2; the general classification is not answered by the cited work."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

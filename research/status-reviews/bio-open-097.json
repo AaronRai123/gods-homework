@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-097",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "back-to-continuous-attractor-2024",
+    "title": "Back to the Continuous Attractor",
+    "url": "https://arxiv.org/abs/2408.00109",
+    "locator": "Perturbation and persistent-manifold results",
+    "statementEvidence": "The authors explain that exact continuous attractors are generically structurally unstable and derive persistent slow-manifold behavior and finite-time memory-error bounds for perturbed models. This reframes robustness as an error-versus-time problem, not universal persistence of the exact manifold."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "continuous attractor perturbation size slow manifold lifetime memory drift bound",
+      "structural instability continuous attractor neural network perturbation connectivity",
+      "continuous attractor robustness connectivity noise perturbation bounds"
+    ],
+    "results": [
+      {
+        "title": "Multiple Bumps Can Enhance Robustness to Noise in Continuous Attractor Networks",
+        "url": "https://doi.org/10.1371/journal.pcbi.1010547",
+        "relation": "Quantifies connectivity and activity-noise effects in a one-dimensional ring model; multiple bumps can reduce drift under particular assumptions."
+      },
+      {
+        "title": "A Theory and Recipe to Construct General and Biologically Plausible Integrating Continuous Attractor Neural Networks",
+        "url": "https://doi.org/10.7554/eLife.107224",
+        "relation": "Provides existence conditions for exact manifolds in a stated class, but does not give universal perturbation tolerance bounds."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "Exact continuous attractors usually disappear under arbitrarily small generic perturbations, while approximate slow manifolds may preserve memory for finite time. The catalog wording implied the exact attractor should remain robust. The revised task instead asks for perturbation-size, lifetime, and drift bounds in a specified model class. There is no verifier for general nonlinear invariant manifolds."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-007",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "banaji-feliu-positive-equilibria-bounds-2026",
+    "title": "Positive equilibria in mass action networks: geometry and bounds",
+    "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+    "locator": "Theorem 4.20 and Remark 4.23",
+    "statementEvidence": "For the stated (n,n,n−1) networks, Theorem 4.20 gives an upper bound of n positive nondegenerate equilibria per stoichiometric class. Remark 4.23 explicitly leaves open whether the bound is attained for general n and the minimum source molecularity required."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher full text"
+    ],
+    "queries": [
+      "\"Remark 4.23\" sharpness equilibrium bound mass action networks",
+      "attain n positive equilibria (n,n,n-1) reaction network source molecularity",
+      "Banaji Feliu positive equilibria bound sharpness follow-up"
+    ],
+    "results": [
+      {
+        "title": "Some bounds on positive equilibria in mass action networks",
+        "url": "https://arxiv.org/abs/2409.06877",
+        "relation": "Earlier preprint establishing related equilibrium bounds; the 2026 journal article refines them and explicitly states the remaining sharpness question."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "This is a source-stated open question in a 2026 primary paper, with a precise network class and bound. The article asks whether the n bound is attained for general n and what minimum source molecularity is necessary. A targeted search through 2026-12-01 found no follow-up resolving those questions. I changed the catalog claim from “stable equilibria” to the actual result, which counts positive nondegenerate equilibria; sharpness and minimum molecularity remain the open task."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

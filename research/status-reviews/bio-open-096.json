@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-096",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "continuous-attractor-general-recipe-2025",
+    "title": "A Theory and Recipe to Construct General and Biologically Plausible Integrating Continuous Attractor Neural Networks",
+    "url": "https://doi.org/10.7554/eLife.107224",
+    "locator": "Construction theorem and stability conditions",
+    "statementEvidence": "The paper supplies sufficient construction conditions for continuous attractors with prescribed manifold topology and dimension under specific rate-network and kernel assumptions. This partially addresses existence, but not necessary-and-sufficient conditions for broader recurrent architectures with biological constraints."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "necessary sufficient conditions continuous attractor recurrent neural networks connectivity",
+      "continuous attractor network manifold topology stability construction theorem",
+      "biologically constrained recurrent networks exact continuous attractor existence"
+    ],
+    "results": [
+      {
+        "title": "Back to the Continuous Attractor",
+        "url": "https://arxiv.org/abs/2408.00109",
+        "relation": "Shows exact continuous attractors are structurally fragile and analyzes slow manifolds after perturbation."
+      },
+      {
+        "title": "Continuous Attractor Networks for Laplace Neural Manifolds",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298651/",
+        "relation": "Constructs a particular continuous-attractor computation for a specified transform; it does not characterize all architectures."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The prior target did not specify continuous-time versus discrete-time dynamics, neuron activation, or what “exact continuous attractor” requires. A general construction recipe now exists for an explicit model family, so the remaining gap is a necessary-and-sufficient characterization under stated activation and connectivity constraints. No automated checker proves manifold existence or normal attraction for general recurrent networks."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

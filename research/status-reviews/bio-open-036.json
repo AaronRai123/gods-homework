@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-036",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "positive-circuit-attractor-bounds-2009",
+    "title": "Positive Circuits and Maximal Number of Fixed Points in Discrete Dynamical Systems",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0166218X09002674",
+    "locator": "Fixed-point and attractor upper bounds",
+    "statementEvidence": "The result bounds numbers of fixed points using positive-circuit structure and generalizes bounds to asynchronous attractors; further work gives sharp fixed-point bounds for specified signed graph classes."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "maximum fixed points Boolean networks signed interaction graph positive feedback circuits",
+      "sharp fixed point bounds Boolean networks feedback architecture",
+      "stable states Boolean regulatory networks prescribed signed graph"
+    ],
+    "results": [
+      {
+        "title": "Fixed Points in Conjunctive Networks and Maximal Independent Sets in Graph Contractions",
+        "url": "https://doi.org/10.1016/j.jcss.2017.03.016",
+        "relation": "Studies maximum fixed-point counts for conjunctive Boolean networks and connects them with graph invariants in that function class."
+      },
+      {
+        "title": "Finding the Fixed Points of a Boolean Network from a Positive Feedback Vertex Set",
+        "url": "https://doi.org/10.1093/bioinformatics/btaa1097",
+        "relation": "Gives an algorithm parameterized by positive feedback vertex set size; it is a computation method, not a universal sharpness characterization."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Stable cell states” should be fixed points or attractors, and the answer depends on the allowed Boolean functions as well as signed feedback architecture. Existing results already give feedback-based upper bounds and sharp counts in selected logic classes. The revised target asks for the extremal value and equality cases for a stated graph/rule class. No target-specific verifier exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

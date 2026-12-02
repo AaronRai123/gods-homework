@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-034",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "boolean-reduction-2011",
+    "title": "A Reduction Method for Boolean Network Models Proven to Conserve Attractors",
+    "url": "https://doi.org/10.1137/13090537X",
+    "locator": "Main theorem",
+    "statementEvidence": "Saadatpour, Albert, and Reluga prove that a two-step reduction preserves fixed points and complex attractors in general asynchronous Boolean models, with a one-to-one relation between original and reduced attractors."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "Boolean network reduction preserves attractors asynchronous necessary sufficient conditions",
+      "attractor preserving Boolean network reduction node elimination theorem",
+      "Boolean network reduction spurious attractors mediator nodes"
+    ],
+    "results": [
+      {
+        "title": "Reduction for Asynchronous Boolean Networks: Elimination of Negatively Autoregulated Components",
+        "url": "https://arxiv.org/abs/2302.03108",
+        "relation": "Extends one elimination method and derives sufficient conditions for complex-attractor preservation while also giving cases where common mediator deletion fails."
+      },
+      {
+        "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162798/",
+        "relation": "Uses known reduction effects and shows attractor-specific consequences; it does not provide a necessary-and-sufficient classification of all reductions."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "A proven general asynchronous reduction already exists for particular eliminations. Therefore the unqualified “establish conditions” wording misses known results and does not say whether the intended contribution is a new reduction rule or a completeness classification. The target now asks to classify operations and their precise attractor projection/lifting. Existing checker verifies finite attractors but not a symbolic preservation theorem."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

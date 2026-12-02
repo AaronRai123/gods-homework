@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-067",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "normal-networks-rooted-triples-2026",
+    "title": "Binary normal networks without near reticulations can be reconstructed from their rooted triples",
+    "url": "https://doi.org/10.1007/s00285-026-02483-2",
+    "locator": "Main reconstruction theorem",
+    "statementEvidence": "The source gives rooted-triple reconstruction for a restricted binary normal-network class with a no-near-reticulation condition. Other work studies quartet reconstruction for level-2 networks, so the required observation order depends on topology class and data type."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "minimum number of leaves rooted subtrees identify phylogenetic networks reticulations",
+      "rooted triples reconstruct normal phylogenetic networks reticulations",
+      "quartets distinguish level-2 phylogenetic networks"
+    ],
+    "results": [
+      {
+        "title": "Distinguishing Phylogenetic Level-2 Networks with Quartets and Inter-Taxon Quartet Distances",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549781/",
+        "relation": "Characterizes distinctions for level-2 networks using quartets and distances, not a minimal general order for arbitrary reticulation complexity."
+      },
+      {
+        "title": "How Much Information is Needed to Infer Reticulate Evolutionary Histories?",
+        "url": "https://academic.oup.com/sysbio/article/64/1/102/2848089",
+        "relation": "Studies recoverability from restricted taxon subsets and shows reconstruction depends on network class and information type."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Subtree observations” could mean induced rooted subnetworks, rooted triples, quartets, or displayed trees. Existing results show order-3 data suffices for a special normal-network class while level-2 distinctions may require quartets. The revised target pins the reticulation bound and asks for the minimal induced-subnetwork order under a stated equivalence. No general result or checker is supplied."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

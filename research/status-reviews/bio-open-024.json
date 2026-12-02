@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-024",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "identifiable-paths-cycles-2022",
+    "title": "Identifiable Paths and Cycles in Linear Compartmental Models",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934029/",
+    "locator": "Abstract, Sections 3–6, and definitions of global and generic global identifiability",
+    "statementEvidence": "The paper gives graph-based necessary and sufficient results for specified path/cycle model classes and necessary conditions for other stated graph regimes. It distinguishes globally identifiable coefficient maps from generic global identifiability."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "PubMed/PMC",
+      "arXiv",
+      "Crossref",
+      "publisher search"
+    ],
+    "queries": [
+      "graph conditions global identifiability arbitrary linear compartment models inputs outputs leaks",
+      "linear compartmental models graph-theoretic global identifiability necessary sufficient conditions",
+      "database identifiability properties linear compartmental models up to four compartments"
+    ],
+    "results": [
+      {
+        "title": "Identifiability of linear compartmental tree models and a general formula for input-output equations",
+        "url": "https://arxiv.org/abs/2106.08487",
+        "relation": "Completely characterizes one-input, one-output bidirectional trees, including catenary and mammillary families; this is a restricted graph class."
+      },
+      {
+        "title": "Database for identifiability properties of linear compartmental models",
+        "url": "https://arxiv.org/abs/2406.16132",
+        "relation": "Computes parameter identifiability for 73,416 isomorphism classes through four compartments and finds a counterexample to a prior conjecture; finite database coverage is not a general graph theorem."
+      },
+      {
+        "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+        "relation": "Gives recent identifiability results for mammillary models, another restricted family."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The supplied item was a broad research challenge rather than a verbatim open question from one paper. The sources establish graph criteria for certain path/cycle classes and a full criterion for one-input, one-output bidirectional trees. A database covers all eligible models only up to four compartments, and recent mammillary work is also class-specific. These results do not give the requested arbitrary-graph characterization. The wording must preserve the distinction between global identifiability (unique recovery) and generic global identifiability (uniqueness away from exceptional parameter sets); the current finite witness checker proves particular nonidentifiability examples, not a classification."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-093",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "sequential-attractors-ctlms-2022",
+    "title": "Sequential Attractors in Combinatorial Threshold-Linear Networks",
+    "url": "https://doi.org/10.1137/21M1445120",
+    "locator": "Main theorems for directional-cycle architectures",
+    "statementEvidence": "The paper proves graph rules that constrain fixed points and show how certain directional-cycle architectures predict sequential attractors. It treats a restricted inhibitory CTLN family, not all recurrent networks or robustness to general perturbations."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "stable sequential attractors inhibitory recurrent neural network graph conditions",
+      "directional cycle combinatorial threshold linear network sequence attractor",
+      "stable heteroclinic sequences neural circuits connectivity conditions"
+    ],
+    "results": [
+      {
+        "title": "On the Origin of Reproducible Sequential Activity in Neural Circuits",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15568995/",
+        "relation": "Introduces stable heteroclinic sequences for a particular inhibitory neural model; robustness depends on the coupling and perturbation model."
+      },
+      {
+        "title": "Core Motifs Predict Dynamic Attractors in Combinatorial Threshold-Linear Networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896682/",
+        "relation": "Uses motif structure to predict dynamic attractors in small CTLNs, but does not prove a general necessary-and-sufficient sequence criterion."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "“Stable sequential activity” may mean a periodic orbit, an attracting heteroclinic sequence, or a transient sequence with finite dwell times. Published work already proves sequence mechanisms for specified networks. The revised target selects directional-cycle CTLNs and asks for exact conditions and perturbation tolerance. No automated checker verifies a general sequence theorem."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

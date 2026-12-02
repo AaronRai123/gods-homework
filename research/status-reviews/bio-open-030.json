@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-030",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "input-dependent-identifiability-2019",
+    "title": "Input-Dependent Structural Identifiability of Nonlinear Systems",
+    "url": "https://doi.org/10.1109/LCSYS.2018.2868608",
+    "locator": "Abstract and method",
+    "statementEvidence": "The authors characterize input-excitation conditions required for structural local identifiability in nonlinear systems and discuss replacing time-varying inputs with multiple constant-input experiments. The paper does not compare these interventions against adding measured outputs across arbitrary biological model classes."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Crossref",
+      "arXiv",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "add output versus input experiment structural identifiability nonlinear models",
+      "input-dependent identifiability observability experimental design",
+      "minimal measured outputs identifiability biological network"
+    ],
+    "results": [
+      {
+        "title": "Determining Minimal Output Sets That Ensure Structural Identifiability",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231658/",
+        "relation": "Studies model-specific gains from adding observed outputs."
+      },
+      {
+        "title": "Minimally Sufficient Experimental Design Using Identifiability Analysis",
+        "url": "https://doi.org/10.1038/s41540-023-00325-1",
+        "relation": "Selects measurements, times, and experiments under practical identifiability criteria, but does not establish a universal ranking of outputs versus inputs."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "Adding an observed variable changes the output map; adding an experimental input changes excitation and may require a new model protocol. Their relative value depends on model structure, input constraints, and whether the criterion is structural or practical identifiability. The revised question makes those assumptions explicit. Existing work analyzes each intervention in restricted settings; no cross-class theorem or automated checker exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

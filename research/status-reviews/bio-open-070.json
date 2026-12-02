@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-070",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "three-class-jc-mixture-identifiability-2014",
+    "title": "Identifiability of 3-Class Jukes–Cantor Mixtures",
+    "url": "https://arxiv.org/abs/1406.7256",
+    "locator": "Main theorem",
+    "statementEvidence": "The paper proves tree-parameter identifiability for three-class Jukes–Cantor mixtures. Later results establish large-mixture identifiability for several equivariant models, so “beyond Jukes–Cantor” is too broad unless the class count and parameters are fixed."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "three class phylogenetic mixture model identifiability K2P K3P",
+      "phylogenetic mixture identifiability beyond Jukes Cantor three classes",
+      "large phylogenetic mixture models identifiability equivariant"
+    ],
+    "results": [
+      {
+        "title": "Identifiability of Large Phylogenetic Mixtures for Many Phylogenetic Model Structures",
+        "url": "https://arxiv.org/abs/2508.05832",
+        "relation": "Extends results to JC, K2P, K3P, and strand-symmetric models under stated conditions, but does not classify all three-class models."
+      },
+      {
+        "title": "Identifiability of Two-Tree Mixtures for Group-Based Models",
+        "url": "https://doi.org/10.1109/TCBB.2010.79",
+        "relation": "Proves tree-parameter identifiability for selected JC and K2P mixture classes and generic parameter results in some cases."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The catalog implied the JC three-class result was a boundary with no neighboring results, but identifiability results already cover several class counts and substitution models. The actual open task should specify exactly three classes, a non-JC model family, taxon count, and whether topology, weights, or branch parameters must be identified. The target has been narrowed accordingly. No general theorem or checker covers every model in the revised scope."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-020",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "scope_differs",
+  "primarySource": {
+    "sourceId": "stochastic-noise-oscillations-stable-node-2013",
+    "title": "Molecular Noise Induces Concentration Oscillations in Chemical Systems with Stable Node Steady States",
+    "url": "https://doi.org/10.1063/1.4788979",
+    "locator": "Abstract and two-species results",
+    "statementEvidence": "Toner and Grima show that intrinsic noise can generate oscillatory concentration spectra even around deterministic stable nodes, derive frequency and quality-factor bounds for two-species systems, and distinguish internal from external noise."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "arXiv",
+      "Crossref",
+      "PubMed/PMC",
+      "publisher search"
+    ],
+    "queries": [
+      "noise induced coherent oscillations stochastic chemical reaction network stable deterministic fixed point",
+      "molecular noise stable node frequency quality factor chemical reaction network",
+      "intrinsic noise frequency spectrum stochastic chemical oscillations deterministic stable fixed point"
+    ],
+    "results": [
+      {
+        "title": "Intrinsic Noise Alters the Frequency Spectrum of Mesoscopic Oscillatory Chemical Reaction Systems",
+        "url": "https://www.nature.com/articles/srep00154",
+        "relation": "Studies how intrinsic noise changes stochastic frequency spectra and illustrates sustained stochastic oscillations when deterministic dynamics approaches a stable fixed point."
+      },
+      {
+        "title": "Chemical Oscillations out of Chemical Noise",
+        "url": "https://arxiv.org/abs/1004.2722",
+        "relation": "Analyzes noise-sustained oscillation and chaos in a restricted one-species chemical-kinetics setting; it does not classify arbitrary reaction networks."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "scope_differs",
+    "reasoning": "The source literature already distinguishes noise-excited fluctuations near deterministic fixed points from deterministic limit cycles in specific settings, including stable-node examples. The original broad wording omitted the observable (trajectory, spectrum, or stationary law) and model class. The revised statement makes the intended spectral distinction explicit. No exact verifier presently classifies stochastic oscillations or proves spectral properties from reaction-network structure."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}
