@@ -47,6 +47,7 @@ for (const example of examples) {
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-wright-fisher-spectrum-comparison") broken.certificate.populationCharacteristicPolynomial[1] = "0";
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-adaptive-walk-accessibility") broken.certificate.meanUniformImprovingWalkHitProbability = "0";
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-binary-landscape-epistasis-peak-bound") broken.certificate.localPeakCount += 1;
+  else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-polynomial-generator-moment-closure") broken.certificate.images[1].terms[0].coefficient = "2";
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-mixed-operator-derivative") broken.certificate.derivativeSign = broken.certificate.derivativeSign === "negative" ? "positive" : "negative";
   else if (broken.profileId === "evolution-operators") broken.certificate.eigenvector = ["0", "1"];
   else if (broken.profileId === "evolutionary-graphs" && broken.claimType === "finite-stationary-distribution") broken.certificate.stationaryDistribution[0] = "1/2";
@@ -79,6 +80,30 @@ isomorphicPair.input.networks[1] = {
 const isomorphicResult = verifyResearchCertificate(isomorphicPair);
 if (isomorphicResult.state !== "rejected_or_inconclusive" || !isomorphicResult.error.includes("isomorphic")) {
   throw new Error("Comparable near-sibling checker did not reject an isomorphic pair with renamed vertices.");
+}
+
+const selectedMomentHierarchy = {
+  schemaVersion: 1,
+  profileId: "evolution-operators",
+  claimType: "finite-polynomial-generator-moment-closure",
+  statement: "Check whether the first three raw moments close for one supplied selected Wright–Fisher generator.",
+  input: {
+    variables: ["x"],
+    drift: [[{ exponents: [1], coefficient: "1" }, { exponents: [2], coefficient: "-1" }]],
+    diffusion: [{ i: 0, j: 0, terms: [{ exponents: [1], coefficient: "1" }, { exponents: [2], coefficient: "-1" }] }],
+    basis: [[0], [1], [2]]
+  },
+  certificate: {
+    images: [
+      { terms: [] },
+      { terms: [{ exponents: [1], coefficient: "1" }, { exponents: [2], coefficient: "-1" }] },
+      { terms: [{ exponents: [1], coefficient: "1" }, { exponents: [2], coefficient: "1" }, { exponents: [3], coefficient: "-2" }] }
+    ]
+  }
+};
+const nonclosureResult = verifyResearchCertificate(selectedMomentHierarchy);
+if (nonclosureResult.state !== "rejected_or_inconclusive" || !nonclosureResult.error.includes("not closed")) {
+  throw new Error("Polynomial generator checker did not detect the selected raw-moment hierarchy's out-of-basis term.");
 }
 
 const capabilitiesPath = new URL("../data/research-verifier-capabilities.json", import.meta.url);

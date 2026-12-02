@@ -408,7 +408,7 @@
           "relation": "neutral_two_locus_closure_with_selection_extension_left_open"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_polynomial_generator_moment_closure_checker_available; supplied operator only, no selected_multilocus theorem",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -417,11 +417,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Submit rational polynomial drift and diffusion coefficients, a finite monomial basis, and each exact generator image. The checker verifies closure for that supplied operator only; it does not validate Wright–Fisher model semantics or establish closure for selected multilocus dynamics.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       },
-      "statusNote": "The 2026 bioRxiv preprint gives exact moment closure for neutral two-locus drift, mutation, and recombination. It identifies selected variants and more loci as future extensions, and says exact selection closure is unlikely. This result is not a general selected multilocus closure theorem."
+      "statusNote": "The 2026 bioRxiv preprint gives exact moment closure for neutral two-locus drift, mutation, and recombination. It identifies selected variants and more loci as future extensions, and says exact selection closure is unlikely. A new exact checker verifies finite monomial closure for a user-supplied polynomial operator and basis, but does not check that the operator encodes a Wright–Fisher model. No general selected multilocus closure theorem is established by this result."
     },
     {
       "number": 91,

@@ -123,9 +123,9 @@
     {
       "id": "wright-fisher-moment-closure-2026",
       "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
-      "kind": "field_background",
+      "kind": "related_primary_result",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
-      "locator": "Explains moment nonclosure under selection/recombination and scopes a neutral two-locus closure result; does not settle the broad target #45."
+      "locator": "Preprint doi:10.64898/2026.01.16.700021. Introduction, Sections 3 and 5, and Discussion: exact canonical-moment closure for neutral two-locus drift, mutation, and recombination; selection and arbitrary-locus extensions remain open directions. Explicitly marked as not peer reviewed in PMC."
     },
     {
       "id": "fixation-tradeoff-2019",
