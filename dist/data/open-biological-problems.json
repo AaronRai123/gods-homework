@@ -1362,7 +1362,7 @@
           "relation": "primary_problem_source"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "exact_uniform_boolean_ensemble_motif_probability_checker_available_for_up_to_2_nodes; no_biological_or_asymptotic_probability_bound",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1371,7 +1371,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-uniform-motif-avoidance-probability checker enumerates every Boolean network on up to 2 nodes under a uniform independent truth-table distribution and computes the exact motif-avoidance probability. It does not model biological network distributions or provide an asymptotic bound.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1396,7 +1396,7 @@
           "relation": "primary_problem_source"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_finite_node_deletion_attractor_projection_checker_available; no_reduction_rule_classification",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1405,7 +1405,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-node-deletion-attractor-comparison checker exactly recomputes original and supplied reduced asynchronous attractors, projects original attractors onto retained variables, and checks the one-to-one relation for one finite pair. It does not verify how the reduced rules were derived or classify deletion operations.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1430,7 +1430,7 @@
           "relation": "primary_theory_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_finite_node_deletion_attractor_projection_checker_available; no_reduction_rule_classification",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1439,7 +1439,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-node-deletion-attractor-comparison checker exactly recomputes original and supplied reduced asynchronous attractors, projects original attractors onto retained variables, and checks the one-to-one relation for one finite pair. It does not verify how the reduced rules were derived or classify reduction rules.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1498,7 +1498,7 @@
           "relation": "primary_problem_source"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exhaustive_signed_architecture_fixed_point_extrema_checker_available; no_general_bound",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1507,7 +1507,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-signed-architecture-fixed-point-extrema checker exhaustively enumerates every essential signed-monotone local rule for one supplied architecture and verifies the exact maximum fixed-point count for that architecture, up to 5 nodes, indegree 3, and 50,000 candidate networks.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1532,7 +1532,7 @@
           "relation": "primary_problem_source"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_update_schedule_attractor_comparison_checker_available; no_all_network_classification",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1541,7 +1541,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-update-schedule-attractor-comparison checker recomputes synchronous cycles and asynchronous terminal SCCs for one supplied network, then checks the shared fixed points, shared cyclic attractors, and equality of attractor-state unions. It does not classify all networks.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1566,7 +1566,7 @@
           "relation": "primary_theory_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_boolean_transition_graph_realization_witness_checker_available; no_complexity_classification_or_minimum_edge_proof",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1575,7 +1575,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-realization-witness checker validates a supplied Boolean network against every edge of one complete finite transition graph and checks its node and indegree budgets. It gives a positive witness and an edge-count upper bound only; complexity classification, negative-instance proofs, and minimum-edge optimality remain open.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -1600,7 +1600,7 @@
           "relation": "primary_theory_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_finite_intervention_attractor_observational_equivalence_checker_available; no_network_classification",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1609,7 +1609,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The finite-intervention-observational-equivalence checker recomputes terminal attractors under each supplied knockout, projects onto observed nodes, and compares the exact finite results for two networks. It does not compare transients or classify network architectures.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

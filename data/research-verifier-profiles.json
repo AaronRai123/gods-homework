@@ -57,7 +57,7 @@
       "mustNotClaim": "Long simulation without an observed explosion is not a nonexplosion proof; finite truncation cannot settle an infinite-state claim.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.4.0",
+        "version": "1.8.0",
         "claimTypes": [
           "finite-generator-drift",
           "finite-generator-stationary-distribution",
@@ -104,24 +104,31 @@
       "specificationMustPin": [
         "Boolean update functions and truth-table indexing",
         "single-node asynchronous update semantics",
+        "a self-loop convention at fixed points for exact transition-graph realization claims",
         "terminal strongly connected components as attractors",
         "trap spaces as invariant Boolean subcubes and minimality by inclusion",
         "a motif-avoidant attractor as a complex attractor contained in no minimal trap space",
         "network reduction semantics for any reduction claim"
       ],
-      "boundedVerifier": "Enumerate every state, transition, and Boolean subcube for a finite network; recompute attractors, inclusion-minimal trap spaces, and motif-avoidant attractors for up to 8 nodes.",
+      "boundedVerifier": "Enumerate every state, transition, and Boolean subcube for a finite network; recompute attractors, inclusion-minimal trap spaces, and motif-avoidant attractors for up to 8 nodes. For realization instances, check one supplied complete truth-table network against the full finite target graph and enforce node and indegree budgets for up to 8 nodes.",
       "proofVerifier": "Check SAT/SMT proof certificates for bounded instances; formalize a general characterization as an induction/theorem proof. Recompute reduction-to-original transition correspondence.",
       "mustNotClaim": "A bounded exhaustive search is not a theorem for arbitrary network size.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.2.0",
+        "version": "1.4.0",
         "claimTypes": [
           "finite-attractors",
-          "motif-avoidant-attractors"
+          "motif-avoidant-attractors",
+          "finite-realization-witness",
+          "finite-update-schedule-attractor-comparison",
+          "finite-node-deletion-attractor-comparison",
+          "finite-signed-architecture-fixed-point-extrema",
+          "finite-uniform-motif-avoidance-probability",
+          "finite-intervention-observational-equivalence"
         ],
         "entrypoint": "/verifiers.html#boolean-attractors",
-        "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Enumerates attractor SCCs for up to 12 Boolean nodes. The motif-avoidance claim additionally enumerates every Boolean subcube and every inclusion-minimal trap space for up to 8 nodes; neither claim establishes a result for larger networks or a general architecture characterization."
+        "runtime": "Exact finite-state JavaScript checker; no user-supplied code is executed.",
+        "boundedScope": "Enumerates attractor SCCs for up to 12 Boolean nodes. Motif avoidance additionally checks every Boolean subcube and inclusion-minimal trap space for up to 8 nodes. The realization witness checks a supplied complete truth-table network against all transitions for up to 8 nodes and reports an edge-count upper bound, not an optimum. Schedule comparison recomputes synchronous cycles and asynchronous terminal SCCs for one network. Node-deletion comparison checks one supplied original/reduced pair and its projection; it does not derive or classify reduction rules. The signed-architecture checker exhaustively computes a sharp fixed-point maximum only for one supplied architecture and the essential signed-monotone rule class. The uniform motif-avoidance probability checker exhausts all Boolean networks only up to 2 nodes. Intervention equivalence compares projected terminal-attractor states for two supplied networks and a finite knockout family; it does not compare transients. None of these checks establishes a general architecture classification or biological probability law."
       }
     },
     {

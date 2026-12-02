@@ -8,6 +8,7 @@ const receiptOutput = document.querySelector("#receipt-output");
 const downloadButton = document.querySelector("#download-receipt");
 let profiles = [];
 let examples = [];
+const exampleIndices = new Map();
 let lastReceipt;
 let signingKey;
 
@@ -42,14 +43,27 @@ async function verifyReceiptSignature(receipt) {
 
 function profileById(id) { return profiles.find((profile) => profile.id === id); }
 
-function loadExample(profileId = profileSelect.value) {
-  const example = examples.find((item) => item.profileId === profileId);
-  if (!example) return;
+function updateExampleButton(profileId = profileSelect.value) {
+  const count = examples.filter((item) => item.profileId === profileId).length;
+  const index = exampleIndices.get(profileId);
+  document.querySelector("#load-example").textContent = count > 1
+    ? index === undefined ? `Load passing example (${count} available)` : `Load next example (${(index + 1) % count + 1}/${count})`
+    : "Load passing example";
+}
+
+function loadExample(profileId = profileSelect.value, advance = false) {
+  const choices = examples.filter((item) => item.profileId === profileId);
+  if (!choices.length) return;
+  const previous = exampleIndices.get(profileId);
+  const index = advance && previous !== undefined ? (previous + 1) % choices.length : previous ?? 0;
+  exampleIndices.set(profileId, index);
+  const example = choices[index];
   input.value = `${JSON.stringify(example, null, 2)}\n`;
-  status.textContent = "Example loaded. Run the hosted verifier to check it.";
+  status.textContent = `Loaded ${example.claimType} example. Run the hosted verifier to check it.`;
   scope.textContent = "";
   lastReceipt = null;
   downloadButton.disabled = true;
+  updateExampleButton(profileId);
 }
 
 function renderProfiles() {
@@ -219,8 +233,12 @@ async function start() {
     if (location.hash) profileSelect.value = decodeURIComponent(location.hash.slice(1));
     if (!profileById(profileSelect.value)) profileSelect.selectedIndex = 0;
     updateProfileDescription();
-    profileSelect.addEventListener("change", updateProfileDescription);
-    document.querySelector("#load-example").addEventListener("click", () => loadExample());
+    profileSelect.addEventListener("change", () => {
+      updateProfileDescription();
+      updateExampleButton();
+    });
+    updateExampleButton();
+    document.querySelector("#load-example").addEventListener("click", () => loadExample(profileSelect.value, true));
     document.querySelector("#run-verifier").addEventListener("click", runCheck);
     downloadButton.addEventListener("click", downloadReceipt);
     if (location.hash) loadExample(profileSelect.value);

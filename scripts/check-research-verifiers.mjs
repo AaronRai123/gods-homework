@@ -36,6 +36,12 @@ for (const example of examples) {
   else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "critical-one-catalyst-projection-row") broken.certificate.fragmentationMarkRates[0].rate = "2";
   else if (broken.profileId === "identifiability-algebra" && broken.claimType === "mammillary-unidentifiability-finite-witness") broken.certificate.pointB.a[0] = "0";
   else if (broken.profileId === "identifiability-algebra") broken.certificate.parameterPointB = ["3", "1"];
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-realization-witness") broken.input.targetEdges.pop();
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-update-schedule-attractor-comparison") broken.certificate.sameAttractorStateSet = true;
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-node-deletion-attractor-comparison") broken.certificate.projectionIsBijection = true;
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-signed-architecture-fixed-point-extrema") broken.certificate.maxFixedPoints += 1;
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-uniform-motif-avoidance-probability") broken.certificate.networksWithMotifAvoidance += 1;
+  else if (broken.profileId === "boolean-attractors" && broken.claimType === "finite-intervention-observational-equivalence") broken.certificate.experimentResults[0].equivalent = false;
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-wright-fisher-hitting-time-comparison") broken.certificate.bestOperators = ["no-mutation"];
   else if (broken.profileId === "evolution-operators" && broken.claimType === "finite-wright-fisher-spectrum-comparison") broken.certificate.populationCharacteristicPolynomial[1] = "0";
