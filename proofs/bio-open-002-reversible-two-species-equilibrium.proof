@@ -1,0 +1,24 @@
+by
+  intro kf kr total hkf hkr htotal
+  unfold hasUniquePositiveEquilibrium
+  have hdenPos : 0 < kf + kr := add_pos hkf hkr
+  have hden : kf + kr ≠ 0 := ne_of_gt hdenPos
+  refine ⟨canonicalAEquilibrium kf kr total, canonicalBEquilibrium kf kr total, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold canonicalAEquilibrium
+    exact div_pos (mul_pos hkf htotal) hdenPos
+  · unfold canonicalBEquilibrium
+    exact div_pos (mul_pos hkr htotal) hdenPos
+  · unfold canonicalAEquilibrium canonicalBEquilibrium
+    field_simp [hden]
+  · unfold canonicalAEquilibrium canonicalBEquilibrium
+    field_simp [hden]
+  · intro x' y' hx' hy' hsum heq
+    have hxmul : x' * (kf + kr) = kf * total := by nlinarith [heq, hsum]
+    have hymul : y' * (kf + kr) = kr * total := by nlinarith [heq, hsum]
+    constructor
+    · unfold canonicalAEquilibrium
+      field_simp [hden]
+      nlinarith
+    · unfold canonicalBEquilibrium
+      field_simp [hden]
+      nlinarith
