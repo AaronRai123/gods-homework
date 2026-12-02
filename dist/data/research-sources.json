@@ -734,12 +734,20 @@
       "locator": "Methods and results: chooses perturbation experiments to identify interaction strengths in specified network models and compares experiment counts for alternative designs."
     },
     {
+      "id": "support-networks-structure-algorithms-2025",
+      "title": "Which Phylogenetic Networks are Level-k Networks with Additional Arcs? Structure and Algorithms",
+      "year": 2025,
+      "kind": "primary_algorithmic_result",
+      "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.WABI.2025.19",
+      "locator": "Theorem 4 and maximal zig-zag trail decomposition: direct-product characterization of support networks; Section 5: exact and heuristic exponential-time algorithms for minimum support level."
+    },
+    {
       "id": "level-k-based-network-recognition-2026",
       "title": "Recognizing Level-k-Based Phylogenetic Networks is NP-Complete",
       "year": 2026,
       "kind": "primary_complexity_result",
       "url": "https://link.springer.com/article/10.1007/s11538-026-01789-y",
-      "locator": "Introduction and complexity reduction: formalizes recognition of level-k-based networks, proves NP-completeness, and identifies structural characterization as a research direction."
+      "locator": "Definitions 2.2 and 2.3; Sections 3–6: defines support networks/base level, notes k=0 is linear-time tree-based recognition, proves NP-completeness for every fixed k≥1 even on binary networks, and gives ETH-based lower bounds."
     },
     {
       "id": "tree-of-blobs-msc-identifiability-2023",

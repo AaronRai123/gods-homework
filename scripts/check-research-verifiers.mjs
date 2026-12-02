@@ -60,6 +60,7 @@ for (const example of examples) {
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "comparable-near-sibling-counterexample") broken.input.networks[1].edges.pop();
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "circular-split-decomposition") broken.input.distances[0][1] = "9";
   else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "nanuq-plus-sunlet-distance-matrix") broken.certificate.distances[0][1] = "999";
+  else if (broken.profileId === "phylogenetic-networks" && broken.claimType === "level-k-based-finite-recognition") broken.certificate.baseLevel += 1;
   else if (broken.profileId === "discrete-ecology") broken.input.box = [["2", "3"]];
   else if (broken.profileId === "spatial-dynamics") broken.certificate.rootInterval = ["3", "4"];
   else if (broken.profileId === "threshold-linear-networks" && broken.claimType === "target-free-clique-counterexample") broken.input.epsilon = "1";

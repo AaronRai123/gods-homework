@@ -2354,7 +2354,7 @@
       "number": 65,
       "id": "bio-open-065",
       "area": "Mathematical phylogenetics",
-      "question": "For rooted binary phylogenetic networks of fixed level k, derive a structural characterization of when the network is level-k-based, or determine the exact complexity and useful parameterized recognition criteria.",
+      "question": "For rooted binary phylogenetic networks, characterize level-k-basedness structurally or develop useful parameterized recognition criteria beyond the known NP-completeness result for each fixed k≥1; the k=0 tree-based case is already decidable in linear time.",
       "type": "B",
       "verifiers": "Lean, combinatorics, graph algorithms, algebraic statistics.",
       "priorityRank": null,
@@ -2362,11 +2362,15 @@
       "verifierProfile": "phylogenetic-networks",
       "sourceRefs": [
         {
+          "sourceId": "support-networks-structure-algorithms-2025",
+          "relation": "support_network_structure_and_exact_exponential_algorithms"
+        },
+        {
           "sourceId": "level-k-based-network-recognition-2026",
           "relation": "primary_complexity_result"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_exact_level_k_based_recognition_available_for_inputs_up_to_20_edges; no_general_structural_or_parameterized_result",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2375,10 +2379,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "The level-k-based checker exhaustively evaluates all spanning edge-subsets for rooted binary inputs up to 20 edges, computes the exact minimum reticulation count per biconnected component, and checks a minimum-level support-network witness. The 2^m search is a bounded-instance verifier only.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
-      }
+      },
+      "statusNote": "The exact complexity branch is already known: k=0 is linear-time tree-based recognition, while fixed k≥1 is NP-complete even for binary networks. The 2025 structure-and-algorithms paper gives a maximal-zig-zag-trail product characterization and exponential exact/heuristic algorithms. The remaining target is a useful structural/parameterized advance. The checker independently exhausts only instances with at most 20 edges."
     },
     {
       "number": 66,
