@@ -8,7 +8,7 @@ const catalogPath = path.join(root, "data/open-biological-problems.json");
 const sourcesPath = path.join(root, "data/research-sources.json");
 export const researchWorkRoles = [
   { id: "source_check", title: "Primary-source check", objective: "Compare the catalog wording, definitions, and assumptions with the cited primary source." },
-  { id: "literature_search", title: "Literature search", objective: "Search later literature and record search dates, databases, queries, and relevant results." },
+  { id: "literature_search", title: "Literature search", objective: "Search at least two scholarly indexes or publisher databases; record at least three distinct queries, a search-through date, and at least two relevant results." },
   { id: "scope_review", title: "Scope and status review", objective: "Check whether the target is open, covered, narrower, or uncertain, and identify biological limitations." },
   { id: "synthesis", title: "Evidence synthesis", objective: "Combine source and literature evidence into the structured review artifact and pull request." }
 ];
@@ -36,7 +36,7 @@ export function loadResearchWorkPackets() {
     });
     const packet = {
       taskId: `${record.id}-source-review`,
-      taskVersion: 2,
+      taskVersion: 3,
       taskType: "source_status_review",
       teamRoles: researchWorkRoles,
       problemId: record.id,
@@ -53,7 +53,7 @@ export function loadResearchWorkPackets() {
       artifactPath: `research/status-reviews/${record.id}.json`,
       acceptance: [
         "Audit the existing artifact's comparison of target wording, definitions, assumptions, and primary source.",
-        "Check the literature search and add later sources or search coverage where needed.",
+        "Check the literature search across at least two scholarly indexes or publisher databases, with at least three distinct queries, a search-through date, and two relevant results; add coverage where needed.",
         "Record evidence and exact source locators for any proposed status change.",
         "Open a GitHub pull request with an amended schema-valid artifact when corrections are needed; otherwise document the audit in a pull request note.",
         "Do not claim a theorem is proved, a result is novel, or a biological claim is validated from this review alone."

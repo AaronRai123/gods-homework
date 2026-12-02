@@ -12,17 +12,33 @@
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
-    "databases": ["Publisher full text", "PubMed", "Crossref", "scholarly search index"],
+    "databases": [
+      "Publisher full text",
+      "PubMed",
+      "Crossref",
+      "scholarly search index"
+    ],
     "queries": [
       "global convergence multilocus Levene model epistasis recombination",
       "necessary sufficient global convergence multilocus selection recombination dynamics",
-      "multilocus evolutionary dynamics global convergence mutation selection recombination theorem"
+      "multilocus evolutionary dynamics global convergence mutation selection recombination theorem",
+      "multilocus Levene arbitrary epistasis global convergence theorem counterexample"
     ],
     "results": [
       {
         "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2965013/",
-        "relation": "Provides model-specific convergence theorems for no or weak epistasis, while the catalog had stated a necessary-and-sufficient classification for general systems."
+        "relation": "Proves global convergence results for no epistasis under stated generic assumptions and for weak epistasis to quasi-linkage equilibrium. The results cover important restricted regimes, not arbitrary stronger epistasis."
+      },
+      {
+        "title": "Convergence of multilocus systems under weak epistasis or weak selection",
+        "url": "https://homepage.univie.ac.at/josef.hofbauer/99jmb_NHB.pdf",
+        "relation": "Proves convergence under sufficiently weak epistasis or selection for broad multilocus systems, with nondegeneracy assumptions; it does not give a complete criterion for general Levene dynamics."
+      },
+      {
+        "title": "Migration-selection models",
+        "url": "https://homepage.univie.ac.at/Reinhard.Buerger/2014_DCDSB.pdf",
+        "relation": "Surveys/derives global stability results in selected model regimes, including weak epistasis. It does not resolve the unrestricted classification requested here."
       }
     ]
   },

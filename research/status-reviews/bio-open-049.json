@@ -12,17 +12,39 @@
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
-    "databases": ["NeurIPS proceedings", "PubMed", "PMC", "Crossref", "scholarly search index"],
+    "databases": [
+      "NeurIPS proceedings",
+      "PubMed",
+      "PMC",
+      "Crossref",
+      "scholarly search index"
+    ],
     "queries": [
       "fitness landscape global optimum adaptive walk hitting probability random start",
       "GraphFLA global optima accessibility basin definition probability",
-      "probability reaching high peaks adaptive walks empirical landscapes 2025"
+      "probability reaching high peaks adaptive walks empirical landscapes 2025",
+      "adaptive walk global optimum accessibility classify landscapes exact probability"
     ],
     "results": [
       {
         "title": "On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks",
         "url": "https://doi.org/10.1093/molbev/msaf066",
         "relation": "Studies hitting probabilities under specified adaptive-walk dynamics in empirical and Rough Mount Fuji landscapes and finds substantial variation among landscapes; it is not a universal asymptotic classification."
+      },
+      {
+        "title": "On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks",
+        "url": "https://academic.oup.com/mbe/article/42/4/msaf066/8090479",
+        "relation": "Analyzes finite adaptive-walk hitting probabilities in empirical and theoretical landscapes and finds substantial landscape-to-landscape variation. It rules out a simple universal accessibility claim but does not classify landscapes by structure."
+      },
+      {
+        "title": "Global Optima Accessibility (GraphFLA documentation)",
+        "url": "https://colalab.ai/GraphFLA/analysis/navigability/",
+        "relation": "Defines global-optimum accessibility as the fraction of genotypes with at least one monotonically fitness-improving path to the optimum. This is a useful finite, existential accessibility measure; it differs from a stochastic adaptive-walk hitting probability unless the walk rule is specified."
+      },
+      {
+        "title": "Augmenting Biological Fitness Prediction Benchmarks with Landscapes Features from GraphFLA",
+        "url": "https://papers.neurips.cc/paper_files/paper/2025/file/323fcf83a0f26c7c04eae0d91125d518-Paper-Datasets_and_Benchmarks_Track.pdf",
+        "relation": "Defines and computes finite landscape accessibility from basin size under a specified notion of adaptive paths, providing a measurable bounded case rather than a class-wide characterization."
       }
     ]
   },

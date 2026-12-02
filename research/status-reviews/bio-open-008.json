@@ -21,13 +21,24 @@
     "queries": [
       "reaction network transformations preserve global dynamics equilibria periodic orbit capacity",
       "operations chemical reaction networks preserve multistationarity periodic orbits deficiency",
-      "reaction network equivalence transformations preserve attractors stability types"
+      "reaction network equivalence transformations preserve attractors stability types",
+      "chemical reaction network operation preserves capacity vs entire equilibrium set periodic orbit structure"
     ],
     "results": [
       {
         "title": "Splitting Reactions Preserves Nondegenerate Behaviors in Chemical Reaction Networks",
         "url": "https://doi.org/10.1137/22M1478392",
-        "relation": "Proves one class of inheritance result preserving capacity for multiple equilibria or periodic orbits under stated assumptions, not the full global dynamics."
+        "relation": "Proves that specified reaction-splitting operations preserve capacity for multiple nondegenerate equilibria and/or periodic orbits under hypotheses; it does not preserve all trajectories or the complete behavior structure."
+      },
+      {
+        "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+        "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+        "relation": "Studies operations that preserve capacity for multistationarity and periodic orbits; this concerns whether such behavior can occur, not preservation of the full equilibrium set or orbit structure."
+      },
+      {
+        "title": "Adding species to chemical reaction networks: preserving rank preserves nondegenerate behaviours",
+        "url": "https://arxiv.org/abs/2112.06801",
+        "relation": "Provides another inheritance theorem for capacity under a constrained network enlargement, not a classification of transformations preserving the full dynamical structure."
       }
     ]
   },

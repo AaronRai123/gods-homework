@@ -308,13 +308,19 @@
         "queries": [
           "\"Remark 4.23\" sharpness equilibrium bound mass action networks",
           "attain n positive equilibria (n,n,n-1) reaction network source molecularity",
-          "Banaji Feliu positive equilibria bound sharpness follow-up"
+          "Banaji Feliu positive equilibria bound sharpness follow-up",
+          "site:link.springer.com/article/10.1007/s00285-026-02429-8 \"leave open\" sharpness Corollary 4.21"
         ],
         "results": [
           {
             "title": "Some bounds on positive equilibria in mass action networks",
             "url": "https://arxiv.org/abs/2409.06877",
-            "relation": "Earlier preprint establishing related equilibrium bounds; the 2026 journal article refines them and explicitly states the remaining sharpness question."
+            "relation": "Earlier preprint for related equilibrium bounds; it supplies context but is not independent evidence resolving the sharpness question."
+          },
+          {
+            "title": "Positive equilibria in mass action networks: geometry and bounds",
+            "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+            "relation": "The version-of-record Remark 4.23 explicitly leaves open whether the n-equilibrium upper bound for (n,n,n−1) networks is attained for general n and, if so, the minimum source molecularity. This is direct evidence for this narrowly stated target."
           }
         ]
       },
@@ -347,13 +353,24 @@
         "queries": [
           "reaction network transformations preserve global dynamics equilibria periodic orbit capacity",
           "operations chemical reaction networks preserve multistationarity periodic orbits deficiency",
-          "reaction network equivalence transformations preserve attractors stability types"
+          "reaction network equivalence transformations preserve attractors stability types",
+          "chemical reaction network operation preserves capacity vs entire equilibrium set periodic orbit structure"
         ],
         "results": [
           {
             "title": "Splitting Reactions Preserves Nondegenerate Behaviors in Chemical Reaction Networks",
             "url": "https://doi.org/10.1137/22M1478392",
-            "relation": "Proves one class of inheritance result preserving capacity for multiple equilibria or periodic orbits under stated assumptions, not the full global dynamics."
+            "relation": "Proves that specified reaction-splitting operations preserve capacity for multiple nondegenerate equilibria and/or periodic orbits under hypotheses; it does not preserve all trajectories or the complete behavior structure."
+          },
+          {
+            "title": "Deficiency of chemical reaction networks: the effect of operations that preserve multistationarity and periodic orbits",
+            "url": "https://www.aimsciences.org/article/doi/10.3934/dcdsb.2024157",
+            "relation": "Studies operations that preserve capacity for multistationarity and periodic orbits; this concerns whether such behavior can occur, not preservation of the full equilibrium set or orbit structure."
+          },
+          {
+            "title": "Adding species to chemical reaction networks: preserving rank preserves nondegenerate behaviours",
+            "url": "https://arxiv.org/abs/2112.06801",
+            "relation": "Provides another inheritance theorem for capacity under a constrained network enlargement, not a classification of transformations preserving the full dynamical structure."
           }
         ]
       },
@@ -2022,13 +2039,19 @@
         "queries": [
           "multilocus Wright-Fisher moment closure selection recombination exact",
           "selected Wright-Fisher diffusion moment closure canonical moments",
-          "Wright-Fisher moment closure recombination selection 2025"
+          "Wright-Fisher moment closure recombination selection 2025",
+          "general Wright-Fisher moments closure including selection recombination arbitrary loci"
         ],
         "results": [
           {
             "title": "A model for background selection in non-equilibrium populations",
             "url": "https://doi.org/10.1101/2025.02.19.639084",
-            "relation": "The source preprint cites this 2025 bioRxiv work for model-specific approximations involving negative selection; it does not establish exact general closure for selected multilocus dynamics."
+            "relation": "Provides a model-specific approximation under negative selection; it does not prove an exact general moment closure for selected multilocus Wright–Fisher dynamics."
+          },
+          {
+            "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
+            "relation": "The 2026 article constructs exact closed canonical moments for neutral two-locus dynamics with recombination, but explicitly says no such solution has been presented for general dynamics including selection. It narrows the target to selected models."
           }
         ]
       },
@@ -2106,13 +2129,24 @@
         "queries": [
           "sharp upper bound asymptotically stable multilocus equilibria epistasis",
           "monomial selection multilocus multiallele equilibrium count stability",
-          "stable equilibria multilocus genetic systems maximum count theorem"
+          "stable equilibria multilocus genetic systems maximum count theorem",
+          "Kirzhner Lyubich monomial selection upper bound asymptotically stable equilibria"
         ],
         "results": [
           {
             "title": "Stable equilibria in multilocus genetic systems: a statistical investigation",
             "url": "https://pubmed.ncbi.nlm.nih.gov/9733655/",
-            "relation": "Numerically studies stable equilibria for systems up to five diallelic loci over sampled fitnesses and recombination rates; this is empirical exploration, not a sharp mathematical upper bound."
+            "relation": "Numerically samples stable equilibria in systems up to five diallelic loci; this is relevant empirical evidence but not a theorem or sharp bound for general multilocus multiallele monomial selection."
+          },
+          {
+            "title": "The multilocus multiplicative selection equilibria",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0893965903900073",
+            "relation": "The primary paper proves generic finiteness and gives an upper bound for the total number of equilibria under monomial selection. Its abstract does not state a sharp upper bound specifically for asymptotically stable equilibria."
+          },
+          {
+            "title": "Proof of the Feldman-Karlin Conjecture on the Maximum Number of Equilibria in an Evolutionary System",
+            "url": "https://dynamics.org/Altenberg/FILES/Altenberg_Feldman-Karlin_conjecture_TPB.2010.pdf",
+            "relation": "Establishes a sharp bound for a different general evolutionary-system class. It does not settle the target’s monomial-selection model or stable-equilibrium count."
           }
         ]
       },
@@ -2145,13 +2179,24 @@
         "queries": [
           "global convergence multilocus Levene model epistasis recombination",
           "necessary sufficient global convergence multilocus selection recombination dynamics",
-          "multilocus evolutionary dynamics global convergence mutation selection recombination theorem"
+          "multilocus evolutionary dynamics global convergence mutation selection recombination theorem",
+          "multilocus Levene arbitrary epistasis global convergence theorem counterexample"
         ],
         "results": [
           {
             "title": "Evolution and polymorphism in the multilocus Levene model with no or weak epistasis",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2965013/",
-            "relation": "Provides model-specific convergence theorems for no or weak epistasis, while the catalog had stated a necessary-and-sufficient classification for general systems."
+            "relation": "Proves global convergence results for no epistasis under stated generic assumptions and for weak epistasis to quasi-linkage equilibrium. The results cover important restricted regimes, not arbitrary stronger epistasis."
+          },
+          {
+            "title": "Convergence of multilocus systems under weak epistasis or weak selection",
+            "url": "https://homepage.univie.ac.at/josef.hofbauer/99jmb_NHB.pdf",
+            "relation": "Proves convergence under sufficiently weak epistasis or selection for broad multilocus systems, with nondegeneracy assumptions; it does not give a complete criterion for general Levene dynamics."
+          },
+          {
+            "title": "Migration-selection models",
+            "url": "https://homepage.univie.ac.at/Reinhard.Buerger/2014_DCDSB.pdf",
+            "relation": "Surveys/derives global stability results in selected model regimes, including weak epistasis. It does not resolve the unrestricted classification requested here."
           }
         ]
       },
@@ -2185,13 +2230,29 @@
         "queries": [
           "fitness landscape global optimum adaptive walk hitting probability random start",
           "GraphFLA global optima accessibility basin definition probability",
-          "probability reaching high peaks adaptive walks empirical landscapes 2025"
+          "probability reaching high peaks adaptive walks empirical landscapes 2025",
+          "adaptive walk global optimum accessibility classify landscapes exact probability"
         ],
         "results": [
           {
             "title": "On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks",
             "url": "https://doi.org/10.1093/molbev/msaf066",
             "relation": "Studies hitting probabilities under specified adaptive-walk dynamics in empirical and Rough Mount Fuji landscapes and finds substantial variation among landscapes; it is not a universal asymptotic classification."
+          },
+          {
+            "title": "On the Probability of Reaching High Peaks in Fitness Landscapes by Adaptive Walks",
+            "url": "https://academic.oup.com/mbe/article/42/4/msaf066/8090479",
+            "relation": "Analyzes finite adaptive-walk hitting probabilities in empirical and theoretical landscapes and finds substantial landscape-to-landscape variation. It rules out a simple universal accessibility claim but does not classify landscapes by structure."
+          },
+          {
+            "title": "Global Optima Accessibility (GraphFLA documentation)",
+            "url": "https://colalab.ai/GraphFLA/analysis/navigability/",
+            "relation": "Defines global-optimum accessibility as the fraction of genotypes with at least one monotonically fitness-improving path to the optimum. This is a useful finite, existential accessibility measure; it differs from a stochastic adaptive-walk hitting probability unless the walk rule is specified."
+          },
+          {
+            "title": "Augmenting Biological Fitness Prediction Benchmarks with Landscapes Features from GraphFLA",
+            "url": "https://papers.neurips.cc/paper_files/paper/2025/file/323fcf83a0f26c7c04eae0d91125d518-Paper-Datasets_and_Benchmarks_Track.pdf",
+            "relation": "Defines and computes finite landscape accessibility from basin size under a specified notion of adaptive paths, providing a measurable bounded case rather than a class-wide characterization."
           }
         ]
       },
@@ -2409,14 +2470,30 @@
         ],
         "queries": [
           "same fixation probability function nonisomorphic Moran graphs all fitness values",
-          "isothermal theorem converse uniformly random single mutant counterexample graph",
-          "rho equivalent graphs Moran process fixation functions"
+          "isothermal theorem converse uniformly random mutant fixation curve weighted directed graph",
+          "Moran fixation equivalent graphs same average single mutant curve",
+          "uniformly placed single mutant Moran fixation probability graph pairs classification"
         ],
         "results": [
           {
             "title": "Amplifiers for the Moran Process",
             "url": "https://doi.org/10.1145/3019609",
-            "relation": "Proves the all-mutant-sets isothermal characterization and gives a non-isothermal graph with the same averaged single-mutant curve as the complete graph."
+            "relation": "Introduces the graph-based Moran process and the isothermal theorem. Isothermality gives a sufficient class sharing the well-mixed fixation function; it does not classify every pair with the same uniformly averaged single-mutant curve."
+          },
+          {
+            "title": "The Moran process on 2-chromatic graphs",
+            "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008402",
+            "relation": "Derives exact fixation formulas for a family of biregular graphs and shows nonisomorphic regular examples share the same fixation probabilities. This supplies examples, not a classification of all weighted directed graph pairs."
+          },
+          {
+            "title": "Exploring and mapping the universe of evolutionary graphs identifies structural properties affecting fixation probability and time",
+            "url": "https://www.nature.com/articles/s42003-019-0374-x",
+            "relation": "Enumerates finite small graph classes and studies fixation functions; bounded graph enumeration does not prove a classification for arbitrary weighted directed graphs."
+          },
+          {
+            "title": "Fast and asymptotic computation of the fixation probability for Moran processes on graphs",
+            "url": "https://arxiv.org/abs/1501.06342",
+            "relation": "Defines the average single-vertex fixation probability for weighted directed graphs and develops computation methods. It does not characterize all pairs with identical rational functions of fitness."
           }
         ]
       },

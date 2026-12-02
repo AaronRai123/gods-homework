@@ -2022,7 +2022,7 @@
           "relation": "exact_finite_chain_method"
         }
       ],
-      "verificationStatus": "finite_instance_exact_chains_available_symbolic_function_comparison_not_implemented",
+      "verificationStatus": "bounded_exact_uniform_single_mutant_fixation_curve_equivalence_checker_for_nonisomorphic_finite_weighted_digraph_pairs",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -2031,11 +2031,11 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "For a chosen rational r and graph, provide an exact finite transition matrix and check the resulting fixation profile. Current checker does not prove equality as a symbolic function over all r or compare graph isomorphism classes.",
+        "finiteTrack": "Supply two strongly connected weighted directed graphs with rational row-stochastic replacement matrices and exact rational-function fixation probabilities for every mutant subset. The checker verifies the Birth-death equations, equality of the uniform single-mutant fixation curves for all r>0, and nonisomorphism, for graph pairs of 3–5 vertices.",
         "theoremTrack": "Characterize equivalence under the averaged single-mutant curve for all r, separately from the stronger all-mutant-sets ρ-equivalence. State graph weights and isomorphism conventions.",
         "reviewTrack": "Check the relevant isothermal theorem’s quantifiers and search for subsequent graph-equivalence results before promoting the derived classification as novel."
       },
-      "statusNote": "The original target did not specify the update rule or mutant initial distribution. The isothermal theorem characterizes equality with the well-mixed Moran fixation probability from every mutant set; a three-vertex non-isothermal weighted example has the same averaged single-mutant curve. Thus the two notions of “same fixation function” must not be conflated. The full pairwise classification remains a derived challenge whose novelty is not established."
+      "statusNote": "An exact symbolic checker derives the standard Birth-death transition equations for a supplied finite graph pair and verifies equal uniformly averaged single-mutant fixation functions for every relative fitness r>0, with nonisomorphism checked by exact weighted graph isomorphism search. Scope is limited to strongly connected 3–5 vertex weighted digraph pairs and certificates whose denominator polynomials have nonnegative coefficients; it does not classify all such pairs."
     },
     {
       "number": 55,
