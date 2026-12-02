@@ -29,7 +29,9 @@ for (const example of examples) {
   broken.statement = "A broken certificate claim with a sufficiently descriptive statement.";
   if (broken.profileId === "crnt-dynamics" && broken.claimType === "deficiency") broken.certificate.deficiency += 1;
   else if (broken.profileId === "crnt-dynamics" && broken.claimType !== "deficiency") broken.input.reactions.pop();
-  else if (broken.profileId === "stochastic-nonexplosion") broken.certificate.driftMargin = "2";
+  else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "finite-generator-drift") broken.certificate.driftMargin = "2";
+  else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "compartment-model-7-generator-row") broken.certificate.transitions[0].rate = "2";
+  else if (broken.profileId === "stochastic-nonexplosion" && broken.claimType === "critical-one-catalyst-projection-row") broken.certificate.fragmentationMarkRates[0].rate = "2";
   else if (broken.profileId === "identifiability-algebra" && broken.claimType === "mammillary-unidentifiability-finite-witness") broken.certificate.pointB.a[0] = "0";
   else if (broken.profileId === "identifiability-algebra") broken.certificate.parameterPointB = ["3", "1"];
   else if (broken.profileId === "boolean-attractors") broken.certificate.attractors = [["00"]];

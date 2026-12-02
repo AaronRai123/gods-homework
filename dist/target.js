@@ -114,6 +114,10 @@ async function load() {
           ? "The checker verifies an exact decomposition of a supplied finite rational distance matrix into circular interval splits. It does not calculate NANUQ distances from a network or prove the class-wide conjecture."
         : record.verificationStatus === "bounded_motif_avoidance_checker_available"
           ? "The target-specific checker recomputes all asynchronous attractors and inclusion-minimal trap-space cubes for the supplied Boolean network up to 8 nodes. It verifies finite examples only; it does not characterize arbitrary network architectures or network-reduction semantics."
+          : record.verificationStatus === "bounded_equation_7_generator_row_checker_available"
+            ? "The target-specific checker recomputes the complete exact-rational transition-rate row for one finite Equation 7 state and a supplied valid fragmentation law, including enzyme birth, substrate production, fragmentation, and rate-2 unordered coagulation. It does not decide explosion or nonexplosion or verify either preprint's infinite-state theorem."
+          : record.verificationStatus === "bounded_critical_one_catalyst_projection_checker_available"
+            ? "The target-specific checker verifies one exact row of the one-catalyst substrate projection at α=log(1/p), including every binomial-retention mark for a rational p in the supported finite range. It does not verify the full compartment population or prove nonexplosion at the critical boundary."
         : "No target-specific automated verifier is active.";
       node(verifierPanel, "p", "research-limits", `Current target status: ${record.verificationStatus.replaceAll("_", " ")}. ${verifierScope}`);
     }

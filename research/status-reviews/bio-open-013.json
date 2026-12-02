@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-013",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_covered",
+  "primarySource": {
+    "sourceId": "compartment-fragmentation-2026",
+    "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+    "url": "https://doi.org/10.1007/s11538-026-01659-7",
+    "locator": "Example 3.11, Proposition 3.12, Remark 3.13, and Conjecture 3.14",
+    "statementEvidence": "Conjecture 3.14 asks for nonexplosion at α = log(1/p) in the Example 3.11 model, with binomial daughter allocation ψp, p in (0,1), and the specified one-catalyst rate structure; the paper extends the claim to finite initial catalyst populations."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Publisher full text",
+      "Zenodo DOI records",
+      "Crossref",
+      "Scholarly web search index"
+    ],
+    "queries": [
+      "\"Conjecture 3.14\" compartment nonexplosion critical",
+      "10.5281/zenodo.23505123",
+      "critical compartment fragmentation alpha log(1/p) nonexplosion"
+    ],
+    "results": [
+      {
+        "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+        "url": "https://doi.org/10.1007/s11538-026-01659-7",
+        "relation": "Published source statement for Example 3.11, Proposition 3.12, Remark 3.13 and Conjecture 3.14."
+      },
+      {
+        "title": "Critical nonexplosion and phase transitions in finite-catalyst compartment systems",
+        "url": "https://doi.org/10.5281/zenodo.23505123",
+        "relation": "Anonymous version 1.0.0-candidate claims the exact critical case as a corollary under the source model’s binomial-retention and finite-catalyst assumptions."
+      },
+      {
+        "title": "Candidate release and assurance status for critical nonexplosion classification",
+        "url": "https://www.evidencepress.org/releases/compartment-fragmentation-phase-classification/",
+        "relation": "Release status identifies the candidate as AI-assisted and unrefereed and states that external specialist review, independent external reproduction, and formal verification have not been established."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_covered",
+    "reasoning": "The candidate states the source’s equality case explicitly: the m=2, γ=1, b=κ=1 model is conservative at α=log(1/p), with the finite-catalyst and binomial-splitting assumptions needed to connect to Conjecture 3.14. I ran its public replay in ordinary and optimized Python; receipts matched and the deliberate negative controls failed as expected. That only checks bounded algebra and examples, not the analytic nonexplosion proof. Because the manuscript is anonymous, AI-assisted, and unrefereed, this appears covered but must remain pending independent probability-theory review."
+  },
+  "recommendedNextStep": "mark_covered_pending_human_review"
+}

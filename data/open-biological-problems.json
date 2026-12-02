@@ -213,15 +213,20 @@
       "type": "A",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
       "priorityRank": 7,
-      "sourceStatus": "primary_source_explicit_statement_status_check_required",
+      "sourceStatus": "public_preprint_claimed_counterexample_pending_human_review",
+      "statusNote": "A public 2026 preprint claims an admissible empty-budding counterexample to Conjecture 3.6. Its model and kernel appear to meet the source's stated class; the analytical proof still needs independent mathematical review. The site checker can verify exact finite transition rows for the cited Equation 7 example, but neither it nor replaying the preprint's finite code checks validates the infinite-state theorem.",
       "verifierProfile": "stochastic-nonexplosion",
       "sourceRefs": [
         {
           "sourceId": "compartment-fragmentation-2026",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "compartment-fragmentation-perturbations-preprint-2026",
+          "relation": "unreviewed_counterexample_claim"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_equation_7_generator_row_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -230,7 +235,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Use the Equation 7 row checker to audit exact finite transitions in a proposed counterexample instance. This does not certify explosion or settle the universal statement.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -744,19 +749,24 @@
       "number": 12,
       "id": "bio-open-012",
       "area": "Stochastic biochemical systems",
-      "question": "Resolve the nonexplosion problem for the particular compartment system in Equation 7 of that study, Open Problem 3.8.",
+      "question": "Determine how explosion in Equation 7 depends on the admissible fragmentation law ψ; the source leaves ψ unspecified.",
       "type": "A",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
       "priorityRank": null,
-      "sourceStatus": "primary_source_explicit_statement_status_check_required",
+      "sourceStatus": "scope_needs_reconciliation_with_source",
+      "statusNote": "The source's yes/no question does not specify a fragmentation law. An unrefereed preprint claims that binomial splitting is nonexplosive while empty-budding is almost surely explosive, so the remaining target is a classification by kernel. Both claims need independent mathematical review. The site now has an exact-rational checker for finite Equation 7 generator rows under a pinned split law; it does not decide the infinite-state explosion question.",
       "verifierProfile": "stochastic-nonexplosion",
       "sourceRefs": [
         {
           "sourceId": "compartment-fragmentation-2026",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "compartment-fragmentation-law-preprint-2026",
+          "relation": "unreviewed_kernel-dependence_claim"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_equation_7_generator_row_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -765,7 +775,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Use the Equation 7 row checker for exact finite transition accounting under a pinned fragmentation law; label this local calculation bounded. To resolve the research target, classify explosion behavior over an explicitly stated family of kernels.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }
@@ -778,15 +788,20 @@
       "type": "A",
       "verifiers": "Lean, probability theory, Markov-chain certificates, Lyapunov functions.",
       "priorityRank": null,
-      "sourceStatus": "primary_source_explicit_statement_status_check_required",
+      "sourceStatus": "public_preprint_claimed_resolution_pending_human_review",
+      "statusNote": "An anonymous, AI-assisted, unrefereed 2026 candidate claims the exact critical case under finite-catalyst and binomial-retention assumptions. A target-specific checker now verifies exact finite rows of its one-catalyst projection, and its public finite replay passed locally; neither proves the infinite-state result. Independent mathematical review is still required.",
       "verifierProfile": "stochastic-nonexplosion",
       "sourceRefs": [
         {
           "sourceId": "compartment-fragmentation-2026",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "compartment-critical-classification-preprint-2026",
+          "relation": "unreviewed_resolution_claim"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_critical_one_catalyst_projection_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -795,7 +810,7 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
+        "finiteTrack": "Use the critical one-catalyst checker to verify exact finite birth and binomial-fragmentation rows for rational p values; label this finite projection check bounded. The theorem track must still prove full-population nonexplosion at equality.",
         "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
         "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
       }

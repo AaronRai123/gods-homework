@@ -22,7 +22,9 @@ function escapeHtml(value) {
 function statusLabel(status) {
   if (status === "published_result_covers_stated_target") return "Cited source reports a result covering this target; review scope";
   if (status === "public_preprint_claimed_resolution_pending_human_review") return "Public preprint claims a solution; independent human review pending";
+  if (status === "public_preprint_claimed_counterexample_pending_human_review") return "Public preprint claims a counterexample; independent human review pending";
   if (status === "broader_classification_unverified_related_conjecture_refuted") return "Related conjecture refuted; reconcile this target's scope";
+  if (status === "scope_needs_reconciliation_with_source") return "Target wording needs scope clarification against its source";
   if (status.includes("explicit_conjecture")) return "Explicit conjecture in a primary source; current status needs review";
   if (status.includes("explicit_open_problem")) return "Published open problem; current status needs review";
   if (status.includes("explicit_statement")) return "Source statement located; status needs review";

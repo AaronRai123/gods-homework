@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-074",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "ricker-open-problems-2024",
+    "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+    "url": "https://doi.org/10.3390/axioms13040246",
+    "locator": "Section 4, Problem 2",
+    "statementEvidence": "Problem 2 asks for the bifurcation scenario of the p-periodic single-species evolutionary Ricker model, beyond the autonomous period-doubling and Neimark–Sacker results summarized earlier."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Publisher full text",
+      "Zenodo DOI records",
+      "Crossref",
+      "Scholarly web search index"
+    ],
+    "queries": [
+      "\"Problem 2\" \"evolutionary Ricker\" global stability",
+      "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+      "10.3390/axioms13040246 later result"
+    ],
+    "results": [
+      {
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "relation": "Primary source explicitly poses Problem 2; the exact target statement and its hypotheses are recorded above."
+      },
+      {
+        "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+        "url": "https://doi.org/10.1080/10236198.2023.2281552",
+        "relation": "It supplies global-stability results for a restricted periodic perturbation setting, not a complete bifurcation analysis of the p-periodic evolutionary model."
+      },
+      {
+        "title": "New global stability results for the planar Ricker model",
+        "url": "https://doi.org/10.1080/10236198.2026.2636481",
+        "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The 2024 source explicitly labels Problem 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

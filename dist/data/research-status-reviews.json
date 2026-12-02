@@ -199,6 +199,153 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-011",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_covered",
+      "primarySource": {
+        "sourceId": "compartment-fragmentation-2026",
+        "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+        "url": "https://doi.org/10.1007/s11538-026-01659-7",
+        "locator": "Section 3.1, Conjecture 3.6; Sections 2.1–2.2 define the allowed fragmentation kernel ψ",
+        "statementEvidence": "Conjecture 3.6 says that if the chemistry associated with a compartment model is nonexplosive, then the compartment model is nonexplosive. The source defines ψ as a probability distribution on coordinatewise daughter splits and does not require positive mixing or exclude empty daughters."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Conjecture 3.6\" interacting compartments explosion counterexample",
+          "10.5281/zenodo.22728357",
+          "Anderson Howells Rojas La Luz Conjecture 3.6 empty budding"
+        ],
+        "results": [
+          {
+            "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+            "url": "https://doi.org/10.1007/s11538-026-01659-7",
+            "relation": "Published source statement for Conjecture 3.6 and its admissible fragmentation-kernel class."
+          },
+          {
+            "title": "Fragmentation perturbations and explosion in interacting compartments",
+            "url": "https://doi.org/10.5281/zenodo.22728357",
+            "relation": "Version 1.1.0 claims an admissible empty-budding counterexample to the universal implication, with the model chemistry itself nonexplosive; it also states results for restricted split laws."
+          },
+          {
+            "title": "How molecule allocation changes explosion in a compartment model",
+            "url": "https://woongworks.com/en-fragmentation-law-explosion/",
+            "relation": "Author project page explains the kernel-specific claim and explicitly limits it to stated fragmentation laws; it describes the manuscript as not peer reviewed."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_covered",
+        "reasoning": "The preprint’s stated empty-budding rule is a probability law supported on valid daughter splits, which the source allows. It claims the internal chemistry is nonexplosive and the compartment process explodes, so if the analytical argument survives independent review it disproves Conjecture 3.6 as stated. I reran its deposited finite generator, algebraic-certificate, and diversion checks; they passed, but the authors themselves say these checks do not prove the infinite-state lifetime theorem. This target asks to prove or disprove the implication, so the claimed counterexample appears to answer it. Keep the target pending an independent probability-theory review and a check of the chemistry comparison and probability argument; do not label the result established."
+      },
+      "recommendedNextStep": "mark_covered_pending_human_review"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-012",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "scope_differs",
+      "primarySource": {
+        "sourceId": "compartment-fragmentation-2026",
+        "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+        "url": "https://doi.org/10.1007/s11538-026-01659-7",
+        "locator": "Section 3.1, Open Problem 3.8 (Equation 7); Section 2.2 gives the admissible class of ψ",
+        "statementEvidence": "Open Problem 3.8 asks whether the Equation 7 compartment model is explosive, but Equation 7 does not name a fragmentation law. The general model allows any probability kernel ψ supported on valid daughter pairs, including empty daughters."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Open Problem 3.8\" fragmentation law explosion",
+          "10.5281/zenodo.22333940",
+          "Equation 7 compartment model binomial empty budding explosion"
+        ],
+        "results": [
+          {
+            "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+            "url": "https://doi.org/10.1007/s11538-026-01659-7",
+            "relation": "Published source statement for Equation 7 and Open Problem 3.8; the equation leaves ψ unspecified."
+          },
+          {
+            "title": "Fragmentation-law dependence of explosion in a stochastic compartment model",
+            "url": "https://doi.org/10.5281/zenodo.22333940",
+            "relation": "The unrefereed manuscript claims nonexplosion for independent binomial splitting with p in (0,1), and almost-sure explosion for symmetric empty-budding from states with substrate; it does not classify all admissible kernels."
+          },
+          {
+            "title": "How molecule allocation changes explosion in a compartment model",
+            "url": "https://woongworks.com/en-fragmentation-law-explosion/",
+            "relation": "Project record summarizes why the answer depends on daughter allocation and flags the result as a preprint rather than an accepted theorem."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "scope_differs",
+        "reasoning": "There is no single yes-or-no answer until ψ is fixed. The source permits arbitrary valid splitting laws, and the preprint claims opposite outcomes for two admissible laws: independent binomial allocation is nonexplosive, while symmetric empty-budding is almost surely explosive when substrate is present. I replayed the archived exact generator and certificate checks; they passed, but finite checks do not establish either infinite-state theorem. The catalog question therefore needs to be reframed as a classification by fragmentation kernel, and the two claims still need independent mathematical review."
+      },
+      "recommendedNextStep": "revise_target_scope"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-013",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_covered",
+      "primarySource": {
+        "sourceId": "compartment-fragmentation-2026",
+        "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+        "url": "https://doi.org/10.1007/s11538-026-01659-7",
+        "locator": "Example 3.11, Proposition 3.12, Remark 3.13, and Conjecture 3.14",
+        "statementEvidence": "Conjecture 3.14 asks for nonexplosion at α = log(1/p) in the Example 3.11 model, with binomial daughter allocation ψp, p in (0,1), and the specified one-catalyst rate structure; the paper extends the claim to finite initial catalyst populations."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Conjecture 3.14\" compartment nonexplosion critical",
+          "10.5281/zenodo.23505123",
+          "critical compartment fragmentation alpha log(1/p) nonexplosion"
+        ],
+        "results": [
+          {
+            "title": "Stochastic Reaction Networks Within Interacting Compartments with Content-Dependent Fragmentation",
+            "url": "https://doi.org/10.1007/s11538-026-01659-7",
+            "relation": "Published source statement for Example 3.11, Proposition 3.12, Remark 3.13 and Conjecture 3.14."
+          },
+          {
+            "title": "Critical nonexplosion and phase transitions in finite-catalyst compartment systems",
+            "url": "https://doi.org/10.5281/zenodo.23505123",
+            "relation": "Anonymous version 1.0.0-candidate claims the exact critical case as a corollary under the source model’s binomial-retention and finite-catalyst assumptions."
+          },
+          {
+            "title": "Candidate release and assurance status for critical nonexplosion classification",
+            "url": "https://www.evidencepress.org/releases/compartment-fragmentation-phase-classification/",
+            "relation": "Release status identifies the candidate as AI-assisted and unrefereed and states that external specialist review, independent external reproduction, and formal verification have not been established."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_covered",
+        "reasoning": "The candidate states the source’s equality case explicitly: the m=2, γ=1, b=κ=1 model is conservative at α=log(1/p), with the finite-catalyst and binomial-splitting assumptions needed to connect to Conjecture 3.14. I ran its public replay in ordinary and optimized Python; receipts matched and the deliberate negative controls failed as expected. That only checks bounded algebra and examples, not the analytic nonexplosion proof. Because the manuscript is anonymous, AI-assisted, and unrefereed, this appears covered but must remain pending independent probability-theory review."
+      },
+      "recommendedNextStep": "mark_covered_pending_human_review"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-021",
       "reviewedThrough": "2026-12-02",
       "verdict": "appears_covered",
@@ -471,6 +618,496 @@
         "reasoning": "The level-2 article explicitly calls this an open problem, and the cited NANUQ+ paper supplies the parameter family but limits its proved identifiability results to level-1 networks and particular parameter choices. Exact searches surfaced those primary papers but no independent level-2 extension or refutation. The target now names two concrete candidate properties, but the primary source itself leaves open which of its results extend; a specialist review should refine this scope and check later literature before claiming novelty or continuing to label the entire family open."
       },
       "recommendedNextStep": "needs_more_research"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-071",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Conjecture 1",
+        "statementEvidence": "The source conjectures that its single-species Theorems 1 and 2 remain valid when the evolution speed σ² is below 1; its proved case uses 1<σ²<2."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Conjecture 1\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Conjecture 1; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "It proves global stability for a specified periodic evolutionary Ricker setting with 1<σ²<2 and restricted growth-rate conditions; that does not establish the conjectured σ²<1 extension."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Conjecture 1 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-072",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Conjecture 2",
+        "statementEvidence": "The source asks whether a locally asymptotically stable p-periodic cycle is globally asymptotically stable for the single-species periodic evolutionary model when 0<α(t)<1, 0<σ²<2, and c₁≠0."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Conjecture 2\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Conjecture 2; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "It proves global stability for a perturbative periodic case under 1<σ²<2 and sufficiently small parameter variation; it does not prove local stability implies global stability throughout Conjecture 2’s range."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Conjecture 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-073",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Problem 1",
+        "statementEvidence": "Problem 1 asks whether the source’s single-species Theorems 1 and 2 extend when periodic growth rates exceed 1 at some, but not necessarily all, times."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Problem 1\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Problem 1; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "Its theorem assumes each periodic growth rate lies below 1, so it does not settle the stated above-one extension."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Problem 1 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-074",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Problem 2",
+        "statementEvidence": "Problem 2 asks for the bifurcation scenario of the p-periodic single-species evolutionary Ricker model, beyond the autonomous period-doubling and Neimark–Sacker results summarized earlier."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Problem 2\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Problem 2; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "It supplies global-stability results for a restricted periodic perturbation setting, not a complete bifurcation analysis of the p-periodic evolutionary model."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Problem 2 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-075",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Problem 3",
+        "statementEvidence": "Problem 3 asks for local and global stability of autonomous and periodic evolutionary Ricker models with multiple traits."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Problem 3\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Problem 3; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "The cited theorem studies one mean trait per species; it does not provide the multiple-trait stability analysis posed here."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Problem 3 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-076",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Problem 4",
+        "statementEvidence": "Problem 4 asks for global dynamics of the n-species non-evolutionary Ricker competition model in autonomous and periodic cases for a suitable parameter region."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Problem 4\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Problem 4; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "This is an evolutionary model, whereas Problem 4 concerns global dynamics of the non-evolutionary n-species competition model; it does not resolve the stated target."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result addresses a classical planar Ricker model, a narrower low-dimensional case; it does not classify global dynamics for arbitrary species counts."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Problem 4 as an open problem and asks for global dynamics of the non-evolutionary Ricker competition model with general n. The 2023 periodic evolutionary paper studies a different system, and its theorems do not resolve this target. A 2026 planar Ricker result covers a narrower low-dimensional case, not arbitrary n. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-077",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Conjecture 3",
+        "statementEvidence": "The source conjectures that its multispecies global-stability Theorem 3 remains valid when σ² is below 1; the proved theorem uses 1<σ²<2."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Conjecture 3\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Conjecture 3; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "It supports stability in a restricted periodic regime with 1<σᵢ²<2; it does not establish the σ²<1 extension."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Conjecture 3 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-078",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Problem 5",
+        "statementEvidence": "Problem 5 asks whether the source’s multispecies Theorems 3 and 4 extend when some periodic species growth rates αᵢ(t) exceed 1."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Problem 5\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Problem 5; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "Its periodic global-stability theorem assumes all αⱼ(t)<1 and small parameter changes, so the above-one extension remains outside its scope."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Problem 5 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-079",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "ricker-open-problems-2024",
+        "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+        "url": "https://doi.org/10.3390/axioms13040246",
+        "locator": "Section 4, Conjecture 4",
+        "statementEvidence": "Conjecture 4 asks whether local stability gives global stability for a p-periodic multispecies cycle under 1<σᵢ²<2 and 0<αⱼ(t)<1."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Conjecture 4\" \"evolutionary Ricker\" global stability",
+          "\"Global asymptotic stability of evolutionary periodic Ricker competition models\"",
+          "10.3390/axioms13040246 later result"
+        ],
+        "results": [
+          {
+            "title": "Open Problems and Conjectures in the Evolutionary Periodic Ricker Competition Model",
+            "url": "https://doi.org/10.3390/axioms13040246",
+            "relation": "Primary source explicitly poses Conjecture 4; the exact target statement and its hypotheses are recorded above."
+          },
+          {
+            "title": "Global asymptotic stability of evolutionary periodic Ricker competition models",
+            "url": "https://doi.org/10.1080/10236198.2023.2281552",
+            "relation": "It proves global stability for a perturbative periodic multi-species setting subject to extra hypotheses; it does not establish the full local-to-global implication in Conjecture 4."
+          },
+          {
+            "title": "New global stability results for the planar Ricker model",
+            "url": "https://doi.org/10.1080/10236198.2026.2636481",
+            "relation": "A 2026 result on the classical planar Ricker competition map is adjacent background; its stated model is not the evolutionary periodic system in this target."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The 2024 source explicitly labels Conjecture 4 as an open problem or conjecture and gives the hypotheses summarized above. The 2023 periodic evolutionary Ricker paper proves useful but narrower results; its stated conditions do not imply the target claim. A 2026 paper on the classical planar Ricker map is also adjacent, but it is not this evolutionary periodic model. In a targeted publisher/Crossref/scholarly-index search through 2026-12-01, I found no later result directly settling this exact statement. This is a bounded status search, not a proof that no solution exists; keep the target open and require a fuller novelty review before claiming priority."
+      },
+      "recommendedNextStep": "retain_as_open_target"
+    },
+    {
+      "schemaVersion": 1,
+      "problemId": "bio-open-081",
+      "reviewedThrough": "2026-12-01",
+      "verdict": "appears_open",
+      "primarySource": {
+        "sourceId": "travelling-wave-wavelength-2026",
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://doi.org/10.1007/s11538-025-01576-1",
+        "locator": "Abstract, Sections 4–6, and Conclusions",
+        "statementEvidence": "The 2026 review calls wavelength selection after destabilization of an existing periodic travelling wave an unsolved problem. It distinguishes parameter thresholds for destabilization, which Busse-balloon analysis can address, from the selected wavelength after a PTW-to-PTW transition; general selection theory is absent, though special cases and numerical observations exist."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-01",
+        "databases": [
+          "Publisher full text",
+          "Zenodo DOI records",
+          "Crossref",
+          "Scholarly web search index"
+        ],
+        "queries": [
+          "\"Wavelength Selection for Periodic Travelling Waves\" selection after destabilization",
+          "10.1007/s11538-025-01576-1 wavelength selection theorem",
+          "periodic travelling waves PTW-to-PTW selection general theory"
+        ],
+        "results": [
+          {
+            "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+            "url": "https://doi.org/10.1007/s11538-025-01576-1",
+            "relation": "The 2026 published unsolved-problems article explicitly says no unifying theory or general analytical selection result is available for PTW-to-PTW transitions; it reviews special cases and gives numerical trends."
+          },
+          {
+            "title": "BMB Article Highlight: Lukas Eigentler et al. (2026)",
+            "url": "https://smb.org/news/13624537",
+            "relation": "The Society for Mathematical Biology’s 2026 highlight describes the post-destabilization wavelength choice as still lacking an explanation and presents the paper as motivating new work."
+          },
+          {
+            "title": "Wavelength selection for periodic travelling waves: an unsolved problem (PubMed record)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41533181/",
+            "relation": "Bibliographic record confirms this is a 2026 journal article; it is the same primary source, not independent evidence of a later solution."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_open",
+        "reasoning": "The cited primary source is a 2026 journal article specifically framed as an unsolved-problems review. It says existing work can often predict when destabilization occurs, but not which wavelength is selected after a PTW-to-PTW transition except in special cases. Its numerical observations are not a general theorem. I searched the publisher, PubMed, Crossref, and scholarly web results through 2026-12-01 and found no later general resolution; related work on stability boundaries or special boundary conditions does not settle the target. Keep it open, while narrowing future proof work to a concrete PDE class and transition protocol."
+      },
+      "recommendedNextStep": "retain_as_open_target"
     }
   ]
 }

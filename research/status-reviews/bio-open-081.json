@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-081",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "travelling-wave-wavelength-2026",
+    "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+    "url": "https://doi.org/10.1007/s11538-025-01576-1",
+    "locator": "Abstract, Sections 4–6, and Conclusions",
+    "statementEvidence": "The 2026 review calls wavelength selection after destabilization of an existing periodic travelling wave an unsolved problem. It distinguishes parameter thresholds for destabilization, which Busse-balloon analysis can address, from the selected wavelength after a PTW-to-PTW transition; general selection theory is absent, though special cases and numerical observations exist."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Publisher full text",
+      "Zenodo DOI records",
+      "Crossref",
+      "Scholarly web search index"
+    ],
+    "queries": [
+      "\"Wavelength Selection for Periodic Travelling Waves\" selection after destabilization",
+      "10.1007/s11538-025-01576-1 wavelength selection theorem",
+      "periodic travelling waves PTW-to-PTW selection general theory"
+    ],
+    "results": [
+      {
+        "title": "Wavelength Selection for Periodic Travelling Waves: An Unsolved Problem",
+        "url": "https://doi.org/10.1007/s11538-025-01576-1",
+        "relation": "The 2026 published unsolved-problems article explicitly says no unifying theory or general analytical selection result is available for PTW-to-PTW transitions; it reviews special cases and gives numerical trends."
+      },
+      {
+        "title": "BMB Article Highlight: Lukas Eigentler et al. (2026)",
+        "url": "https://smb.org/news/13624537",
+        "relation": "The Society for Mathematical Biology’s 2026 highlight describes the post-destabilization wavelength choice as still lacking an explanation and presents the paper as motivating new work."
+      },
+      {
+        "title": "Wavelength selection for periodic travelling waves: an unsolved problem (PubMed record)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41533181/",
+        "relation": "Bibliographic record confirms this is a 2026 journal article; it is the same primary source, not independent evidence of a later solution."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The cited primary source is a 2026 journal article specifically framed as an unsolved-problems review. It says existing work can often predict when destabilization occurs, but not which wavelength is selected after a PTW-to-PTW transition except in special cases. Its numerical observations are not a general theorem. I searched the publisher, PubMed, Crossref, and scholarly web results through 2026-12-01 and found no later general resolution; related work on stability boundaries or special boundary conditions does not settle the target. Keep it open, while narrowing future proof work to a concrete PDE class and transition protocol."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}
