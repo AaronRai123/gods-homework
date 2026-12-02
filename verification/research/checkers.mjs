@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.14.0";
+export const VERIFIER_VERSION = "1.19.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -533,6 +533,398 @@ function verifyBoolean(input, cert) {
   const supplied = cert?.attractors;
   need(Array.isArray(supplied) && JSON.stringify([...supplied].map((x) => [...x].sort()).sort((a, b) => a.join().localeCompare(b.join()))) === JSON.stringify([...attractors].map((x) => [...x].sort()).sort((a, b) => a.join().localeCompare(b.join()))), "Certificate attractors do not match the exhaustive closed-SCC calculation.");
   return { checkedClaim: `Exhaustive ${input.updateSemantics} transition graph on ${n} Boolean nodes has ${attractors.length} attractor SCCs.`, scope: "Exact only for the supplied truth tables and update semantics; no conclusion follows for larger networks or other reduction conventions." };
+}
+
+function verifyFiniteBooleanRealization(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n >= 1 && n <= 8, "Finite Boolean realization witnesses are limited to 1–8 nodes (at most 256 states).");
+  need(Number.isSafeInteger(input.nodeBudget) && input.nodeBudget >= n && input.nodeBudget <= 8, "nodeBudget must be an integer from the network size through 8.");
+  need(Number.isSafeInteger(input.maxIndegree) && input.maxIndegree >= 0 && input.maxIndegree <= n, "maxIndegree must be an integer from 0 through the network size.");
+  need(["asynchronous", "synchronous"].includes(input.updateSemantics), "updateSemantics must be asynchronous or synchronous.");
+  need(input.fixedPointConvention === "self-loop", "fixedPointConvention must be self-loop so the finite transition graph is fully specified.");
+  const stateCount = 2 ** n;
+  const tables = cert?.truthTables;
+  need(Array.isArray(tables) && tables.length === n, "The certificate must supply one Boolean truth table per node.");
+  need(tables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), `Each truth table must contain exactly ${stateCount} output bits, indexed by lexicographic state labels with node 0 at the left.`);
+
+  const states = Array.from({ length: stateCount }, (_, value) => value.toString(2).padStart(n, "0"));
+  const generatedEdges = [];
+  for (const state of states) {
+    const index = Number.parseInt(state, 2);
+    const outputs = tables.map((table) => table[index]);
+    const successors = [];
+    if (input.updateSemantics === "synchronous") {
+      successors.push(outputs.join(""));
+    } else {
+      for (let node = 0; node < n; node += 1) {
+        if (outputs[node] !== state[node]) successors.push(`${state.slice(0, node)}${outputs[node]}${state.slice(node + 1)}`);
+      }
+      if (successors.length === 0) successors.push(state);
+    }
+    for (const successor of successors) generatedEdges.push(`${state}->${successor}`);
+  }
+
+  need(Array.isArray(input.targetEdges) && input.targetEdges.length <= stateCount * n, `targetEdges must contain at most ${stateCount * n} transitions.`);
+  const targetEdges = input.targetEdges.map((edge, i) => {
+    need(Array.isArray(edge) && edge.length === 2 && edge.every((state) => typeof state === "string" && states.includes(state)), `targetEdges[${i}] must be a pair of valid ${n}-bit states.`);
+    return `${edge[0]}->${edge[1]}`;
+  });
+  need(new Set(targetEdges).size === targetEdges.length, "targetEdges must not contain duplicates.");
+  const sortedGenerated = [...generatedEdges].sort();
+  const sortedTarget = [...targetEdges].sort();
+  need(JSON.stringify(sortedGenerated) === JSON.stringify(sortedTarget), "The supplied Boolean network does not realize exactly the target transition graph under the stated update semantics.");
+
+  const dependencies = tables.map((table, outputNode) => {
+    const inputs = [];
+    for (let inputNode = 0; inputNode < n; inputNode += 1) {
+      const bit = 1 << (n - 1 - inputNode);
+      if (states.some((state) => {
+        const index = Number.parseInt(state, 2);
+        return (index & bit) === 0 && table[index] !== table[index | bit];
+      })) inputs.push(inputNode);
+    }
+    need(inputs.length <= input.maxIndegree, `Node ${input.nodes[outputNode]} has indegree ${inputs.length}, exceeding maxIndegree ${input.maxIndegree}.`);
+    return inputs;
+  });
+  const edgeCount = dependencies.reduce((sum, inputs) => sum + inputs.length, 0);
+  return {
+    checkedClaim: `The supplied ${n}-node Boolean network realizes the exact ${input.updateSemantics} transition graph on all ${stateCount} states, respects the node budget and maximum indegree, and has ${edgeCount} dependency edges.`,
+    scope: "This is a positive witness for one finite transition-graph instance using complete truth tables and self-loops at fixed points. It gives an upper bound on the fewest edges for this instance only; it does not prove edge-minimality, classify all instances, or establish a complexity result."
+  };
+}
+
+function computeFiniteBooleanAttractors(nodes, truthTables, updateSemantics) {
+  const n = nodes.length;
+  const stateCount = 2 ** n;
+  const adjacency = Array.from({ length: stateCount }, (_, state) => {
+    const updates = nodes.map((_, bit) => Number(truthTables[bit][state]));
+    if (updateSemantics === "synchronous") {
+      const next = updates.reduce((value, bit, i) => value | (bit << i), 0);
+      return [next];
+    }
+    const nextStates = [];
+    for (let bit = 0; bit < n; bit += 1) {
+      if (((state >> bit) & 1) !== updates[bit]) nextStates.push(state ^ (1 << bit));
+    }
+    return nextStates.length ? nextStates : [state];
+  });
+  return stronglyConnectedComponents(adjacency)
+    .filter((component) => component.every((state) => adjacency[state].every((to) => component.includes(to))))
+    .map((component) => component.map((state) => state.toString(2).padStart(n, "0")).sort());
+}
+
+function verifyFiniteBooleanScheduleComparison(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n >= 1 && n <= 12, "Schedule comparison is limited to 1–12 Boolean nodes (at most 4,096 states).");
+  need(input.truthTableIndexing === "binary-state-number-node-0-least-significant", "truthTableIndexing must be binary-state-number-node-0-least-significant.");
+  need(input.fixedPointConvention === "self-loop", "fixedPointConvention must be self-loop.");
+  const stateCount = 2 ** n;
+  need(Array.isArray(input.truthTables) && input.truthTables.length === n, "Provide one truth table per node.");
+  need(input.truthTables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), `Each truth table must contain exactly ${stateCount} bits, indexed by binary state number.`);
+  const asynchronousAttractors = computeFiniteBooleanAttractors(input.nodes, input.truthTables, "asynchronous");
+  const synchronousAttractors = computeFiniteBooleanAttractors(input.nodes, input.truthTables, "synchronous");
+  const normalize = (value) => {
+    need(Array.isArray(value) && value.every((component) => Array.isArray(component) && component.every((state) => typeof state === "string")), "Attractor certificates must be arrays of state-label arrays.");
+    return value.map((component) => [...component].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+  };
+  const normalizeExpected = (value) => value.map((component) => [...component].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+  const asyncStates = [...new Set(asynchronousAttractors.flat())].sort();
+  const syncStates = [...new Set(synchronousAttractors.flat())].sort();
+  const sameAttractorStateSet = JSON.stringify(asyncStates) === JSON.stringify(syncStates);
+  const fixedPoints = Array.from({ length: stateCount }, (_, index) => index.toString(2).padStart(n, "0"))
+    .filter((state) => input.truthTables.every((table, node) => table[Number.parseInt(state, 2)] === state[n - 1 - node]));
+  const synchronousCycles = new Set(synchronousAttractors.filter((component) => component.length > 1).map((component) => JSON.stringify([...component].sort())));
+  const sharedCyclicAttractors = asynchronousAttractors
+    .filter((component) => component.length > 1 && synchronousCycles.has(JSON.stringify([...component].sort())))
+    .map((component) => [...component].sort())
+    .sort((a, b) => a.join().localeCompare(b.join()));
+
+  need(JSON.stringify(normalize(cert?.asynchronousAttractors)) === JSON.stringify(normalizeExpected(asynchronousAttractors)), "Certificate asynchronous attractors do not match the exact terminal-SCC calculation.");
+  need(JSON.stringify(normalize(cert?.synchronousAttractors)) === JSON.stringify(normalizeExpected(synchronousAttractors)), "Certificate synchronous attractors do not match the exact cycle calculation.");
+  need(cert?.sameAttractorStateSet === sameAttractorStateSet, "Certificate does not report whether the complete attractor-state unions match.");
+  need(Array.isArray(cert?.sharedFixedPoints) && JSON.stringify([...cert.sharedFixedPoints].sort()) === JSON.stringify(fixedPoints), "Certificate sharedFixedPoints does not match the exact common fixed-point set.");
+  need(JSON.stringify(normalize(cert?.sharedCyclicAttractors)) === JSON.stringify(normalizeExpected(sharedCyclicAttractors)), "Certificate sharedCyclicAttractors does not match the exact shared cyclic SCCs.");
+  return {
+    checkedClaim: `Exhaustively compared synchronous and single-node asynchronous attractors across all ${stateCount} states: the attractor-state unions ${sameAttractorStateSet ? "match" : "differ"}; ${fixedPoints.length} fixed points are shared and ${sharedCyclicAttractors.length} cyclic attractors are shared.`,
+    scope: "Exact for the supplied truth tables and the stated synchronous versus single-node asynchronous semantics, up to 12 nodes. Shared fixed points follow from the common update functions. This one network does not classify when the schedules agree for all networks in a structural class."
+  };
+}
+
+function verifyFiniteBooleanReductionComparison(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n >= 2 && n <= 8, "Finite node-deletion comparisons are limited to 2–8 original nodes.");
+  need(input.nodes.includes(input.removedNode), "removedNode must name one of the original Boolean nodes.");
+  need(input.updateSemantics === "asynchronous", "Finite reduction comparison currently checks single-node asynchronous updates only.");
+  need(input.fixedPointConvention === "self-loop", "fixedPointConvention must be self-loop.");
+  need(input.truthTableIndexing === "binary-state-number-node-0-least-significant", "truthTableIndexing must be binary-state-number-node-0-least-significant.");
+  const retainedNodes = input.nodes.filter((node) => node !== input.removedNode);
+  const reducedCount = 2 ** retainedNodes.length;
+  const originalCount = 2 ** n;
+  need(Array.isArray(input.truthTables) && input.truthTables.length === n && input.truthTables.every((table) => typeof table === "string" && table.length === originalCount && /^[01]+$/.test(table)), `Provide ${n} original truth tables with ${originalCount} bits each.`);
+  need(Array.isArray(input.reducedTruthTables) && input.reducedTruthTables.length === retainedNodes.length && input.reducedTruthTables.every((table) => typeof table === "string" && table.length === reducedCount && /^[01]+$/.test(table)), `Provide one reduced truth table per retained node with ${reducedCount} bits each.`);
+
+  const originalAttractors = computeFiniteBooleanAttractors(input.nodes, input.truthTables, "asynchronous");
+  const reducedAttractors = computeFiniteBooleanAttractors(retainedNodes, input.reducedTruthTables, "asynchronous");
+  const retainedIndices = retainedNodes.map((node) => input.nodes.indexOf(node));
+  const projectedOriginalAttractors = originalAttractors.map((component) => [...new Set(component.map((state) => {
+    const originalValue = Number.parseInt(state, 2);
+    const reducedValue = retainedIndices.reduce((value, originalNodeIndex, reducedNodeIndex) =>
+      value | (((originalValue >> originalNodeIndex) & 1) << reducedNodeIndex), 0);
+    return reducedValue.toString(2).padStart(retainedNodes.length, "0");
+  }))].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+  const normalize = (value) => {
+    need(Array.isArray(value) && value.every((component) => Array.isArray(component) && component.every((state) => typeof state === "string")), "Attractor certificates must be arrays of state-label arrays.");
+    return value.map((component) => [...component].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+  };
+  const normalizeExpected = (value) => value.map((component) => [...component].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+  const projectionIsBijection = JSON.stringify(normalizeExpected(projectedOriginalAttractors)) === JSON.stringify(normalizeExpected(reducedAttractors));
+  need(JSON.stringify(normalize(cert?.originalAttractors)) === JSON.stringify(normalizeExpected(originalAttractors)), "Certificate originalAttractors do not match the exact original-network SCC calculation.");
+  need(JSON.stringify(normalize(cert?.projectedOriginalAttractors)) === JSON.stringify(normalizeExpected(projectedOriginalAttractors)), "Certificate projectedOriginalAttractors do not match the exact state projection.");
+  need(JSON.stringify(normalize(cert?.reducedAttractors)) === JSON.stringify(normalizeExpected(reducedAttractors)), "Certificate reducedAttractors do not match the exact reduced-network SCC calculation.");
+  need(cert?.projectionIsBijection === projectionIsBijection, "Certificate does not report whether projection gives a one-to-one correspondence with reduced attractors.");
+  return {
+    checkedClaim: `Exhaustively compared ${originalAttractors.length} original asynchronous attractors with ${reducedAttractors.length} reduced attractors after projecting away ${input.removedNode}; the exact projected-component correspondence ${projectionIsBijection ? "is bijective" : "is not bijective"}.`,
+    scope: "This checks one supplied finite original/reduced network pair and the stated coordinate projection. It does not verify that the reduced truth tables follow from a particular published deletion operation, nor classify which operations preserve attractors in general."
+  };
+}
+
+function signedMonotoneLocalFunctions(regulators) {
+  const inputCount = regulators.length;
+  const assignmentCount = 2 ** inputCount;
+  const functionCount = 2 ** assignmentCount;
+  const functions = [];
+  for (let mask = 0; mask < functionCount; mask += 1) {
+    const outputs = Array.from({ length: assignmentCount }, (_, assignment) => (mask >> assignment) & 1);
+    let valid = true;
+    for (let input = 0; input < inputCount && valid; input += 1) {
+      let essential = false;
+      for (let assignment = 0; assignment < assignmentCount; assignment += 1) {
+        if ((assignment >> input) & 1) continue;
+        const low = outputs[assignment];
+        const high = outputs[assignment | (1 << input)];
+        if (low !== high) essential = true;
+        if (regulators[input].sign === "positive" ? low > high : low < high) {
+          valid = false;
+          break;
+        }
+      }
+      if (!essential) valid = false;
+    }
+    if (valid) functions.push(outputs.join(""));
+  }
+  return functions;
+}
+
+function verifyFiniteSignedArchitectureFixedPoints(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n >= 1 && n <= 5, "Signed-architecture fixed-point enumeration is limited to 1–5 nodes.");
+  need(input.ruleClass === "essential-signed-monotone", "ruleClass must be essential-signed-monotone: every listed regulator is essential and the local function is monotone with its edge sign.");
+  need(Array.isArray(input.edges) && input.edges.length <= n * n, `edges must contain at most ${n * n} signed interactions.`);
+  const nodeIndex = new Map(input.nodes.map((node, index) => [node, index]));
+  const seenEdges = new Set();
+  const regulators = input.nodes.map(() => []);
+  for (const [edgeIndex, edge] of input.edges.entries()) {
+    need(Array.isArray(edge) && edge.length === 3, `edges[${edgeIndex}] must be [source, target, sign].`);
+    const [source, target, sign] = edge;
+    need(nodeIndex.has(source) && nodeIndex.has(target), `edges[${edgeIndex}] references an unknown node.`);
+    need(sign === "positive" || sign === "negative", `edges[${edgeIndex}] sign must be positive or negative.`);
+    const key = `${source}\0${target}`;
+    need(!seenEdges.has(key), `Duplicate signed interaction ${source} → ${target}.`);
+    seenEdges.add(key);
+    regulators[nodeIndex.get(target)].push({ source, sourceIndex: nodeIndex.get(source), sign });
+  }
+  for (const values of regulators) {
+    values.sort((a, b) => a.sourceIndex - b.sourceIndex);
+    need(values.length <= 3, "Each node may have at most 3 signed regulators for exhaustive rule enumeration.");
+  }
+  const localChoices = regulators.map(signedMonotoneLocalFunctions);
+  const candidateNetworkCount = localChoices.reduce((product, choices) => product * choices.length, 1);
+  need(candidateNetworkCount <= 50_000, `This signed architecture admits ${candidateNetworkCount} rule networks, exceeding the 50,000-network exhaustive limit.`);
+  const stateCount = 2 ** n;
+  let maximumFixedPoints = -1;
+  let canonicalWitness;
+  const localTables = Array(n);
+  const visit = (target) => {
+    if (target < n) {
+      for (const table of localChoices[target]) {
+        localTables[target] = table;
+        visit(target + 1);
+      }
+      return;
+    }
+    const networkTables = localTables.map((localTable, targetNode) => Array.from({ length: stateCount }, (_, state) => {
+      const assignment = regulators[targetNode].reduce((value, regulator, localIndex) =>
+        value | (((state >> regulator.sourceIndex) & 1) << localIndex), 0);
+      return localTable[assignment];
+    }).join(""));
+    let fixedPoints = 0;
+    for (let state = 0; state < stateCount; state += 1) {
+      if (networkTables.every((table, node) => Number(table[state]) === ((state >> node) & 1))) fixedPoints += 1;
+    }
+    if (fixedPoints > maximumFixedPoints) {
+      maximumFixedPoints = fixedPoints;
+      canonicalWitness = networkTables;
+    }
+  };
+  visit(0);
+
+  need(Number.isSafeInteger(cert?.candidateNetworkCount) && cert.candidateNetworkCount === candidateNetworkCount, "Certificate candidateNetworkCount does not match the exhaustive rule-space size.");
+  need(Number.isSafeInteger(cert?.maxFixedPoints) && cert.maxFixedPoints === maximumFixedPoints, "Certificate maxFixedPoints does not match exhaustive enumeration of every allowed network.");
+  need(Array.isArray(cert?.witnessTruthTables) && cert.witnessTruthTables.length === n && cert.witnessTruthTables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), "Certificate must include one complete witness truth table per node.");
+  const witnessFixedPoints = Array.from({ length: stateCount }, (_, state) => state)
+    .filter((state) => cert.witnessTruthTables.every((table, node) => Number(table[state]) === ((state >> node) & 1))).length;
+  need(witnessFixedPoints === maximumFixedPoints, "witnessTruthTables do not attain the enumerated maximum fixed-point count.");
+  for (let node = 0; node < n; node += 1) {
+    const localRegulators = regulators[node];
+    const localOutputs = Array(2 ** localRegulators.length).fill(null);
+    for (let state = 0; state < stateCount; state += 1) {
+      const assignment = localRegulators.reduce((value, regulator, localIndex) => value | (((state >> regulator.sourceIndex) & 1) << localIndex), 0);
+      const output = Number(cert.witnessTruthTables[node][state]);
+      need(localOutputs[assignment] === null || localOutputs[assignment] === output, `Witness node ${input.nodes[node]} depends on a variable outside its signed architecture.`);
+      localOutputs[assignment] = output;
+    }
+    const local = localOutputs.map((value) => String(value));
+    need(JSON.stringify(local) === JSON.stringify(localChoices[node].find((table) => table === local.join(""))?.split("")), `Witness rule for ${input.nodes[node]} is not essential and monotone with the supplied regulator signs.`);
+  }
+  return {
+    checkedClaim: `Exhaustively enumerated all ${candidateNetworkCount} essential signed-monotone Boolean rule networks for this ${n}-node architecture; the exact sharp maximum is ${maximumFixedPoints} fixed points, attained by the supplied witness.`,
+    scope: "The rule class is explicitly defined as local functions that are monotone with each signed edge and essentially depend on every listed regulator. This is an exact maximum only for the supplied architecture and this rule class, with at most 5 nodes, indegree 3, and 50,000 candidate networks; it is not a general graph-family theorem."
+  };
+}
+
+function hasMotifAvoidantAttractor(nodes, truthTables) {
+  const n = nodes.length;
+  const attractors = computeFiniteBooleanAttractors(nodes, truthTables, "asynchronous");
+  const trapSpaces = [];
+  const patternCount = 3 ** n;
+  for (let code = 0; code < patternCount; code += 1) {
+    let remaining = code;
+    const pattern = Array(n);
+    for (let node = 0; node < n; node += 1) {
+      const digit = remaining % 3;
+      remaining = Math.floor(remaining / 3);
+      pattern[node] = digit === 0 ? null : digit - 1;
+    }
+    const fixedMask = pattern.reduce((mask, value, node) => value === null ? mask : mask | (1 << node), 0);
+    const fixedValues = pattern.reduce((values, value, node) => value === 1 ? values | (1 << node) : values, 0);
+    let isTrap = true;
+    for (let state = 0; state < 2 ** n && isTrap; state += 1) {
+      if ((state & fixedMask) !== fixedValues) continue;
+      for (let node = 0; node < n; node += 1) {
+        if (pattern[node] !== null && Number(truthTables[node][state]) !== pattern[node]) {
+          isTrap = false;
+          break;
+        }
+      }
+    }
+    if (isTrap) trapSpaces.push({ fixedMask, fixedValues, stateCount: 2 ** (n - pattern.filter((value) => value !== null).length) });
+  }
+  const minimalTrapSpaces = [];
+  for (const candidate of trapSpaces.sort((a, b) => a.stateCount - b.stateCount || a.fixedMask - b.fixedMask || a.fixedValues - b.fixedValues)) {
+    const containedInSmallerTrap = minimalTrapSpaces.some((minimal) =>
+      minimal.stateCount < candidate.stateCount &&
+      (minimal.fixedMask & candidate.fixedMask) === candidate.fixedMask &&
+      (minimal.fixedValues & candidate.fixedMask) === candidate.fixedValues);
+    if (!containedInSmallerTrap) minimalTrapSpaces.push(candidate);
+  }
+  return attractors.some((component) => component.length > 1 && !minimalTrapSpaces.some((space) =>
+    component.every((label) => (Number.parseInt(label, 2) & space.fixedMask) === space.fixedValues)));
+}
+
+function verifyFiniteUniformMotifAvoidanceProbability(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n >= 1 && n <= 2, "Exact uniform-ensemble motif-avoidance probability is limited to 1–2 Boolean nodes.");
+  need(input.ensemble === "uniform-independent-truth-tables", "ensemble must be uniform-independent-truth-tables.");
+  need(input.updateSemantics === "asynchronous" && input.fixedPointConvention === "self-loop", "This ensemble claim uses single-node asynchronous updates with self-loops at fixed points.");
+  const stateCount = 2 ** n;
+  const functionCount = 2 ** stateCount;
+  const candidateNetworkCount = functionCount ** n;
+  let networksWithMotifAvoidance = 0;
+  const tables = Array(n);
+  const enumerate = (node) => {
+    if (node < n) {
+      for (let mask = 0; mask < functionCount; mask += 1) {
+        tables[node] = Array.from({ length: stateCount }, (_, state) => String((mask >> state) & 1)).join("");
+        enumerate(node + 1);
+      }
+      return;
+    }
+    if (hasMotifAvoidantAttractor(input.nodes, tables)) networksWithMotifAvoidance += 1;
+  };
+  enumerate(0);
+  const fraction = `${networksWithMotifAvoidance}/${candidateNetworkCount}`;
+  need(cert?.networkCount === candidateNetworkCount, "Certificate networkCount does not match the complete uniform truth-table ensemble.");
+  need(cert?.networksWithMotifAvoidance === networksWithMotifAvoidance, "Certificate networksWithMotifAvoidance does not match exhaustive enumeration.");
+  need(cert?.probabilityFraction === fraction, "Certificate probabilityFraction does not match the exact ensemble probability.");
+  return {
+    checkedClaim: `Exhaustively enumerated all ${candidateNetworkCount} Boolean networks on ${n} nodes under the uniform independent truth-table ensemble; ${networksWithMotifAvoidance} have at least one motif-avoidant asynchronous attractor, probability ${fraction}.`,
+    scope: "This exact probability uses the uniform distribution over all Boolean truth tables on at most 2 nodes. It does not model a biological-network distribution, imply an asymptotic bound, or explain motif-avoidance rarity in observed biological networks."
+  };
+}
+
+function projectAttractorStates(attractors, projectedNodeIndices) {
+  return attractors.map((component) => [...new Set(component.map((state) => {
+    const value = Number.parseInt(state, 2);
+    const projected = projectedNodeIndices.reduce((result, nodeIndex, outputIndex) =>
+      result | (((value >> nodeIndex) & 1) << outputIndex), 0);
+    return projected.toString(2).padStart(projectedNodeIndices.length, "0");
+  }))].sort()).sort((a, b) => a.join().localeCompare(b.join()));
+}
+
+function verifyFiniteInterventionObservationalEquivalence(input, cert) {
+  uniqueStrings(input.nodes, "nodes");
+  const n = input.nodes.length;
+  need(n >= 1 && n <= 8, "Finite intervention-equivalence checks are limited to 1–8 Boolean nodes.");
+  need(input.updateSemantics === "asynchronous" && input.fixedPointConvention === "self-loop", "This claim uses single-node asynchronous updates with self-loops at fixed points.");
+  need(input.truthTableIndexing === "binary-state-number-node-0-least-significant", "truthTableIndexing must be binary-state-number-node-0-least-significant.");
+  const stateCount = 2 ** n;
+  for (const [label, tables] of [["networkATruthTables", input.networkATruthTables], ["networkBTruthTables", input.networkBTruthTables]]) {
+    need(Array.isArray(tables) && tables.length === n && tables.every((table) => typeof table === "string" && table.length === stateCount && /^[01]+$/.test(table)), `${label} must supply one complete truth table per node.`);
+  }
+  uniqueStrings(input.observedNodes, "observedNodes");
+  need(input.observedNodes.length > 0 && input.observedNodes.every((node) => input.nodes.includes(node)), "observedNodes must be a nonempty subset of the network nodes.");
+  need(Array.isArray(input.experiments) && input.experiments.length >= 1 && input.experiments.length <= 16, "experiments must contain 1–16 interventions.");
+  uniqueStrings(input.experiments.map((experiment) => experiment?.name), "experiment names");
+  const observedIndices = input.observedNodes.map((node) => input.nodes.indexOf(node));
+  const results = input.experiments.map((experiment, experimentIndex) => {
+    need(Array.isArray(experiment?.interventions) && experiment.interventions.length >= 1 && experiment.interventions.length <= n, `experiments[${experimentIndex}].interventions must contain 1–${n} forced node states.`);
+    const forced = new Map();
+    for (const [interventionIndex, intervention] of experiment.interventions.entries()) {
+      need(input.nodes.includes(intervention?.node), `Experiment ${experiment.name} intervention ${interventionIndex} names an unknown node.`);
+      need(intervention.value === 0 || intervention.value === 1, `Experiment ${experiment.name} intervention values must be 0 or 1.`);
+      need(!forced.has(intervention.node), `Experiment ${experiment.name} forces node ${intervention.node} more than once.`);
+      forced.set(intervention.node, intervention.value);
+    }
+    const response = (baseTables) => {
+      const intervenedTables = baseTables.map((table, node) => {
+        const value = forced.get(input.nodes[node]);
+        return value === undefined ? table : String(value).repeat(stateCount);
+      });
+      return projectAttractorStates(computeFiniteBooleanAttractors(input.nodes, intervenedTables, "asynchronous"), observedIndices);
+    };
+    const responseA = response(input.networkATruthTables);
+    const responseB = response(input.networkBTruthTables);
+    return { name: experiment.name, responseA, responseB, equivalent: JSON.stringify(responseA) === JSON.stringify(responseB) };
+  });
+  need(Array.isArray(cert?.experimentResults) && cert.experimentResults.length === results.length, "Certificate must include one result for every supplied experiment.");
+  for (let i = 0; i < results.length; i += 1) {
+    const supplied = cert.experimentResults[i];
+    need(supplied?.name === results[i].name, `Certificate experimentResults[${i}] name does not match the input experiment.`);
+    need(JSON.stringify(projectAttractorStates(supplied?.responseA, observedIndices.map((_, index) => index))) === JSON.stringify(results[i].responseA), `Certificate responseA is wrong for experiment ${results[i].name}.`);
+    need(JSON.stringify(projectAttractorStates(supplied?.responseB, observedIndices.map((_, index) => index))) === JSON.stringify(results[i].responseB), `Certificate responseB is wrong for experiment ${results[i].name}.`);
+    need(supplied?.equivalent === results[i].equivalent, `Certificate equivalence result is wrong for experiment ${results[i].name}.`);
+  }
+  const allExperimentsEquivalent = results.every((result) => result.equivalent);
+  need(cert?.allExperimentsEquivalent === allExperimentsEquivalent, "Certificate allExperimentsEquivalent does not match the recomputed experiment results.");
+  return {
+    checkedClaim: `Recomputed observed terminal-SCC state sets for ${results.length} intervention experiments on both finite networks; their projected attractor data ${allExperimentsEquivalent ? "match in every experiment" : "differ in at least one experiment"}.`,
+    scope: "This checks one supplied pair of asynchronous Boolean networks, one fixed finite intervention family, and the stated observed-node projection. It compares projected terminal-attractor state sets, not transient trajectories or noisy response distributions, and does not characterize observational equivalence for network classes."
+  };
 }
 
 function verifyMotifAvoidantAttractors(input, cert) {
@@ -1808,7 +2200,7 @@ const handlers = {
   "crnt-dynamics": { claims: ["deficiency", "weakly-reversible-existence-guarantee", "deficiency-zero-uniqueness-guarantee", "deficiency-zero-stability-guarantee", "deficiency-zero-no-periodic-orbits"], run: verifyCrnt },
   "stochastic-nonexplosion": { claims: ["finite-generator-drift", "finite-generator-stationary-distribution", "finite-reversible-generator-spectral-gap", "compartment-model-7-generator-row", "critical-one-catalyst-projection-row"], run: (input, cert, envelope) => envelope.claimType === "compartment-model-7-generator-row" ? verifyCompartmentModel7Generator(input, cert) : envelope.claimType === "critical-one-catalyst-projection-row" ? verifyCriticalOneCatalystProjectionRow(input, cert) : verifyStochastic(input, cert, envelope) },
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
-  "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
+  "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors", "finite-realization-witness", "finite-update-schedule-attractor-comparison", "finite-node-deletion-attractor-comparison", "finite-signed-architecture-fixed-point-extrema", "finite-uniform-motif-avoidance-probability", "finite-intervention-observational-equivalence"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : envelope.claimType === "finite-realization-witness" ? verifyFiniteBooleanRealization(input, cert) : envelope.claimType === "finite-update-schedule-attractor-comparison" ? verifyFiniteBooleanScheduleComparison(input, cert) : envelope.claimType === "finite-node-deletion-attractor-comparison" ? verifyFiniteBooleanReductionComparison(input, cert) : envelope.claimType === "finite-signed-architecture-fixed-point-extrema" ? verifyFiniteSignedArchitectureFixedPoints(input, cert) : envelope.claimType === "finite-uniform-motif-avoidance-probability" ? verifyFiniteUniformMotifAvoidanceProbability(input, cert) : envelope.claimType === "finite-intervention-observational-equivalence" ? verifyFiniteInterventionObservationalEquivalence(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound"], run: verifyEvolutionOperators },
   "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },

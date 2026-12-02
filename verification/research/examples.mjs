@@ -126,6 +126,77 @@ export const examples = [
     certificate: { attractors: [["00", "01"], ["10", "11"]] }
   },
   {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-realization-witness",
+    statement: "Verify that a two-node Boolean network realizes this complete asynchronous transition graph under a one-input-per-node limit.",
+    input: {
+      nodes: ["x", "y"], nodeBudget: 2, maxIndegree: 1, updateSemantics: "asynchronous", fixedPointConvention: "self-loop",
+      targetEdges: [["00", "00"], ["01", "11"], ["10", "00"], ["11", "11"]]
+    },
+    certificate: { truthTables: ["0101", "0101"] }
+  },
+  {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-update-schedule-attractor-comparison",
+    statement: "Compare synchronous and single-node asynchronous attractors for the supplied two-node XNOR network.",
+    input: {
+      nodes: ["x", "y"], truthTables: ["1001", "1001"],
+      truthTableIndexing: "binary-state-number-node-0-least-significant", fixedPointConvention: "self-loop"
+    },
+    certificate: {
+      asynchronousAttractors: [["00", "01", "10"], ["11"]],
+      synchronousAttractors: [["11"]],
+      sameAttractorStateSet: false,
+      sharedFixedPoints: ["11"],
+      sharedCyclicAttractors: []
+    }
+  },
+  {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-node-deletion-attractor-comparison",
+    statement: "Compare the asynchronous attractors before and after deleting x, using the stated projection onto y.",
+    input: {
+      nodes: ["x", "y"], removedNode: "x", truthTables: ["1001", "1001"], reducedTruthTables: ["01"],
+      updateSemantics: "asynchronous", fixedPointConvention: "self-loop",
+      truthTableIndexing: "binary-state-number-node-0-least-significant"
+    },
+    certificate: {
+      originalAttractors: [["00", "01", "10"], ["11"]],
+      projectedOriginalAttractors: [["0", "1"], ["1"]],
+      reducedAttractors: [["0"], ["1"]],
+      projectionIsBijection: false
+    }
+  },
+  {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-signed-architecture-fixed-point-extrema",
+    statement: "Find the exact maximum number of fixed points over all essential positive-monotone rules on this two-node mutual-activation architecture.",
+    input: { nodes: ["x", "y"], ruleClass: "essential-signed-monotone", edges: [["x", "y", "positive"], ["y", "x", "positive"]] },
+    certificate: { candidateNetworkCount: 1, maxFixedPoints: 2, witnessTruthTables: ["0011", "0101"] }
+  },
+  {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-uniform-motif-avoidance-probability",
+    statement: "Compute the exact motif-avoidance probability for the uniform ensemble of all two-node Boolean networks.",
+    input: { nodes: ["x", "y"], ensemble: "uniform-independent-truth-tables", updateSemantics: "asynchronous", fixedPointConvention: "self-loop" },
+    certificate: { networkCount: 256, networksWithMotifAvoidance: 4, probabilityFraction: "4/256" }
+  },
+  {
+    schemaVersion: 1, profileId: "boolean-attractors", claimType: "finite-intervention-observational-equivalence",
+    statement: "Compare observed terminal-attractor data under two knockout experiments for these finite asynchronous networks.",
+    input: {
+      nodes: ["x", "y"], networkATruthTables: ["0000", "0011"], networkBTruthTables: ["0011", "0011"],
+      observedNodes: ["y"], updateSemantics: "asynchronous", fixedPointConvention: "self-loop",
+      truthTableIndexing: "binary-state-number-node-0-least-significant",
+      experiments: [
+        { name: "x-off", interventions: [{ node: "x", value: 0 }] },
+        { name: "x-on", interventions: [{ node: "x", value: 1 }] }
+      ]
+    },
+    certificate: {
+      experimentResults: [
+        { name: "x-off", responseA: [["0"], ["1"]], responseB: [["0"], ["1"]], equivalent: true },
+        { name: "x-on", responseA: [["0"], ["1"]], responseB: [["0"], ["1"]], equivalent: true }
+      ],
+      allExperimentsEquivalent: true
+    }
+  },
+  {
     schemaVersion: 1, profileId: "boolean-attractors", claimType: "motif-avoidant-attractors",
     statement: "Exhaustively identify motif-avoidant attractors for the supplied two-node asynchronous Boolean network.",
     input: { nodes: ["A", "B"], truthTables: ["1001", "1001"], updateSemantics: "asynchronous" },
