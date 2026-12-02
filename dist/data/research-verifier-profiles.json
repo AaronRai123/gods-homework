@@ -28,7 +28,7 @@
       "mustNotClaim": "Numerical trajectories or simulations do not prove absence/existence of periodic orbits or a classification for all networks.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.1.0",
+        "version": "1.2.0",
         "claimTypes": [
           "deficiency",
           "weakly-reversible-existence-guarantee",
@@ -139,14 +139,16 @@
       "mustNotClaim": "Eigenvalue patterns in sampled finite matrices do not imply a universal infinite-dimensional operator theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "claimTypes": [
           "eigenpair",
-          "positive-eigenpair"
+          "positive-eigenpair",
+          "finite-wright-fisher-hitting-time-comparison",
+          "finite-wright-fisher-spectrum-comparison"
         ],
         "entrypoint": "/verifiers.html#evolution-operators",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Checks an exact eigenpair of a finite rational matrix; positive eigenvectors are separately required by positive-eigenpair."
+        "boundedScope": "Checks exact eigenpairs for finite rational matrices. The target-specific Wright–Fisher claims reconstruct a finite population transition chain from a positive fitness vector and rational uniparental transmission matrix. The spectrum claim compares exact characteristic polynomials for one deterministic operator and one population chain; the hitting-time claim compares up to 8 submitted operators from one initial population. Both are limited to population state spaces of at most 24 states and prove no general spectral relationship or optimality over all operators."
       }
     },
     {

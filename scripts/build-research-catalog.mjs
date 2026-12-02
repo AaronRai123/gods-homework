@@ -40,6 +40,8 @@ const statuses = new Set([
   "research_direction_in_primary_paper",
   "scope_needs_reconciliation_with_source",
   "primary_source_explicit_open_problem_status_check_required",
+  "source_reviewed_appears_open",
+  "source_reviewed_scope_reconciliation",
   "published_result_covers_stated_target",
   "public_preprint_claimed_resolution_pending_human_review",
   "public_preprint_claimed_counterexample_pending_human_review",

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-042",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "altenberg-spectral-open-problems-2004",
+    "title": "Open Problems in the Spectral Analysis of Evolutionary Dynamics",
+    "url": "https://www.dynamics.org/Altenberg/PAPERS/OPSAED/",
+    "locator": "Section 2.1, Open Questions 2.1 and 2.2; Discussion §3.4",
+    "statementEvidence": "For the canonical uniparental model, Open Question 2.1 asks for the relationship between the eigenvalues and eigenvectors of the deterministic operator TW and those of the finite Wright–Fisher population transition matrix M. Open Question 2.2 asks how TW's spectral data imply rapid first hitting time in the finite model."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "SIAM publisher full text",
+      "PubMed Central",
+      "arXiv",
+      "Crossref",
+      "scholarly web search index"
+    ],
+    "queries": [
+      "finite population Wright Fisher deterministic infinite population operator spectrum relationship eigenvalues",
+      "\"What is the relationship between the eigenvalues and eigenvectors of TW and those of M\"",
+      "finite infinite population evolutionary models spectra Markov chain deterministic spectral relationship",
+      "Moran process replicator equation finite infinite population spectral eigenvalues"
+    ],
+    "results": [
+      {
+        "title": "Dynamical Compatibility for Finite and Infinite Population Models Used in Genetics",
+        "url": "https://doi.org/10.1137/25M1828079",
+        "relation": "A 2026 SIAM paper compares large-population Moran-process behavior with replicator dynamics and characterizes a relationship between metastable states and stable attractors in specified settings. It is meaningful progress on finite/infinite model compatibility, but its stated result is not the general spectral mapping between TW and the Wright–Fisher matrix M asked in Open Question 2.1."
+      },
+      {
+        "title": "Interpretation and approximation tools for big, dense Markov chain transition matrices in population genetics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4696214/",
+        "relation": "Develops spectral and approximation tools for large finite-population Markov chains. It does not establish a general correspondence with the spectrum of a deterministic infinite-population operator."
+      },
+      {
+        "title": "Understanding evolutionary and ecological dynamics using a continuum limit",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8207364/",
+        "relation": "Studies links between stochastic finite-population processes and deterministic limits in specified models, but does not settle the source's operator-spectrum relationship in general."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The primary source makes the question precise for a particular model pair: the deterministic uniparental recursion represented by TW and the Wright–Fisher Markov chain M on finite population states. The catalog wording broadens that to all evolutionary Markov chains and all infinite-population counterparts, which is not one single theorem statement and should not be used as a proof target without narrowing. Later papers compare finite and infinite dynamics in selected Moran/replicator or continuum-limit settings, and other work analyzes finite-chain spectra, but the targeted search found no general spectral correspondence resolving Open Question 2.1 or its rapid-hitting-time companion 2.2. A new target-specific checker reconstructs TW and M and compares their exact characteristic polynomials for a single small rational instance; it does not establish a general mapping or a limit theorem. The source itself says this relationship remains a major open question. This is a bounded literature search, not proof that no later result exists."
+  },
+  "recommendedNextStep": "revise_target_scope"
+}

@@ -248,7 +248,7 @@
       "type": "B",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": 8,
-      "sourceStatus": "primary_source_open_question_status_check_required",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
@@ -1521,7 +1521,7 @@
       "type": "A",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "primary_source_open_question_status_check_required",
+      "sourceStatus": "source_reviewed_scope_reconciliation",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
@@ -1529,7 +1529,8 @@
           "relation": "primary_statement"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_wright_fisher_spectrum_comparison_checker_available",
+      "statusNote": "A target-specific exact checker reconstructs the deterministic TW operator and finite Wright–Fisher population matrix M for one rational model, then checks both characteristic polynomials. It is limited to one model with at most 24 population states and does not prove a general spectral relationship or a population-size limit.",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -1547,11 +1548,11 @@
       "number": 43,
       "id": "bio-open-043",
       "area": "Mathematical evolutionary biology",
-      "question": "Determine which genetic transformation operators minimize the expected time to reach a global fitness maximum under specified fitness landscapes.",
+      "question": "Characterize the fair transmission matrices that maximize global-optimum mass and minimize the spectral ratio required for rapid first hitting in Altenberg’s canonical evolutionary model.",
       "type": "A",
       "verifiers": "Lean, spectral theory, probability theory, algebraic analysis.",
       "priorityRank": null,
-      "sourceStatus": "primary_source_open_question_status_check_required",
+      "sourceStatus": "source_reviewed_appears_open",
       "verifierProfile": "evolution-operators",
       "sourceRefs": [
         {
@@ -1559,7 +1560,8 @@
           "relation": "primary_statement"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "finite_wright_fisher_hitting_time_comparison_checker_available",
+      "statusNote": "A target-specific exact checker reconstructs finite Wright–Fisher chains from rational fitnesses and submitted uniparental transmission matrices, then compares expected times from one initial population. This is a bounded finite-population companion calculation only; it does not characterize optimal matrices or prove Altenberg’s infinite-population spectral criteria.",
       "requiredReview": [
         "source_statement",
         "formal_specification",

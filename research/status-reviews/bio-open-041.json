@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "problemId": "bio-open-041",
+  "reviewedThrough": "2026-12-01",
+  "verdict": "appears_open",
+  "primarySource": {
+    "sourceId": "altenberg-spectral-open-problems-2004",
+    "title": "Open Problems in the Spectral Analysis of Evolutionary Dynamics",
+    "url": "https://www.dynamics.org/Altenberg/PAPERS/OPSAED/",
+    "locator": "Section 3.3, Open Questions 3.1 and 3.2",
+    "statementEvidence": "Open Question 3.1 asks when the spectral radius of (((1−μ)A+μB)W) decreases strictly with μ for irreducible Markov matrices A and B and positive nonscalar diagonal W. Open Question 3.2 asks for conditions controlling the corresponding interaction of two operator-intensity parameters."
+  },
+  "literatureSearch": {
+    "searchedThrough": "2026-12-01",
+    "databases": [
+      "Publisher full text",
+      "PubMed",
+      "arXiv",
+      "Crossref",
+      "scholarly web search index"
+    ],
+    "queries": [
+      "\"(1-mu)A+mu B\" Karlin spectral radius",
+      "Karlin theorem mixed genetic operators reduction principle spectral radius",
+      "Altenberg interacting genetic transmission operators spectral reduction",
+      "multiple loci mutation migration recombination unified reduction principle"
+    ],
+    "results": [
+      {
+        "title": "The evolutionary reduction principle for linear variation in genetic transmission",
+        "url": "https://doi.org/10.1007/s11538-009-9401-2",
+        "relation": "Proves a very general reduction principle for modifier models in which a modifier scales transition probabilities. It extends Karlin’s theorem to broader matrix classes, but does not give a general characterization for the arbitrary A-to-B interpolation in Altenberg’s Open Question 3.1."
+      },
+      {
+        "title": "An Evolutionary Reduction Principle for Mutation Rates at Multiple Loci",
+        "url": "https://doi.org/10.1007/s11538-010-9557-9",
+        "relation": "Derives a multivariate reduction result for mutation rates across loci under stated linkage and reversible-chain assumptions; it also identifies recombination-with-mutation departures as a conjectural case. This is progress for a restricted model family, not a solution for arbitrary interacting Markov operators."
+      },
+      {
+        "title": "Unified reduction principle for the evolution of mutation, migration, and recombination",
+        "url": "https://doi.org/10.1073/pnas.1619655114",
+        "relation": "Unifies reduction results for modifier models of mutation, migration, and recombination under its stated genetic assumptions. The paper does not claim to characterize all A, B, and W satisfying Open Question 3.1."
+      },
+      {
+        "title": "On the Ordering of Spectral Radius Product r(A)r(AD) Versus r(A²D) and Related Applications",
+        "url": "https://doi.org/10.1137/130906179",
+        "relation": "Gives monotonicity results for certain commuting, symmetrizable operator families under eigenvalue-sign conditions. These are useful sufficient conditions for structured families, not the unrestricted characterization requested in Open Question 3.1."
+      }
+    ]
+  },
+  "currentAssessment": {
+    "status": "appears_open",
+    "reasoning": "The catalog entry is anchored in an explicit matrix question in the primary source: characterize when mixing two irreducible Markov operators A and B makes the Perron spectral radius of ((1−μ)A+μB)W strictly decrease throughout μ∈[0,1], with W positive and nonscalar. Later work proves broad reduction principles for modifier models and monotonicity for structured commuting/symmetrizable families. Those theorems materially advance related cases, but their assumptions do not amount to a necessary-and-sufficient characterization for the arbitrary A,B,W problem posed in Open Question 3.1 (nor the separate two-intensity question 3.2). The target therefore appears open in that precise sense. Keep the two source questions separate in any proof task; this literature search is not exhaustive and does not establish novelty or priority."
+  },
+  "recommendedNextStep": "retain_as_open_target"
+}

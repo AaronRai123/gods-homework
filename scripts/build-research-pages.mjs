@@ -20,6 +20,8 @@ function escapeHtml(value) {
 }
 
 function statusLabel(status) {
+  if (status === "source_reviewed_appears_open") return "Primary-source review: appears open; broader review may still find later work";
+  if (status === "source_reviewed_scope_reconciliation") return "Primary-source review: source question appears open; target wording needs narrowing";
   if (status === "published_result_covers_stated_target") return "Cited source reports a result covering this target; review scope";
   if (status === "public_preprint_claimed_resolution_pending_human_review") return "Public preprint claims a solution; independent human review pending";
   if (status === "public_preprint_claimed_counterexample_pending_human_review") return "Public preprint claims a counterexample; independent human review pending";
