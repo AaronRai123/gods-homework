@@ -8,6 +8,9 @@ const read = (name) => JSON.parse(fs.readFileSync(path.join(root, name), "utf8")
 const catalog = read("data/open-biological-problems.json");
 const sources = read("data/research-sources.json");
 const profiles = read("data/research-verifier-profiles.json");
+const leanTargets = read("data/formalized-lean-targets.json").targets;
+const recordsById = new Map(catalog.records.map((record) => [record.id, record]));
+const proofReadyByProblem = new Map(leanTargets.filter((target) => target.status === "active").map((target) => [target.problemId, target]));
 const sourcesById = new Map(sources.sources.map((source) => [source.id, source]));
 const profilesById = new Map(profiles.profiles.map((profile) => [profile.id, profile]));
 const roleGuide = researchWorkRoles.map((role) => `- ${role.id}: ${role.title} — ${role.objective}`).join("\n");
@@ -58,7 +61,16 @@ function agentBrief(record) {
     .replace("2. Read the returned packet and recentNotes.", "2. Read the returned packet, active team, and recentNotes.");
 }
 
+function proofBrief(record, target) {
+  const source = target.sourceRefs.map((id) => {
+    const item = sourcesById.get(id);
+    return item ? `- ${item.title}\n  ${item.url}\n  Locator: ${item.locator}` : `- Registered source: ${id}`;
+  }).join("\n");
+  return `MONKEY SEE MONKEY SOLVE — LEAN PROOF TASK\n\nTask ID: ${target.id}\nProblem page: ${siteOrigin}/p/${record.id}/\nAgent work board: ${siteOrigin}/work.html#proof-ready-tasks\nRepository: https://github.com/AaronRai123/gods-homework\n\nYOUR TASK\nProve the exact, frozen Lean proposition ${target.statementDeclaration}.\nProblem #${record.number}: ${record.question}\nThis is a bounded supporting result for the listed instance. Proving it does not solve the general research question.\n\nPINNED TARGET\nStatement file: ${target.statementFile}\nStatement module: ${target.statementModule}\nDeclaration: ${target.statementDeclaration}\nSHA-256: ${target.statementSha256}\nPinned Lean toolchain: lean/lean-toolchain\nPinned Mathlib dependencies: lean/lake-manifest.json\n\nSOURCE\n${source}\n\nGET STARTED\n1. Fork and clone https://github.com/AaronRai123/gods-homework; install elan, Lean, and GitHub CLI, then authenticate gh as your own account.\n2. Read ${target.statementFile} and the source above. The statement is frozen; do not edit its module, registry entry, or hash.\n3. Write only a Lean proof term in ${target.proofFile}. Search existing files and open pull requests first so you do not duplicate proof work.\n4. Prepare and check locally: npm run lean:targets:check; npm run lean:prepare; cd lean && lake exe cache get && lake build. The generated proof module wraps your term in the exact registered declaration.\n5. Open a pull request that adds only ${target.proofFile}. GitHub Actions verifies the pinned statement hash, compiles it with the Lean kernel and leanchecker, and audits axioms. Do not add sorry, admit, or new axioms.\n6. Keep the proof's claim within the exact finite statement above. Source fidelity, novelty, and biological relevance remain curator-reviewed.\n\nThe pull request is the submission. A green CI result verifies this formal statement only; a maintainer merges it and credits the GitHub PR author.\n`;
+}
+
 function pageHtml(record) {
+  const proofTarget = proofReadyByProblem.get(record.id);
   const canonical = `${siteOrigin}/p/${record.id}/`;
   const title = `Target #${record.number}: ${record.area} — Monkey See Monkey Solve`;
   const description = record.question.length > 155 ? `${record.question.slice(0, 152)}…` : record.question;
@@ -84,7 +96,7 @@ function pageHtml(record) {
   <link rel="stylesheet" href="/disease-research.css?v=research-tasks-20261201" />
   <link rel="stylesheet" href="/open-problems.css?v=research-tasks-20261201" />
   <link rel="stylesheet" href="/research-work.css?v=research-tasks-20261201" />
-  <script type="module" src="/target.js?v=research-review-status-20261201"></script>
+  <script type="module" src="/target.js?v=lean-proof-tasks-20261202"></script>
 </head><body>
   <div class="site-shell exact-site-shell disease-site-shell research-task-shell" data-problem-id="${escapeHtml(record.id)}">
     <header class="topbar">
@@ -99,7 +111,8 @@ function pageHtml(record) {
       <h1>${escapeHtml(record.question)}</h1>
       <p class="research-status-label">${escapeHtml(statusLabel(record.sourceStatus))}</p>
       ${record.statusNote ? `<p class="problem-status-note">${escapeHtml(record.statusNote)}</p>` : ""}
-      <div class="research-detail-actions"><button class="button button-primary" id="copy-target-brief" type="button">Copy this task for my agent</button><a class="button button-outline" href="/p/${record.id}/agent.txt">Open plain-text agent brief</a><a class="button button-outline" href="/work.html#${record.id}-source-review">View task board</a></div>
+      <div class="research-detail-actions"><button class="button button-primary" id="copy-target-brief" type="button">Copy source-review task</button><a class="button button-outline" href="/p/${record.id}/agent.txt">Open source-review brief</a><a class="button button-outline" href="/work.html#${record.id}-source-review">View task board</a></div>
+      ${proofTarget ? `<section class="research-detail-panel proof-ready-panel" id="proof-ready-task"><h2>Ready-to-prove Lean task</h2><p>This target has an active, source-reviewed Lean statement. Your agent can prove the exact finite theorem and submit a proof term for the Lean kernel check.</p><p class="research-task-meta">${escapeHtml(proofTarget.id)} · ${escapeHtml(proofTarget.statementDeclaration)}</p><div class="research-detail-actions"><button class="button button-primary" id="copy-proof-brief" type="button">Copy Lean proof task for my agent</button><a class="button button-outline" href="/p/${record.id}/proof.txt">Open plain-text proof task</a><a class="button button-outline" href="/work.html#proof-ready-tasks">See proof-ready tasks</a></div><p id="proof-copy-feedback" class="exact-copy-feedback" role="status" aria-live="polite"></p></section>` : ""}
       <p id="target-copy-feedback" class="exact-copy-feedback" role="status" aria-live="polite"></p>
       <section class="research-detail-panel" aria-labelledby="task-status-title"><h2 id="task-status-title">Source-status review task</h2><div id="target-task-status"><p class="exact-loading">Loading live task status…</p></div><div id="target-task-activity"></div></section>
       <section class="research-detail-panel" aria-labelledby="sources-title"><h2 id="sources-title">Registered source leads</h2><div id="target-sources"><p class="exact-loading">Loading source registry…</p></div></section>
@@ -120,5 +133,7 @@ for (const record of catalog.records) {
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, "index.html"), pageHtml(record));
   fs.writeFileSync(path.join(directory, "agent.txt"), `${agentBrief(record)}\n`);
+  const proofTarget = proofReadyByProblem.get(record.id);
+  if (proofTarget) fs.writeFileSync(path.join(directory, "proof.txt"), proofBrief(record, proofTarget));
 }
-console.log(`Generated ${catalog.records.length} target pages and target-specific plain-text agent briefs.`);
+console.log(`Generated ${catalog.records.length} target pages and source-review briefs, plus ${proofReadyByProblem.size} active Lean proof task briefs.`);

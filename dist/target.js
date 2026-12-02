@@ -147,4 +147,18 @@ copyButton?.addEventListener("click", async () => {
   }
 });
 
+document.querySelector("#copy-proof-brief")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const proofFeedback = document.querySelector("#proof-copy-feedback");
+  try {
+    const response = await fetch(`/p/${encodeURIComponent(problemId)}/proof.txt`, { cache: "no-cache" });
+    if (!response.ok) throw new Error("Lean proof task could not be loaded.");
+    await navigator.clipboard.writeText(await response.text());
+    proofFeedback.textContent = "Copied the exact Lean proof task. Paste it into your agent.";
+    button.textContent = "Copied proof task";
+  } catch (error) {
+    proofFeedback.textContent = `Could not copy the proof task. ${error.message}`;
+  }
+});
+
 load();
