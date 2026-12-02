@@ -82,13 +82,14 @@
       "mustNotClaim": "A numerical Jacobian rank at sample parameters does not establish structural identifiability for all parameters.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "claimTypes": [
-          "nonidentifiability-witness"
+          "nonidentifiability-witness",
+          "mammillary-unidentifiability-finite-witness"
         ],
         "entrypoint": "/verifiers.html#identifiability-algebra",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Evaluates a sparse rational polynomial coefficient map at two distinct rational parameter points."
+        "boundedScope": "Checks exact sparse-polynomial witnesses and recomputes a finite leak-free mammillary input-output coefficient map at two positive parameter points. The mammillary claim is one finite fiber pair, not the generic all-n theorem."
       }
     },
     {

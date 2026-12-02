@@ -199,6 +199,55 @@
     },
     {
       "schemaVersion": 1,
+      "problemId": "bio-open-021",
+      "reviewedThrough": "2026-12-02",
+      "verdict": "appears_covered",
+      "primarySource": {
+        "sourceId": "mammillary-identifiability-2025",
+        "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+        "locator": "Definitions 2.15–2.18 and Conjecture 3.18",
+        "statementEvidence": "Conjecture 3.18 asks whether, for every n ≥ 5 in the no-leak mammillary model with input at compartment 2 and output at compartment 3, the parameters k12, k21, k13, k31, and k41 through kn1 are unidentifiable under the paper's coefficient-map definition. The definition is over real parameter space and does not restrict to positive rates."
+      },
+      "literatureSearch": {
+        "searchedThrough": "2026-12-02",
+        "databases": [
+          "PubMed Central",
+          "Zenodo",
+          "Crossref DOI records",
+          "scholarly web search index"
+        ],
+        "queries": [
+          "Conjecture 3.18 mammillary unidentifiability proof",
+          "10.5281/zenodo.22322213",
+          "Rational fibre unidentifiability leak-free mammillary models n 5"
+        ],
+        "results": [
+          {
+            "title": "Rational fibres and parameter unidentifiability in leak-free mammillary models",
+            "url": "https://doi.org/10.5281/zenodo.22322213",
+            "relation": "A 2026 public preprint states a general theorem for every n ≥ 5. Its theorem uses the original coefficient map and source definition, and claims that each of the n+1 parameters named in Conjecture 3.18 varies along a local rational curve in the same fiber."
+          },
+          {
+            "title": "A rational fibre for unidentifiability in leak-free mammillary models – project record and reproducibility details",
+            "url": "https://woongworks.com/en-mammillary-rational-fibre-unidentifiability/",
+            "relation": "The public project record describes the theorem's scope, the original input-output coefficient map, its exact-arithmetic reproduction package, and explicitly labels the manuscript a preprint before peer review."
+          },
+          {
+            "title": "Parameter Identifiability of Linear-Compartmental Mammillary Models",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738681/",
+            "relation": "The published source contains Conjecture 3.18 and its definitions. It is the statement against which the preprint's claimed resolution was compared."
+          }
+        ]
+      },
+      "currentAssessment": {
+        "status": "appears_covered",
+        "reasoning": "The preprint's stated theorem matches the model, quantifier n ≥ 5, source definition of unidentifiability, and all parameters in Conjecture 3.18. It argues that at every point of a full-measure generic set the coefficient-map fiber contains a local rational curve on which each named parameter is nonconstant, which supplies infinitely many values arbitrarily near the base point. Its coefficient formulas preserve the original input-output equation before cancellation. I independently reran the deposited exact-arithmetic reproduction package: its full fixture and symbolic checks passed. I also added a separate exact rational checker for one positive n=5 fiber pair; that finite checker only validates its submitted example and is not evidence for the universal theorem. The manuscript is a public preprint, and the author discloses AI assistance; neither the literature review nor code replay is independent human mathematical review. Therefore this target should be marked as apparently covered pending independent review, not as a peer-reviewed or formally verified result."
+      },
+      "recommendedNextStep": "mark_covered_pending_human_review"
+    },
+    {
+      "schemaVersion": 1,
       "problemId": "bio-open-031",
       "reviewedThrough": "2026-12-01",
       "verdict": "uncertain",

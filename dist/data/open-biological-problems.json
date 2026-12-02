@@ -78,15 +78,20 @@
       "type": "A",
       "verifiers": "Lean, differential algebra, Gröbner bases, symbolic computation.",
       "priorityRank": 3,
-      "sourceStatus": "primary_source_explicit_conjecture_status_check_required",
+      "sourceStatus": "public_preprint_claimed_resolution_pending_human_review",
+      "statusNote": "A public 2026 preprint claims a proof for every n ≥ 5, and its exact-arithmetic reproducibility package passes local replay. The result is still a preprint; independent mathematical review and journal peer review remain pending.",
       "verifierProfile": "identifiability-algebra",
       "sourceRefs": [
         {
           "sourceId": "mammillary-identifiability-2025",
           "relation": "primary_statement"
+        },
+        {
+          "sourceId": "mammillary-unidentifiability-preprint-2026",
+          "relation": "public_preprint_claimed_resolution"
         }
       ],
-      "verificationStatus": "no_target_specific_automated_verifier",
+      "verificationStatus": "bounded_mammillary_unidentifiability_finite_witness_checker_available",
       "requiredReview": [
         "source_statement",
         "formal_specification",
@@ -95,9 +100,9 @@
         "novelty"
       ],
       "verificationPlan": {
-        "finiteTrack": "Build a pinned finite instance or bounded search with a deterministic certificate checker; label conclusions bounded.",
-        "theoremTrack": "Freeze definitions and quantifiers, create a Lean module pinned to the repository toolchain, and require kernel-checked proof terms.",
-        "reviewTrack": "Independent mathematical review and separate literature/novelty review are required before calling this a solved research target."
+        "finiteTrack": "A target-specific exact-rational checker recomputes the raw input-output coefficient map and verifies one positive fiber pair for bounded n (5–12); this does not establish generic unidentifiability or the all-n theorem.",
+        "theoremTrack": "Review the public all-n rational-fiber proof independently, pin its exact definitions and quantifiers, and formalize the argument in a proof assistant before treating the theorem as verified.",
+        "reviewTrack": "Independent mathematical review and journal peer review remain required before calling this a settled research result."
       }
     },
     {

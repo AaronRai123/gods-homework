@@ -54,6 +54,15 @@
       "locator": "Definitions 2.15–2.18 and Conjecture 3.18; input, output, leak, coefficient-map, and identifiability assumptions are explicit."
     },
     {
+      "id": "mammillary-unidentifiability-preprint-2026",
+      "title": "Rational fibres and parameter unidentifiability in leak-free mammillary models",
+      "authors": "Byungwoong Yoo",
+      "year": 2026,
+      "kind": "public_preprint_claimed_resolution",
+      "url": "https://doi.org/10.5281/zenodo.22322213",
+      "locator": "Theorem 1 and Sections 2–5; public manuscript and exact-arithmetic reproducibility package. Submitted to Bulletin of Mathematical Biology; peer review pending."
+    },
+    {
       "id": "motif-avoidant-attractors-2025",
       "title": "An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?",
       "kind": "primary_problem_source",
