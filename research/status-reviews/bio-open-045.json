@@ -12,17 +12,28 @@
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
-    "databases": ["PMC full text", "bioRxiv", "Crossref", "scholarly search index"],
+    "databases": [
+      "PMC full text",
+      "bioRxiv",
+      "Crossref",
+      "scholarly search index"
+    ],
     "queries": [
       "multilocus Wright-Fisher moment closure selection recombination exact",
       "selected Wright-Fisher diffusion moment closure canonical moments",
-      "Wright-Fisher moment closure recombination selection 2025"
+      "Wright-Fisher moment closure recombination selection 2025",
+      "general Wright-Fisher moments closure including selection recombination arbitrary loci"
     ],
     "results": [
       {
         "title": "A model for background selection in non-equilibrium populations",
         "url": "https://doi.org/10.1101/2025.02.19.639084",
-        "relation": "The source preprint cites this 2025 bioRxiv work for model-specific approximations involving negative selection; it does not establish exact general closure for selected multilocus dynamics."
+        "relation": "Provides a model-specific approximation under negative selection; it does not prove an exact general moment closure for selected multilocus Wright–Fisher dynamics."
+      },
+      {
+        "title": "General Moment Closure for the Neutral Two-Locus Wright-Fisher Dynamics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12871698/",
+        "relation": "The 2026 article constructs exact closed canonical moments for neutral two-locus dynamics with recombination, but explicitly says no such solution has been presented for general dynamics including selection. It narrows the target to selected models."
       }
     ]
   },

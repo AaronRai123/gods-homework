@@ -217,6 +217,30 @@ export const examples = [
     certificate: { stationaryDistribution: ["2/3", "1/3"] }
   },
   {
+    schemaVersion: 1, profileId: "evolutionary-graphs", claimType: "finite-uniform-single-mutant-fixation-curve-equivalence",
+    statement: "Show that the directed 3-cycle and complete directed graph have the same exact uniform-single-mutant Birth-death fixation curve, despite not being isomorphic.",
+    input: {
+      updateRule: "birth-death", mutantFitness: "r", residentFitness: "1", initialization: "uniform-single-mutant",
+      graphs: [
+        { id: "directed-3-cycle", replacementMatrix: [["0", "1", "0"], ["0", "0", "1"], ["1", "0", "0"]] },
+        { id: "complete-directed-3", replacementMatrix: [["0", "1/2", "1/2"], ["1/2", "0", "1/2"], ["1/2", "1/2", "0"]] }
+      ]
+    },
+    certificate: {
+      fixationFunctions: ["directed-3-cycle", "complete-directed-3"].map((graphId) => ({
+        graphId,
+        stateProbabilities: [
+          { stateMask: 1, numerator: ["0", "0", "1"], denominator: ["1", "1", "1"] },
+          { stateMask: 2, numerator: ["0", "0", "1"], denominator: ["1", "1", "1"] },
+          { stateMask: 3, numerator: ["0", "1", "1"], denominator: ["1", "1", "1"] },
+          { stateMask: 4, numerator: ["0", "0", "1"], denominator: ["1", "1", "1"] },
+          { stateMask: 5, numerator: ["0", "1", "1"], denominator: ["1", "1", "1"] },
+          { stateMask: 6, numerator: ["0", "1", "1"], denominator: ["1", "1", "1"] }
+        ]
+      }))
+    }
+  },
+  {
     schemaVersion: 1, profileId: "phylogenetic-networks", claimType: "rooted-tree-triples",
     statement: "Recompute the rooted triple displayed by the rooted tree ((a,b),c).",
     input: { nodes: ["r", "ab", "a", "b", "c"], root: "r", edges: [["r", "ab"], ["r", "c"], ["ab", "a"], ["ab", "b"]], taxa: [{ node: "a", label: "a" }, { node: "b", label: "b" }, { node: "c", label: "c" }] },

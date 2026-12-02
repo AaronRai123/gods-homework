@@ -4,7 +4,7 @@ import {
   qstr, qsum, solveLinear, sub
 } from "./rational.mjs";
 
-export const VERIFIER_VERSION = "1.13.0";
+export const VERIFIER_VERSION = "1.14.0";
 export const MAX_CERTIFICATE_BYTES = 128_000;
 const MAX_DIM = 32;
 
@@ -1031,6 +1031,184 @@ function verifyEvolutionaryGraph(input, cert, envelope) {
   return { checkedClaim: `Exact fixation probabilities and expected absorption steps verified for a ${n}-state rational Markov chain.`, scope: "The result applies only to the finite transition matrix, initial states, and absorbing classes supplied; no asymptotic graph-family result is established." };
 }
 
+function polynomialAdd(a, b) {
+  const result = Array.from({ length: Math.max(a.length, b.length) }, (_, index) => add(a[index] ?? q0(), b[index] ?? q0()));
+  return trimPolynomial(result);
+}
+
+function polynomialScale(polynomial, scalar) {
+  return trimPolynomial(polynomial.map((coefficient) => mul(coefficient, scalar)));
+}
+
+function polynomialMultiply(a, b) {
+  need(a.length + b.length <= 513, "Symbolic fixation certificate polynomial degree exceeds 511.");
+  const result = Array.from({ length: a.length + b.length - 1 }, () => q0());
+  for (let i = 0; i < a.length; i += 1) {
+    for (let j = 0; j < b.length; j += 1) result[i + j] = add(result[i + j], mul(a[i], b[j]));
+  }
+  return trimPolynomial(result);
+}
+
+function polynomialsEqual(a, b) {
+  const left = trimPolynomial(a);
+  const right = trimPolynomial(b);
+  return left.length === right.length && left.every((coefficient, index) => eq(coefficient, right[index]));
+}
+
+function readCertificatePolynomial(value, label) {
+  need(Array.isArray(value) && value.length > 0 && value.length <= 32, `${label} must have 1–32 ascending rational coefficients.`);
+  return trimPolynomial(value.map((coefficient, index) => {
+    try { return q(coefficient); }
+    catch { return fail(`${label}[${index}] must be an exact rational number.`); }
+  }));
+}
+
+function rationalPolynomialSumIsZero(terms) {
+  let numerator = [q0()];
+  let denominator = [q1()];
+  for (const term of terms) {
+    const signedFactor = term.sign < 0 ? polynomialScale(term.factor, q(-1)) : term.factor;
+    const termNumerator = polynomialMultiply(signedFactor, term.function.numerator);
+    numerator = polynomialAdd(
+      polynomialMultiply(numerator, term.function.denominator),
+      polynomialMultiply(termNumerator, denominator)
+    );
+    denominator = polynomialMultiply(denominator, term.function.denominator);
+  }
+  return numerator.every(isZero);
+}
+
+function sumRationalPolynomialFunctions(functions) {
+  return functions.reduce((sum, fn) => ({
+    numerator: polynomialAdd(
+      polynomialMultiply(sum.numerator, fn.denominator),
+      polynomialMultiply(fn.numerator, sum.denominator)
+    ),
+    denominator: polynomialMultiply(sum.denominator, fn.denominator)
+  }), { numerator: [q0()], denominator: [q1()] });
+}
+
+function weightedGraphsIsomorphic(left, right) {
+  const n = left.length;
+  const permutation = Array(n).fill(-1);
+  const used = Array(n).fill(false);
+  const matches = () => left.every((row, i) => row.every((weight, j) => eq(weight, right[permutation[i]][permutation[j]])));
+  const search = (index) => {
+    if (index === n) return matches();
+    for (let candidate = 0; candidate < n; candidate += 1) {
+      if (used[candidate]) continue;
+      permutation[index] = candidate;
+      used[candidate] = true;
+      if (search(index + 1)) return true;
+      used[candidate] = false;
+    }
+    return false;
+  };
+  return search(0);
+}
+
+function verifyUniformSingleMutantFixationCurvePair(input, cert) {
+  need(input?.updateRule === "birth-death" && input?.mutantFitness === "r" && input?.residentFitness === "1"
+    && input?.initialization === "uniform-single-mutant", "This checker fixes the standard Birth-death Moran update, mutant fitness r, resident fitness 1, and uniform single-mutant initialization.");
+  need(Array.isArray(input.graphs) && input.graphs.length === 2, "Exactly two graph instances are required.");
+  uniqueStrings(input.graphs.map((graph) => graph?.id), "graph IDs");
+  const matrices = input.graphs.map((graph, graphIndex) => {
+    const matrix = qmatrix(graph?.replacementMatrix);
+    const n = matrix.length;
+    need(n >= 3 && n <= 5, "Symbolic graph-pair verification is limited to 3–5 vertices per graph.");
+    need(matrix.every((row) => row.length === n), `Graph ${graphIndex} replacementMatrix must be square.`);
+    for (const [rowIndex, row] of matrix.entries()) {
+      need(row.every((weight) => cmp(weight, q0()) >= 0), `Graph ${graphIndex} row ${rowIndex} has a negative replacement weight.`);
+      need(eq(qsum(row), q1()), `Graph ${graphIndex} row ${rowIndex} must sum exactly to 1.`);
+    }
+    for (let start = 0; start < n; start += 1) {
+      const reachable = new Set([start]);
+      const pending = [start];
+      while (pending.length) {
+        const from = pending.pop();
+        matrix[from].forEach((weight, to) => {
+          if (cmp(weight, q0()) > 0 && !reachable.has(to)) { reachable.add(to); pending.push(to); }
+        });
+      }
+      need(reachable.size === n, `Graph ${graphIndex} replacement graph must be strongly connected.`);
+    }
+    return matrix;
+  });
+  need(matrices[0].length === matrices[1].length, "The graph pair must have the same number of vertices.");
+  need(!weightedGraphsIsomorphic(matrices[0], matrices[1]), "The supplied weighted directed graphs are isomorphic after relabeling.");
+  need(Array.isArray(cert?.fixationFunctions) && cert.fixationFunctions.length === 2, "fixationFunctions must provide one exact state-function certificate for each graph.");
+  const fullMask = (1 << matrices[0].length) - 1;
+  const functionMaps = cert.fixationFunctions.map((entry, graphIndex) => {
+    need(entry?.graphId === input.graphs[graphIndex].id, `fixationFunctions entry ${graphIndex} must match graph ${input.graphs[graphIndex].id}.`);
+    need(Array.isArray(entry.stateProbabilities) && entry.stateProbabilities.length === fullMask - 1,
+      `Graph ${input.graphs[graphIndex].id} must supply a fixation function for each of its ${fullMask - 1} transient mutant sets.`);
+    const result = new Map();
+    for (const [index, record] of entry.stateProbabilities.entries()) {
+      need(Number.isSafeInteger(record?.stateMask) && record.stateMask > 0 && record.stateMask < fullMask,
+        `Graph ${input.graphs[graphIndex].id} stateProbabilities[${index}].stateMask must identify a transient mutant set.`);
+      need(!result.has(record.stateMask), `Graph ${input.graphs[graphIndex].id} repeats state mask ${record.stateMask}.`);
+      const numerator = readCertificatePolynomial(record.numerator, `Graph ${input.graphs[graphIndex].id}, state ${record.stateMask} numerator`);
+      const denominator = readCertificatePolynomial(record.denominator, `Graph ${input.graphs[graphIndex].id}, state ${record.stateMask} denominator`);
+      need(denominator.every((coefficient) => cmp(coefficient, q0()) >= 0) && denominator.some((coefficient) => cmp(coefficient, q0()) > 0),
+        `Graph ${input.graphs[graphIndex].id}, state ${record.stateMask} denominator must have nonnegative coefficients and be positive for every r > 0.`);
+      result.set(record.stateMask, { numerator, denominator });
+    }
+    for (let stateMask = 1; stateMask < fullMask; stateMask += 1) {
+      need(result.has(stateMask), `Graph ${input.graphs[graphIndex].id} is missing transient mutant set ${stateMask}.`);
+    }
+    return result;
+  });
+
+  const oneFunction = { numerator: [q1()], denominator: [q1()] };
+  const zeroFunction = { numerator: [q0()], denominator: [q1()] };
+  for (let graphIndex = 0; graphIndex < matrices.length; graphIndex += 1) {
+    const matrix = matrices[graphIndex];
+    const functions = functionMaps[graphIndex];
+    for (let stateMask = 1; stateMask < fullMask; stateMask += 1) {
+      const n = matrix.length;
+      const current = functions.get(stateMask);
+      const transitions = [];
+      for (let target = 0; target < n; target += 1) {
+        const bit = 1 << target;
+        const isMutantTarget = (stateMask & bit) !== 0;
+        let parentWeight = q0();
+        for (let parent = 0; parent < n; parent += 1) {
+          const parentIsMutant = (stateMask & (1 << parent)) !== 0;
+          if (parentIsMutant !== isMutantTarget) parentWeight = add(parentWeight, matrix[parent][target]);
+        }
+        if (eq(parentWeight, q0())) continue;
+        const nextMask = isMutantTarget ? stateMask & ~bit : stateMask | bit;
+        const exitNumerator = isMutantTarget ? [parentWeight] : [q0(), parentWeight];
+        transitions.push({ nextMask, numerator: trimPolynomial(exitNumerator) });
+      }
+      const totalExitNumerator = transitions.reduce((sum, transition) => polynomialAdd(sum, transition.numerator), [q0()]);
+      const equationTerms = [{ factor: totalExitNumerator, function: current, sign: 1 }];
+      for (const transition of transitions) {
+        const nextFunction = transition.nextMask === 0
+          ? zeroFunction
+          : transition.nextMask === fullMask
+            ? oneFunction
+            : functions.get(transition.nextMask);
+        equationTerms.push({ factor: transition.numerator, function: nextFunction, sign: -1 });
+      }
+      need(rationalPolynomialSumIsZero(equationTerms), `Graph ${input.graphs[graphIndex].id} state ${stateMask} does not satisfy the exact fixation-probability equations.`);
+    }
+  }
+
+  const singleMutantFunctions = functionMaps.map((functions) => {
+    const singletonFunctions = Array.from({ length: matrices[0].length }, (_, node) => functions.get(1 << node));
+    return sumRationalPolynomialFunctions(singletonFunctions);
+  });
+  need(polynomialsEqual(
+    polynomialMultiply(singleMutantFunctions[0].numerator, singleMutantFunctions[1].denominator),
+    polynomialMultiply(singleMutantFunctions[1].numerator, singleMutantFunctions[0].denominator)
+  ), "The exactly recomputed uniformly averaged single-mutant fixation functions are not identical as rational functions.");
+  return {
+    checkedClaim: `The supplied nonisomorphic ${matrices[0].length}-vertex weighted digraphs have identical exact fixation-probability functions, averaged over uniform single-mutant placement, for every positive relative fitness r under the standard Birth-death Moran update.`,
+    scope: "For this finite pair only, the checker derives the transition equations from the supplied row-stochastic replacement matrices and verifies exact rational-function certificates for every mutant subset. It proves no classification of all graph pairs, no graph-family theorem, and no biological claim."
+  };
+}
+
 function verifyPhylogeneticTree(input, cert) {
   uniqueStrings(input.nodes, "nodes");
   uniqueStrings(input.taxa?.map((taxon) => taxon.label), "taxa labels");
@@ -1632,7 +1810,7 @@ const handlers = {
   "identifiability-algebra": { claims: ["nonidentifiability-witness", "mammillary-unidentifiability-finite-witness"], run: (input, cert, envelope) => envelope.claimType === "mammillary-unidentifiability-finite-witness" ? verifyMammillaryFiniteWitness(input, cert) : verifyIdentifiability(input, cert) },
   "boolean-attractors": { claims: ["finite-attractors", "motif-avoidant-attractors"], run: (input, cert, envelope) => envelope.claimType === "motif-avoidant-attractors" ? verifyMotifAvoidantAttractors(input, cert) : verifyBoolean(input, cert) },
   "evolution-operators": { claims: ["eigenpair", "positive-eigenpair", "finite-wright-fisher-hitting-time-comparison", "finite-wright-fisher-spectrum-comparison", "finite-adaptive-walk-accessibility", "finite-binary-landscape-epistasis-peak-bound"], run: verifyEvolutionOperators },
-  "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution"], run: verifyEvolutionaryGraph },
+  "evolutionary-graphs": { claims: ["finite-fixation-chain", "finite-fixation-conditional-time", "finite-stationary-distribution", "finite-uniform-single-mutant-fixation-curve-equivalence"], run: (input, cert, envelope) => envelope.claimType === "finite-uniform-single-mutant-fixation-curve-equivalence" ? verifyUniformSingleMutantFixationCurvePair(input, cert) : verifyEvolutionaryGraph(input, cert, envelope) },
   "phylogenetic-networks": { claims: ["rooted-tree-triples", "binary-normal-network-triples", "comparable-near-sibling-counterexample", "circular-split-decomposition"], run: (input, cert, envelope) => envelope.claimType === "binary-normal-network-triples" ? verifyBinaryNormalNetworkTriples(input, cert) : envelope.claimType === "comparable-near-sibling-counterexample" ? verifyComparableNearSiblingCounterexample(input) : envelope.claimType === "circular-split-decomposition" ? verifyCircularSplitDecomposition(input, cert) : verifyPhylogeneticTree(input, cert) },
   "discrete-ecology": { claims: ["box-contraction"], run: verifyDiscreteEcology },
   "spatial-dynamics": { claims: ["polynomial-root-bracket"], run: verifySpatialDynamics },

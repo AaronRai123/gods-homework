@@ -54,10 +54,10 @@ export function validateResearchStatusReview(task, artifact) {
   } else {
     checkKeys(search, ["searchedThrough", "databases", "queries", "results"], "literatureSearch", errors);
     if (!isDate(search.searchedThrough)) errors.push("literatureSearch.searchedThrough must be a real YYYY-MM-DD date.");
-    if (!Array.isArray(search.databases) || !search.databases.length || search.databases.some((item) => !text(item, 2, 100))) errors.push("literatureSearch.databases must name at least one database or index.");
-    if (!Array.isArray(search.queries) || !search.queries.length || search.queries.some((item) => !text(item, 3, 300))) errors.push("literatureSearch.queries must contain at least one recorded query.");
-    if (!Array.isArray(search.results) || search.results.length > 50) {
-      errors.push("literatureSearch.results must be an array with at most 50 entries.");
+    if (!Array.isArray(search.databases) || search.databases.length < 2 || search.databases.some((item) => !text(item, 2, 100))) errors.push("literatureSearch.databases must name at least two databases or indexes.");
+    if (!Array.isArray(search.queries) || search.queries.length < 3 || search.queries.some((item) => !text(item, 3, 300))) errors.push("literatureSearch.queries must contain at least three recorded queries.");
+    if (!Array.isArray(search.results) || search.results.length < 2 || search.results.length > 50) {
+      errors.push("literatureSearch.results must contain 2–50 entries.");
     } else {
       search.results.forEach((result, index) => {
         checkKeys(result, ["title", "url", "relation"], `literatureSearch.results[${index}]`, errors);

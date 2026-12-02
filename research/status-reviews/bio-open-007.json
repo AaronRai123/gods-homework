@@ -21,13 +21,19 @@
     "queries": [
       "\"Remark 4.23\" sharpness equilibrium bound mass action networks",
       "attain n positive equilibria (n,n,n-1) reaction network source molecularity",
-      "Banaji Feliu positive equilibria bound sharpness follow-up"
+      "Banaji Feliu positive equilibria bound sharpness follow-up",
+      "site:link.springer.com/article/10.1007/s00285-026-02429-8 \"leave open\" sharpness Corollary 4.21"
     ],
     "results": [
       {
         "title": "Some bounds on positive equilibria in mass action networks",
         "url": "https://arxiv.org/abs/2409.06877",
-        "relation": "Earlier preprint establishing related equilibrium bounds; the 2026 journal article refines them and explicitly states the remaining sharpness question."
+        "relation": "Earlier preprint for related equilibrium bounds; it supplies context but is not independent evidence resolving the sharpness question."
+      },
+      {
+        "title": "Positive equilibria in mass action networks: geometry and bounds",
+        "url": "https://link.springer.com/article/10.1007/s00285-026-02429-8",
+        "relation": "The version-of-record Remark 4.23 explicitly leaves open whether the n-equilibrium upper bound for (n,n,n−1) networks is attained for general n and, if so, the minimum source molecularity. This is direct evidence for this narrowly stated target."
       }
     ]
   },

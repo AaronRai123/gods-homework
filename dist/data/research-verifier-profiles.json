@@ -166,20 +166,21 @@
         "initial mutant distribution",
         "fixation probability and conditional-time definitions"
       ],
-      "boundedVerifier": "For an exact rational transition matrix, solve fixation probabilities and absorption times, conditional-on-fixation times, or the stationary distribution of a finite irreducible chain.",
+      "boundedVerifier": "For exact finite rational chains, solve fixation and time quantities. A symbolic pair checker derives standard Birth-death Moran equations and verifies exact rational fixation-function certificates for every subset in two nonisomorphic strongly connected weighted digraphs of 3–5 vertices.",
       "proofVerifier": "Formal graph/Markov definitions and prove bounds for the stated graph family; distinguish all-graphs claims from enumerations up to n.",
       "mustNotClaim": "Enumeration up to a finite graph size does not prove an asymptotic extremal theorem.",
       "implementationStatus": "bounded_certificate_checker_available",
       "checker": {
-        "version": "1.1.0",
+        "version": "1.2.0",
         "claimTypes": [
           "finite-fixation-chain",
           "finite-fixation-conditional-time",
-          "finite-stationary-distribution"
+          "finite-stationary-distribution",
+          "finite-uniform-single-mutant-fixation-curve-equivalence"
         ],
         "entrypoint": "/verifiers.html#evolutionary-graphs",
         "runtime": "Exact rational JavaScript checker; no user-supplied code is executed.",
-        "boundedScope": "Recomputes exact rational fixation probabilities and absorption times, conditional-on-fixation times, or a unique stationary distribution from a supplied finite transition matrix. The checker does not derive a matrix from a graph or mutation-selection model; the biological model and its transition probabilities must be supplied and independently justified."
+        "boundedScope": "Recomputes exact rational fixation probabilities and absorption times, conditional-on-fixation times, or a unique stationary distribution from a supplied finite transition matrix. It also derives the standard Birth-death Moran equations from two rational replacement matrices and checks exact rational-function certificates for every mutant subset and the uniform single-mutant average. Certificate denominators must have nonnegative coefficients to certify positivity for every r>0. This check is limited to nonisomorphic strongly connected weighted digraphs with 3–5 vertices. No graph-family classification is established."
       }
     },
     {

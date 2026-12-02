@@ -21,14 +21,30 @@
     ],
     "queries": [
       "same fixation probability function nonisomorphic Moran graphs all fitness values",
-      "isothermal theorem converse uniformly random single mutant counterexample graph",
-      "rho equivalent graphs Moran process fixation functions"
+      "isothermal theorem converse uniformly random mutant fixation curve weighted directed graph",
+      "Moran fixation equivalent graphs same average single mutant curve",
+      "uniformly placed single mutant Moran fixation probability graph pairs classification"
     ],
     "results": [
       {
         "title": "Amplifiers for the Moran Process",
         "url": "https://doi.org/10.1145/3019609",
-        "relation": "Proves the all-mutant-sets isothermal characterization and gives a non-isothermal graph with the same averaged single-mutant curve as the complete graph."
+        "relation": "Introduces the graph-based Moran process and the isothermal theorem. Isothermality gives a sufficient class sharing the well-mixed fixation function; it does not classify every pair with the same uniformly averaged single-mutant curve."
+      },
+      {
+        "title": "The Moran process on 2-chromatic graphs",
+        "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008402",
+        "relation": "Derives exact fixation formulas for a family of biregular graphs and shows nonisomorphic regular examples share the same fixation probabilities. This supplies examples, not a classification of all weighted directed graph pairs."
+      },
+      {
+        "title": "Exploring and mapping the universe of evolutionary graphs identifies structural properties affecting fixation probability and time",
+        "url": "https://www.nature.com/articles/s42003-019-0374-x",
+        "relation": "Enumerates finite small graph classes and studies fixation functions; bounded graph enumeration does not prove a classification for arbitrary weighted directed graphs."
+      },
+      {
+        "title": "Fast and asymptotic computation of the fixation probability for Moran processes on graphs",
+        "url": "https://arxiv.org/abs/1501.06342",
+        "relation": "Defines the average single-vertex fixation probability for weighted directed graphs and develops computation methods. It does not characterize all pairs with identical rational functions of fitness."
       }
     ]
   },

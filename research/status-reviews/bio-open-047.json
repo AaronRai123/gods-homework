@@ -12,17 +12,33 @@
   },
   "literatureSearch": {
     "searchedThrough": "2026-12-01",
-    "databases": ["ScienceDirect", "PubMed", "Crossref", "scholarly search index"],
+    "databases": [
+      "ScienceDirect",
+      "PubMed",
+      "Crossref",
+      "scholarly search index"
+    ],
     "queries": [
       "sharp upper bound asymptotically stable multilocus equilibria epistasis",
       "monomial selection multilocus multiallele equilibrium count stability",
-      "stable equilibria multilocus genetic systems maximum count theorem"
+      "stable equilibria multilocus genetic systems maximum count theorem",
+      "Kirzhner Lyubich monomial selection upper bound asymptotically stable equilibria"
     ],
     "results": [
       {
         "title": "Stable equilibria in multilocus genetic systems: a statistical investigation",
         "url": "https://pubmed.ncbi.nlm.nih.gov/9733655/",
-        "relation": "Numerically studies stable equilibria for systems up to five diallelic loci over sampled fitnesses and recombination rates; this is empirical exploration, not a sharp mathematical upper bound."
+        "relation": "Numerically samples stable equilibria in systems up to five diallelic loci; this is relevant empirical evidence but not a theorem or sharp bound for general multilocus multiallele monomial selection."
+      },
+      {
+        "title": "The multilocus multiplicative selection equilibria",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0893965903900073",
+        "relation": "The primary paper proves generic finiteness and gives an upper bound for the total number of equilibria under monomial selection. Its abstract does not state a sharp upper bound specifically for asymptotically stable equilibria."
+      },
+      {
+        "title": "Proof of the Feldman-Karlin Conjecture on the Maximum Number of Equilibria in an Evolutionary System",
+        "url": "https://dynamics.org/Altenberg/FILES/Altenberg_Feldman-Karlin_conjecture_TPB.2010.pdf",
+        "relation": "Establishes a sharp bound for a different general evolutionary-system class. It does not settle the target’s monomial-selection model or stable-equilibrium count."
       }
     ]
   },
